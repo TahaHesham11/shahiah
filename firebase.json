@@ -1,0 +1,496 @@
+{
+  "status": 200,
+  "message": "تم استرجاع البيانات بنجاح",
+  "data": {
+    "id": 2,
+    "order_id": "ORD-1732630981-6654",
+    "store_id": 1,
+    "user_id": 2,
+    "delivery_id": 1,
+    "delivery_option_id": 1,
+    "address_id": 6,
+    "coupon_id": null,
+    "payment_method_id": 2,
+    "status": "completed",
+    "address": {
+      "id": 2,
+      "title": "Address 1",
+      "address": "New Damietta",
+      "phone": "966500000000",
+      "latitude": "27.165515",
+      "longitude": "24.1654863",
+      "city": "الرياض",
+      "region": null,
+      "district": null,
+      "is_default": true
+    },
+    "subtotal": "18200.00",
+    "tax": "0.00",
+    "shipping": "10.00",
+    "discount": "0.00",
+    "total": "18210.00",
+    "coupon_discount": "0.00",
+    "offer_discount": "0.00",
+    "remained_cart_discount": "0.00",
+    "note": "LoooooooooooL",
+    "created_at": "2024-11-26T14:23:01.000000Z",
+    "updated_at": "2024-12-23T13:29:00.000000Z",
+    "cart_reminder_id": null,
+    "items": [
+      {
+        "id": 2,
+        "order_id": 2,
+        "product_id": 1,
+        "product_variant_id": 19,
+        "quantity": 4,
+        "unit_price": "1400.00",
+        "buying_price": "1400.00",
+        "tax": "0.00",
+        "coupon_discount": "0.00",
+        "offer_discount": "0.00",
+        "created_at": "2024-11-26T14:23:01.000000Z",
+        "updated_at": "2024-11-26T14:23:01.000000Z",
+        "product": {
+          "id": 1,
+          "name": "منتج 1",
+          "base_price": "4500.00",
+          "description": "تفاصيل المنتج 1",
+          "description_without_html": "تفاصيل المنتج 1",
+          "slug": "mntg-1",
+          "has_vat": false,
+          "is_active": true,
+          "is_featured": true,
+          "brand_id": 1,
+          "brand": {
+            "id": 1,
+            "name": "Serena Mayert",
+            "slug": "lue-rath",
+            "description": "Maya Buckridge",
+            "image": "",
+            "thumbnail": ""
+          },
+          "categories": [],
+          "tags": [],
+          "rating": 0,
+          "raters_count": 0,
+          "total_orders": 37,
+          "total_orders_quantity": 59,
+          "images": [
+            {
+              "id": 1,
+              "path": "https://mall-express.code7x.com/storage/products/1/mntg-167431372a4ce8.jpeg",
+              "thumbnail": "https://mall-express.code7x.com/storage/products/1/conversions/mntg-167431372a4ce8-preview.jpg",
+              "cover": true
+            },
+            {
+              "id": 2,
+              "path": "https://mall-express.code7x.com/storage/products/2/mntg-167431372b17ef.jpg",
+              "thumbnail": "https://mall-express.code7x.com/storage/products/2/conversions/mntg-167431372b17ef-preview.jpg",
+              "cover": null
+            }
+          ],
+          "cover_image": "https://mall-express.code7x.com/storage/products/1/mntg-167431372a4ce8.jpeg",
+          "cover_image_thumbnail": "https://mall-express.code7x.com/storage/products/1/conversions/mntg-167431372a4ce8-preview.jpg",
+          "seo_url": null,
+          "seo_title": null,
+          "seo_description": null,
+          "created_at": "2024-11-24T11:52:18.000000Z",
+          "updated_at": "2025-01-20T23:52:53.000000Z",
+          "first_option": {
+            "id": 27,
+            "value": "اللون",
+            "is_color": 1,
+            "values": [
+              {
+                "value": "اسود",
+                "option": "اللون",
+                "option_id": 27,
+                "value_id": 52,
+                "color": "#000000"
+              }
+            ]
+          },
+          "variants": [
+            {
+              "id": 2,
+              "is_default": false,
+              "current_price": 1400,
+              "price": "1400.00",
+              "quantity": 1155,
+              "cost_price": "1000.00",
+              "discounted_price": null,
+              "discount_end_date": null,
+              "sku": "kjf",
+              "barcode": "gjbsnd4561238",
+              "weight": null,
+              "weight_unit_id": null,
+              "dimensions": null,
+              "max_user_quantity": 25,
+              "min_notify_quantity": null,
+              "options": [
+                {
+                  "value": "اسود",
+                  "option": "اللون",
+                  "option_id": 27,
+                  "value_id": 52,
+                  "color": "#000000"
+                },
+                {
+                  "value": "اكس",
+                  "option": "المقاس",
+                  "option_id": 28,
+                  "value_id": 54
+                }
+              ]
+            },
+            {
+              "id": 18,
+              "is_default": false,
+              "current_price": 4500,
+              "price": "4500.00",
+              "quantity": 40,
+              "cost_price": "4000.00",
+              "discounted_price": null,
+              "discount_end_date": null,
+              "sku": "dsfdsf",
+              "barcode": "2540125142sdfsd11451224",
+              "weight": null,
+              "weight_unit_id": null,
+              "dimensions": null,
+              "max_user_quantity": 15,
+              "min_notify_quantity": 2,
+              "options": [
+                {
+                  "value": "اسود",
+                  "option": "اللون",
+                  "option_id": 27,
+                  "value_id": 52,
+                  "color": "#000000"
+                },
+                {
+                  "value": "اسود",
+                  "option": "اللون",
+                  "option_id": 27,
+                  "value_id": 52,
+                  "color": "#000000"
+                }
+              ]
+            },
+            {
+              "id": 19,
+              "is_default": false,
+              "current_price": 1400,
+              "price": "1400.00",
+              "quantity": 1195,
+              "cost_price": "1000.00",
+              "discounted_price": null,
+              "discount_end_date": null,
+              "sku": "kjf",
+              "barcode": "gjbsnd4561238",
+              "weight": null,
+              "weight_unit_id": null,
+              "dimensions": null,
+              "max_user_quantity": 25,
+              "min_notify_quantity": null,
+              "options": [
+                {
+                  "value": "اسود",
+                  "option": "اللون",
+                  "option_id": 27,
+                  "value_id": 52,
+                  "color": "#000000"
+                },
+                {
+                  "value": "اسود",
+                  "option": "اللون",
+                  "option_id": 27,
+                  "value_id": 52,
+                  "color": "#000000"
+                }
+              ]
+            }
+          ]
+        },
+        "product_variant": {
+          "id": 19,
+          "is_default": false,
+          "current_price": 1400,
+          "price": "1400.00",
+          "quantity": 1195,
+          "cost_price": "1000.00",
+          "discounted_price": null,
+          "discount_end_date": null,
+          "sku": "kjf",
+          "barcode": "gjbsnd4561238",
+          "weight": null,
+          "weight_unit_id": null,
+          "dimensions": null,
+          "max_user_quantity": 25,
+          "min_notify_quantity": null,
+          "options": [
+            {
+              "value": "اسود",
+              "option": "اللون",
+              "option_id": 27,
+              "value_id": 52,
+              "color": "#000000"
+            },
+            {
+              "value": "اسود",
+              "option": "اللون",
+              "option_id": 27,
+              "value_id": 52,
+              "color": "#000000"
+            }
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "order_id": 2,
+        "product_id": 1,
+        "product_variant_id": 2,
+        "quantity": 9,
+        "unit_price": "1400.00",
+        "buying_price": "1400.00",
+        "tax": "0.00",
+        "coupon_discount": "0.00",
+        "offer_discount": "0.00",
+        "created_at": "2024-11-26T14:23:01.000000Z",
+        "updated_at": "2024-11-26T14:23:01.000000Z",
+        "product": {
+          "id": 1,
+          "name": "منتج 1",
+          "base_price": "4500.00",
+          "description": "تفاصيل المنتج 1",
+          "description_without_html": "تفاصيل المنتج 1",
+          "slug": "mntg-1",
+          "has_vat": false,
+          "is_active": true,
+          "is_featured": true,
+          "brand_id": 1,
+          "brand": {
+            "id": 1,
+            "name": "Serena Mayert",
+            "slug": "lue-rath",
+            "description": "Maya Buckridge",
+            "image": "",
+            "thumbnail": ""
+          },
+          "categories": [],
+          "tags": [],
+          "rating": 0,
+          "raters_count": 0,
+          "total_orders": 37,
+          "total_orders_quantity": 59,
+          "images": [
+            {
+              "id": 1,
+              "path": "https://mall-express.code7x.com/storage/products/1/mntg-167431372a4ce8.jpeg",
+              "thumbnail": "https://mall-express.code7x.com/storage/products/1/conversions/mntg-167431372a4ce8-preview.jpg",
+              "cover": true
+            },
+            {
+              "id": 2,
+              "path": "https://mall-express.code7x.com/storage/products/2/mntg-167431372b17ef.jpg",
+              "thumbnail": "https://mall-express.code7x.com/storage/products/2/conversions/mntg-167431372b17ef-preview.jpg",
+              "cover": null
+            }
+          ],
+          "cover_image": "https://mall-express.code7x.com/storage/products/1/mntg-167431372a4ce8.jpeg",
+          "cover_image_thumbnail": "https://mall-express.code7x.com/storage/products/1/conversions/mntg-167431372a4ce8-preview.jpg",
+          "seo_url": null,
+          "seo_title": null,
+          "seo_description": null,
+          "created_at": "2024-11-24T11:52:18.000000Z",
+          "updated_at": "2025-01-20T23:52:53.000000Z",
+          "first_option": {
+            "id": 27,
+            "value": "اللون",
+            "is_color": 1,
+            "values": [
+              {
+                "id": 51,
+                "value": "احمر",
+                "color": "#FFFFF"
+              },
+              {
+                "id": 52,
+                "value": "اسود",
+                "color": "#000000"
+              }
+            ]
+          },
+          "variants": [
+            {
+              "id": 2,
+              "is_default": false,
+              "current_price": 1400,
+              "price": "1400.00",
+              "quantity": 1155,
+              "cost_price": "1000.00",
+              "discounted_price": null,
+              "discount_end_date": null,
+              "sku": "kjf",
+              "barcode": "gjbsnd4561238",
+              "weight": null,
+              "weight_unit_id": null,
+              "dimensions": null,
+              "max_user_quantity": 25,
+              "min_notify_quantity": null,
+              "options": [
+                {
+                  "value": "اسود",
+                  "option": "اللون",
+                  "option_id": 27,
+                  "value_id": 52,
+                  "color": "#000000"
+                },
+                {
+                  "value": "اسود",
+                  "option": "اللون",
+                  "option_id": 27,
+                  "value_id": 52,
+                  "color": "#000000"
+                }
+              ]
+            },
+            {
+              "id": 18,
+              "is_default": false,
+              "current_price": 4500,
+              "price": "4500.00",
+              "quantity": 40,
+              "cost_price": "4000.00",
+              "discounted_price": null,
+              "discount_end_date": null,
+              "sku": "dsfdsf",
+              "barcode": "2540125142sdfsd11451224",
+              "weight": null,
+              "weight_unit_id": null,
+              "dimensions": null,
+              "max_user_quantity": 15,
+              "min_notify_quantity": 2,
+              "options": [
+                {
+                  "value": "اسود",
+                  "option": "اللون",
+                  "option_id": 27,
+                  "value_id": 52,
+                  "color": "#000000"
+                },
+                {
+                  "value": "اسود",
+                  "option": "اللون",
+                  "option_id": 27,
+                  "value_id": 52,
+                  "color": "#000000"
+                }
+              ]
+            },
+            {
+              "id": 19,
+              "is_default": false,
+              "current_price": 1400,
+              "price": "1400.00",
+              "quantity": 1195,
+              "cost_price": "1000.00",
+              "discounted_price": null,
+              "discount_end_date": null,
+              "sku": "kjf",
+              "barcode": "gjbsnd4561238",
+              "weight": null,
+              "weight_unit_id": null,
+              "dimensions": null,
+              "max_user_quantity": 25,
+              "min_notify_quantity": null,
+              "options": [
+                {
+                  "value": "اسود",
+                  "option": "اللون",
+                  "option_id": 27,
+                  "value_id": 52,
+                  "color": "#000000"
+                },
+                {
+                  "value": "اسود",
+                  "option": "اللون",
+                  "option_id": 27,
+                  "value_id": 52,
+                  "color": "#000000"
+                }
+              ]
+            }
+          ]
+        },
+        "product_variant": {
+          "id": 2,
+          "is_default": false,
+          "current_price": 1400,
+          "price": "1400.00",
+          "quantity": 1155,
+          "cost_price": "1000.00",
+          "discounted_price": null,
+          "discount_end_date": null,
+          "sku": "kjf",
+          "barcode": "gjbsnd4561238",
+          "weight": null,
+          "weight_unit_id": null,
+          "dimensions": null,
+          "max_user_quantity": 25,
+          "min_notify_quantity": null,
+          "options": [
+            {
+              "value": "اسود",
+              "option": "اللون",
+              "option_id": 27,
+              "value_id": 52,
+              "color": "#000000"
+            },
+            {
+              "value": "اسود",
+              "option": "اللون",
+              "option_id": 27,
+              "value_id": 52,
+              "color": "#000000"
+            }
+          ]
+        }
+      }
+    ],
+    "delivery_option": {
+      "id": 1,
+      "name": {
+        "en": "Basic Delivery",
+        "ar": "التوصيل الأساسى"
+      },
+      "description": {
+        "en": "Order will be delivered within 10-15 working days",
+        "ar": "يتم توصيل الطلب خلال 10-15 يوم عمل"
+      },
+      "price": 10,
+      "is_active": true,
+      "created_at": null,
+      "updated_at": "2024-12-22T10:32:36.000000Z"
+    },
+    "transaction": {
+      "id": 2,
+      "order_id": 2,
+      "payer_type": "AppModelsUser",
+      "payer_id": 2,
+      "payment_method": "الدفع عن طريق البطاقة الائتمانية",
+      "transaction_status": "pending",
+      "transaction_id": "4733715",
+      "amount": "18210.00",
+      "currency": "SAR",
+      "transaction_details": {
+        "invoiceURL": "https://demo.MyFatoorah.com/KWT/ie/01072473371541-bb3ee8eb",
+        "invoiceId": 4733715
+      },
+      "paid_at": null,
+      "created_at": "2024-11-26T14:23:01.000000Z",
+      "updated_at": "2024-11-26T14:23:02.000000Z"
+    },
+    "store": null
+  }
+}

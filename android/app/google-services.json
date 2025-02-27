@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "145035347125",
+    "project_id": "mall-express-e5c7b",
+    "storage_bucket": "mall-express-e5c7b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:145035347125:android:f2902455b75f54ef932afc",
+        "android_client_info": {
+          "package_name": "app.mall_express.mall_express"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBEYchSrhFWM93NaJ6tS2bZ-K81nBpyJ0w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:145035347125:android:7179546439e2fbc2932afc",
+        "android_client_info": {
+          "package_name": "com.shahia.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBEYchSrhFWM93NaJ6tS2bZ-K81nBpyJ0w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

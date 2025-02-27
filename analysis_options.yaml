@@ -1,0 +1,14 @@
+analyzer:
+  errors:
+    constant_identifier_names: ignore
+    non_constant_identifier_names: ignore
+include: package:flutter_lints/flutter.yaml
+linter:
+  rules:
+    #    avoid_print: false
+    prefer_single_quotes: true
+    sort_constructors_first: false
+    always_specify_types: false
+    always_put_required_named_parameters_first: false
+    avoid_classes_with_only_static_members: false
+    prefer_relative_imports: true

@@ -1,0 +1,26 @@
+import 'package:flutter/cupertino.dart';
+
+import '../../common/alert_message.dart';
+import '../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../core/helpers/network/cubit/state.dart';
+import '../../feature/auth/login/login_imports.dart';
+import '../consts/strings.dart';
+
+void networkCubitListener(BuildContext context, NetworkStates state) {
+  switch (state.runtimeType) {
+    case UnauthenticatedState:
+      showErrorToast(AppStrings.unauthenticatedMessage);
+      NamedNavigatorImpl.push(const LoginScreen(), clean: true);
+      return;
+    case SocketErrorState:
+      showErrorToast('Internet Connection Error');
+      break;
+    case ClientErrorState:
+      break;
+    case ServerErrorState:
+      break;
+    case ErrorState:
+      break;
+    default:
+  }
+}

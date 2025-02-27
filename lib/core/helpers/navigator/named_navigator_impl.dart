@@ -1,0 +1,22 @@
+import 'package:flutter/material.dart';
+
+class NamedNavigatorImpl {
+  static final GlobalKey<NavigatorState> navigatorState = GlobalKey<NavigatorState>();
+  static final BuildContext context = navigatorState.currentContext!;
+
+  static void pop({dynamic result}) {
+    if (Navigator.of(context).canPop()) Navigator.of(context).pop(result);
+  }
+
+  static Future push(Widget screen, {bool replace = false, bool clean = false}) {
+    if (clean) {
+      return navigatorState.currentState!.pushAndRemoveUntil(_materialRoute(screen), (_) => false);
+    } else if (replace) {
+      return navigatorState.currentState!.pushReplacement(_materialRoute(screen));
+    } else {
+      return navigatorState.currentState!.push(_materialRoute(screen));
+    }
+  }
+
+  static MaterialPageRoute<Object?> _materialRoute(Widget screen) => MaterialPageRoute(builder: (context) => screen);
+}
