@@ -29,22 +29,22 @@ class UserTab extends StatelessWidget {
                 validation: AppValidators.password,
                 // prefixSvg: 'lock',
               ),
-              // 6.sbH,
-              // Row(
-              //   mainAxisAlignment: MainAxisAlignment.start,
-              //   children: [
-              //     GestureDetector(
-              //       onTap: () => NamedNavigatorImpl.push(const ForgetPasswordView()),
-              //       child: AppText(
-              //         'forget_password'.tr(),
-              //         underLintText: true,
-              //         color: AppColors.kPrimary,
-              //         weight: FontWeight.w400,
-              //         size: 12.sp,
-              //       ),
-              //     ),
-              //   ],
-              // ),
+              6.sbH,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  GestureDetector(
+                    onTap: () => NamedNavigatorImpl.push(const ForgetPasswordView()),
+                    child: AppText(
+                      'forget_password'.tr(),
+                      underLintText: true,
+                      color: AppColors.kPrimary,
+                      weight: FontWeight.w400,
+                      size: 12.sp,
+                    ),
+                  ),
+                ],
+              ),
               32.sbH,
               CustomBtn(
                 text: 'login'.tr(),

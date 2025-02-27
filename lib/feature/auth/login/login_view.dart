@@ -48,7 +48,6 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                     const LoginTabBarWidget(),
                     35.sbH,
                     const WelcomeWidget(),
-                    43.sbH,
                     SizedBox(
                       height: context.height * 0.5,
                       child: TabBarView(

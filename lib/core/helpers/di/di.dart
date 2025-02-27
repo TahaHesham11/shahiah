@@ -3,6 +3,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../feature/auth/forget_password/forget_password_cubit.dart';
 import '../../../feature/auth/login/login_imports.dart';
+import '../../../feature/auth/pin_code_screen/pin_code_cubit.dart';
+import '../../../feature/auth/register/sign_up_cubit.dart';
+import '../../../feature/auth/reset_password/reset_password_cubit.dart';
 import '../../../feature/layout/cubit/layout_cubit.dart';
 import '../../../feature/modules/more/pages/contact_us/contact_us_cubit.dart';
 import '../../../feature/modules/more/pages/faqs/faqs_cubit.dart';
@@ -39,9 +42,9 @@ Future init() async {
   di.registerFactory<OnBoardingCubit>(() => OnBoardingCubit());
   di.registerFactory<LoginCubit>(() => LoginCubit(di<Repository>()));
   di.registerFactory<ForgetPasswordCubit>(() => ForgetPasswordCubit(di<Repository>()));
-  // di.registerFactory<ResetPasswordCubit>(() => ResetPasswordCubit(di<Repository>()));
-  // di.registerFactory<SignUpCubit>(() => SignUpCubit(di<Repository>()));
-  // di.registerFactory<PinCodeCubit>(() => PinCodeCubit(di<Repository>()));
+  di.registerFactory<ResetPasswordCubit>(() => ResetPasswordCubit(di<Repository>()));
+  di.registerFactory<SignUpCubit>(() => SignUpCubit(di<Repository>()));
+  di.registerFactory<PinCodeCubit>(() => PinCodeCubit(di<Repository>()));
   di.registerFactory<ProfileCubit>(() => ProfileCubit(di<Repository>()));
   di.registerFactory<LayoutCubit>(() => LayoutCubit());
   di.registerFactory<NotificationCubit>(() => NotificationCubit(di<Repository>()));

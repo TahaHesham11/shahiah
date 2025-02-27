@@ -1,5 +1,8 @@
 class EndPoints {
-  static const String login = 'login';
+  /// user
+  static const String login = 'user/login';
+
+  /// provider
   static const String signup = 'register';
   static const String logout = 'logout';
   static const String deleteAccount = 'delete-account';

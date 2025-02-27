@@ -5,6 +5,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../common/bottom_sheet_helper.dart';
 import '../../../core/consts/app_colors.dart';
+import '../../../core/consts/strings.dart';
 import '../../../core/helpers/extensions.dart';
 import '../../../core/helpers/navigator/named_navigator_impl.dart';
 import 'pages/contact_us/contact_us.dart';
@@ -71,7 +72,7 @@ class MoreScreen extends StatelessWidget {
                   final box = context.findRenderObject() as RenderBox?;
 
                   await Share.shareUri(
-                    Uri.parse('https://mall-express.code7x.com/'),
+                    Uri.parse(AppStrings.baseUrl),
                     sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
                   );
                 },

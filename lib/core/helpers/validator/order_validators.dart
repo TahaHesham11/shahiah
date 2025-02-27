@@ -26,4 +26,8 @@ abstract class AppValidators {
     IsRequired('Enter Valid Name'.tr()),
     MinLength(3, 'Name must be at least 3 characters'.tr()),
   ]);
+  static final email = validators([
+    IsRequired('Enter Valid Email'.tr()),
+    IsEmail('Enter Valid Email'.tr()),
+  ]);
 }

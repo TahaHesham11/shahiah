@@ -67,6 +67,18 @@ class IsPhoneNumber extends TextValidationRule {
   }
 }
 
+class IsEmail extends TextValidationRule {
+  IsEmail([super.error]);
+
+  @override
+  bool isValid(String input) => _isEmail(input);
+
+  bool _isEmail(String input) {
+    input = input.trim();
+    return RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(input);
+  }
+}
+
 class IsRequired extends TextValidationRule {
   IsRequired([super.error]);
 
@@ -135,124 +147,5 @@ extension ReplaceEnglish on String {
       input = input.replaceAll(arabic[i], english[i]);
     }
     return input;
-  }
-}
-
-///
-
-class IsExpiryDate extends TextValidationRule {
-  IsExpiryDate([super.error]);
-
-  @override
-  bool isValid(String input) {
-    return _isValidExpiryDate(input);
-  }
-
-  bool _isValidExpiryDate(String input) {
-    if (input.isEmpty || input.trim().isEmpty) {
-      return false;
-    }
-
-    final parts = input.split('/');
-    if (parts.length != 2) {
-      return false;
-    }
-
-    final month = int.tryParse(parts[0]);
-    final year = int.tryParse(parts[1]);
-
-    if (month == null || year == null) {
-      return false;
-    }
-
-    if (month < 1 || month > 12) {
-      return false;
-    }
-
-    final now = DateTime.now();
-    final expiryDate = DateTime(2000 + year, month + 1); // Assumes year is given in YY format
-
-    return expiryDate.isAfter(now);
-  }
-}
-
-class IsCVV extends TextValidationRule {
-  IsCVV([super.error]);
-
-  @override
-  bool isValid(String input) {
-    return _isValidCVV(input);
-  }
-
-  bool _isValidCVV(String input) {
-    if (input.isEmpty || input.trim().isEmpty) {
-      return false;
-    }
-
-    final cvv = int.tryParse(input);
-    return cvv != null && (input.length == 3 || input.length == 4);
-  }
-}
-
-class IsCardHolderName extends TextValidationRule {
-  IsCardHolderName([super.error]);
-
-  @override
-  bool isValid(String input) {
-    return _isValidCardHolderName(input);
-  }
-
-  bool _isValidCardHolderName(String input) {
-    if (input.isEmpty || input.trim().isEmpty) {
-      return false;
-    }
-
-    final regex = RegExp(r'^[a-zA-Z\s]+$');
-    return regex.hasMatch(input);
-  }
-}
-
-class IsCardNumber extends TextValidationRule {
-  IsCardNumber([super.error]);
-
-  @override
-  bool isValid(String input) {
-    return _isValidCardNumber(input);
-  }
-
-  bool _isValidCardNumber(String input) {
-    if (input.isEmpty || input.trim().isEmpty) {
-      return false;
-    }
-
-    input = input.replaceAll(' ', ''); // Remove any spaces
-    final regex = RegExp(r'^[0-9]{13,19}$'); // Card number length varies between 13 and 19 digits
-
-    if (!regex.hasMatch(input)) {
-      return false;
-    }
-
-    return _lunchCheck(input);
-  }
-
-  bool _lunchCheck(String cardNumber) {
-    int sum = 0;
-    bool alternate = false;
-
-    for (int i = cardNumber.length - 1; i >= 0; i--) {
-      int n = int.parse(cardNumber[i]);
-
-      if (alternate) {
-        n *= 2;
-        if (n > 9) {
-          n -= 9;
-        }
-      }
-
-      sum += n;
-      alternate = !alternate;
-    }
-
-    return sum % 10 == 0;
   }
 }

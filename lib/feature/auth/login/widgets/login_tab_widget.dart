@@ -8,6 +8,8 @@ class LoginTabBarWidget extends StatelessWidget {
     return BlocBuilder<LoginCubit, LoginState>(
       builder: (context, state) {
         final cubit = LoginCubit.of(context);
+        int currentIndex = cubit.controller.index;
+        log(currentIndex.toString());
         return Container(
           height: 56,
           width: context.width,
@@ -26,32 +28,21 @@ class LoginTabBarWidget extends StatelessWidget {
             padding: EdgeInsets.zero,
             indicatorPadding: EdgeInsets.zero,
             labelPadding: EdgeInsets.zero,
-            onTap: (index) {
-              cubit.controller.animateTo(index);
-            },
+            onTap: cubit.changeTab,
             tabs: [
-              SizedBox(
-                height: 56,
-                child: Center(
-                  child: AppText(
-                    'user'.tr(),
-                    color: cubit.controller.index == 0 ? AppColors.kWhite : AppColors.kPrimary,
-                  ),
-                ),
-              ),
-              SizedBox(
-                height: 56,
-                child: Center(
-                  child: AppText(
-                    'Productive family'.tr(),
-                    color: cubit.controller.index == 1 ? AppColors.kWhite : AppColors.kPrimary,
-                  ),
-                ),
-              ),
+              _tabIndex(cubit.controller.index == 0, 'user'),
+              _tabIndex(cubit.controller.index == 1, 'Productive family'),
             ],
           ),
         );
       },
+    );
+  }
+
+  Widget _tabIndex(bool isSelected, String title) {
+    return SizedBox(
+      height: 56,
+      child: Center(child: AppText(title.tr(), color: isSelected ? AppColors.kWhite : AppColors.kPrimary)),
     );
   }
 }

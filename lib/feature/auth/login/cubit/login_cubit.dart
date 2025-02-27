@@ -12,7 +12,6 @@ class LoginCubit extends Cubit<LoginState> {
   void init(TabController ctx) => controller = ctx;
   void changeTab(int index) {
     controller.animateTo(index);
-    PrintLog.w(controller.index);
     emit(ChangeTabState());
   }
 

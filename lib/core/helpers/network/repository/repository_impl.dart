@@ -11,12 +11,7 @@ class RepoImpl extends Repository {
       onSuccess: () async {
         final f = await dioHelper.post(
           EndPoints.login,
-          data: FormData.fromMap({
-            'phone': phone,
-            'password': password,
-            'device_token': fcmToken,
-            'os_type': Platform.isIOS ? 'ios' : 'android',
-          }),
+          data: FormData.fromMap({'phone': phone, 'password': password}),
         );
         return LoginResponse.fromJson(f.data);
       },
