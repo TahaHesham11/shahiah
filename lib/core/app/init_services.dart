@@ -8,10 +8,13 @@ import '../../core/helpers/notification/firebase_messaging.dart';
 import '../../core/helpers/notification/local_notifications.dart';
 import '../../firebase_options.dart';
 import '../consts/bloc_observer.dart';
+import '../helpers/translation/all_translation.dart';
 
 Future<void> initServices() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await init();
+  await allTranslations.init(allTranslations.currentLanguage);
+
   await listenAppFirebaseMessaging();
   Bloc.observer = BlocObserverService();
 }

@@ -1,6 +1,6 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../core/helpers/translation/all_translation.dart';
 
 import '../../../../common/app_text.dart';
 import '../../../../common/btn/custom_btn.dart';

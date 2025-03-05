@@ -1,4 +1,3 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -7,6 +6,7 @@ import '../../../../common/custom_drop_list.dart';
 import '../../../../core/helpers/local/user_preferences/user_preferences_helper.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../core/helpers/network/repository/repository_imports.dart';
+import '../../../../core/helpers/translation/all_translation.dart';
 import '../../../../core/models/cities/region_response.dart';
 import '../../../../core/models/settings_response.dart';
 import '../../../../core/models/user_response/login_response.dart';
@@ -71,7 +71,12 @@ class ProfileCubit extends Cubit<ProfileState> {
     final f = await repo.logout();
     f.fold(
       (l) => emit(ErrorLogoutState()),
-      (r) => emit(SuccessLogoutState()),
+      (r) async {
+        UserPreferencesHelper().logout();
+        String currentLang = await allTranslations.getPreferredLanguage();
+        changeLanguage(currentLang);
+        emit(SuccessLogoutState());
+      },
     );
   }
 

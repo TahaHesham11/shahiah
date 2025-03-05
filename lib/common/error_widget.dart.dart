@@ -1,7 +1,7 @@
-import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 
 import '../core/consts/app_colors.dart';
+import '../core/helpers/translation/all_translation.dart';
 import 'app_text.dart';
 
 class ErrorStateWidget extends StatelessWidget {

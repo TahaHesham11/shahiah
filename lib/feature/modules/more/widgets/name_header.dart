@@ -1,7 +1,7 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../core/helpers/translation/all_translation.dart';
 
 import '../../../../common/app_text.dart';
 import '../../../../core/consts/app_colors.dart';
@@ -24,7 +24,7 @@ class NameHeader extends StatelessWidget {
         builder: (context, state) {
           final cubit = ProfileCubit.of(context);
           return GestureDetector(
-            onTap: () => NamedNavigatorImpl.push(const AccountView()),
+            onTap: () => NamedNavigatorImpl.push(const ProfileScreen()),
             child: Container(
               width: double.infinity,
               height: 84.h,

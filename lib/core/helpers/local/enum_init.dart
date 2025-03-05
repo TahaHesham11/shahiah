@@ -12,4 +12,5 @@ class CachingKey extends Enum<String> {
   static const String isLogged = 'isLogged';
   static const String userData = 'userData';
   static const String isOnBoarding = 'isOnBoarding';
+  static const String lang = 'lang';
 }

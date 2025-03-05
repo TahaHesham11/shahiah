@@ -1,4 +1,3 @@
-import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -10,17 +9,18 @@ import '../../../../common/loader/app_loader.dart';
 import '../../../../common/state_conditional_builder.dart';
 import '../../../../core/consts/app_colors.dart';
 import '../../../../core/helpers/extensions.dart';
+import '../../../../core/helpers/translation/all_translation.dart';
 import '../../../../core/helpers/validator/order_validators.dart';
 import 'profile_cubit.dart';
 
-class AccountView extends StatefulWidget {
-  const AccountView({super.key});
+class ProfileScreen extends StatefulWidget {
+  const ProfileScreen({super.key});
 
   @override
-  State<AccountView> createState() => _AccountViewState();
+  State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
-class _AccountViewState extends State<AccountView> {
+class _ProfileScreenState extends State<ProfileScreen> {
   @override
   void initState() {
     super.initState();
@@ -98,6 +98,7 @@ class _AccountViewState extends State<AccountView> {
                           cubit.getCities(value.id!);
                         },
                       ),
+
                       16.sbH,
                       if (state is GetCitiesLoadingState)
                         const AppLoader()

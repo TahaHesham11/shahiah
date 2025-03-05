@@ -1,11 +1,12 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import '../../../../core/helpers/translation/all_translation.dart';
 
 import '../../../../common/app_text.dart';
 import '../../../../core/consts/app_colors.dart';
 import '../../../../core/helpers/extensions.dart';
+import '../../../../core/helpers/translation/main_app_bloc.dart';
 
 class MoreItemRow extends StatelessWidget {
   final Widget? widget;
@@ -54,7 +55,7 @@ class MoreItemRow extends StatelessWidget {
               const Spacer(),
               if (label == 'Change Language'.tr()) ...[
                 AppText(
-                  context.locale.languageCode == 'en' ? 'English' : 'العربية',
+                  mainAppBloc.lang.value == 'en' ? 'English' : 'العربية',
                   weight: FontWeight.w500,
                   size: 16.sp,
                 ),

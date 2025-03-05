@@ -30,7 +30,6 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
             if (state is ErrorLoginState) showErrorToast(state.message);
           },
           builder: (context, state) {
-            // final cubit = LoginCubit.of(context);
             return Container(
               margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 64),
               decoration: const BoxDecoration(

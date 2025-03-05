@@ -1,8 +1,8 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import '../../../../../core/helpers/translation/all_translation.dart';
 
 import '../../../../../common/alert_message.dart';
 import '../../../../../common/app_text.dart';
@@ -169,7 +169,7 @@ Widget _socialIcon(String key, String url) {
       width: 30,
       height: 30,
     ),
-    onPressed: () => launchURL(url: url),
+    onPressed: () => launchURL(url),
   );
 }
 

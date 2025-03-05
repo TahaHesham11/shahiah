@@ -44,4 +44,10 @@ class UserPreferencesHelper implements IUserPreferences {
     di<LayoutCubit>().currentIndex = 0;
     NamedNavigatorImpl.push(const SplashScreen(), clean: true);
   }
+
+  @override
+  String? getLang() => di<CacheHelper>().get(CachingKey.lang);
+
+  @override
+  void saveLang(String lang) => di<CacheHelper>().put(CachingKey.lang, lang);
 }

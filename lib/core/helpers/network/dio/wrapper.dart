@@ -1,10 +1,9 @@
 import 'package:dio/dio.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../../core/consts/strings.dart';
-import '../../navigator/named_navigator_impl.dart';
+import '../../translation/main_app_bloc.dart';
 import 'dio_helper.dart';
 import 'interceptors/app_interceptor.dart';
 
@@ -20,6 +19,7 @@ class DioImpl extends DioHelper {
   late Dio _client;
 
   DioImpl({this.onResponse, this.onRequest, this.onError}) {
+    String lang = mainAppBloc.lang.value;
     _client = Dio()
       ..interceptors.addAll(
         [
@@ -43,7 +43,7 @@ class DioImpl extends DioHelper {
       ..options.baseUrl = AppStrings.baseUrl
       ..options.headers.addAll({
         'Accept': 'application/json',
-        'Accept-Language': NamedNavigatorImpl.navigatorState.currentContext!.locale.languageCode,
+        'Accept-Language': lang,
       });
   }
 

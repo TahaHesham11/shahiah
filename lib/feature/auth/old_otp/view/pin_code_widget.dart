@@ -1,4 +1,3 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -6,6 +5,7 @@ import 'package:pin_code_fields/pin_code_fields.dart';
 
 import '../../../../core/consts/app_colors.dart';
 import '../../../../core/helpers/extensions.dart';
+import '../../../../core/helpers/translation/all_translation.dart';
 
 class PinCodeWidget extends StatelessWidget {
   const PinCodeWidget({super.key});
@@ -51,7 +51,7 @@ class PinCodeWidget extends StatelessWidget {
 class OTPValidator {
   static String? otpValidator(String? otp) {
     if (otp == null || otp.length < 4) {
-      return tr('verification_code_validation');
+      return 'verification_code_validation'.tr();
     }
     return null;
   }

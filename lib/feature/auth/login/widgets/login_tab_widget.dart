@@ -8,8 +8,6 @@ class LoginTabBarWidget extends StatelessWidget {
     return BlocBuilder<LoginCubit, LoginState>(
       builder: (context, state) {
         final cubit = LoginCubit.of(context);
-        int currentIndex = cubit.controller.index;
-        log(currentIndex.toString());
         return Container(
           height: 56,
           width: context.width,

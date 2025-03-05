@@ -10,4 +10,8 @@ abstract class IUserPreferences {
   void clearUserPreference();
 
   void logout();
+
+  void saveLang(String lang);
+
+  String? getLang();
 }
