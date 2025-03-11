@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
 
 import '../../../../common/app_text.dart';
 import '../../../../core/consts/app_colors.dart';
 import '../../../../core/helpers/extensions.dart';
+import '../../../../core/helpers/translation/all_translation.dart';
 import '../../../../core/helpers/translation/main_app_bloc.dart';
 
 class MoreItemRow extends StatelessWidget {
@@ -30,7 +30,7 @@ class MoreItemRow extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            if (label == 'logout'.tr()) ...[
+            if (label == 'logout'.tr) ...[
               SizedBox(
                 width: 24,
                 height: 24,
@@ -41,7 +41,7 @@ class MoreItemRow extends StatelessWidget {
               ),
               8.sbW,
             ],
-            if (label == 'delete account'.tr()) ...[
+            if (label == 'delete account'.tr) ...[
               const SizedBox(width: 24, height: 24, child: Icon(Icons.delete_rounded, color: AppColors.kRed)),
               8.sbW,
             ],
@@ -49,11 +49,11 @@ class MoreItemRow extends StatelessWidget {
               label,
               size: 16.sp,
               weight: FontWeight.w500,
-              color: textColor ?? ((label == 'logout'.tr() || label == 'delete account'.tr()) ? AppColors.kRed : null),
+              color: textColor ?? ((label == 'logout'.tr || label == 'delete account'.tr) ? AppColors.kRed : null),
             ),
-            if (label != 'logout'.tr()) ...[
+            if (label != 'logout'.tr) ...[
               const Spacer(),
-              if (label == 'Change Language'.tr()) ...[
+              if (label == 'Change Language'.tr) ...[
                 AppText(
                   mainAppBloc.lang.value == 'en' ? 'English' : 'العربية',
                   weight: FontWeight.w500,

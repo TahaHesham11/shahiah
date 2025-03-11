@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../core/helpers/translation/all_translation.dart';
 
 import '../../../common/app_text.dart';
 import '../../../common/loader/app_loader.dart';
 import '../../../core/consts/app_colors.dart';
 import '../../../core/helpers/di/di.dart';
 import '../../../core/helpers/extensions.dart';
+import '../../../core/helpers/translation/all_translation.dart';
 import 'cubit/notification_cubit.dart';
 
 class NotificationScreen extends StatelessWidget {
@@ -23,7 +23,7 @@ class NotificationScreen extends StatelessWidget {
           return Scaffold(
             appBar: AppBar(
               backgroundColor: AppColors.kPrimary,
-              title: AppText('notification'.tr(), color: AppColors.kWhite, size: 18.sp, weight: FontWeight.w500),
+              title: AppText('notification'.tr, color: AppColors.kWhite, size: 18.sp, weight: FontWeight.w500),
               leading: IconButton(
                 icon: const Icon(Icons.delete_forever, color: AppColors.kWhite),
                 onPressed: () => cubit.deleteAllNotifications(),

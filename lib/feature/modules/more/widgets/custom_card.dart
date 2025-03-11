@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
 
 import '../../../../common/app_text.dart';
 import '../../../../core/consts/app_colors.dart';
 import '../../../../core/helpers/extensions.dart';
+import '../../../../core/helpers/translation/all_translation.dart';
 
 class CustomCard extends StatelessWidget {
   final List<Widget> children;
@@ -43,7 +43,7 @@ class CustomCard extends StatelessWidget {
                   8.sbW,
                   if (title != null)
                     AppText(
-                      title!.tr(),
+                      title!.tr,
                       size: 18.sp,
                       weight: FontWeight.w600,
                       color: AppColors.kPrimary,

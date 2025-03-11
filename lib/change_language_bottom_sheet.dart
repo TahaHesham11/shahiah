@@ -20,7 +20,7 @@ class ChangeLanguageBottomSheet extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CustomRadioButtonCard(
-                title: 'arabic'.tr(),
+                title: 'arabic'.tr,
                 onTap: () async {
                   mainAppBloc.updateLang('ar');
                   changeLanguage('ar');
@@ -31,7 +31,7 @@ class ChangeLanguageBottomSheet extends StatelessWidget {
               ),
               8.sbH,
               CustomRadioButtonCard(
-                title: 'english'.tr(),
+                title: 'english'.tr,
                 isSelect: snapshot.data == 'en',
                 onTap: () async {
                   mainAppBloc.updateLang('en');

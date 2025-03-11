@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../core/helpers/translation/all_translation.dart';
 
+import '../../../core/helpers/translation/all_translation.dart';
 import '../../modules/more/more_screen.dart';
 import '../../modules/notification/notification_screen.dart';
 import '../../modules/orders/view/orders_screen.dart';
@@ -24,15 +24,15 @@ class LayoutCubit extends Cubit<LayoutState> {
   String get title {
     switch (currentIndex) {
       case 0:
-        return 'home'.tr();
+        return 'home'.tr;
       case 1:
-        return 'my_requests'.tr();
+        return 'my_requests'.tr;
       case 2:
-        return 'notification'.tr();
+        return 'notification'.tr;
       case 3:
-        return 'my_profile'.tr();
+        return 'my_profile'.tr;
       default:
-        return 'home'.tr();
+        return 'home'.tr;
     }
   }
 

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
 
 import '../../../../common/app_text.dart';
 import '../../../../common/loader/app_loader.dart';
 import '../../../../core/helpers/extensions.dart';
+import '../../../../core/helpers/translation/all_translation.dart';
 import '../cubit/orders_cubit.dart';
 import '../widgets/order_card.dart';
 
@@ -93,7 +93,7 @@ class _OrdersScreenState extends State<OrdersScreen> with SingleTickerProviderSt
                         _tabController.length,
                         (index) {
                           final orders = cubit.orderModel?.data;
-                          if (orders?.isEmpty ?? true) return Center(child: AppText('No Orders'.tr()));
+                          if (orders?.isEmpty ?? true) return Center(child: AppText('No Orders'.tr));
                           return ListView.builder(
                             itemCount: orders?.length,
                             itemBuilder: (_, i) => OrderCard(orders: orders?[i], tabIndex: _index),

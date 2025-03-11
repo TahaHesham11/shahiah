@@ -51,7 +51,7 @@ class PinCodeWidget extends StatelessWidget {
 class OTPValidator {
   static String? otpValidator(String? otp) {
     if (otp == null || otp.length < 4) {
-      return 'verification_code_validation'.tr();
+      return 'verification_code_validation'.tr;
     }
     return null;
   }

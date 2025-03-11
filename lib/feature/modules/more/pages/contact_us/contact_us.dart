@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../../../../../core/helpers/translation/all_translation.dart';
 
 import '../../../../../common/alert_message.dart';
 import '../../../../../common/app_text.dart';
@@ -10,6 +9,7 @@ import '../../../../../common/services.dart';
 import '../../../../../core/consts/app_colors.dart';
 import '../../../../../core/helpers/di/di.dart';
 import '../../../../../core/helpers/extensions.dart';
+import '../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../core/helpers/validator/order_validators.dart';
 import '../../profile/profile_cubit.dart';
 import 'contact_us_cubit.dart';
@@ -43,7 +43,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
           icon: const Icon(Icons.arrow_back_ios, color: AppColors.kWhite),
           onPressed: () => Navigator.pop(context),
         ),
-        title: AppText('Contact Us'.tr(), size: 16, color: AppColors.kWhite, weight: FontWeight.w700),
+        title: AppText('Contact Us'.tr, size: 16, color: AppColors.kWhite, weight: FontWeight.w700),
       ),
       body: BlocProvider(
         create: (context) => di<ContactUsCubit>(),
@@ -71,7 +71,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        AppText('message type'.tr(), size: 12.sp, weight: FontWeight.w500),
+                        AppText('message type'.tr, size: 12.sp, weight: FontWeight.w500),
                         5.sbH,
                         DropdownButtonFormField<String>(
                           decoration: _inputDecoration(),
@@ -79,13 +79,13 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                           items: cubit.messageTypes.map((String value) {
                             return DropdownMenuItem<String>(
                               value: value,
-                              child: AppText(value.tr(), size: 14.sp, weight: FontWeight.w500),
+                              child: AppText(value.tr, size: 14.sp, weight: FontWeight.w500),
                             );
                           }).toList(),
                           onChanged: (newValue) => setState(() => _selectedMessageType = newValue),
                         ),
                         20.sbH,
-                        AppText('message title'.tr(), size: 12.sp, weight: FontWeight.w500),
+                        AppText('message title'.tr, size: 12.sp, weight: FontWeight.w500),
                         5.sbH,
                         TextFormField(
                           controller: _titleController,
@@ -93,12 +93,12 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                           validator: AppValidators.defaultValidator,
                         ),
                         20.sbH,
-                        AppText('message description'.tr(), size: 12.sp, weight: FontWeight.w500),
+                        AppText('message description'.tr, size: 12.sp, weight: FontWeight.w500),
                         5.sbH,
                         TextFormField(
                           controller: _messageController,
                           maxLines: 4,
-                          decoration: _inputDecoration(hint: 'write here'.tr()),
+                          decoration: _inputDecoration(hint: 'write here'.tr),
                           validator: AppValidators.defaultValidator,
                         ),
                         30.sbH,
@@ -112,7 +112,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                             ),
                             onPressed: () {
                               if (_selectedMessageType == null) {
-                                showErrorToast('please select message type'.tr());
+                                showErrorToast('please select message type'.tr);
                                 return;
                               }
 
@@ -123,7 +123,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                                 message: _messageController.text,
                               );
                             },
-                            child: AppText('send'.tr(), size: 18, color: Colors.white),
+                            child: AppText('send'.tr, size: 18, color: Colors.white),
                           ),
                         ),
                         30.sbH,

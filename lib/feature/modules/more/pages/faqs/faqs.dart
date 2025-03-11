@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../core/helpers/translation/all_translation.dart';
 
 import '../../../../../common/app_text.dart';
 import '../../../../../common/error_widget.dart.dart';
@@ -10,6 +9,7 @@ import '../../../../../common/state_conditional_builder.dart';
 import '../../../../../core/consts/app_colors.dart';
 import '../../../../../core/helpers/di/di.dart';
 import '../../../../../core/helpers/extensions.dart';
+import '../../../../../core/helpers/translation/all_translation.dart';
 import 'faqs_cubit.dart';
 
 class Faqs extends StatelessWidget {
@@ -24,7 +24,7 @@ class Faqs extends StatelessWidget {
           icon: const Icon(Icons.arrow_back_ios, color: AppColors.kWhite),
           onPressed: () => Navigator.pop(context),
         ),
-        title: AppText('FAQs'.tr(), size: 16, color: AppColors.kWhite, weight: FontWeight.w700),
+        title: AppText('FAQs'.tr, size: 16, color: AppColors.kWhite, weight: FontWeight.w700),
       ),
       body: BlocProvider(
         create: (context) => di<FaqsCubit>()..getFaqs(),
@@ -47,7 +47,7 @@ class Faqs extends StatelessWidget {
                       SizedBox(
                         width: context.width - 85,
                         child: AppText(
-                          ' ${'question:'.tr()} ${cubit.faqs![index].question}',
+                          ' ${'question:'.tr} ${cubit.faqs![index].question}',
                           size: 12.sp,
                           color: AppColors.textColor,
                           weight: FontWeight.w500,
@@ -62,7 +62,7 @@ class Faqs extends StatelessWidget {
                           borderRadius: BorderRadius.circular(12.r),
                         ),
                         child: AppText(
-                          ' ${'Answer:'.tr()} ${cubit.faqs![index].answer}',
+                          ' ${'Answer:'.tr} ${cubit.faqs![index].answer}',
                           size: 14.sp,
                           color: AppColors.textColor,
                           weight: FontWeight.w500,

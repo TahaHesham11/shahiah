@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
 
 import '../../../../common/app_text.dart';
 import '../../../../core/helpers/extensions.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../core/helpers/translation/all_translation.dart';
 import '../../../../core/models/orders_model/order_model.dart';
 import '../cubit/orders_cubit.dart';
 import '../view/order_details_screen.dart';
@@ -42,7 +42,7 @@ class OrderCard extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       AppText(
-                        '${'order title'.tr()}${orders?.id}',
+                        '${'order title'.tr}${orders?.id}',
                         size: 10,
                         weight: FontWeight.w500,
                         color: const Color(0xff565656),
@@ -58,7 +58,7 @@ class OrderCard extends StatelessWidget {
                     ],
                   ),
                   AppText(
-                    '${'order details'.tr()}${orders?.id}',
+                    '${'order details'.tr}${orders?.id}',
                     size: 10,
                     weight: FontWeight.w500,
                     color: const Color(0xff565656),
@@ -67,7 +67,7 @@ class OrderCard extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       AppText(
-                        '${'delivery time'.tr()}${orders?.id}',
+                        '${'delivery time'.tr}${orders?.id}',
                         size: 10,
                         weight: FontWeight.w500,
                         color: const Color(0xff565656),
@@ -80,7 +80,7 @@ class OrderCard extends StatelessWidget {
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                           ),
                           child: AppText(
-                            '${'orders'.tr()} ${orders?.status?.tr()}',
+                            '${'orders'.tr} ${orders?.status?.tr}',
                             size: 10,
                             weight: FontWeight.w500,
                             color: Colors.white,

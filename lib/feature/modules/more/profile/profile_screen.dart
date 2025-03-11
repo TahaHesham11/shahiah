@@ -50,7 +50,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           icon: const Icon(Icons.arrow_back_ios, color: AppColors.kWhite),
           onPressed: () => Navigator.pop(context),
         ),
-        title: AppText('Update Profile'.tr(), size: 16, color: AppColors.kWhite, weight: FontWeight.w700),
+        title: AppText('Update Profile'.tr, size: 16, color: AppColors.kWhite, weight: FontWeight.w700),
       ),
       body: BlocBuilder<ProfileCubit, ProfileState>(
         builder: (context, state) {
@@ -73,19 +73,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ///
                       // name
                       CustomTextField(
-                        hint: 'enter first name'.tr(),
-                        label: 'first name'.tr(),
+                        hint: 'enter first name'.tr,
+                        label: 'first name'.tr,
                         controller: cubit.firstNameController,
                         validation: AppValidators.name,
                       ),
                       CustomTextField(
-                        hint: 'enter last name'.tr(),
-                        label: 'last name'.tr(),
+                        hint: 'enter last name'.tr,
+                        label: 'last name'.tr,
                         controller: cubit.lastNameController,
                         validation: AppValidators.name,
                       ),
                       // id number
-                      CustomTextField(hint: '${cubit.profileData?.uuid}', label: 'id number'.tr(), isReadOnly: true),
+                      CustomTextField(hint: '${cubit.profileData?.uuid}', label: 'id number'.tr, isReadOnly: true),
 
                       ///
                       16.sbH,
@@ -114,7 +114,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       32.sbH,
                       CustomButton(
                         isLoading: state is LoadingUpdateProfileState,
-                        buttonText: 'Update Profile'.tr(),
+                        buttonText: 'Update Profile'.tr,
                         onBtnTap: () {
                           FocusNode().unfocus();
                           if (!cubit.formKey.currentState!.validate()) return;

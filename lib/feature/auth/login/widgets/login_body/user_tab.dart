@@ -12,22 +12,22 @@ class UserTab extends StatelessWidget {
           key: cubit.formKey,
           child: Column(
             children: [
+              const WelcomeWidget(),
               CustomTextField(
-                hint: 'enter_phone'.tr(),
-                label: 'phone'.tr(),
+                hint: 'enter_phone'.tr,
+                label: 'phone'.tr,
                 type: TextInputType.phone,
                 controller: cubit.phone,
                 validation: AppValidators.phone,
               ),
               12.sbH,
               CustomTextField(
-                hint: 'enter_password'.tr(),
-                label: 'password'.tr(),
+                hint: 'enter_password'.tr,
+                label: 'password'.tr,
                 type: TextInputType.visiblePassword,
                 isPassword: true,
                 controller: cubit.password,
                 validation: AppValidators.password,
-                // prefixSvg: 'lock',
               ),
               6.sbH,
               Row(
@@ -36,7 +36,7 @@ class UserTab extends StatelessWidget {
                   GestureDetector(
                     onTap: () => NamedNavigatorImpl.push(const ForgetPasswordView()),
                     child: AppText(
-                      'forget_password'.tr(),
+                      'forget_password'.tr,
                       underLintText: true,
                       color: AppColors.kPrimary,
                       weight: FontWeight.w400,
@@ -47,7 +47,7 @@ class UserTab extends StatelessWidget {
               ),
               32.sbH,
               CustomBtn(
-                text: 'login'.tr(),
+                text: 'login'.tr,
                 loading: state is LoadingLoginState,
                 onPressed: () => cubit.login(),
               ),

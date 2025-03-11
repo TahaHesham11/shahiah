@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../core/helpers/translation/all_translation.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../../../change_language_bottom_sheet.dart';
 import '../../../common/bottom_sheet_helper.dart';
 import '../../../core/consts/app_colors.dart';
-import '../../../core/consts/strings.dart';
 import '../../../core/helpers/extensions.dart';
 import '../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../core/helpers/translation/all_translation.dart';
 import '../../../core/helpers/translation/main_app_bloc.dart';
 import 'pages/contact_us/contact_us.dart';
 import 'pages/faqs/faqs.dart';
@@ -40,8 +38,8 @@ class MoreScreen extends StatelessWidget {
                 image: AppImages.settings,
                 children: [
                   MoreItemRow(
-                    label: 'Change Language'.tr(),
-                    // label: '${'language'.tr()} : ${mainAppBloc.lang.value == 'en' ? 'English' : 'عربي'}',
+                    label: 'Change Language'.tr,
+                    // label: '${'language'.tr} : ${mainAppBloc.lang.value == 'en' ? 'English' : 'عربي'}',
                     onItemTap: () {
                       BottomSheetHelper.gShowModalBottomSheet(
                         context: context,
@@ -51,7 +49,7 @@ class MoreScreen extends StatelessWidget {
                     },
                   ),
                   MoreItemRow(
-                    label: 'notifications'.tr(),
+                    label: 'notifications'.tr,
                     onItemTap: () {
                       BottomSheetHelper.gShowModalBottomSheet(
                         context: context,
@@ -65,34 +63,34 @@ class MoreScreen extends StatelessWidget {
               CustomCard(
                 children: [
                   MoreItemRow(
-                    label: 'who_we_are'.tr(),
+                    label: 'who_we_are'.tr,
                     onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.about)),
                   ),
                   MoreItemRow(
-                    label: 'FAQs'.tr(),
+                    label: 'FAQs'.tr,
                     onItemTap: () => NamedNavigatorImpl.push(const Faqs()),
                   ),
+                  // MoreItemRow(
+                  //   label: 'share app'.tr,
+                  //   onItemTap: () async {
+                  //     final box = context.findRenderObject() as RenderBox?;
+                  //
+                  //     await Share.shareUri(
+                  //       Uri.parse(AppStrings.baseUrl),
+                  //       sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
+                  //     );
+                  //   },
+                  // ),
                   MoreItemRow(
-                    label: 'share app'.tr(),
-                    onItemTap: () async {
-                      final box = context.findRenderObject() as RenderBox?;
-
-                      await Share.shareUri(
-                        Uri.parse(AppStrings.baseUrl),
-                        sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
-                      );
-                    },
-                  ),
-                  MoreItemRow(
-                    label: 'Terms & Conditions'.tr(),
+                    label: 'Terms & Conditions'.tr,
                     onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.terms)),
                   ),
                   MoreItemRow(
-                    label: 'Privacy Policy'.tr(),
+                    label: 'Privacy Policy'.tr,
                     onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.privacy)),
                   ),
                   MoreItemRow(
-                    label: 'Contact Us'.tr(),
+                    label: 'Contact Us'.tr,
                     onItemTap: () => NamedNavigatorImpl.push(const ContactUsScreen()),
                   ),
                 ],

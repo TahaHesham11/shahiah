@@ -34,13 +34,13 @@
 //         crossAxisAlignment: CrossAxisAlignment.start,
 //         children: [
 //           16.sbH,
-//           AppText('select_language'.tr(), size: 18.sp, weight: FontWeight.w600, color: AppColors.kPrimary),
+//           AppText('select_language'.tr, size: 18.sp, weight: FontWeight.w600, color: AppColors.kPrimary),
 //           16.sbH,
 //           LanguageItem(label: 'English', onTap: () => setState(() => isEnglish = true), value: isEnglish),
 //           LanguageItem(label: 'عربي', onTap: () => setState(() => isEnglish = false), value: isEnglish),
 //           const Spacer(),
 //           CustomBtn(
-//             text: 'save_changes'.tr(),
+//             text: 'save_changes'.tr,
 //             onPressed: () {
 //               di<ProfileCubit>().changeLang(isEnglish ? 'en' : 'ar').whenComplete(() {
 //                 if (context.mounted) {

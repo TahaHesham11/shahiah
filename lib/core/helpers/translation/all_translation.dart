@@ -71,7 +71,7 @@ class GlobalTranslations {
 GlobalTranslations allTranslations = GlobalTranslations();
 
 extension Translatoin on String {
-  String tr() => allTranslations.text(this);
+  String get tr => allTranslations.text(this);
 }
 
 Future<void> changeLanguage(lang) async {

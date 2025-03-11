@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../core/helpers/translation/all_translation.dart';
 
 import '../core/consts/app_colors.dart';
 import '../core/consts/strings.dart';
+import '../core/helpers/translation/all_translation.dart';
 import 'app_text.dart';
 
 class PasswordTextField extends StatefulWidget {
@@ -50,9 +50,9 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
       validator: widget.validator ??
           (value) {
             if (value == null || value.isEmpty) {
-              return 'Enter Password'.tr();
+              return 'Enter Password'.tr;
             } else if (value.length < 8) {
-              return 'Password Must Be At least 8 chars. or numbers'.tr();
+              return 'Password Must Be At least 8 chars. or numbers'.tr;
             }
             return null;
           },
@@ -62,7 +62,7 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
       decoration: FormInputDecoration(
         errorStyle: const TextStyle(fontFamily: AppStrings.font),
         label: AppText(
-          widget.labelText ?? 'Password'.tr(),
+          widget.labelText ?? 'Password'.tr,
           size: 16.sp,
           color: AppColors.grey,
           weight: FontWeight.w400,

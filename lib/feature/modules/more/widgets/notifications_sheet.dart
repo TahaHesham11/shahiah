@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
 
 import '../../../../common/app_text.dart';
 import '../../../../common/btn/custom_btn.dart';
 import '../../../../core/consts/app_colors.dart';
 import '../../../../core/helpers/extensions.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../core/helpers/translation/all_translation.dart';
 
 class ChangeNotificationsBottomSheet extends StatefulWidget {
   const ChangeNotificationsBottomSheet({super.key});
@@ -31,21 +31,21 @@ class _ChangeNotificationsBottomSheetState extends State<ChangeNotificationsBott
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           16.sbH,
-          AppText('change_notification_state'.tr(), size: 18.sp, weight: FontWeight.w600, color: AppColors.kPrimary),
+          AppText('change_notification_state'.tr, size: 18.sp, weight: FontWeight.w600, color: AppColors.kPrimary),
           16.sbH,
           Notification(
-            label: 'active'.tr(),
+            label: 'active'.tr,
             onTap: () => setState(() => isSelected = true),
             value: isSelected,
           ),
           Notification(
-            label: 'disable'.tr(),
+            label: 'disable'.tr,
             onTap: () => setState(() => isSelected = false),
             value: !isSelected,
           ),
           const Spacer(),
           CustomBtn(
-            text: 'save'.tr(),
+            text: 'save'.tr,
             onPressed: () {
               NamedNavigatorImpl.pop();
               setState(() => isSelected = !isSelected);

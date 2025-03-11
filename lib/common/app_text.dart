@@ -12,6 +12,7 @@ class AppText extends StatelessWidget {
   final bool? centerText, underLintText, withOverFlow;
   final TextStyle? style;
   final TextAlign? textAlign;
+  final String? fontFamily;
 
   const AppText(
     this.text, {
@@ -25,6 +26,7 @@ class AppText extends StatelessWidget {
     this.maxLines,
     this.style,
     this.textAlign,
+    this.fontFamily,
   });
 
   @override
@@ -38,7 +40,7 @@ class AppText extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             color: color ?? AppColors.textColor,
             fontSize: size ?? 14,
-            fontFamily: AppStrings.font,
+            fontFamily: fontFamily ?? AppStrings.font,
             fontWeight: weight ?? FontWeight.w400,
             decoration: underLintText == true ? TextDecoration.underline : null,
           ),

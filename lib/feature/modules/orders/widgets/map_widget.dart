@@ -43,7 +43,7 @@
 //             ),
 //             10.sbH,
 //             AppText(
-//               'Locate on map'.tr(),
+//               'Locate on map'.tr,
 //               color: AppColors.kPrimary,
 //               weight: FontWeight.w500,
 //               size: 16.sp,

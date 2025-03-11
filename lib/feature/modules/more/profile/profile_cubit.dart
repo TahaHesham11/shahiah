@@ -60,7 +60,7 @@ class ProfileCubit extends Cubit<ProfileState> {
       (r) {
         _profileData = r;
         NamedNavigatorImpl.pop();
-        showSuccessToast('Profile updated successfully'.tr());
+        showSuccessToast('Profile updated successfully'.tr);
         emit(SuccessUpdateProfileState());
       },
     );

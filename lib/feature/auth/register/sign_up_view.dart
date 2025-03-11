@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../core/helpers/translation/all_translation.dart';
 
 import '../../../common/alert_message.dart';
 import '../../../common/app_text.dart';
@@ -12,6 +11,7 @@ import '../../../core/consts/app_colors.dart';
 import '../../../core/helpers/di/di.dart';
 import '../../../core/helpers/extensions.dart';
 import '../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../core/helpers/translation/all_translation.dart';
 import '../../../core/helpers/validator/order_validators.dart';
 import '../login/login_imports.dart';
 import '../pin_code_screen/pin_code_view.dart';
@@ -59,10 +59,10 @@ class _SignUpViewState extends State<SignUpView> {
                 padding: const EdgeInsets.all(16),
                 children: [
                   88.sbH,
-                  AppText('Welcome Back!'.tr(), size: 26.sp, weight: FontWeight.w700, color: AppColors.kBlack),
+                  AppText('Welcome Back!'.tr, size: 26.sp, weight: FontWeight.w700, color: AppColors.kBlack),
                   8.sbH,
                   AppText(
-                    'Login to your account to continue your journey with Shahia'.tr(),
+                    'Login to your account to continue your journey with Shahia'.tr,
                     size: 18.sp,
                     maxLines: 2,
                     weight: FontWeight.w400,
@@ -72,24 +72,24 @@ class _SignUpViewState extends State<SignUpView> {
                   Column(
                     children: [
                       CustomTextField(
-                        hint: 'Full Name'.tr(),
-                        label: 'Full Name'.tr(),
+                        hint: 'Full Name'.tr,
+                        label: 'Full Name'.tr,
                         type: TextInputType.emailAddress,
                         controller: nameController,
                         validation: AppValidators.defaultValidator,
                       ),
                       48.sbH,
                       CustomTextField(
-                        hint: 'enter_phone'.tr(),
-                        label: 'phone'.tr(),
+                        hint: 'enter_phone'.tr,
+                        label: 'phone'.tr,
                         type: TextInputType.phone,
                         controller: phoneController,
                         validation: AppValidators.phone,
                       ),
                       48.sbH,
                       CustomTextField(
-                        hint: 'enter_email'.tr(),
-                        label: 'email'.tr(),
+                        hint: 'enter_email'.tr,
+                        label: 'email'.tr,
                         type: TextInputType.emailAddress,
                         controller: emailController,
                         validation: AppValidators.email,
@@ -108,7 +108,7 @@ class _SignUpViewState extends State<SignUpView> {
                     children: [
                       CustomButton(
                         isLoading: state is LoadingSignUpState,
-                        buttonText: 'Sign Up'.tr(),
+                        buttonText: 'Sign Up'.tr,
                         onBtnTap: () {
                           if (!formKey.currentState!.validate()) return;
                           cubit.signup(
@@ -128,13 +128,13 @@ class _SignUpViewState extends State<SignUpView> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         AppText(
-                          '${'Don’t have an account?'.tr()} ',
+                          '${'Don’t have an account?'.tr} ',
                           size: 14,
                           weight: FontWeight.w500,
                           color: AppColors.grey,
                         ),
                         AppText(
-                          'Login'.tr(),
+                          'Login'.tr,
                           size: 14,
                           weight: FontWeight.w500,
                           color: AppColors.kPrimary,

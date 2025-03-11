@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
 
 import '../../../../common/app_text.dart';
 import '../../../../core/consts/app_colors.dart';
 import '../../../../core/helpers/di/di.dart';
 import '../../../../core/helpers/extensions.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../core/helpers/translation/all_translation.dart';
 import '../profile/profile_cubit.dart';
 import '../profile/profile_screen.dart';
 
@@ -54,7 +54,7 @@ class NameHeader extends StatelessWidget {
                         color: const Color(0xff235265),
                       ),
                       4.sbH,
-                      AppText('edit_profile'.tr(), size: 14.sp, weight: FontWeight.w500, color: AppColors.textColor),
+                      AppText('edit_profile'.tr, size: 14.sp, weight: FontWeight.w500, color: AppColors.textColor),
                     ],
                   ),
                   const Spacer(),

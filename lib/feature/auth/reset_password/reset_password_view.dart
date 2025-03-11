@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../core/helpers/translation/all_translation.dart';
 
 import '../../../common/alert_message.dart';
 import '../../../common/app_text.dart';
@@ -11,6 +10,7 @@ import '../../../core/consts/app_colors.dart';
 import '../../../core/helpers/di/di.dart';
 import '../../../core/helpers/extensions.dart';
 import '../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../core/helpers/translation/all_translation.dart';
 import '../../layout/layout_screen.dart';
 import 'reset_password_cubit.dart';
 
@@ -76,7 +76,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                           controller: passwordController,
                           focusNode: passwordNode,
                           isFirst: false,
-                          labelText: 'Password'.tr(),
+                          labelText: 'Password'.tr,
                         ),
                         48.sbH,
                         PasswordTextField(
@@ -88,11 +88,11 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                         48.sbH,
                         CustomButton(
                           isLoading: state is LoadingResetPasswordState,
-                          buttonText: 'Confirm'.tr(),
+                          buttonText: 'Confirm'.tr,
                           onBtnTap: () {
                             if (formKey.currentState!.validate()) {
                               if (passwordController.text != confirmPasswordController.text) {
-                                showErrorToast('Password does not match'.tr());
+                                showErrorToast('Password does not match'.tr);
                                 return;
                               }
                               cubit.resetPassword(

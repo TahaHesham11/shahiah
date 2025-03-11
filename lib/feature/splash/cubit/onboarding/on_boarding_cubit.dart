@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
 
 import '../../../../core/consts/app_colors.dart';
 import '../../../../core/helpers/di/di.dart';
@@ -55,18 +54,18 @@ class IntroItem {
 
 List<IntroItem> onBoardingModel = [
   IntroItem(
-    title: 'on_boarding_title_1'.tr(),
-    subTitle: 'on_boarding_sub_title_1'.tr(),
+    title: 'on_boarding_title_1',
+    subTitle: 'on_boarding_sub_title_1',
     images: AppImages.logo,
   ),
   IntroItem(
-    title: 'on_boarding_title_2'.tr(),
-    subTitle: 'on_boarding_sub_title_2'.tr(),
+    title: 'on_boarding_title_2',
+    subTitle: 'on_boarding_sub_title_2',
     images: AppImages.logo,
   ),
   IntroItem(
-    title: 'on_boarding_title_3'.tr(),
-    subTitle: 'on_boarding_sub_title_3'.tr(),
+    title: 'on_boarding_title_3',
+    subTitle: 'on_boarding_sub_title_3',
     images: AppImages.logo,
   ),
 ];

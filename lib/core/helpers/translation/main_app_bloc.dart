@@ -17,7 +17,7 @@ class MainAppBloc {
 
   getShared() async {
     // log('SharedHelper.sharedHelper?.readString(CachingKey.LANG)${await SharedHelper.sharedHelper?.readString(CachingKey.LANG)}');
-    log('getPreferredLanguage ==> ${await allTranslations.getPreferredLanguage()}');
+    log('Saved Language ==> ${await allTranslations.getPreferredLanguage()}');
     // log('await SharedHelper.sharedHelper?.readString(CachingKey.LANG)${await SharedHelper.sharedHelper?.readString(CachingKey.LANG)}');
     String? lang;
 

@@ -34,7 +34,7 @@ class ErrorStateWidget extends StatelessWidget {
                 Directionality(
                   textDirection: TextDirection.ltr,
                   child: AppText(
-                    errorMessage ?? 'something_went_wrong_please_try_again'.tr(),
+                    errorMessage ?? 'something_went_wrong_please_try_again'.tr,
                     size: 16,
                     color: Colors.black87,
                     weight: FontWeight.w500,
@@ -47,7 +47,7 @@ class ErrorStateWidget extends StatelessWidget {
                   ElevatedButton.icon(
                     onPressed: onRefresh,
                     icon: const Icon(Icons.refresh_rounded, color: AppColors.kWhite),
-                    label: AppText('Retry'.tr(), color: AppColors.kWhite),
+                    label: AppText('Retry'.tr, color: AppColors.kWhite),
                     style: ElevatedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                       shape: RoundedRectangleBorder(

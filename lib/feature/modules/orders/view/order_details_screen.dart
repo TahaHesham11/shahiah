@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
 
 import '../../../../common/app_text.dart';
 import '../../../../common/loader/app_loader.dart';
 import '../../../../core/consts/app_colors.dart';
 import '../../../../core/helpers/extensions.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../core/helpers/translation/all_translation.dart';
 import '../cubit/orders_cubit.dart';
 
 class OrderDetailsScreen extends StatelessWidget {
@@ -21,7 +21,7 @@ class OrderDetailsScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back_ios, color: AppColors.kWhite),
           onPressed: () => Navigator.pop(context),
         ),
-        title: AppText('order_details'.tr(), size: 16, color: AppColors.kWhite, weight: FontWeight.w700),
+        title: AppText('order_details'.tr, size: 16, color: AppColors.kWhite, weight: FontWeight.w700),
       ),
       body: BlocBuilder<OrdersCubit, OrdersState>(
         builder: (context, state) {
@@ -70,7 +70,7 @@ class OrderDetailsScreen extends StatelessWidget {
             children: [
               Icon(icon),
               const SizedBox(width: 10),
-              AppText(label.tr(), size: 16, color: AppColors.kBlack),
+              AppText(label.tr, size: 16, color: AppColors.kBlack),
             ],
           ),
           const Spacer(),

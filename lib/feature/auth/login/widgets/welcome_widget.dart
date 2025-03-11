@@ -11,16 +11,9 @@ class WelcomeWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+          AppText('Log in to your account'.tr, color: AppColors.kBlack, weight: FontWeight.w400, size: 24),
           AppText(
-            'Log in to your account'.tr(),
-            textAlign: TextAlign.center,
-            color: AppColors.kBlack,
-            weight: FontWeight.w400,
-            size: 24,
-          ),
-          // 8.sbH,
-          AppText(
-            'Welcome back please enter your mobile number'.tr(),
+            'Welcome back please enter your mobile number'.tr,
             textAlign: TextAlign.center,
             color: AppColors.textColor,
             weight: FontWeight.w400,

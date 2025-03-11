@@ -40,7 +40,7 @@ class LoginTabBarWidget extends StatelessWidget {
   Widget _tabIndex(bool isSelected, String title) {
     return SizedBox(
       height: 56,
-      child: Center(child: AppText(title.tr(), color: isSelected ? AppColors.kWhite : AppColors.kPrimary)),
+      child: Center(child: AppText(title.tr, color: isSelected ? AppColors.kWhite : AppColors.kPrimary)),
     );
   }
 }
