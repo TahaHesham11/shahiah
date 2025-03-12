@@ -43,10 +43,9 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     Center(child: Image.asset(AppImages.logo, height: 115.w, width: 115.w, fit: BoxFit.contain)),
-                    18.sbH,
                     const LoginTabBarWidget(),
                     SizedBox(
-                      height: context.height * 0.7,
+                      height: context.height * 0.8,
                       child: TabBarView(
                         controller: _controller,
                         physics: const NeverScrollableScrollPhysics(),

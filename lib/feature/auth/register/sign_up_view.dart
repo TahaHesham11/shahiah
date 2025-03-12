@@ -39,112 +39,118 @@ class _SignUpViewState extends State<SignUpView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Form(
-        key: formKey,
-        child: BlocProvider(
-          create: (context) => di<SignUpCubit>(),
-          child: BlocConsumer<SignUpCubit, SignUpState>(
-            listener: (context, state) {
-              if (state is ErrorSignUpState) {
-                showErrorToast(state.message);
-              }
-              if (state is SuccessSignUpState) {
-                // NamedNavigatorImpl.push(Routes.homePage, clean: true);
-                NamedNavigatorImpl.push(PinCodeView(phoneNumber: phoneController.text, isForgetPassword: false));
-              }
-            },
-            builder: (context, state) {
-              final cubit = SignUpCubit.of(context);
-              return ListView(
-                padding: const EdgeInsets.all(16),
-                children: [
-                  88.sbH,
-                  AppText('Welcome Back!'.tr, size: 26.sp, weight: FontWeight.w700, color: AppColors.kBlack),
-                  8.sbH,
-                  AppText(
-                    'Login to your account to continue your journey with Shahia'.tr,
-                    size: 18.sp,
-                    maxLines: 2,
-                    weight: FontWeight.w400,
-                    color: AppColors.grey,
-                  ),
-                  48.sbH,
-                  Column(
-                    children: [
-                      CustomTextField(
-                        hint: 'Full Name'.tr,
-                        label: 'Full Name'.tr,
-                        type: TextInputType.emailAddress,
-                        controller: nameController,
-                        validation: AppValidators.defaultValidator,
-                      ),
-                      48.sbH,
-                      CustomTextField(
-                        hint: 'enter_phone'.tr,
-                        label: 'phone'.tr,
-                        type: TextInputType.phone,
-                        controller: phoneController,
-                        validation: AppValidators.phone,
-                      ),
-                      48.sbH,
-                      CustomTextField(
-                        hint: 'enter_email'.tr,
-                        label: 'email'.tr,
-                        type: TextInputType.emailAddress,
-                        controller: emailController,
-                        validation: AppValidators.email,
-                      ),
-                      48.sbH,
-                      PasswordTextField(
-                        controller: passwordController,
-                        focusNode: passwordNode,
-                        isFirst: isFirst,
-                      ),
-                    ],
-                  ),
-                  48.sbH,
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      CustomButton(
-                        isLoading: state is LoadingSignUpState,
-                        buttonText: 'Sign Up'.tr,
-                        onBtnTap: () {
-                          if (!formKey.currentState!.validate()) return;
-                          cubit.signup(
-                            name: nameController.text,
-                            email: emailController.text,
-                            phone: phoneController.text,
-                            password: passwordController.text,
-                          );
-                        },
-                      ),
-                    ],
-                  ),
-                  56.sbH,
-                  InkWell(
-                    onTap: () => NamedNavigatorImpl.push(const LoginScreen()),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+      backgroundColor: AppColors.kScaffoldBg,
+      extendBody: true,
+      resizeToAvoidBottomInset: false,
+      body: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 64),
+        decoration: const BoxDecoration(
+          color: AppColors.kWhite,
+          borderRadius: BorderRadius.all(Radius.circular(24)),
+        ),
+        child: Form(
+          key: formKey,
+          child: BlocProvider(
+            create: (context) => di<SignUpCubit>(),
+            child: BlocConsumer<SignUpCubit, SignUpState>(
+              listener: (context, state) {
+                if (state is ErrorSignUpState) {
+                  showErrorToast(state.message);
+                }
+                if (state is SuccessSignUpState) {
+                  // NamedNavigatorImpl.push(Routes.homePage, clean: true);
+                  NamedNavigatorImpl.push(PinCodeView(phoneNumber: phoneController.text, isForgetPassword: false));
+                }
+              },
+              builder: (context, state) {
+                final cubit = SignUpCubit.of(context);
+                return ListView(
+                  padding: const EdgeInsets.all(16),
+                  children: [
+                    88.sbH,
+                    AppText('Welcome Back!'.tr, size: 26.sp, weight: FontWeight.w700, color: AppColors.kBlack),
+                    8.sbH,
+                    AppText(
+                      'Login to your account to continue your journey with Shahia'.tr,
+                      size: 18.sp,
+                      maxLines: 2,
+                      weight: FontWeight.w400,
+                      color: AppColors.grey,
+                    ),
+                    48.sbH,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        AppText(
-                          '${'Don’t have an account?'.tr} ',
-                          size: 14,
-                          weight: FontWeight.w500,
-                          color: AppColors.grey,
+                        CustomTextField(
+                          hint: 'Full Name'.tr,
+                          label: 'Full Name'.tr,
+                          type: TextInputType.emailAddress,
+                          controller: nameController,
+                          validation: AppValidators.defaultValidator,
                         ),
-                        AppText(
-                          'Login'.tr,
-                          size: 14,
-                          weight: FontWeight.w500,
-                          color: AppColors.kPrimary,
+                        // 48.sbH,
+                        CustomTextField(
+                          hint: 'enter_phone'.tr,
+                          label: 'phone'.tr,
+                          type: TextInputType.phone,
+                          controller: phoneController,
+                          validation: AppValidators.phone,
+                        ),
+                        // 48.sbH,
+                        CustomTextField(
+                          hint: 'enter_email'.tr,
+                          label: 'email'.tr,
+                          type: TextInputType.emailAddress,
+                          controller: emailController,
+                          validation: AppValidators.email,
+                        ),
+                        // 48.sbH,
+                        PasswordTextField(
+                          controller: passwordController,
+                          focusNode: passwordNode,
+                          isFirst: isFirst,
                         ),
                       ],
                     ),
-                  ),
-                ],
-              );
-            },
+                    48.sbH,
+                    CustomButton(
+                      isLoading: state is LoadingSignUpState,
+                      buttonText: 'Sign Up'.tr,
+                      onBtnTap: () {
+                        if (!formKey.currentState!.validate()) return;
+                        cubit.signup(
+                          name: nameController.text,
+                          email: emailController.text,
+                          phone: phoneController.text,
+                          password: passwordController.text,
+                        );
+                      },
+                    ),
+                    56.sbH,
+                    InkWell(
+                      onTap: () => NamedNavigatorImpl.push(const LoginScreen()),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          AppText(
+                            '${'Don’t have an account?'.tr} ',
+                            size: 14,
+                            weight: FontWeight.w500,
+                            color: AppColors.grey,
+                          ),
+                          AppText(
+                            'Login'.tr,
+                            size: 14,
+                            weight: FontWeight.w500,
+                            color: AppColors.kPrimary,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
           ),
         ),
       ),
