@@ -22,20 +22,20 @@ class OTPField extends StatelessWidget {
       child: PinCodeTextField(
         controller: codeController,
         appContext: context,
-        length: 6,
+        length: 4,
         obscureText: false,
         keyboardType: TextInputType.number,
         animationType: AnimationType.fade,
         errorTextMargin: const EdgeInsets.only(top: 18),
         errorTextSpace: 32,
         validator: (value) {
-          if (value!.length < 6) {
-            return 'يجب أن يكون رمز الـ PIN مكونًا من 6 أرقام';
+          if (value!.length < 4) {
+            return 'يجب أن يكون رمز الـ PIN مكونًا من 4 أرقام';
           }
           return null;
         },
         pinTheme: PinTheme(
-          shape: PinCodeFieldShape.underline,
+          shape: PinCodeFieldShape.box,
           fieldWidth: 45,
           activeFillColor: AppColors.kWhite,
           inactiveFillColor: AppColors.kWhite,
@@ -47,15 +47,9 @@ class OTPField extends StatelessWidget {
         animationDuration: const Duration(milliseconds: 300),
         enableActiveFill: false,
         cursorColor: AppColors.kBlack,
-        onCompleted: (v) {
-          onTextComplete(v);
-        },
-        onChanged: (value) {
-          onTextChange(value);
-        },
-        beforeTextPaste: (text) {
-          return true;
-        },
+        onCompleted: (v) => onTextComplete(v),
+        onChanged: (value) => onTextChange(value),
+        beforeTextPaste: (text) => true,
       ),
     );
   }

@@ -31,7 +31,7 @@ class PinCodeWidget extends StatelessWidget {
         activeColor: context.theme.primaryColor,
         selectedFillColor: context.theme.primaryColorLight,
         selectedColor: context.theme.primaryColor,
-        inactiveColor: AppColors.BORDER_COLOR,
+        inactiveColor: AppColors.textColor,
       ),
       animationDuration: const Duration(milliseconds: 300),
       textStyle: const TextStyle(fontSize: 20),

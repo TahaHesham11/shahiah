@@ -3,8 +3,17 @@ part of 'repository_imports.dart';
 abstract class Repository {
   Future<Either<dynamic, LoginResponse>> login({required String phone, required String password});
 
-  Future<Either<dynamic, LoginResponse>> signup(
-      {required String name, required String email, required String phone, required String password});
+  Future<Either<dynamic, LoginResponse>> register({
+    required String fullName,
+    required String email,
+    required String phone,
+    required String password,
+    required String confirmPassword,
+    required String regionId,
+    required String cityId,
+    required String districtId,
+    required String gender,
+  });
 
   Future<Either<dynamic, GeneralResponse>> logout();
 
@@ -14,18 +23,36 @@ abstract class Repository {
 
   Future<Either<dynamic, LoginResponse>> resendOtpWithoutToken({required String phone});
 
-  Future<Either<dynamic, GeneralResponse>> verifyOtp({required String otp});
+  Future<Either<dynamic, LoginResponse>> verifyOtp(String phone, String otp);
+
+  Future<Either<dynamic, UserData>> profile();
+
+  Future<Either<dynamic, UserData>> editProfile({required String fname, required String phone, required String cityId});
 
   Future<Either<dynamic, GeneralResponse>> resetPassword({required String password, required String confirmPassword});
 
-  Future<Either<dynamic, DeliveryData>> profile();
+  Future<Either<dynamic, GeneralResponse>> resetPasswordCode(String phone);
 
-  Future<Either<dynamic, DeliveryData>> editProfile({
-    required String fname,
-    required String lname,
-    required String phone,
-    required String cityId,
-  });
+  Future<Either<dynamic, CountriesModel>> getCountries();
+
+  Future<Either<dynamic, RegionsModel>> getRegionsByCountryId(int countryId);
+
+  Future<Either<dynamic, CitiesModel>> getCitiesByRegionId(int regionId);
+
+  Future<Either<dynamic, CitiesModel>> getDistrictsByCityId(int cityId);
+
+  Future<Either<dynamic, GeneralResponse>> sendVerifyCode(String phone);
+
+  Future<Either<dynamic, LoginResponse>> verifyCode(String phone, String code);
+
+  /// home
+  Future<Either<dynamic, SliderResponse>> getHomeSlider();
+
+  Future<Either<dynamic, FamiliesResponse>> getHomeFamilies();
+  Future<Either<dynamic, CategoriesResponse>> getHomeCategories();
+
+  Future<Either<dynamic, CategoriesResponse>> getHomeCategoriesId(String id);
+  Future<Either<dynamic, FamiliesResponse>> getHomeFamiliesId(String id);
 
   Future<Either<dynamic, SettingsResponse>> getSetting();
 
@@ -35,32 +62,4 @@ abstract class Repository {
 
   Future<Either<dynamic, GeneralResponse>> contactUs(
       {required String subject, required String type, required String message});
-
-  Future<Either<dynamic, RegionResponse>> getRegion();
-
-  Future<Either<dynamic, RegionResponse>> getCity(int id);
-
-  Future<Either<dynamic, NotificationsResponse>> getAllNotifications();
-
-  // Future<Either<dynamic, GeneralResponse>> markAsRead(int id);
-
-  Future<Either<dynamic, GeneralResponse>> markAllAsRead();
-
-  // Future<Either<dynamic, GeneralResponse>> deleteNotification(int id);
-
-  Future<Either<dynamic, GeneralResponse>> deleteAllNotifications();
-
-  Future<Either<dynamic, OrdersResponse>> getAllOrders([OrderStatus? state]);
-
-  Future<Either<dynamic, OrderByIdResponse>> getOrderById(String id);
-
-  Future<Either<dynamic, GeneralResponse>> acceptRejectOrder(String id, bool accept);
-
-  Future<Either<dynamic, GeneralResponse>> updateStatus(String id, OrderStatus status);
-
-  Future<Either<dynamic, GeneralResponse>> reportProblem(String id, String problem);
-
-  Future<Either<dynamic, GeneralResponse>> changeLang(String lang);
-
-  Future<Either<dynamic, GeneralResponse>> changeNotificationStata();
 }

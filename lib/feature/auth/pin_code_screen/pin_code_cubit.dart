@@ -19,14 +19,18 @@ class PinCodeCubit extends Cubit<PinCodeState> {
 
   static PinCodeCubit of(context) => BlocProvider.of(context);
 
-  Future<void> verifyOtp({required String otp}) async {
+  Future<void> verifyOtp(String phone, String otp) async {
     emit(LoadingPinCodeState());
     log('CODE : $otp');
     emit(LoadingPinCodeState());
-    final f = await repository.verifyOtp(otp: otp);
+    final f = await repository.verifyOtp(phone, otp);
     f.fold(
       (l) => emit(ErrorPinCodeState(message: l.toString())),
       (r) {
+        di<CacheHelper>().put(CachingKey.isLogged, true);
+        LoginResponse response = r;
+        di<CacheHelper>().put(CachingKey.token, response.data!.token);
+        UserPreferencesHelper().saveUserPreference(userData: response.data);
         emit(SuccessPinCodeState());
       },
     );

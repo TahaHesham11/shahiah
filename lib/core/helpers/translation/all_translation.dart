@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../local/user_preferences/user_preferences_helper.dart';
@@ -17,7 +18,15 @@ class GlobalTranslations {
   Iterable<Locale> supportedLocales() => _supportedLanguages.map<Locale>((lang) => Locale(lang, ''));
 
   String text(String key) {
-    return (_localizedValues == null || _localizedValues![key] == null) ? '** $key not found' : _localizedValues![key];
+    if ((_localizedValues == null || _localizedValues![key] == null)) {
+      if (!kDebugMode) {
+        return '** $key not found';
+      } else {
+        return key;
+      }
+    } else {
+      return _localizedValues![key];
+    }
   }
 
   get currentLanguage => _locale == null ? 'ar' : _locale!.languageCode;

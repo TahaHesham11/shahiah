@@ -33,3 +33,13 @@ extension AppPadding on Widget {
   Padding paddingLeft(double value) => Padding(padding: EdgeInsets.only(left: value), child: this);
   Padding paddingRight(double value) => Padding(padding: EdgeInsets.only(right: value), child: this);
 }
+
+extension HexColorExtension on String {
+  Color toColor() {
+    String hex = replaceAll('#', '').toUpperCase();
+    if (hex.length == 6) {
+      hex = 'FF$hex';
+    }
+    return Color(int.parse(hex, radix: 16));
+  }
+}

@@ -43,7 +43,7 @@ class BottomSheetHelper {
                   Container(
                     height: 5,
                     width: 50,
-                    decoration: BoxDecoration(color: AppColors.grey, borderRadius: BorderRadius.circular(20)),
+                    decoration: BoxDecoration(color: AppColors.textColor, borderRadius: BorderRadius.circular(20)),
                   ),
                   15.sbH,
                   Flexible(child: content),

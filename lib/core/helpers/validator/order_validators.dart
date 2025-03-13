@@ -21,6 +21,15 @@ abstract class AppValidators {
     IsRequired('Enter Valid Password'.tr),
     MinLength(6, 'Password must be at least 6 characters'.tr),
   ]);
+
+  static confirmPassword(String password) {
+    return validators([
+      IsRequired('Enter Valid Password'.tr),
+      MinLength(6, 'Password must be at least 6 characters'.tr),
+      IsEqualTo('Password does not match'.tr, password),
+    ]);
+  }
+
   static final name = validators([
     IsRequired('Enter Valid Name'.tr),
     MinLength(3, 'Name must be at least 3 characters'.tr),

@@ -9,14 +9,14 @@ import 'user_preferences.dart';
 
 class UserPreferencesHelper implements IUserPreferences {
   @override
-  void saveUserPreference({required UserData? userData}) {
+  void saveUserPreference({required LoginData? userData}) {
     di<CacheHelper>().put(CachingKey.userData, userData);
   }
 
   @override
-  UserData? getUserPreference() {
+  LoginData? getUserPreference() {
     if (di<CacheHelper>().get(CachingKey.userData) != null) {
-      return UserData.fromJson(di<CacheHelper>().get(CachingKey.userData));
+      return LoginData.fromJson(di<CacheHelper>().get(CachingKey.userData));
     } else {
       return null;
     }
@@ -26,7 +26,7 @@ class UserPreferencesHelper implements IUserPreferences {
   String? getUserTokenPreference() {
     String? accessToken;
     if (di<CacheHelper>().has(CachingKey.userData)) {
-      UserData model = UserData.fromJson(di<CacheHelper>().get(CachingKey.userData));
+      LoginData model = LoginData.fromJson(di<CacheHelper>().get(CachingKey.userData));
       accessToken = model.token;
     }
     return accessToken;

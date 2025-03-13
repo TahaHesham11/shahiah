@@ -1,19 +1,8 @@
 import 'package:flutter/material.dart';
 
-/// By TOLBA.
-
 class StateConditionalBuilder extends StatelessWidget implements PreferredSizeWidget {
-  /// Condition to control what gets rendered. ===> loading
-  final bool loadingCondition;
-
-  /// Condition to control what gets rendered. ===> Error
-  final bool errorCondition;
-
-  /// Run if [condition] is true.
-  final WidgetBuilder loadingBuilder;
-  final WidgetBuilder errorBuilder;
-
-  /// Run if [condition] is false and it is not null.
+  final bool loadingCondition, errorCondition;
+  final WidgetBuilder loadingBuilder, errorBuilder;
   final WidgetBuilder? fallback;
 
   const StateConditionalBuilder({
@@ -26,13 +15,21 @@ class StateConditionalBuilder extends StatelessWidget implements PreferredSizeWi
   });
 
   @override
-  Widget build(BuildContext context) => loadingCondition
-      ? loadingBuilder(context)
-      : errorCondition
-          ? errorBuilder(context)
-          : fallback != null
-              ? fallback!(context)
-              : const SizedBox.shrink();
+  Widget build(BuildContext context) {
+    if (loadingCondition) {
+      return loadingBuilder(context);
+    } else {
+      if (errorCondition) {
+        return errorBuilder(context);
+      } else {
+        if (fallback != null) {
+          return fallback!(context);
+        } else {
+          return const SizedBox.shrink();
+        }
+      }
+    }
+  }
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);

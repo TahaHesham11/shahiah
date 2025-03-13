@@ -25,7 +25,7 @@ class CustomTextField extends StatefulWidget {
   final String? Function(String?)? validation;
   final double verticalPadding, horizontalPadding;
   final int? maxLines;
-  final int? minLines;
+  final int? minLines, borderRadius;
   final double? borderWidth, prefixImageHeight, prefixImageWidth;
   final List<TextInputFormatter>? inputFormatters;
   final Color? color, hintColor;
@@ -80,6 +80,7 @@ class CustomTextField extends StatefulWidget {
     this.headStyle,
     this.headStart = true,
     this.headSpace = 4,
+    this.borderRadius,
   });
 
   @override
@@ -106,11 +107,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
 
   bool _isHidden = true;
 
-  void _visibility() {
-    setState(() {
-      _isHidden = !_isHidden;
-    });
-  }
+  void _visibility() => setState(() => _isHidden = !_isHidden);
 
   @override
   Widget build(BuildContext context) {
@@ -164,12 +161,12 @@ class _CustomTextFieldState extends State<CustomTextField> {
               inputFormatters: widget.type == TextInputType.phone
                   ? [
                       FilteringTextInputFormatter.digitsOnly,
-                      LengthLimitingTextInputFormatter(9),
+                      LengthLimitingTextInputFormatter(10),
                     ]
                   : widget.inputFormatters,
               style: const TextStyle(fontSize: 14, color: AppColors.textColor, fontWeight: FontWeight.w500),
               decoration: InputDecoration(
-                fillColor: widget.color ?? AppColors.WHITE_COLOR,
+                fillColor: widget.color ?? AppColors.kWhite,
                 errorStyle: const TextStyle(color: AppColors.kPrimary),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
                 prefixIconConstraints: const BoxConstraints(maxHeight: 35),
@@ -186,9 +183,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
                               height: widget.prefixImageHeight ?? 22,
                               width: widget.prefixImageHeight ?? 22,
                               color: widget.controller == null
-                                  ? AppColors.HINT
+                                  ? AppColors.textColor
                                   : (widget.controller!.text.isEmpty)
-                                      ? AppColors.HINT
+                                      ? AppColors.textColor
                                       : AppColors.kPrimary,
                             ),
                           )
@@ -197,12 +194,12 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 icon: widget.prefixIcon != null ? Icon(widget.isEdit ? Icons.edit : widget.prefixIcon) : null,
                 labelStyle: TextStyle(
                   fontSize: 14,
-                  color: widget.hintColor ?? AppColors.HINT,
+                  color: widget.hintColor ?? AppColors.textColor,
                   fontWeight: FontWeight.w400,
                 ),
                 hintStyle: TextStyle(
                   fontSize: 14,
-                  color: widget.hintColor ?? AppColors.HINT,
+                  color: widget.hintColor ?? AppColors.textColor,
                   fontWeight: FontWeight.w400,
                 ),
                 suffixIcon: widget.suffixWidget ??
@@ -240,22 +237,20 @@ class _CustomTextFieldState extends State<CustomTextField> {
 
                 // fillColor: color,
                 enabledBorder: !widget.addBorder
-                    ? _enabledBorders.copyWith(borderSide: const BorderSide(color: AppColors.WHITE_COLOR))
+                    ? _enabledBorders.copyWith(borderSide: const BorderSide(color: AppColors.kWhite))
                     : _enabledBorders.copyWith(
                         borderSide: BorderSide(
-                            color: AppColors.HINT,
-                            // (widget.controller?.text.isNotEmpty ?? false)
-                            //     ? AppColors.kPrimary
-                            //     : AppColors.HINT_COLOR,
+                            color: AppColors.textColor,
                             width: 1,
                             style: widget.borderWidth == 0 ? BorderStyle.none : BorderStyle.solid)),
                 disabledBorder: !widget.addBorder
                     ? null
                     : _borders.copyWith(
                         borderSide: BorderSide(
-                        width: widget.borderWidth ?? 1,
-                        color: AppColors.HINT,
-                      )),
+                          width: widget.borderWidth ?? 1,
+                          color: AppColors.textColor,
+                        ),
+                      ),
                 focusedBorder: _borders.copyWith(
                     borderSide: widget.addBorder ? null : const BorderSide(width: 1, color: AppColors.kPrimary)),
                 errorBorder: !widget.addBorder

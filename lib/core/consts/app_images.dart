@@ -11,9 +11,10 @@ class AppImages {
 
   /// NAV BAR
   static const String home = 'assets/svgs/home.svg';
-  static const String notification = 'assets/svgs/notification.svg';
-  static const String orders = 'assets/svgs/orders.svg';
+  static const String more = 'assets/svgs/more.svg';
   static const String profile = 'assets/svgs/profile.svg';
+  static const String fav = 'assets/svgs/fav.svg';
+  static const String chatIcon = 'assets/svgs/chatIcon.svg';
 
   static const String twitter = 'assets/svgs/twitter.svg';
   static const String instagram = 'assets/svgs/instagram.svg';
@@ -23,4 +24,12 @@ class AppImages {
   static const String tiktok = 'assets/svgs/tiktok.svg';
   static const String snapchat = 'assets/svgs/snapchat.svg';
   static const String linkedin = 'assets/svgs/linkedin.svg';
+  static const String filter = 'assets/svgs/filter.svg';
+
+  static const String hide = 'assets/svgs/hide.svg';
+  static const String lock_keyhole = 'assets/svgs/lock_keyhole.svg';
+  static const String notification = 'assets/svgs/notification.svg';
+  static const String orders = 'assets/svgs/orders.svg';
+  static const String phone = 'assets/svgs/phone.svg';
+  static const String show = 'assets/svgs/show.svg';
 }

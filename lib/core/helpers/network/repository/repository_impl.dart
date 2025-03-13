@@ -3,7 +3,7 @@ part of 'repository_imports.dart';
 class RepoImpl extends Repository {
   final DioHelper dioHelper;
 
-  RepoImpl({required this.dioHelper});
+  RepoImpl(this.dioHelper);
 
   @override
   Future<Either<dynamic, LoginResponse>> login({required String phone, required String password}) async {
@@ -19,23 +19,31 @@ class RepoImpl extends Repository {
   }
 
   @override
-  Future<Either<dynamic, LoginResponse>> signup({
-    required String name,
+  Future<Either<dynamic, LoginResponse>> register({
+    required String fullName,
     required String email,
     required String phone,
     required String password,
+    required String confirmPassword,
+    required String regionId,
+    required String cityId,
+    required String districtId,
+    required String gender,
   }) async {
     return responseHandling<LoginResponse>(
       onSuccess: () async {
         final f = await dioHelper.post(
-          EndPoints.signup,
+          EndPoints.register,
           data: FormData.fromMap({
-            'name': name,
+            'full_name': fullName,
             'email': email,
             'phone': phone,
-            'country_code': '+2',
             'password': password,
-            'firebase_token': fcmToken,
+            'password_confirmation': confirmPassword,
+            'region_id': regionId,
+            'city_id': cityId,
+            'district_id': districtId,
+            'gender': gender,
           }),
         );
         return LoginResponse.fromJson(f.data);
@@ -59,39 +67,6 @@ class RepoImpl extends Repository {
       onSuccess: () async {
         final f = await dioHelper.delete(EndPoints.deleteAccount);
         return GeneralResponse.fromJson(f.data);
-      },
-    );
-  }
-
-  @override
-  Future<Either<dynamic, DeliveryData>> profile() {
-    return responseHandling<DeliveryData>(
-      onSuccess: () async {
-        final f = await dioHelper.get(EndPoints.profile);
-        return DeliveryData.fromJson(f.data['data']);
-      },
-    );
-  }
-
-  @override
-  Future<Either<dynamic, DeliveryData>> editProfile({
-    required String fname,
-    required String lname,
-    required String phone,
-    required String cityId,
-  }) {
-    return responseHandling<DeliveryData>(
-      onSuccess: () async {
-        final f = await dioHelper.put(
-          EndPoints.profile,
-          data: {
-            'fname': fname,
-            'lname': lname,
-            'phone': phone,
-            'city_id': cityId,
-          },
-        );
-        return DeliveryData.fromJson(f.data['data']);
       },
     );
   }
@@ -145,14 +120,166 @@ class RepoImpl extends Repository {
   }
 
   @override
-  Future<Either<dynamic, GeneralResponse>> verifyOtp({required String otp}) {
-    return responseHandling<GeneralResponse>(
+  Future<Either<dynamic, LoginResponse>> verifyOtp(String phone, String otp) {
+    return responseHandling<LoginResponse>(
       onSuccess: () async {
         final f = await dioHelper.post(
           EndPoints.verifyAccount,
-          data: FormData.fromMap({'code': otp}),
+          data: FormData.fromMap({'phone': phone, 'code': otp}),
         );
+        return LoginResponse.fromJson(f.data);
+      },
+    );
+  }
+
+  @override
+  Future<Either<dynamic, UserData>> profile() {
+    return responseHandling<UserData>(
+      onSuccess: () async {
+        final f = await dioHelper.get(EndPoints.profile);
+        return UserData.fromJson(f.data['data']);
+      },
+    );
+  }
+
+  @override
+  Future<Either<dynamic, UserData>> editProfile({
+    required String fname,
+    required String phone,
+    required String cityId,
+  }) {
+    return responseHandling<UserData>(
+      onSuccess: () async {
+        final f = await dioHelper.put(
+          EndPoints.profile,
+          data: {
+            'fname': fname,
+            'phone': phone,
+            'city_id': cityId,
+          },
+        );
+        return UserData.fromJson(f.data['data']);
+      },
+    );
+  }
+
+  @override
+  Future<Either<dynamic, CountriesModel>> getCountries() async {
+    return responseHandling<CountriesModel>(
+      onSuccess: () async {
+        final f = await dioHelper.get(EndPoints.countries);
+        return CountriesModel.fromJson(f.data);
+      },
+    );
+  }
+
+  @override
+  Future<Either<dynamic, RegionsModel>> getRegionsByCountryId(int countryId) async {
+    return responseHandling<RegionsModel>(
+      onSuccess: () async {
+        final f = await dioHelper.get(EndPoints.regions(countryId));
+        return RegionsModel.fromJson(f.data);
+      },
+    );
+  }
+
+  @override
+  Future<Either<dynamic, CitiesModel>> getCitiesByRegionId(int regionId) async {
+    return responseHandling<CitiesModel>(
+      onSuccess: () async {
+        final f = await dioHelper.get(EndPoints.cities(regionId));
+        return CitiesModel.fromJson(f.data);
+      },
+    );
+  }
+
+  @override
+  Future<Either<dynamic, CitiesModel>> getDistrictsByCityId(int cityId) async {
+    return responseHandling<CitiesModel>(
+      onSuccess: () async {
+        final f = await dioHelper.get(EndPoints.districts(cityId));
+        return CitiesModel.fromJson(f.data);
+      },
+    );
+  }
+
+  @override
+  Future<Either<dynamic, GeneralResponse>> sendVerifyCode(String phone) async {
+    return responseHandling<GeneralResponse>(
+      onSuccess: () async {
+        final f = await dioHelper.post(EndPoints.verifyEmailCode, data: {'phone': phone});
         return GeneralResponse.fromJson(f.data);
+      },
+    );
+  }
+
+  @override
+  Future<Either<dynamic, LoginResponse>> verifyCode(String phone, String code) async {
+    return responseHandling<LoginResponse>(
+      onSuccess: () async {
+        final f = await dioHelper.post(EndPoints.verifyCode, data: {'phone': phone, 'code': code});
+        return LoginResponse.fromJson(f.data);
+      },
+    );
+  }
+
+  @override
+  Future<Either<dynamic, GeneralResponse>> resetPasswordCode(String phone) async {
+    return responseHandling<GeneralResponse>(
+      onSuccess: () async {
+        final f = await dioHelper.post(EndPoints.resetPasswordCode, data: {'phone': phone});
+        return GeneralResponse.fromJson(f.data);
+      },
+    );
+  }
+
+  @override
+  Future<Either<dynamic, SliderResponse>> getHomeSlider() async {
+    return responseHandling<SliderResponse>(
+      onSuccess: () async {
+        final f = await dioHelper.get(EndPoints.slider);
+        return SliderResponse.fromJson(f.data);
+      },
+    );
+  }
+
+  @override
+  Future<Either<dynamic, FamiliesResponse>> getHomeFamilies() async {
+    return responseHandling<FamiliesResponse>(
+      onSuccess: () async {
+        final f = await dioHelper.get(EndPoints.families);
+        return FamiliesResponse.fromJson(f.data);
+      },
+    );
+  }
+
+  @override
+  Future<Either<dynamic, CategoriesResponse>> getHomeCategories() async {
+    return responseHandling<CategoriesResponse>(
+      onSuccess: () async {
+        final f = await dioHelper.get(EndPoints.categories);
+        return CategoriesResponse.fromJson(f.data);
+      },
+    );
+  }
+
+  ///
+  @override
+  Future<Either<dynamic, FamiliesResponse>> getHomeFamiliesId(String id) async {
+    return responseHandling<FamiliesResponse>(
+      onSuccess: () async {
+        final f = await dioHelper.get('${EndPoints.families}$id');
+        return FamiliesResponse.fromJson(f.data);
+      },
+    );
+  }
+
+  @override
+  Future<Either<dynamic, CategoriesResponse>> getHomeCategoriesId(String id) async {
+    return responseHandling<CategoriesResponse>(
+      onSuccess: () async {
+        final f = await dioHelper.get('${EndPoints.categories}$id');
+        return CategoriesResponse.fromJson(f.data);
       },
     );
   }
@@ -201,149 +328,6 @@ class RepoImpl extends Repository {
           }),
         );
         return GeneralResponse.fromJson(f.data);
-      },
-    );
-  }
-
-  @override
-  Future<Either<dynamic, RegionResponse>> getRegion() {
-    return responseHandling<RegionResponse>(
-      onSuccess: () async {
-        final f = await dioHelper.get('https://mall-express.code7x.com/api/regions');
-        return RegionResponse.fromJson(f.data);
-      },
-    );
-  }
-
-  @override
-  Future<Either<dynamic, RegionResponse>> getCity(int id) {
-    return responseHandling<RegionResponse>(
-      onSuccess: () async {
-        final f = await dioHelper.get('https://mall-express.code7x.com/api/cities?filter[region]=$id');
-        return RegionResponse.fromJson(f.data);
-      },
-    );
-  }
-
-  @override
-  Future<Either<dynamic, NotificationsResponse>> getAllNotifications() {
-    return responseHandling<NotificationsResponse>(
-      onSuccess: () async {
-        final response = await dioHelper.get(EndPoints.notifications);
-        return NotificationsResponse.fromJson(response.data);
-      },
-    );
-  }
-
-  // @override
-  // Future<Either<dynamic, GeneralResponse>> markAsRead(int id) {
-  //   return responseHandling<GeneralResponse>(
-  //     onSuccess: () async {
-  //       final response = await dioHelper.put('${EndPoints.notifications}/$id');
-  //       return GeneralResponse.fromJson(response.data);
-  //     },
-  //   );
-  // }
-
-  // @override
-  // Future<Either<dynamic, GeneralResponse>> deleteNotification(int id) {
-  //   return responseHandling<GeneralResponse>(
-  //     onSuccess: () async {
-  //       final response = await dioHelper.delete('${EndPoints.notifications}/$id');
-  //       return GeneralResponse.fromJson(response.data);
-  //     },
-  //   );
-  // }
-
-  @override
-  Future<Either<dynamic, GeneralResponse>> markAllAsRead() {
-    return responseHandling<GeneralResponse>(
-      onSuccess: () async {
-        final response = await dioHelper.post(EndPoints.markAllAsRead);
-        return GeneralResponse.fromJson(response.data);
-      },
-    );
-  }
-
-  @override
-  Future<Either<dynamic, GeneralResponse>> deleteAllNotifications() {
-    return responseHandling<GeneralResponse>(
-      onSuccess: () async {
-        final response = await dioHelper.delete(EndPoints.deleteAllNotifications);
-        return GeneralResponse.fromJson(response.data);
-      },
-    );
-  }
-
-  @override
-  Future<Either<dynamic, OrdersResponse>> getAllOrders([OrderStatus? state]) {
-    return responseHandling<OrdersResponse>(
-      onSuccess: () async {
-        final response = await dioHelper.get(
-          EndPoints.getAllOrders,
-          queryParams: {if (state != null) 'filter[status]': state.name},
-        );
-        return OrdersResponse.fromJson(response.data);
-      },
-    );
-  }
-
-  @override
-  Future<Either<dynamic, OrderByIdResponse>> getOrderById(String id) {
-    return responseHandling<OrderByIdResponse>(
-      onSuccess: () async {
-        final response = await dioHelper.get(EndPoints.getOrderById(id));
-        return OrderByIdResponse.fromJson(response.data);
-      },
-    );
-  }
-
-  @override
-  Future<Either<dynamic, GeneralResponse>> acceptRejectOrder(String id, bool accept) {
-    return responseHandling<GeneralResponse>(
-      onSuccess: () async {
-        final response = await dioHelper.put(EndPoints.acceptRejectOrder(id), data: {'accept': accept ? '1' : '0'});
-        return GeneralResponse.fromJson(response.data);
-      },
-    );
-  }
-
-  @override
-  Future<Either<dynamic, GeneralResponse>> updateStatus(String id, OrderStatus status) {
-    return responseHandling<GeneralResponse>(
-      onSuccess: () async {
-        final response = await dioHelper.post(EndPoints.updateStatus(id), data: {'status': status.name});
-        return GeneralResponse.fromJson(response.data);
-      },
-    );
-  }
-
-  @override
-  Future<Either<dynamic, GeneralResponse>> reportProblem(String id, String problem) {
-    return responseHandling<GeneralResponse>(
-      onSuccess: () async {
-        final response = await dioHelper.post(EndPoints.reportProblem(id), data: {'problem': problem});
-        return GeneralResponse.fromJson(response.data);
-      },
-    );
-  }
-
-  @override
-  Future<Either<dynamic, GeneralResponse>> changeLang(String lang) {
-    return responseHandling<GeneralResponse>(
-      onSuccess: () async {
-        final response = await dioHelper.post('change-lang/$lang');
-        return GeneralResponse.fromJson(response.data);
-      },
-    );
-  }
-
-  @override
-  Future<Either<dynamic, GeneralResponse>> changeNotificationStata() {
-    return responseHandling<GeneralResponse>(
-      onSuccess: () async {
-        final response = await dioHelper.post('change-status');
-        return GeneralResponse.fromJson(response.data);
       },
     );
   }

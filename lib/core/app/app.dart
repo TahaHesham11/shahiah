@@ -9,9 +9,8 @@ import '../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../core/helpers/network/cubit/cubit.dart';
 import '../../core/helpers/network/cubit/state.dart';
 import '../../core/helpers/themes.dart';
+import '../../feature/layout/cubit/layout_cubit.dart';
 import '../../feature/modules/more/profile/profile_cubit.dart';
-import '../../feature/modules/notification/cubit/notification_cubit.dart';
-import '../../feature/modules/orders/cubit/orders_cubit.dart';
 import '../../feature/splash/splash_screen.dart';
 import '../consts/app_colors.dart';
 import '../consts/strings.dart';
@@ -44,9 +43,8 @@ class _MyAppState extends State<MyApp> {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => di<NetworkCubit>()),
-        BlocProvider(create: (context) => di<ProfileCubit>()..init()),
-        BlocProvider(create: (context) => di<NotificationCubit>()..getAllNotifications()),
-        BlocProvider(create: (context) => di<OrdersCubit>()..getAllOrders()),
+        BlocProvider(create: (context) => di<LayoutCubit>()),
+        BlocProvider(create: (context) => di<ProfileCubit>()..getProfile()),
       ],
       child: BlocListener<NetworkCubit, NetworkStates>(
         listenWhen: (p, c) => p.runtimeType != c.runtimeType,
@@ -60,13 +58,9 @@ class _MyAppState extends State<MyApp> {
                 minTextAdapt: true,
                 splitScreenMode: false,
                 builder: (_, child) => MaterialApp(
-                  // onGenerateRoute: NamedNavigatorImpl.onGenerateRoute,
+                  home: const SplashScreen(),
                   navigatorKey: NamedNavigatorImpl.navigatorState,
                   locale: Locale(lang.data!, ''),
-                  // localeListResolutionCallback: (lang, list) {
-                  //   allTranslations.setNewLanguage(lang![0].languageCode);
-                  //   return Locale(lang[0].languageCode);
-                  // },
                   supportedLocales: allTranslations.supportedLocales(),
                   localizationsDelegates: const [
                     GlobalMaterialLocalizations.delegate,
@@ -78,9 +72,9 @@ class _MyAppState extends State<MyApp> {
                   themeMode: ThemeMode.light,
                   theme: Themes.lightTheme().themeData.copyWith(
                         appBarTheme: Themes.lightTheme().themeData.appBarTheme.copyWith(
-                              iconTheme: const IconThemeData(color: AppColors.black),
+                              iconTheme: const IconThemeData(color: AppColors.kBlack),
                               titleTextStyle: const TextStyle(
-                                color: AppColors.black,
+                                color: AppColors.kBlack,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
                                 fontFamily: AppStrings.font,
@@ -88,7 +82,6 @@ class _MyAppState extends State<MyApp> {
                             ),
                         textTheme: Themes.lightTheme().themeData.textTheme.apply(fontFamily: AppStrings.font),
                       ),
-                  home: const SplashScreen(),
                 ),
               );
             } else {

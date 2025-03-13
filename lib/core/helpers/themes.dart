@@ -9,7 +9,7 @@ ThemeData _buildLightTheme() {
   final base = ThemeData.light();
   return base.copyWith(
     colorScheme: const ColorScheme.light(
-      secondary: AppColors.grey,
+      secondary: AppColors.textColor,
       primary: AppColors.kPrimary,
       primaryContainer: AppColors.primaryColorLight,
       error: AppColors.brightRed,
@@ -19,17 +19,17 @@ ThemeData _buildLightTheme() {
     primaryColor: AppColors.kPrimary,
     primaryColorLight: AppColors.primaryColorLight,
     primaryColorDark: AppColors.kPrimary,
-    secondaryHeaderColor: AppColors.grey,
+    secondaryHeaderColor: AppColors.textColor,
     canvasColor: AppColors.kWhite,
     scaffoldBackgroundColor: AppColors.kWhite,
     bottomAppBarTheme: const BottomAppBarTheme(color: AppColors.kWhite, elevation: 10),
     cardColor: AppColors.kWhite,
-    dividerColor: AppColors.grey,
-    highlightColor: AppColors.grey,
+    dividerColor: AppColors.textColor,
+    highlightColor: AppColors.textColor,
     splashColor: AppColors.kWhite,
     unselectedWidgetColor: AppColors.kWhite,
     disabledColor: AppColors.kPrimary.withOpacity(0.3),
-    toggleButtonsTheme: const ToggleButtonsThemeData(color: AppColors.grey),
+    toggleButtonsTheme: const ToggleButtonsThemeData(color: AppColors.textColor),
     dialogBackgroundColor: AppColors.kWhite,
     indicatorColor: AppColors.kPrimary,
     hintColor: AppColors.kPrimary,
@@ -39,7 +39,7 @@ ThemeData _buildLightTheme() {
     buttonTheme: base.buttonTheme.copyWith(buttonColor: AppColors.kPrimary),
     iconTheme: base.iconTheme.copyWith(color: AppColors.kPrimary),
     sliderTheme: const SliderThemeData().copyWith(
-      valueIndicatorColor: AppColors.grey,
+      valueIndicatorColor: AppColors.textColor,
       showValueIndicator: ShowValueIndicator.always,
     ),
     visualDensity: VisualDensity.adaptivePlatformDensity,
@@ -68,11 +68,11 @@ ThemeData _buildLightTheme() {
     ),
     inputDecorationTheme: InputDecorationTheme(
       isDense: true,
-      hintStyle: const TextStyle(fontSize: 14, color: AppColors.grey),
+      hintStyle: const TextStyle(fontSize: 14, color: AppColors.textColor),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: AppColors.grey),
+        borderSide: const BorderSide(color: AppColors.textColor),
       ),
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
     ),
@@ -81,8 +81,8 @@ ThemeData _buildLightTheme() {
       headingRowColor: WidgetStateProperty.all(AppColors.kWhite),
       headingTextStyle: const TextStyle(color: AppColors.brightRed),
     ),
-    snackBarTheme: base.snackBarTheme.copyWith(actionTextColor: AppColors.grey),
-    outlinedButtonTheme: OutlinedButtonThemeData(style: OutlinedButton.styleFrom(foregroundColor: AppColors.grey)),
+    snackBarTheme: base.snackBarTheme.copyWith(actionTextColor: AppColors.textColor),
+    outlinedButtonTheme: OutlinedButtonThemeData(style: OutlinedButton.styleFrom(foregroundColor: AppColors.textColor)),
     radioTheme: RadioThemeData(fillColor: WidgetStateProperty.all(AppColors.kPrimary)),
   );
 }

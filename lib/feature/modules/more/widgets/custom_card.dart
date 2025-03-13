@@ -57,7 +57,7 @@ class CustomCard extends StatelessWidget {
               return Column(
                 children: [
                   e,
-                  children.last != e ? const Divider(color: AppColors.grey) : 0.sbH,
+                  children.last != e ? const Divider(color: AppColors.textColor) : 0.sbH,
                 ],
               );
             }).toList()),

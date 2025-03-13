@@ -20,6 +20,18 @@ class MinLength extends TextValidationRule {
   }
 }
 
+class IsEqualTo extends TextValidationRule {
+  final String? compare;
+  final String? errorMsg;
+
+  IsEqualTo(this.errorMsg, this.compare) : super(errorMsg);
+
+  @override
+  bool isValid(String input) {
+    return input.trim() == compare;
+  }
+}
+
 class MaxLength extends TextValidationRule {
   final int max;
 
@@ -63,7 +75,7 @@ class IsPhoneNumber extends TextValidationRule {
   bool _isPhone(String input) {
     input = input.toEnglishNum();
     input = input.trim().replaceAll(' ', '');
-    return RegExp(r'^5\d{8}$').hasMatch(input);
+    return RegExp(r'^05\d{8}$').hasMatch(input);
   }
 }
 
@@ -75,7 +87,7 @@ class IsEmail extends TextValidationRule {
 
   bool _isEmail(String input) {
     input = input.trim();
-    return RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(input);
+    return RegExp(r'^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(input);
   }
 }
 

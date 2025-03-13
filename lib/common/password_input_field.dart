@@ -8,9 +8,7 @@ import 'app_text.dart';
 
 class PasswordTextField extends StatefulWidget {
   final TextEditingController controller;
-  final FocusNode focusNode;
   final String? labelText;
-  final bool isFirst;
 
   final String? Function(String?)? validator;
   final TextInputAction? textInputAction;
@@ -19,12 +17,10 @@ class PasswordTextField extends StatefulWidget {
   const PasswordTextField({
     super.key,
     required this.controller,
-    required this.focusNode,
     this.labelText,
     this.validator,
     this.textInputAction,
     this.onSubmitted,
-    required this.isFirst,
   });
 
   @override
@@ -39,11 +35,9 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
     return TextFormField(
       key: widget.key,
       controller: widget.controller,
-      focusNode: widget.focusNode,
       onTapOutside: (_) => FocusScope.of(context).unfocus(),
       textAlignVertical: TextAlignVertical.center,
       style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w400, color: AppColors.kBlack),
-      autovalidateMode: widget.isFirst ? AutovalidateMode.disabled : AutovalidateMode.onUserInteraction,
       keyboardType: TextInputType.visiblePassword,
       obscureText: passwordVisibility,
       textInputAction: widget.textInputAction ?? TextInputAction.done,
@@ -64,14 +58,14 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
         label: AppText(
           widget.labelText ?? 'Password'.tr,
           size: 16.sp,
-          color: AppColors.grey,
+          color: AppColors.textColor,
           weight: FontWeight.w400,
         ),
         suffixIcon: IconButton(
           icon: Icon(
             passwordVisibility ? Icons.visibility_off : Icons.visibility,
             size: 16,
-            color: AppColors.grey,
+            color: AppColors.textColor,
           ),
           onPressed: () => setState(() {
             passwordVisibility = !passwordVisibility;
@@ -107,7 +101,7 @@ mixin _FormInputDecoration on InputDecoration {
   TextStyle get hintStyle => TextStyle(
         fontSize: 16.sp,
         fontWeight: FontWeight.w400,
-        color: AppColors.grey,
+        color: AppColors.textColor,
         fontFamily: AppStrings.font,
       );
 
@@ -121,12 +115,8 @@ mixin _FormInputDecoration on InputDecoration {
       );
 
   @override
-  TextStyle get labelStyle => TextStyle(
-        fontSize: 16.sp,
-        fontWeight: FontWeight.w400,
-        fontFamily: AppStrings.font,
-        color: AppColors.grey,
-      );
+  TextStyle get labelStyle =>
+      TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w400, fontFamily: AppStrings.font, color: AppColors.textColor);
 
   @override
   int? get errorMaxLines => super.errorMaxLines ?? 6;
@@ -134,24 +124,18 @@ mixin _FormInputDecoration on InputDecoration {
   @override
   InputBorder get border => UnderlineInputBorder(
         borderRadius: BorderRadius.circular(6),
-        borderSide: const BorderSide(
-          color: AppColors.grey,
-        ),
+        borderSide: const BorderSide(color: AppColors.textColor),
       );
 
   @override
   InputBorder get enabledBorder => UnderlineInputBorder(
         borderRadius: BorderRadius.circular(6),
-        borderSide: const BorderSide(
-          color: AppColors.grey,
-        ),
+        borderSide: const BorderSide(color: AppColors.textColor),
       );
 
   @override
   InputBorder get focusedBorder => UnderlineInputBorder(
         borderRadius: BorderRadius.circular(6),
-        borderSide: const BorderSide(
-          color: AppColors.kPrimary,
-        ),
+        borderSide: const BorderSide(color: AppColors.kPrimary),
       );
 }

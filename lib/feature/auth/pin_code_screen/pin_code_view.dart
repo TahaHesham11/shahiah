@@ -124,7 +124,7 @@ class _PinCodeViewState extends State<PinCodeView> {
                   OTPField(
                     codeController: codeController,
                     onTextChange: (v) => log(codeController.text),
-                    onTextComplete: (v) => cubit.verifyOtp(otp: v),
+                    onTextComplete: (v) => cubit.verifyOtp(widget.phoneNumber, v),
                   ),
                   48.sbH,
                   CustomButton(
@@ -135,7 +135,7 @@ class _PinCodeViewState extends State<PinCodeView> {
                         showErrorToast('الرجاء إدخال الرمز الصحيح');
                         return;
                       }
-                      cubit.verifyOtp(otp: codeController.text);
+                      cubit.verifyOtp(widget.phoneNumber, codeController.text);
                     },
                   ),
                   16.sbH,

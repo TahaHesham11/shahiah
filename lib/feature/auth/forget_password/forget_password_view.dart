@@ -46,7 +46,7 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
               size: 18.sp,
               maxLines: 2,
               weight: FontWeight.w400,
-              color: AppColors.grey,
+              color: AppColors.textColor,
             ),
             48.sbH,
             CustomTextField(

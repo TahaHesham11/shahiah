@@ -1,19 +1,19 @@
 class GeneralResponse {
-  int status;
+  bool success;
   String message;
 
   GeneralResponse({
-    required this.status,
+    required this.success,
     required this.message,
   });
 
   factory GeneralResponse.fromJson(Map<String, dynamic> json) => GeneralResponse(
-        status: json['status'],
+        success: json['success'],
         message: json['message'],
       );
 
   Map<String, dynamic> toJson() => {
-        'status': status,
+        'success': success,
         'message': message,
       };
 }

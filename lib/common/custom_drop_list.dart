@@ -95,7 +95,7 @@ class _CustomDropListState extends State<CustomDropList> {
                     TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.HINT.withOpacity(0.45),
+                      color: AppColors.textColor.withOpacity(0.45),
                     ),
                 focusedBorder: InputBorder.none,
                 border: InputBorder.none,

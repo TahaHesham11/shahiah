@@ -65,7 +65,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                     size: 18.sp,
                     maxLines: 2,
                     weight: FontWeight.w400,
-                    color: AppColors.grey,
+                    color: AppColors.textColor,
                   ),
                   80.sbH,
                   Form(
@@ -74,15 +74,11 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                       children: [
                         PasswordTextField(
                           controller: passwordController,
-                          focusNode: passwordNode,
-                          isFirst: false,
                           labelText: 'Password'.tr,
                         ),
                         48.sbH,
                         PasswordTextField(
                           controller: confirmPasswordController,
-                          focusNode: confirmPasswordNode,
-                          isFirst: false,
                           labelText: 'تأكيد كلمة المرور',
                         ),
                         48.sbH,

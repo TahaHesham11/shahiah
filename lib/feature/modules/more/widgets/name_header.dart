@@ -17,9 +17,7 @@ class NameHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => di<ProfileCubit>()
-        ..getProfile()
-        ..getSetting(),
+      create: (context) => di<ProfileCubit>()..getProfile(),
       child: BlocBuilder<ProfileCubit, ProfileState>(
         builder: (context, state) {
           final cubit = ProfileCubit.of(context);
@@ -48,7 +46,7 @@ class NameHeader extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       AppText(
-                        '${cubit.profileData!.fName}',
+                        '${cubit.profileData!.fullName}',
                         size: 18.sp,
                         weight: FontWeight.w600,
                         color: const Color(0xff235265),

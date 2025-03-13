@@ -1,9 +1,9 @@
 import '../../../../core/models/user_response/login_response.dart';
 
 abstract class IUserPreferences {
-  void saveUserPreference({required UserData userData});
+  void saveUserPreference({required LoginData userData});
 
-  UserData? getUserPreference();
+  LoginData? getUserPreference();
 
   String? getUserTokenPreference();
 

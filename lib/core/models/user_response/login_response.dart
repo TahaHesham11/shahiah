@@ -1,103 +1,89 @@
 class LoginResponse {
-  final int? status;
+  final bool? success;
   final String? message;
-  final UserData? data;
+  final LoginData? data;
 
-  LoginResponse({this.status, this.message, this.data});
+  LoginResponse({this.success, this.message, this.data});
 
   factory LoginResponse.fromJson(Map<String, dynamic> json) => LoginResponse(
-        status: json['status'],
+        success: json['success'],
         message: json['message'],
-        data: json['data'] == null ? null : UserData.fromJson(json['data']),
+        data: json['data'] == null ? null : LoginData.fromJson(json['data']),
       );
 
-  Map<String, dynamic> toJson() => {
-        'status': status,
-        'message': message,
-        'data': data?.toJson(),
-      };
+  Map<String, dynamic> toJson() => {'success': success, 'message': message, 'data': data?.toJson()};
+}
+
+class LoginData {
+  final String? token;
+  final UserData? user;
+
+  LoginData({this.token, this.user});
+
+  factory LoginData.fromJson(Map<String, dynamic> json) => LoginData(
+        token: json['token'],
+        user: json['user'] == null ? null : UserData.fromJson(json['user']),
+      );
+
+  Map<String, dynamic> toJson() => {'token': token, 'user': user?.toJson()};
 }
 
 class UserData {
-  final String? token;
-  final DeliveryData? user;
-
-  UserData({this.token, this.user});
-
-  factory UserData.fromJson(Map<String, dynamic> json) => UserData(
-        token: json['token'],
-        user: json['delivery'] == null ? null : DeliveryData.fromJson(json['delivery']),
-      );
-
-  Map<String, dynamic> toJson() => {
-        'token': token,
-        'delivery': user?.toJson(),
-      };
-}
-
-class DeliveryData {
-  final int? id;
-  final String? fName;
-  final String? lName;
   final String? fullName;
-  final String? uuid;
-  final String? phone;
   final String? email;
-  final String? status;
-  final City? city;
-  final City? region;
+  final String? phone;
+  final String? gender;
+  final int? districtId;
+  final int? cityId;
+  final int? regionId;
+  final String? phoneVerifiedAt;
+  final String? emailVerifiedAt;
+  final String? updatedAt;
   final String? createdAt;
+  final int? id;
 
-  DeliveryData({
-    this.uuid,
-    this.id,
-    this.fName,
-    this.lName,
+  UserData({
     this.fullName,
-    this.phone,
     this.email,
-    this.status,
-    this.city,
-    this.region,
+    this.phone,
+    this.gender,
+    this.districtId,
+    this.cityId,
+    this.regionId,
+    this.phoneVerifiedAt,
+    this.emailVerifiedAt,
+    this.updatedAt,
     this.createdAt,
+    this.id,
   });
 
-  factory DeliveryData.fromJson(Map<String, dynamic> json) => DeliveryData(
-        id: json['id'],
-        fName: json['fname'],
-        lName: json['lname'],
+  factory UserData.fromJson(Map<String, dynamic> json) => UserData(
         fullName: json['full_name'],
-        uuid: json['uuid'],
-        phone: json['phone'],
         email: json['email'],
-        status: json['status'],
-        city: json['city'] == null ? null : City.fromJson(json['city']),
-        region: json['region'] == null ? null : City.fromJson(json['region']),
+        phone: json['phone'],
+        gender: json['gender'],
+        districtId: json['district_id'],
+        cityId: json['city_id'],
+        regionId: json['region_id'],
+        phoneVerifiedAt: json['phone_verified_at'],
+        emailVerifiedAt: json['email_verified_at'],
+        updatedAt: json['updated_at'],
         createdAt: json['created_at'],
+        id: json['id'],
       );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'fname': fName,
-        'lname': lName,
         'full_name': fullName,
-        'uuid': uuid,
-        'phone': phone,
         'email': email,
-        'status': status,
-        'city': city?.toJson(),
-        'region': region?.toJson(),
+        'phone': phone,
+        'gender': gender,
+        'district_id': districtId,
+        'city_id': cityId,
+        'region_id': regionId,
+        'phone_verified_at': phoneVerifiedAt,
+        'email_verified_at': emailVerifiedAt,
+        'updated_at': updatedAt,
         'created_at': createdAt,
+        'id': id,
       };
-}
-
-class City {
-  final int? id;
-  final String? name;
-
-  City({this.id, this.name});
-
-  factory City.fromJson(Map<String, dynamic> json) => City(id: json['id'], name: json['name']);
-
-  Map<String, dynamic> toJson() => {'id': id, 'name': name};
 }

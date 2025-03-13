@@ -26,18 +26,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
     super.initState();
     final cubit = ProfileCubit.of(context);
 
-    cubit.firstNameController.text = cubit.profileData?.fName ?? '';
-    cubit.lastNameController.text = cubit.profileData?.lName ?? '';
-    cubit.statusController.text = cubit.profileData?.status ?? '';
+    cubit.nameController.text = cubit.profileData?.fullName ?? '';
     cubit.regionController = DropListModel(
-      id: cubit.profileData?.region?.id,
-      name: cubit.profileData?.region?.name,
-      value: cubit.profileData?.region?.id,
+      id: cubit.profileData?.regionId,
+      // name: cubit.profileData?.region?.name,
+      // value: cubit.profileData?.region?.id,
     );
     cubit.cityController = DropListModel(
-      id: cubit.profileData?.city?.id,
-      name: cubit.profileData?.city?.name,
-      value: cubit.profileData?.city?.id,
+      id: cubit.profileData?.cityId,
+      // name: cubit.profileData?.city?.name,
+      // value: cubit.profileData?.city?.id,
     );
   }
 
@@ -75,42 +73,35 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       CustomTextField(
                         hint: 'enter first name'.tr,
                         label: 'first name'.tr,
-                        controller: cubit.firstNameController,
-                        validation: AppValidators.name,
-                      ),
-                      CustomTextField(
-                        hint: 'enter last name'.tr,
-                        label: 'last name'.tr,
-                        controller: cubit.lastNameController,
+                        controller: cubit.nameController,
                         validation: AppValidators.name,
                       ),
                       // id number
-                      CustomTextField(hint: '${cubit.profileData?.uuid}', label: 'id number'.tr, isReadOnly: true),
 
                       ///
                       16.sbH,
-                      CustomDropList(
-                        initialValue: cubit.regionController,
-                        list: cubit.region?.data?.map((e) => DropListModel(id: e.id, name: e.name)).toList() ?? [],
-                        onChanged: (value) {
-                          cubit.cities = null;
-                          cubit.regionController = value;
-                          cubit.getCities(value.id!);
-                        },
-                      ),
-
-                      16.sbH,
-                      if (state is GetCitiesLoadingState)
-                        const AppLoader()
-                      else if (cubit.cities != null) ...[
-                        CustomDropList(
-                          initialValue: cubit.cityController,
-                          list: cubit.cities?.data?.map((e) => DropListModel(id: e.id, name: e.name)).toList() ?? [],
-                          onChanged: (value) {
-                            setState(() => cubit.cityController = value);
-                          },
-                        ),
-                      ],
+                      // CustomDropList(
+                      //   initialValue: cubit.regionController,
+                      //   list: cubit.region?.data?.map((e) => DropListModel(id: e.id, name: e.name)).toList() ?? [],
+                      //   onChanged: (value) {
+                      //     cubit.cities = null;
+                      //     cubit.regionController = value;
+                      //     cubit.getCities(value.id!);
+                      //   },
+                      // ),
+                      //
+                      // 16.sbH,
+                      // if (state is GetCitiesLoadingState)
+                      //   const AppLoader()
+                      // else if (cubit.cities != null) ...[
+                      //   CustomDropList(
+                      //     initialValue: cubit.cityController,
+                      //     list: cubit.cities?.data?.map((e) => DropListModel(id: e.id, name: e.name)).toList() ?? [],
+                      //     onChanged: (value) {
+                      //       setState(() => cubit.cityController = value);
+                      //     },
+                      //   ),
+                      // ],
                       32.sbH,
                       CustomButton(
                         isLoading: state is LoadingUpdateProfileState,
