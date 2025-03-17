@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../../../common/app_text.dart';
+import '../../../../../core/consts/app_colors.dart';
+import '../../../../../core/helpers/extensions.dart';
 import '../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../core/models/home/families_model.dart';
 import 'family_card.dart';
@@ -12,11 +15,21 @@ class FamiliesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        backgroundColor: AppColors.kPrimary,
+        title: AppText(
+          'families'.tr,
+          color: AppColors.kWhite,
+          weight: FontWeight.w400,
+          size: 18,
+        ),
+        leading: const BackButton(color: AppColors.kWhite),
+      ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8),
         child: Column(
           children: [
+            4.sbH,
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [

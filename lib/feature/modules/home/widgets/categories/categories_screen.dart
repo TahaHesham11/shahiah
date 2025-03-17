@@ -14,11 +14,16 @@ class CategoriesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        backgroundColor: AppColors.kPrimary,
+        title: const AppText('التصنيفات', color: AppColors.kWhite, weight: FontWeight.w400, size: 18),
+        leading: const BackButton(color: AppColors.kWhite),
+      ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8),
         child: Column(
           children: [
+            4.sbH,
             const Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [

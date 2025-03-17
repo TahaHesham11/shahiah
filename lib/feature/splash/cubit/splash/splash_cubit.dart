@@ -22,8 +22,8 @@ class SplashCubit extends Cubit<SplashState> {
   }
 
   runSplash() {
-    PermissionService.requestNotificationPermission();
-    PermissionService.requestLocationPermission();
+    PermissionService.requestNotification();
+    PermissionService.requestLocation();
     Future.delayed(const Duration(milliseconds: 500), () async {
       bool isLogged = di<CacheHelper>().getBool(CachingKey.isLogged);
 
