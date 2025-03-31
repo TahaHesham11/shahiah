@@ -1,67 +1,41 @@
 class SettingsResponse {
-  final int? status;
+  final bool? success;
   final String? message;
   final List<SettingsData>? data;
 
-  SettingsResponse({this.status, this.message, this.data});
+  SettingsResponse({this.success, this.message, this.data});
 
   factory SettingsResponse.fromJson(Map<String, dynamic> json) => SettingsResponse(
-        status: json['status'],
+        success: json['success'],
         message: json['message'],
         data: json['data'] == null ? [] : List<SettingsData>.from(json['data']!.map((x) => SettingsData.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
-        'status': status,
+        'success': success,
         'message': message,
         'data': data == null ? [] : List<dynamic>.from(data!.map((x) => x.toJson())),
       };
 }
 
 class SettingsData {
-  final String? page;
+  final int? id;
   final String? key;
-  final String? displayName;
+  final String? page;
   final String? type;
-  final String? value;
-  final String? link;
-  final int? translated;
   final String? image;
-  final String? thumbnail;
+  final dynamic value;
 
-  SettingsData({
-    this.page,
-    this.key,
-    this.displayName,
-    this.type,
-    this.value,
-    this.link,
-    this.translated,
-    this.image,
-    this.thumbnail,
-  });
+  SettingsData({this.id, this.key, this.page, this.type, this.image, this.value});
 
   factory SettingsData.fromJson(Map<String, dynamic> json) => SettingsData(
-        page: json['page'],
+        id: json['id'],
         key: json['key'],
-        displayName: json['display_name'],
+        page: json['page'],
         type: json['type'],
-        value: json['value'],
-        link: json['link'],
-        translated: json['translated'],
         image: json['image'],
-        thumbnail: json['thumbnail'],
+        value: json['value'],
       );
 
-  Map<String, dynamic> toJson() => {
-        'page': page,
-        'key': key,
-        'display_name': displayName,
-        'type': type,
-        'value': value,
-        'link': link,
-        'translated': translated,
-        'image': image,
-        'thumbnail': thumbnail,
-      };
+  Map<String, dynamic> toJson() => {'id': id, 'key': key, 'page': page, 'type': type, 'image': image, 'value': value};
 }

@@ -1,17 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../common/app_text.dart';
-import '../../../../common/btn/custom_button.dart';
-import '../../../../common/custom_drop_list.dart';
-import '../../../../common/custom_text_field.dart';
-import '../../../../common/loader/app_loader.dart';
-import '../../../../common/state_conditional_builder.dart';
-import '../../../../core/consts/app_colors.dart';
-import '../../../../core/helpers/extensions.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
-import '../../../../core/helpers/validator/order_validators.dart';
-import 'profile_cubit.dart';
+part of '../more_imports.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -44,79 +31,114 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: AppColors.kPrimary,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: AppColors.kWhite),
-          onPressed: () => Navigator.pop(context),
-        ),
         title: AppText('Update Profile'.tr, size: 16, color: AppColors.kWhite, weight: FontWeight.w700),
       ),
       body: BlocBuilder<ProfileCubit, ProfileState>(
         builder: (context, state) {
           final cubit = ProfileCubit.of(context);
 
-          return StateConditionalBuilder(
-            loadingCondition: state is LoadingProfileState,
-            errorCondition: state is ErrorProfileState,
-            errorBuilder: (context) => const SizedBox(),
-            loadingBuilder: (context) => const AppLoader(),
-            fallback: (context) {
-              return Form(
-                key: cubit.formKey,
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    children: [
-                      32.sbH,
-
-                      ///
-                      // name
-                      CustomTextField(
-                        hint: 'enter first name'.tr,
-                        label: 'first name'.tr,
-                        controller: cubit.nameController,
-                        validation: AppValidators.name,
-                      ),
-                      // id number
-
-                      ///
-                      16.sbH,
-                      // CustomDropList(
-                      //   initialValue: cubit.regionController,
-                      //   list: cubit.region?.data?.map((e) => DropListModel(id: e.id, name: e.name)).toList() ?? [],
-                      //   onChanged: (value) {
-                      //     cubit.cities = null;
-                      //     cubit.regionController = value;
-                      //     cubit.getCities(value.id!);
-                      //   },
-                      // ),
-                      //
-                      // 16.sbH,
-                      // if (state is GetCitiesLoadingState)
-                      //   const AppLoader()
-                      // else if (cubit.cities != null) ...[
-                      //   CustomDropList(
-                      //     initialValue: cubit.cityController,
-                      //     list: cubit.cities?.data?.map((e) => DropListModel(id: e.id, name: e.name)).toList() ?? [],
-                      //     onChanged: (value) {
-                      //       setState(() => cubit.cityController = value);
-                      //     },
-                      //   ),
-                      // ],
-                      32.sbH,
-                      CustomButton(
-                        isLoading: state is LoadingUpdateProfileState,
-                        buttonText: 'Update Profile'.tr,
-                        onBtnTap: () {
-                          FocusNode().unfocus();
-                          if (!cubit.formKey.currentState!.validate()) return;
-                          cubit.editProfile();
-                        },
-                      ),
-                    ],
+          return Container(
+            margin: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: AppColors.kPrimaryWithOpacity,
+              borderRadius: BorderRadius.all(Radius.circular(20.r)),
+            ),
+            child: StateConditionalBuilder(
+              loadingCondition: state is LoadingProfileState,
+              errorCondition: state is ErrorProfileState,
+              errorBuilder: (context) => const SizedBox(),
+              loadingBuilder: (context) => const AppLoader(),
+              fallback: (context) {
+                PrintLog.w(cubit.profileData?.toJson());
+                return Form(
+                  key: cubit.formKey,
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      children: [
+                        CustomTextField(
+                          hint: 'enter first name'.tr,
+                          label: 'first name'.tr,
+                          labelColor: AppColors.kPrimary,
+                          // controller: cubit.nameController,
+                          validation: AppValidators.name,
+                        ),
+                        CustomTextField(
+                          hint: 'Enter Phone Number'.tr,
+                          label: 'phone number'.tr,
+                          labelColor: AppColors.kPrimary,
+                          // controller: cubit.nameController,
+                          validation: AppValidators.name,
+                        ),
+                        CustomTextField(
+                          hint: 'enter first name'.tr,
+                          label: 'البريد الالكتروني'.tr,
+                          labelColor: AppColors.kPrimary,
+                          // controller: cubit.nameController,
+                          validation: AppValidators.name,
+                        ),
+                        CustomTextField(
+                          hint: 'enter first name'.tr,
+                          label: 'المنطقة'.tr,
+                          labelColor: AppColors.kPrimary,
+                          // controller: cubit.nameController,
+                          validation: AppValidators.name,
+                        ),
+                        CustomTextField(
+                          hint: 'enter first name'.tr,
+                          label: 'المدينة'.tr,
+                          labelColor: AppColors.kPrimary,
+                          // controller: cubit.nameController,
+                          validation: AppValidators.name,
+                        ),
+                        CustomTextField(
+                          hint: 'enter first name'.tr,
+                          label: 'الحي'.tr,
+                          labelColor: AppColors.kPrimary,
+                          // controller: cubit.nameController,
+                          validation: AppValidators.name,
+                        ),
+                        // id number
+                        ///
+                        16.sbH,
+                        // CustomDropList(
+                        //   initialValue: cubit.regionController,
+                        //   list: cubit.region?.data?.map((e) => DropListModel(id: e.id, name: e.name)).toList() ?? [],
+                        //   onChanged: (value) {
+                        //     cubit.cities = null;
+                        //     cubit.regionController = value;
+                        //     cubit.getCities(value.id!);
+                        //   },
+                        // ),
+                        //
+                        // 16.sbH,
+                        // if (state is GetCitiesLoadingState)
+                        //   const AppLoader()
+                        // else if (cubit.cities != null) ...[
+                        //   CustomDropList(
+                        //     initialValue: cubit.cityController,
+                        //     list: cubit.cities?.data?.map((e) => DropListModel(id: e.id, name: e.name)).toList() ?? [],
+                        //     onChanged: (value) {
+                        //       setState(() => cubit.cityController = value);
+                        //     },
+                        //   ),
+                        // ],
+                        32.sbH,
+                        CustomButton(
+                          isLoading: state is LoadingUpdateProfileState,
+                          buttonText: 'Update Profile'.tr,
+                          onBtnTap: () {
+                            FocusNode().unfocus();
+                            if (!cubit.formKey.currentState!.validate()) return;
+                            cubit.editProfile();
+                          },
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              );
-            },
+                );
+              },
+            ),
           );
         },
       ),

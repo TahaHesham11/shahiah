@@ -4,11 +4,15 @@ part 'app_images.dart';
 
 abstract class AppColors {
   static const Color kPrimary = Color(0xffBF1724);
+  static const Color kPrimaryWithOpacity = Color(0xffF0F0F0);
+
   static const Color kSecondary = Color(0xffF9B235);
   static const Color kScaffoldBg = Color(0xffFFF5F4);
 
   static const Color textColor = Color(0xff696985);
   static const Color textColor2 = Color(0xff404040);
+  static const Color textColor3 = Color(0xff667085);
+  static const Color textColor4 = Color(0xff475467);
 
   ///
   static LinearGradient splashGradient = const LinearGradient(

@@ -1,4 +1,4 @@
-part of 'contact_us_cubit.dart';
+part of '../../more_imports.dart';
 
 abstract class ContactUsState {}
 

@@ -1,9 +1,4 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../core/helpers/network/repository/repository_imports.dart';
-import '../../../../../core/models/pages/faqs_response.dart';
-
-part 'faqs_state.dart';
+part of '../../more_imports.dart';
 
 class FaqsCubit extends Cubit<FaqsState> {
   final Repository repository;
@@ -11,7 +6,7 @@ class FaqsCubit extends Cubit<FaqsState> {
   FaqsCubit(this.repository) : super(InitialFaqsState());
 
   static FaqsCubit of(context) => BlocProvider.of(context);
-  List<QuestionModel>? faqs;
+  FaqsResponse? faqs;
 
   void getFaqs() async {
     emit(LoadingFaqsState());
@@ -19,7 +14,7 @@ class FaqsCubit extends Cubit<FaqsState> {
     f.fold(
       (l) => emit(ErrorFaqsState()),
       (r) {
-        faqs = r.data;
+        faqs = r;
         emit(SuccessFaqsState());
       },
     );

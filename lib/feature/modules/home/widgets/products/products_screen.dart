@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:shahia/feature/modules/home/widgets/products/products_card.dart';
 
 import '../../../../../common/app_text.dart';
 import '../../../../../core/consts/app_colors.dart';
 import '../../../../../core/helpers/extensions.dart';
 import '../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../core/models/home/families_model.dart';
+import 'products_card.dart';
 
 class ProductScreen extends StatelessWidget {
   final FamiliesResponse? model;

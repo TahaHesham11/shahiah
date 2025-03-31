@@ -1,4 +1,4 @@
-part of 'static_pages_cubit.dart';
+part of '../../more_imports.dart';
 
 abstract class StaticPagesState {}
 

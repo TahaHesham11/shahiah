@@ -11,7 +11,12 @@ class ProductCard extends StatelessWidget {
   final String? image;
   final bool? showPrice;
 
-  const ProductCard({super.key, this.model, this.image, this.showPrice});
+  const ProductCard({
+    super.key,
+    this.model,
+    this.image,
+    this.showPrice = false,
+  });
 
   @override
   Widget build(BuildContext context) {

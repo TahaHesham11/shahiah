@@ -1,16 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '../../../../common/alert_message.dart';
-import '../../../../common/loader/app_loader.dart';
-import '../../../../core/consts/app_colors.dart';
-import '../../../../core/helpers/local/user_preferences/user_preferences_helper.dart';
-import '../../../../core/helpers/navigator/named_navigator_impl.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
-import '../../../auth/login/login_imports.dart';
-import '../profile/profile_cubit.dart';
-import 'more_item.dart';
+part of '../more_imports.dart';
 
 class LogOutBtn extends StatelessWidget {
   const LogOutBtn({super.key});

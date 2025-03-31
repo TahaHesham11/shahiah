@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../consts/app_colors.dart';
+import '../consts/strings.dart';
 
 final ThemeData _lightTheme = _buildLightTheme();
 
@@ -101,4 +102,19 @@ abstract class AppTextStyles {
   static const TextStyle w600 = TextStyle(fontWeight: FontWeight.w600);
   static const TextStyle w500 = TextStyle(fontWeight: FontWeight.w500);
   static const TextStyle w400 = TextStyle(fontWeight: FontWeight.w400);
+}
+
+ThemeData get appTheme {
+  return Themes.lightTheme().themeData.copyWith(
+        appBarTheme: Themes.lightTheme().themeData.appBarTheme.copyWith(
+              iconTheme: const IconThemeData(color: AppColors.kBlack),
+              titleTextStyle: const TextStyle(
+                color: AppColors.kBlack,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                fontFamily: AppStrings.font,
+              ),
+            ),
+        textTheme: Themes.lightTheme().themeData.textTheme.apply(fontFamily: AppStrings.font),
+      );
 }

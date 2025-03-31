@@ -1,17 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '../../../common/bottom_sheet_helper.dart';
-import '../../../common/lang/change_language_bottom_sheet.dart';
-import '../../../core/consts/app_colors.dart';
-import '../../../core/helpers/extensions.dart';
-import '../../../core/helpers/translation/all_translation.dart';
-import '../../../core/helpers/translation/main_app_bloc.dart';
-import 'widgets/custom_card.dart';
-import 'widgets/logout_btn.dart';
-import 'widgets/more_item.dart';
-import 'widgets/name_header.dart';
-import 'widgets/notifications_sheet.dart';
+part of 'more_imports.dart';
 
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
@@ -21,80 +8,85 @@ class MoreScreen extends StatelessWidget {
     return StreamBuilder<String>(
       stream: mainAppBloc.langStream,
       builder: (context, lang) {
-        return SingleChildScrollView(
-          padding: EdgeInsets.only(bottom: 120.h),
-          child: Column(
-            children: [
-              11.sbH,
-              const NameHeader(),
-              5.sbH,
-              CustomCard(
-                title: 'settings',
-                image: AppImages.settings,
-                children: [
-                  MoreItemRow(
-                    label: 'Change Language'.tr,
-                    // label: '${'language'.tr} : ${mainAppBloc.lang.value == 'en' ? 'English' : 'عربي'}',
-                    onItemTap: () {
-                      BottomSheetHelper.gShowModalBottomSheet(
-                        context: context,
-                        maxHeight: context.height / 3.5,
-                        content: const ChangeLanguageBottomSheet(),
-                      );
-                    },
-                  ),
-                  MoreItemRow(
-                    label: 'notifications'.tr,
-                    onItemTap: () {
-                      BottomSheetHelper.gShowModalBottomSheet(
-                        context: context,
-                        content: const ChangeNotificationsBottomSheet(),
-                      );
-                    },
-                  ),
-                ],
+        return Scaffold(
+          appBar: AppBar(
+            backgroundColor: AppColors.kPrimary,
+            title: AppText('More'.tr, weight: FontWeight.w400, size: 18, color: AppColors.kWhite),
+          ),
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppColors.primaryColorLight,
+                borderRadius: BorderRadius.all(Radius.circular(20.r)),
               ),
-              5.sbH,
-              const CustomCard(
+              padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 8.h),
+              child: Column(
                 children: [
                   // MoreItemRow(
-                  //   label: 'who_we_are'.tr,
-                  //   onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.about)),
-                  // ),
-                  // MoreItemRow(
-                  //   label: 'FAQs'.tr,
-                  //   onItemTap: () => NamedNavigatorImpl.push(const Faqs()),
-                  // ),
-                  // MoreItemRow(
-                  //   label: 'share app'.tr,
-                  //   onItemTap: () async {
-                  //     final box = context.findRenderObject() as RenderBox?;
-                  //
-                  //     await Share.shareUri(
-                  //       Uri.parse(AppStrings.baseUrl),
-                  //       sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
+                  //   label: 'Change Language'.tr,
+                  //   // label: '${'language'.tr} : ${mainAppBloc.lang.value == 'en' ? 'English' : 'عربي'}',
+                  //   onItemTap: () {
+                  //     BottomSheetHelper.gShowModalBottomSheet(
+                  //       context: context,
+                  //       maxHeight: context.height / 3.5,
+                  //       content: const ChangeLanguageBottomSheet(),
                   //     );
                   //   },
                   // ),
                   // MoreItemRow(
-                  //   label: 'Terms & Conditions'.tr,
-                  //   onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.terms)),
+                  //   label: 'notifications'.tr,
+                  //   onItemTap: () {
+                  //     BottomSheetHelper.gShowModalBottomSheet(
+                  //       context: context,
+                  //       content: const ChangeNotificationsBottomSheet(),
+                  //     );
+                  //   },
                   // ),
-                  // MoreItemRow(
-                  //   label: 'Privacy Policy'.tr,
-                  //   onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.privacy)),
-                  // ),
-                  // MoreItemRow(
-                  //   label: 'Contact Us'.tr,
-                  //   onItemTap: () => NamedNavigatorImpl.push(const ContactUsScreen()),
-                  // ),
+
+                  MoreItemRow(
+                    label: 'who_we_are'.tr,
+                    onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.about)),
+                  ),
+                  MoreItemRow(
+                    label: 'FAQs'.tr,
+                    onItemTap: () => NamedNavigatorImpl.push(const Faqs()),
+                  ),
+                  MoreItemRow(
+                    label: 'Terms & Conditions'.tr,
+                    onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.terms)),
+                  ),
+                  MoreItemRow(
+                    label: 'Privacy Policy'.tr,
+                    onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.privacy)),
+                  ),
+                  MoreItemRow(
+                    label: 'share app'.tr,
+                    onItemTap: () async {
+                      final box = context.findRenderObject() as RenderBox?;
+                      await Share.shareUri(
+                        Uri.parse(AppStrings.baseUrl),
+                        sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
+                      );
+                    },
+                  ),
+                  MoreItemRow(
+                    label: 'rate app on store'.tr,
+                    onItemTap: () {
+                      /// todo: urlLunch to store with platForm
+                    },
+                  ),
+                  MoreItemRow(
+                    label: 'Contact Us'.tr,
+                    onItemTap: () => NamedNavigatorImpl.push(const ContactUsScreen()),
+                  ),
+
+                  const LogOutBtn(),
+                  5.sbH,
+                  const DeleteAccountBtn(),
                 ],
               ),
-              5.sbH,
-              const CustomCard(children: [LogOutBtn()]),
-              5.sbH,
-              const CustomCard(children: [DeleteAccountBtn()]),
-            ],
+            ),
           ),
         );
       },

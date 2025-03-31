@@ -1,4 +1,4 @@
-part of 'faqs_cubit.dart';
+part of '../../more_imports.dart';
 
 abstract class FaqsState {}
 

@@ -1,14 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
-
-import '../../../../../common/app_text.dart';
-import '../../../../../common/error_widget.dart.dart';
-import '../../../../../common/loader/app_loader.dart';
-import '../../../../../common/state_conditional_builder.dart';
-import '../../../../../core/consts/app_colors.dart';
-import '../../../../../core/helpers/di/di.dart';
-import 'cubit/static_pages_cubit.dart';
+part of '../../more_imports.dart';
 
 class StaticPagesScreen extends StatelessWidget {
   final StaticPages page;
@@ -50,7 +40,15 @@ class StaticPagesScreen extends StatelessWidget {
                 loadingBuilder: (context) => const AppLoader(),
                 fallback: (context) => SingleChildScrollView(
                   padding: const EdgeInsets.all(16),
-                  child: HtmlWidget(cubit.data?.contentHtml ?? ''),
+                  child: Column(
+                    children: [
+                      if (page.name == StaticPages.about.name) ...[
+                        SvgPicture.asset(AppImages.whoWeAreSvg, width: 265, height: 257),
+                        46.sbH,
+                      ],
+                      HtmlWidget(cubit.data?.contentHtml ?? ''),
+                    ],
+                  ),
                 ),
               ),
             );

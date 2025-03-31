@@ -10,10 +10,8 @@ import '../../core/helpers/network/cubit/cubit.dart';
 import '../../core/helpers/network/cubit/state.dart';
 import '../../core/helpers/themes.dart';
 import '../../feature/layout/cubit/layout_cubit.dart';
-import '../../feature/modules/more/profile/profile_cubit.dart';
+import '../../feature/modules/more/more_imports.dart';
 import '../../feature/splash/splash_screen.dart';
-import '../consts/app_colors.dart';
-import '../consts/strings.dart';
 import '../helpers/translation/all_translation.dart';
 import '../helpers/translation/main_app_bloc.dart';
 import 'providers.dart';
@@ -44,7 +42,7 @@ class _MyAppState extends State<MyApp> {
       providers: [
         BlocProvider(create: (context) => di<NetworkCubit>()),
         BlocProvider(create: (context) => di<LayoutCubit>()),
-        BlocProvider(create: (context) => di<ProfileCubit>()..getProfile()),
+        BlocProvider(create: (context) => di<ProfileCubit>()..init()),
       ],
       child: BlocListener<NetworkCubit, NetworkStates>(
         listenWhen: (p, c) => p.runtimeType != c.runtimeType,
@@ -70,18 +68,7 @@ class _MyAppState extends State<MyApp> {
                   debugShowCheckedModeBanner: false,
                   title: 'Shahia',
                   themeMode: ThemeMode.light,
-                  theme: Themes.lightTheme().themeData.copyWith(
-                        appBarTheme: Themes.lightTheme().themeData.appBarTheme.copyWith(
-                              iconTheme: const IconThemeData(color: AppColors.kBlack),
-                              titleTextStyle: const TextStyle(
-                                color: AppColors.kBlack,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                                fontFamily: AppStrings.font,
-                              ),
-                            ),
-                        textTheme: Themes.lightTheme().themeData.textTheme.apply(fontFamily: AppStrings.font),
-                      ),
+                  theme: appTheme,
                 ),
               );
             } else {

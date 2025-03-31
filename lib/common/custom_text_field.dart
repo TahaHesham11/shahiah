@@ -28,7 +28,7 @@ class CustomTextField extends StatefulWidget {
   final int? minLines, borderRadius;
   final double? borderWidth, prefixImageHeight, prefixImageWidth;
   final List<TextInputFormatter>? inputFormatters;
-  final Color? color, hintColor;
+  final Color? color, hintColor, labelColor;
   final Widget? suffixWidget, prefixWidget;
   final String? init;
   final TextStyle? headStyle;
@@ -69,6 +69,7 @@ class CustomTextField extends StatefulWidget {
     this.textAlign,
     this.isPassword,
     this.hintColor,
+    this.labelColor,
     this.headLabel,
     this.suffixIcon,
     this.suffixWidget,
@@ -128,8 +129,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 child: Text(
                   widget.label ?? '',
                   style: widget.headStyle ??
-                      const TextStyle(
-                        color: AppColors.textColor,
+                      TextStyle(
+                        color: widget.labelColor ?? AppColors.textColor,
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
                       ),

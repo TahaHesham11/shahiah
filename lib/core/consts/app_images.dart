@@ -32,4 +32,7 @@ class AppImages {
   static const String orders = 'assets/svgs/orders.svg';
   static const String phone = 'assets/svgs/phone.svg';
   static const String show = 'assets/svgs/show.svg';
+  static const String whoWeAreSvg = 'assets/svgs/who_we_are_svg.svg';
+  static const String expandedIcon = 'assets/svgs/expandedIcon.svg';
+  static const String collapsedIcon = 'assets/svgs/collapsedIcon.svg';
 }

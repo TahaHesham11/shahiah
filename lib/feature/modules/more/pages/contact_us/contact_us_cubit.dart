@@ -1,8 +1,4 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../core/helpers/network/repository/repository_imports.dart';
-
-part 'contact_us_state.dart';
+part of '../../more_imports.dart';
 
 class ContactUsCubit extends Cubit<ContactUsState> {
   final Repository repository;

@@ -37,12 +37,13 @@ dependencies:
   ########################
   flutter_screenutil: ^5.9.3
   shared_preferences: ^2.5.2
+  share_plus: ^10.1.4
   skeletonizer: ^1.4.3
   logger: ^2.5.0
   fluttertoast: ^8.2.12
   flutter_widget_from_html: ^0.16.0
-  curved_navigation_bar: ^1.0.6
   carousel_slider: ^5.0.0
+  flutter_easy_faq: ^1.0.1
 
 
 dev_dependencies:

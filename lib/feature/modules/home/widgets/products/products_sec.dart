@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shahia/feature/modules/home/widgets/products/products_screen.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../../core/helpers/extensions.dart';
@@ -8,6 +7,7 @@ import '../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../core/helpers/translation/all_translation.dart';
 import '../../cubit/new_home_cubit.dart';
 import 'products_card.dart';
+import 'products_screen.dart';
 
 class ProductSection extends StatelessWidget {
   const ProductSection({super.key});

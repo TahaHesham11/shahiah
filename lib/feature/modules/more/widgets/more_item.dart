@@ -1,12 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-
-import '../../../../common/app_text.dart';
-import '../../../../core/consts/app_colors.dart';
-import '../../../../core/helpers/extensions.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
-import '../../../../core/helpers/translation/main_app_bloc.dart';
+part of '../more_imports.dart';
 
 class MoreItemRow extends StatelessWidget {
   final Widget? widget;
@@ -48,8 +40,9 @@ class MoreItemRow extends StatelessWidget {
             AppText(
               label,
               size: 16.sp,
-              weight: FontWeight.w500,
-              color: textColor ?? ((label == 'logout'.tr || label == 'delete account'.tr) ? AppColors.kRed : null),
+              weight: FontWeight.w400,
+              color: textColor ??
+                  ((label == 'logout'.tr || label == 'delete account'.tr) ? AppColors.kRed : AppColors.textColor3),
             ),
             if (label != 'logout'.tr) ...[
               const Spacer(),

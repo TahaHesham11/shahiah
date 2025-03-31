@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../modules/home/home_screen.dart';
-import '../../modules/more/more_screen.dart';
+import '../../modules/more/more_imports.dart';
 
 part 'layout_state.dart';
 
@@ -15,7 +15,7 @@ class LayoutCubit extends Cubit<LayoutState> {
     const HomeScreen(),
     const Center(child: Text('المفضلات')),
     const Center(child: Text('الملف الشخصي')),
-    const MoreScreen(),
+    const ProfileScreen(),
     const MoreScreen(),
   ];
 

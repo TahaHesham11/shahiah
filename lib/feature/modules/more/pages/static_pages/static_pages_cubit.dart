@@ -1,9 +1,4 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../../core/helpers/network/repository/repository_imports.dart';
-import '../../../../../../core/models/pages/content_response.dart';
-
-part 'static_pages_state.dart';
+part of '../../more_imports.dart';
 
 class StaticPagesCubit extends Cubit<StaticPagesState> {
   final Repository repository;
@@ -12,7 +7,7 @@ class StaticPagesCubit extends Cubit<StaticPagesState> {
 
   static StaticPagesCubit of(context) => BlocProvider.of(context);
 
-  Data? data;
+  ContentData? data;
 
   void getStaticPages(int value) async {
     emit(LoadingAboutUsState());

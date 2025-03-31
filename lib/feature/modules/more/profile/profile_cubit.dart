@@ -1,16 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../common/alert_message.dart';
-import '../../../../common/custom_drop_list.dart';
-import '../../../../core/helpers/local/user_preferences/user_preferences_helper.dart';
-import '../../../../core/helpers/navigator/named_navigator_impl.dart';
-import '../../../../core/helpers/network/repository/repository_imports.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
-import '../../../../core/models/pages/settings_response.dart';
-import '../../../../core/models/user_response/login_response.dart';
-
-part 'profile_state.dart';
+part of '../more_imports.dart';
 
 class ProfileCubit extends Cubit<ProfileState> {
   final Repository repo;
@@ -18,8 +6,13 @@ class ProfileCubit extends Cubit<ProfileState> {
   ProfileCubit(this.repo) : super(InitialProfileState());
 
   static ProfileCubit of(context) => BlocProvider.of(context);
-  UserData? _profileData;
 
+  Future<void> init() async {
+    await getProfile();
+    await getSetting();
+  }
+
+  UserData? _profileData;
   UserData? get profileData => _profileData ?? UserPreferencesHelper().getUserPreference()?.user;
   final formKey = GlobalKey<FormState>();
   TextEditingController nameController = TextEditingController();

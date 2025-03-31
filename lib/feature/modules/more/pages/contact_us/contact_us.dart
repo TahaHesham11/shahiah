@@ -1,18 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+// ignore_for_file: unused_element
 
-import '../../../../../common/alert_message.dart';
-import '../../../../../common/app_text.dart';
-import '../../../../../common/services.dart';
-import '../../../../../core/consts/app_colors.dart';
-import '../../../../../core/helpers/di/di.dart';
-import '../../../../../core/helpers/extensions.dart';
-import '../../../../../core/helpers/translation/all_translation.dart';
-import '../../../../../core/helpers/validator/order_validators.dart';
-import '../../profile/profile_cubit.dart';
-import 'contact_us_cubit.dart';
+part of '../../more_imports.dart';
 
 class ContactUsScreen extends StatefulWidget {
   const ContactUsScreen({super.key});
@@ -23,12 +11,13 @@ class ContactUsScreen extends StatefulWidget {
 
 class _ContactUsScreenState extends State<ContactUsScreen> {
   final _formKey = GlobalKey<FormState>();
-  String? _selectedMessageType;
+  final TextEditingController _typeController = TextEditingController();
   final TextEditingController _titleController = TextEditingController();
   final TextEditingController _messageController = TextEditingController();
 
   @override
   void dispose() {
+    _typeController.dispose();
     _titleController.dispose();
     _messageController.dispose();
     super.dispose();
@@ -51,6 +40,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
           listener: (context, state) {
             if (state is SuccessContactUsState) {
               showSuccessToast(state.message);
+              _typeController.clear();
               _titleController.clear();
               _messageController.clear();
               Navigator.pop(context);
@@ -61,7 +51,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
           },
           builder: (context, state) {
             final cubit = ContactUsCubit.of(context);
-            final profileCubit = ProfileCubit.of(context);
+            // final profileCubit = ProfileCubit.of(context);
             return SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
               child: Column(
@@ -73,23 +63,17 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                       children: [
                         AppText('message type'.tr, size: 12.sp, weight: FontWeight.w500),
                         5.sbH,
-                        DropdownButtonFormField<String>(
-                          decoration: _inputDecoration(),
-                          value: _selectedMessageType,
-                          items: cubit.messageTypes.map((String value) {
-                            return DropdownMenuItem<String>(
-                              value: value,
-                              child: AppText(value.tr, size: 14.sp, weight: FontWeight.w500),
-                            );
-                          }).toList(),
-                          onChanged: (newValue) => setState(() => _selectedMessageType = newValue),
+                        TextFormField(
+                          controller: _typeController,
+                          decoration: _inputDecoration(hint: 'message type'.tr),
+                          validator: AppValidators.defaultValidator,
                         ),
                         20.sbH,
                         AppText('message title'.tr, size: 12.sp, weight: FontWeight.w500),
                         5.sbH,
                         TextFormField(
                           controller: _titleController,
-                          decoration: _inputDecoration(),
+                          decoration: _inputDecoration(hint: 'message title'.tr),
                           validator: AppValidators.defaultValidator,
                         ),
                         20.sbH,
@@ -111,14 +95,9 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
                             ),
                             onPressed: () {
-                              if (_selectedMessageType == null) {
-                                showErrorToast('please select message type'.tr);
-                                return;
-                              }
-
                               if (!_formKey.currentState!.validate()) return;
                               cubit.contactUs(
-                                type: _selectedMessageType!,
+                                type: _typeController.text,
                                 subject: _titleController.text,
                                 message: _messageController.text,
                               );
@@ -127,16 +106,18 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                           ),
                         ),
                         30.sbH,
-                        Wrap(
-                          alignment: WrapAlignment.center,
-                          children: List.generate(
-                            profileCubit.settings!.data?.length ?? 0,
-                            (index) {
-                              final model = profileCubit.settings!.data?[index];
-                              return _socialIcon(model?.key ?? '', model?.link ?? '');
-                            },
-                          ),
-                        ),
+                        // if (profileCubit.settings?.data?.isEmpty ?? true)
+                        //   Wrap(
+                        //     alignment: WrapAlignment.center,
+                        //     children: List.generate(
+                        //       profileCubit.settings?.data?.length ?? 0,
+                        //       (index) {
+                        //         final model = profileCubit.settings?.data?[index];
+                        //         return _socialIcon(model?.key ?? '', model?.link ?? '');
+                        //       },
+                        //     ),
+                        //   ),
+                        // SettingsIconsWidget(settings: profileCubit.settings!.data!),
                       ],
                     ),
                   ),
@@ -193,5 +174,36 @@ String _getImage(String key) {
       return AppImages.linkedin;
     default:
       return '';
+  }
+}
+
+class SettingsIconsWidget extends StatelessWidget {
+  final List<SettingsData> settings;
+
+  const SettingsIconsWidget({super.key, required this.settings});
+
+  @override
+  Widget build(BuildContext context) {
+    List<SettingsData> imageSettings = settings.where((item) => item.type == 'image' && item.image != '').toList();
+
+    return Wrap(
+      spacing: 10,
+      runSpacing: 10,
+      children: imageSettings.map((setting) {
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.network(
+              setting.image ?? '',
+              width: 50,
+              height: 50,
+              errorBuilder: (context, error, stackTrace) =>
+                  const Icon(Icons.image_not_supported, size: 50, color: Colors.grey),
+            ),
+            Text(setting.key ?? '', style: const TextStyle(fontSize: 12))
+          ],
+        );
+      }).toList(),
+    );
   }
 }

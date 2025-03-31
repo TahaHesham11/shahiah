@@ -1,7 +1,7 @@
 class ContentResponse {
   int status;
   String message;
-  Data data;
+  ContentData data;
 
   ContentResponse({
     required this.status,
@@ -12,7 +12,7 @@ class ContentResponse {
   factory ContentResponse.fromJson(Map<String, dynamic> json) => ContentResponse(
         status: json['status'],
         message: json['message'],
-        data: Data.fromJson(json['data']),
+        data: ContentData.fromJson(json['data']),
       );
 
   Map<String, dynamic> toJson() => {
@@ -22,18 +22,18 @@ class ContentResponse {
       };
 }
 
-class Data {
+class ContentData {
   final String? title;
   final String? contentHtml;
   // final String? contentString;
 
-  Data({
+  ContentData({
     this.title,
     this.contentHtml,
     // this.contentString,
   });
 
-  factory Data.fromJson(Map<String, dynamic> json) => Data(
+  factory ContentData.fromJson(Map<String, dynamic> json) => ContentData(
         title: json['title'],
         contentHtml: json['content'],
         // contentString: json['content_without_html'],
