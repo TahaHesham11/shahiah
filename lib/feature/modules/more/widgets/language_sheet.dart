@@ -1,6 +1,6 @@
 // import 'package:flutter/material.dart';
 // import 'package:flutter_screenutil/flutter_screenutil.dart';
-// import 'package:shahia/core/helpers/translation/all_translation.dart';
+// import 'package:code7x/core/helpers/translation/all_translation.dart';
 //
 // import '../../../../common/app_text.dart';
 // import '../../../../common/btn/custom_btn.dart';

@@ -10,7 +10,9 @@ class RegisterDropDown extends StatelessWidget {
     required this.value,
     required this.onChanged,
     required this.items,
+    this.isEnabled = false,
   });
+  final bool? isEnabled;
   final String hint;
   final String? value;
   final Function(String?) onChanged;
@@ -29,18 +31,17 @@ class RegisterDropDown extends StatelessWidget {
           elevation: 16,
           value: value,
           isExpanded: true,
-          hint: Text(
-            hint,
-            style: TextStyle(fontSize: 16.sp, color: AppColors.textColor, fontWeight: FontWeight.w700),
-          ),
+          hint: FittedBox(
+              child: Text(hint,
+                  style: TextStyle(fontSize: 16.sp, color: AppColors.textColor, fontWeight: FontWeight.w700))),
           icon: const Icon(Icons.expand_more_rounded),
           style: TextStyle(fontSize: 18.sp, color: Colors.black, fontFamily: 'DiodrumArabic'),
           borderRadius: BorderRadius.circular(12.r),
-          onChanged: (String? newValue) => onChanged(newValue),
+          onChanged: isEnabled == true ? null : (String? newValue) => onChanged(newValue),
           items: items.map<DropdownMenuItem<String>>((String value) {
             return DropdownMenuItem<String>(
               value: value,
-              child: Text(value),
+              child: FittedBox(child: Text(value)),
             );
           }).toList(),
         ),

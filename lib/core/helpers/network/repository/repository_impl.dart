@@ -89,9 +89,9 @@ class RepoImpl extends Repository {
     return responseHandling<LoginResponse>(
       onSuccess: () async {
         final f = await dioHelper.post(
-          EndPoints.resendOtpWithoutToken,
+          EndPoints.resendOtp,
           data: FormData.fromMap({
-            'country_code': '+2',
+            'country_code': '+966',
             'phone': phone,
           }),
         );
@@ -263,26 +263,59 @@ class RepoImpl extends Repository {
     );
   }
 
-  ///
   @override
-  Future<Either<dynamic, FamiliesResponse>> getHomeFamiliesId(String id) async {
-    return responseHandling<FamiliesResponse>(
+  Future<Either<dynamic, ProductsResponse>> getHomeProducts({
+    String? category,
+    String? name,
+    String? region,
+    String? city,
+  }) async {
+    return responseHandling<ProductsResponse>(
       onSuccess: () async {
-        final f = await dioHelper.get('${EndPoints.families}$id');
-        return FamiliesResponse.fromJson(f.data);
+        final f = await dioHelper.get(
+          EndPoints.meals,
+          queryParams: {
+            if (category != null) 'filter[category]': category,
+            if (name != null) 'filter[name': name,
+            if (region != null) 'filter[region]': region,
+            if (city != null) 'filter[city]': city,
+          },
+        );
+        return ProductsResponse.fromJson(f.data);
       },
     );
   }
 
   @override
-  Future<Either<dynamic, CategoriesResponse>> getHomeCategoriesId(String id) async {
-    return responseHandling<CategoriesResponse>(
+  Future<Either<dynamic, FamiliesDetailsResponse>> getFamilyDetails(String id) {
+    return responseHandling<FamiliesDetailsResponse>(
       onSuccess: () async {
-        final f = await dioHelper.get('${EndPoints.categories}$id');
-        return CategoriesResponse.fromJson(f.data);
+        final f = await dioHelper.get('${EndPoints.families}/$id');
+        return FamiliesDetailsResponse.fromJson(f.data);
       },
     );
   }
+
+  ///
+  @override
+  Future<Either<dynamic, GeneralResponse>> toggleFavoriteFamilies(String id) async {
+    return responseHandling<GeneralResponse>(
+      onSuccess: () async {
+        final f = await dioHelper.post(EndPoints.toggleFavoriteFamilies(id));
+        return GeneralResponse.fromJson(f.data);
+      },
+    );
+  }
+
+  // @override
+  // Future<Either<dynamic, CategoriesResponse>> getHomeCategoriesId(String id) async {
+  //   return responseHandling<CategoriesResponse>(
+  //     onSuccess: () async {
+  //       final f = await dioHelper.get('${EndPoints.categories}$id');
+  //       return CategoriesResponse.fromJson(f.data);
+  //     },
+  //   );
+  // }
 
   @override
   Future<Either<dynamic, ContentResponse>> getStaticPages(int value) {

@@ -20,47 +20,44 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: BlocProvider(
-        create: (context) => di<SplashCubit>()..switchAnimation(),
-        child: BlocConsumer<SplashCubit, SplashState>(
-          listener: (context, state) {
-            bool isOnBoarding = di<CacheHelper>().getBool(CachingKey.isOnBoarding);
-            if (state is UnAuthenticatedState) {
-              if (isOnBoarding == false) {
-                NamedNavigatorImpl.push(const IntroView(), clean: true);
-              } else {
-                NamedNavigatorImpl.push(const LoginScreen(), clean: true);
-              }
+      body: BlocConsumer<SplashCubit, SplashState>(
+        listener: (context, state) {
+          bool isOnBoarding = di<CacheHelper>().getBool(CachingKey.isOnBoarding);
+          if (state is UnAuthenticatedState) {
+            if (isOnBoarding == false) {
+              NamedNavigatorImpl.push(const IntroView(), clean: true);
+            } else {
+              NamedNavigatorImpl.push(const LoginScreen(), clean: true);
             }
-            if (state is AuthenticatedState) {
-              NamedNavigatorImpl.push(const LayoutScreen(), clean: true);
-            }
-          },
-          builder: (context, state) {
-            return Container(
-              width: context.width,
-              height: context.height,
-              decoration: BoxDecoration(gradient: AppColors.splashGradient),
-              child: Center(
-                child: AnimationConfiguration.staggeredList(
-                  position: 2,
-                  duration: const Duration(milliseconds: 2000),
-                  child: SlideAnimation(
-                    curve: Curves.easeInOut,
-                    child: FadeInAnimation(
-                      child: SvgPicture.asset(
-                        AppImages.logoSvg,
-                        colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
-                        height: context.height / 5,
-                        width: context.width / 5,
-                      ),
+          }
+          if (state is AuthenticatedState) {
+            NamedNavigatorImpl.push(const LayoutScreen(), clean: true);
+          }
+        },
+        builder: (context, state) {
+          return Container(
+            width: context.width,
+            height: context.height,
+            decoration: BoxDecoration(gradient: AppColors.splashGradient),
+            child: Center(
+              child: AnimationConfiguration.staggeredList(
+                position: 2,
+                duration: const Duration(milliseconds: 2000),
+                child: SlideAnimation(
+                  curve: Curves.easeInOut,
+                  child: FadeInAnimation(
+                    child: SvgPicture.asset(
+                      AppImages.logoSvg,
+                      colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                      height: context.height / 5,
+                      width: context.width / 5,
                     ),
                   ),
                 ),
               ),
-            );
-          },
-        ),
+            ),
+          );
+        },
       ),
     );
   }

@@ -20,9 +20,7 @@ class ForgetPasswordView extends StatefulWidget {
 
 class _ForgetPasswordViewState extends State<ForgetPasswordView> {
   TextEditingController phoneController = TextEditingController();
-  final FocusNode phoneNode = FocusNode();
   final formKey = GlobalKey<FormState>();
-  bool isFirst = true;
 
   @override
   Widget build(BuildContext context) {

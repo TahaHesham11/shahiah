@@ -5,7 +5,7 @@ import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../../core/helpers/extensions.dart';
 import '../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../core/helpers/translation/all_translation.dart';
-import '../../cubit/new_home_cubit.dart';
+import '../../cubit/home_cubit.dart';
 import 'categories_card.dart';
 import 'categories_screen.dart';
 
@@ -14,9 +14,9 @@ class CategorySection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<NewHomeCubit, NewHomeState>(
+    return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state) {
-        final model = NewHomeCubit.of(context).categoriesResponse;
+        final model = HomeCubit.of(context).categoriesResponse;
         return Skeletonizer(
           enabled: state is GetCategoriesLoadingState,
           child: Column(

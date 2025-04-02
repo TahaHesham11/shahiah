@@ -12,20 +12,16 @@ import '../../../core/helpers/extensions.dart';
 import '../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../core/helpers/translation/all_translation.dart';
 import '../../../core/helpers/validator/order_validators.dart';
+import '../../splash/cubit/splash/splash_cubit.dart';
 import '../login/login_imports.dart';
 import '../pin_code_screen/pin_code_view.dart';
 import 'cubit/sign_up_cubit.dart';
 import 'widgets/register_drop_down.dart';
 import 'widgets/register_dropdown_fields.dart';
 
-class SignUpView extends StatefulWidget {
+class SignUpView extends StatelessWidget {
   const SignUpView({super.key});
 
-  @override
-  State<SignUpView> createState() => _SignUpViewState();
-}
-
-class _SignUpViewState extends State<SignUpView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -39,7 +35,10 @@ class _SignUpViewState extends State<SignUpView> {
           borderRadius: BorderRadius.all(Radius.circular(24)),
         ),
         child: BlocProvider(
-          create: (context) => di<SignUpCubit>()..getCountries(),
+          create: (context) {
+            SplashCubit.of(context).getCountries();
+            return di<SignUpCubit>();
+          },
           child: BlocConsumer<SignUpCubit, SignUpState>(
             listener: (context, state) {
               final cubit = SignUpCubit.of(context);
@@ -55,134 +54,168 @@ class _SignUpViewState extends State<SignUpView> {
             },
             builder: (context, state) {
               final cubit = SignUpCubit.of(context);
-              return Form(
-                key: cubit.formKey,
-                child: ListView(
-                  padding: const EdgeInsets.all(16),
-                  children: [
-                    // 88.sbH,
-                    AppText(
-                      'create new account'.tr,
-                      size: 24.sp,
-                      weight: FontWeight.w400,
-                      color: AppColors.kBlack,
-                    ),
-                    8.sbH,
-                    AppText(
-                      'Welcome, please register your data to continue'.tr,
-                      size: 16.sp,
-                      weight: FontWeight.w400,
-                      color: AppColors.textColor,
-                    ),
-                    48.sbH,
-                    CustomTextField(
-                      hint: 'Full Name'.tr,
-                      label: 'Full Name'.tr,
-                      type: TextInputType.emailAddress,
-                      controller: cubit.fullNameController,
-                      validation: AppValidators.defaultValidator,
-                    ),
-                    CustomTextField(
-                      hint: 'enter_phone'.tr,
-                      label: 'Mobile number (must start with 05) *'.tr,
-                      type: TextInputType.phone,
-                      controller: cubit.phoneController,
-                      validation: AppValidators.phone,
-                    ),
-                    CustomTextField(
-                      hint: 'enter_email'.tr,
-                      label: 'email'.tr,
-                      type: TextInputType.emailAddress,
-                      controller: cubit.emailController,
-                      validation: AppValidators.email,
-                    ),
-                    12.sbH,
-                    RegisterDropDown(
-                      hint: 'select gender'.tr,
-                      value: cubit.gender,
-                      onChanged: (v) => cubit.selectGender(v!),
-                      items: cubit.genderList,
-                    ),
-
-                    CustomTextField(
-                      hint: 'Password'.tr,
-                      label: 'Password'.tr,
-                      type: TextInputType.visiblePassword,
-                      controller: cubit.passwordController,
-                      validation: AppValidators.password,
-                      isPassword: true,
-                    ),
-                    CustomTextField(
-                      hint: 'confirm_password'.tr,
-                      label: 'confirm_password'.tr,
-                      type: TextInputType.visiblePassword,
-                      controller: cubit.confirmPasswordController,
-                      isPassword: true,
-                      validation: (value) {
-                        if (value?.isEmpty ?? true) {
-                          return 'Enter Valid Password'.tr;
-                        } else if (value != cubit.passwordController.text) {
-                          return 'passwords_do_not_match'.tr;
-                        }
-                        return null;
-                      },
-                    ),
-                    const RegisterDropdownFields(),
-                    Row(
+              return BlocBuilder<SplashCubit, SplashState>(
+                builder: (context, splashState) {
+                  final splashCubit = SplashCubit.of(context);
+                  return Form(
+                    key: cubit.formKey,
+                    child: ListView(
+                      padding: const EdgeInsets.all(16),
                       children: [
-                        Checkbox(
-                          value: cubit.termsAndConditions,
-                          onChanged: (v) {
-                            cubit.selectTermsAndConditions(v!);
-                          },
-                          activeColor: AppColors.kPrimary,
-                        ),
+                        // 88.sbH,
                         AppText(
-                          'I agree to the'.tr,
-                          size: 14,
-                          weight: FontWeight.w500,
+                          'create new account'.tr,
+                          size: 24.sp,
+                          weight: FontWeight.w400,
+                          color: AppColors.kBlack,
+                        ),
+                        8.sbH,
+                        AppText(
+                          'Welcome, please register your data to continue'.tr,
+                          size: 16.sp,
+                          weight: FontWeight.w400,
                           color: AppColors.textColor,
                         ),
+                        48.sbH,
+                        CustomTextField(
+                          hint: 'Full Name'.tr,
+                          label: 'Full Name'.tr,
+                          type: TextInputType.emailAddress,
+                          controller: cubit.fullNameController,
+                          validation: AppValidators.defaultValidator,
+                        ),
+                        CustomTextField(
+                          hint: 'enter_phone'.tr,
+                          label: 'Mobile number (must start with 05) *'.tr,
+                          type: TextInputType.phone,
+                          controller: cubit.phoneController,
+                          validation: AppValidators.phone,
+                        ),
+                        CustomTextField(
+                          hint: 'enter_email'.tr,
+                          label: 'email'.tr,
+                          type: TextInputType.emailAddress,
+                          controller: cubit.emailController,
+                          validation: AppValidators.email,
+                        ),
+                        12.sbH,
+                        RegisterDropDown(
+                          hint: 'select gender'.tr,
+                          value: splashCubit.gender,
+                          onChanged: (v) => splashCubit.selectGender(v!),
+                          items: splashCubit.genderList,
+                        ),
+
+                        CustomTextField(
+                          hint: 'Password'.tr,
+                          label: 'Password'.tr,
+                          type: TextInputType.visiblePassword,
+                          controller: cubit.passwordController,
+                          validation: AppValidators.password,
+                          isPassword: true,
+                        ),
+                        CustomTextField(
+                          hint: 'confirm_password'.tr,
+                          label: 'confirm_password'.tr,
+                          type: TextInputType.visiblePassword,
+                          controller: cubit.confirmPasswordController,
+                          isPassword: true,
+                          validation: (value) {
+                            if (value?.isEmpty ?? true) {
+                              return 'Enter Valid Password'.tr;
+                            } else if (value != cubit.passwordController.text) {
+                              return 'passwords_do_not_match'.tr;
+                            }
+                            return null;
+                          },
+                        ),
+                        const RegisterDropdownFields(),
+                        Row(
+                          children: [
+                            Checkbox(
+                              value: splashCubit.termsAndConditions,
+                              onChanged: (v) => splashCubit.selectTermsAndConditions(v!),
+                              activeColor: AppColors.kPrimary,
+                            ),
+                            AppText(
+                              'I agree to the'.tr,
+                              size: 14,
+                              weight: FontWeight.w500,
+                              color: AppColors.textColor,
+                            ),
+                            InkWell(
+                              onTap: () => NamedNavigatorImpl.push(const LoginScreen()),
+                              child: AppText(
+                                'Terms and Conditions'.tr,
+                                size: 14,
+                                weight: FontWeight.w500,
+                                color: AppColors.kPrimary,
+                              ),
+                            ),
+                          ],
+                        ),
+                        16.sbH,
+                        CustomButton(
+                          isLoading: state is LoadingSignUpState,
+                          buttonText: 'Sign Up'.tr,
+                          onBtnTap: () async {
+                            if (cubit.formKey.currentState!.validate()) {
+                              if (splashCubit.selectedCountry == null) {
+                                showErrorToast('please_select_country'.tr);
+                                return;
+                              }
+                              if (splashCubit.selectedRegion == null) {
+                                showErrorToast('please_select_region'.tr);
+                                return;
+                              }
+                              if (splashCubit.selectedCity == null) {
+                                showErrorToast('please_select_city'.tr);
+                                return;
+                              }
+                              if (cubit.passwordController.value.text.trim() !=
+                                  cubit.confirmPasswordController.value.text.trim()) {
+                                showErrorToast('same_password'.tr);
+                                return;
+                              }
+                              if (!splashCubit.termsAndConditions) {
+                                showErrorToast('accept_terms_and_conditions'.tr);
+                                return;
+                              }
+                              await cubit.register(
+                                countryId: splashCubit.countryId!,
+                                regionId: splashCubit.regionId!,
+                                cityId: splashCubit.cityId!,
+                                districtsId: splashCubit.districtsId!,
+                                gender: splashCubit.gender!,
+                              );
+                            }
+                          },
+                        ),
+                        56.sbH,
                         InkWell(
                           onTap: () => NamedNavigatorImpl.push(const LoginScreen()),
-                          child: AppText(
-                            'Terms and Conditions'.tr,
-                            size: 14,
-                            weight: FontWeight.w500,
-                            color: AppColors.kPrimary,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              AppText(
+                                '${'Don’t have an account?'.tr} ',
+                                size: 14,
+                                weight: FontWeight.w500,
+                                color: AppColors.textColor,
+                              ),
+                              AppText(
+                                'Login'.tr,
+                                size: 14,
+                                weight: FontWeight.w500,
+                                color: AppColors.kPrimary,
+                              ),
+                            ],
                           ),
                         ),
                       ],
                     ),
-                    16.sbH,
-                    CustomButton(
-                      isLoading: state is LoadingSignUpState,
-                      buttonText: 'Sign Up'.tr,
-                      onBtnTap: () => cubit.validateAndRegister(),
-                    ),
-                    56.sbH,
-                    InkWell(
-                      onTap: () => NamedNavigatorImpl.push(const LoginScreen()),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          AppText(
-                            '${'Don’t have an account?'.tr} ',
-                            size: 14,
-                            weight: FontWeight.w500,
-                            color: AppColors.textColor,
-                          ),
-                          AppText(
-                            'Login'.tr,
-                            size: 14,
-                            weight: FontWeight.w500,
-                            color: AppColors.kPrimary,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+                  );
+                },
               );
             },
           ),

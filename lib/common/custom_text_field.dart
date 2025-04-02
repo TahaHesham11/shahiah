@@ -153,12 +153,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
               obscureText: widget.isPassword == true ? _isHidden : false,
               keyboardType: widget.type,
               textInputAction: widget.keyboardAction,
-              onChanged: (v) {
-                widget.onChanged?.call(v);
-              },
-              onTapOutside: (v) {
-                FocusScope.of(context).requestFocus(FocusNode());
-              },
+              onChanged: (v) => widget.onChanged?.call(v),
+              onTapOutside: (v) => FocusScope.of(context).requestFocus(FocusNode()),
               inputFormatters: widget.type == TextInputType.phone
                   ? [
                       FilteringTextInputFormatter.digitsOnly,

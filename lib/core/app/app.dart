@@ -11,6 +11,7 @@ import '../../core/helpers/network/cubit/state.dart';
 import '../../core/helpers/themes.dart';
 import '../../feature/layout/cubit/layout_cubit.dart';
 import '../../feature/modules/more/more_imports.dart';
+import '../../feature/splash/cubit/splash/splash_cubit.dart';
 import '../../feature/splash/splash_screen.dart';
 import '../helpers/translation/all_translation.dart';
 import '../helpers/translation/main_app_bloc.dart';
@@ -40,9 +41,10 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
+        BlocProvider(create: (context) => di<SplashCubit>()..init()),
         BlocProvider(create: (context) => di<NetworkCubit>()),
         BlocProvider(create: (context) => di<LayoutCubit>()),
-        BlocProvider(create: (context) => di<ProfileCubit>()..init()),
+        BlocProvider(create: (context) => di<ProfileCubit>()..getProfile()),
       ],
       child: BlocListener<NetworkCubit, NetworkStates>(
         listenWhen: (p, c) => p.runtimeType != c.runtimeType,

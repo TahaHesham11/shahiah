@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.shahia.app">
+    package="com.code7x.shahiah">
 
     <!-- Connection Permission -->
     <uses-permission android:name="android.permission.INTERNET" />

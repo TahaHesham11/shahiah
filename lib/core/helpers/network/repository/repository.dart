@@ -50,9 +50,11 @@ abstract class Repository {
 
   Future<Either<dynamic, FamiliesResponse>> getHomeFamilies();
   Future<Either<dynamic, CategoriesResponse>> getHomeCategories();
+  Future<Either<dynamic, ProductsResponse>> getHomeProducts();
+  Future<Either<dynamic, FamiliesDetailsResponse>> getFamilyDetails(String id);
 
-  Future<Either<dynamic, CategoriesResponse>> getHomeCategoriesId(String id);
-  Future<Either<dynamic, FamiliesResponse>> getHomeFamiliesId(String id);
+  // Future<Either<dynamic, CategoriesResponse>> getHomeCategoriesId(String id);
+  Future<Either<dynamic, GeneralResponse>> toggleFavoriteFamilies(String id);
 
   Future<Either<dynamic, SettingsResponse>> getSetting();
 

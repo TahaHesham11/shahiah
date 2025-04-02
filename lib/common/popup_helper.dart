@@ -1,6 +1,3 @@
-// import 'package:mall_express_delivery/common/custom_button.dart';
-// import 'package:mall_express_delivery/core/consts/app_colors.dart';
-// import 'package:mall_express_delivery/helpers/ui_helpers/extensions.dart';
 // import 'package:flutter/material.dart';
 // import 'package:flutter_screenutil/flutter_screenutil.dart';
 //

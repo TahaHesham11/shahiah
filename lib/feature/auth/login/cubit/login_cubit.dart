@@ -8,12 +8,6 @@ class LoginCubit extends Cubit<LoginState> {
   final formKey = GlobalKey<FormState>();
   TextEditingController phone = TextEditingController();
   TextEditingController password = TextEditingController();
-  late TabController controller;
-  void init(TabController ctx) => controller = ctx;
-  void changeTab(int index) {
-    controller.animateTo(index);
-    emit(ChangeTabState());
-  }
 
   Future<void> login() async {
     if (formKey.currentState!.validate()) {

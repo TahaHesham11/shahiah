@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/helpers/di/di.dart';
 import '../../../core/helpers/extensions.dart';
-import 'cubit/new_home_cubit.dart';
+import 'cubit/home_cubit.dart';
 import 'widgets/categories/categories_sec.dart';
 import 'widgets/family/family_section.dart';
 import 'widgets/home_app_bar.dart';
@@ -16,8 +16,8 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => di<NewHomeCubit>()..init(),
-      child: BlocBuilder<NewHomeCubit, NewHomeState>(
+      create: (context) => di<HomeCubit>()..init(),
+      child: BlocBuilder<HomeCubit, HomeState>(
         builder: (context, state) {
           return Scaffold(
             appBar: const HomeAppBar(),

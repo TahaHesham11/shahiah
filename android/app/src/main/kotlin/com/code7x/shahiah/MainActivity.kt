@@ -1,4 +1,4 @@
-package com.mallExpress.mallexpressdelivery
+package com.code7x.shahiah
 
 import io.flutter.embedding.android.FlutterActivity
 

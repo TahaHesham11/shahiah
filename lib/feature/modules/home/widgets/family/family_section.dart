@@ -5,7 +5,7 @@ import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../../core/helpers/extensions.dart';
 import '../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../core/helpers/translation/all_translation.dart';
-import '../../cubit/new_home_cubit.dart';
+import '../../cubit/home_cubit.dart';
 import 'families_screen.dart';
 import 'family_card.dart';
 
@@ -14,9 +14,9 @@ class FamilySection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<NewHomeCubit, NewHomeState>(
+    return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state) {
-        final cubit = NewHomeCubit.of(context);
+        final cubit = HomeCubit.of(context);
         final model = cubit.familiesResponse;
         return Skeletonizer(
           enabled: state is GetFamiliesLoadingState,
@@ -31,7 +31,7 @@ class FamilySection extends StatelessWidget {
                     style: const TextStyle(fontWeight: FontWeight.w400, fontSize: 20),
                   ),
                   InkWell(
-                    onTap: () => NamedNavigatorImpl.push(FamiliesScreen(model: model)),
+                    onTap: () => NamedNavigatorImpl.push(FamiliesScreen(model: model, cubit: cubit)),
                     child: Row(
                       children: [
                         Text(
@@ -50,7 +50,7 @@ class FamilySection extends StatelessWidget {
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
                   itemCount: (model?.data?.data?.length ?? 0) > 5 ? 5 : model?.data?.data?.length,
-                  itemBuilder: (context, index) => FamilyCard(model: model?.data?.data?[index]),
+                  itemBuilder: (context, index) => FamilyCard(model: model?.data?.data?[index], cubit: cubit),
                 ),
               ),
             ],

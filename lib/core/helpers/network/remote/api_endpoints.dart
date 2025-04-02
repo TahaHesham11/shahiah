@@ -10,7 +10,6 @@ class EndPoints {
   static const String resetPassword = '/user/reset-password';
   static const String verifyAccount = '/user/verify-account';
   static const String resendOtp = '/user/verify-mobile-code';
-  static const String resendOtpWithoutToken = '/user/resend-OTP-without-token';
   static const String verifyEmailCode = '/user/verify-email-code';
   static const String resetPasswordCode = '/user/reset-password-code';
   static const String verifyCode = '/user/verify-code';
@@ -22,5 +21,8 @@ class EndPoints {
   /// home
   static const String slider = '/api/sliders';
   static const String families = '/user/families';
+  static String toggleFavoriteFamilies(String id) => '/user/families/$id/favorite';
+
   static const String categories = '/user/categories';
+  static const String meals = '/user/meals';
 }

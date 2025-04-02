@@ -1,20 +1,7 @@
 part of 'login_imports.dart';
 
-class LoginScreen extends StatefulWidget {
+class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
-
-  @override
-  State<LoginScreen> createState() => _LoginScreenState();
-}
-
-class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin {
-  late TabController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = TabController(length: 2, vsync: this);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,13 +10,15 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
       extendBody: true,
       resizeToAvoidBottomInset: false,
       body: BlocProvider(
-        create: (context) => di<LoginCubit>()..init(_controller),
+        create: (context) => di<LoginCubit>(),
         child: BlocConsumer<LoginCubit, LoginState>(
           listener: (context, state) {
             if (state is SuccessLoginState) NamedNavigatorImpl.push(const LayoutScreen(), clean: true);
             if (state is ErrorLoginState) showErrorToast(state.message);
           },
           builder: (context, state) {
+            final cubit = LoginCubit.of(context);
+
             return Container(
               margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 64),
               decoration: const BoxDecoration(
@@ -38,20 +27,67 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
               ),
               child: SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
+                padding: const EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     Center(child: Image.asset(AppImages.logo, height: 115.w, width: 115.w, fit: BoxFit.contain)),
-                    const LoginTabBarWidget(),
-                    SizedBox(
-                      height: context.height * 0.8,
-                      child: TabBarView(
-                        controller: _controller,
-                        physics: const NeverScrollableScrollPhysics(),
-                        children: const [
-                          UserTab(),
-                          FamilyTab(),
+                    Form(
+                      key: cubit.formKey,
+                      child: Column(
+                        children: [
+                          const WelcomeWidget(),
+                          CustomTextField(
+                            hint: 'enter_phone'.tr,
+                            label: 'phone'.tr,
+                            type: TextInputType.phone,
+                            controller: cubit.phone,
+                            validation: AppValidators.phone,
+                          ),
+                          12.sbH,
+                          CustomTextField(
+                            hint: 'enter_password'.tr,
+                            label: 'password'.tr,
+                            type: TextInputType.visiblePassword,
+                            isPassword: true,
+                            controller: cubit.password,
+                            validation: AppValidators.password,
+                          ),
+                          6.sbH,
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              GestureDetector(
+                                onTap: () => NamedNavigatorImpl.push(const ForgetPasswordView()),
+                                child: AppText(
+                                  'forget_password'.tr,
+                                  underLintText: true,
+                                  color: AppColors.kPrimary,
+                                  weight: FontWeight.w400,
+                                  size: 12.sp,
+                                ),
+                              ),
+                            ],
+                          ),
+                          32.sbH,
+                          CustomBtn(
+                            text: 'login'.tr,
+                            loading: state is LoadingLoginState,
+                            onPressed: () => cubit.login(),
+                          ),
+                          18.sbH,
+                          GestureDetector(
+                            onTap: () => NamedNavigatorImpl.push(const SignUpView()),
+                            child: AppText('creat new account'.tr,
+                                color: AppColors.textColor, weight: FontWeight.w400, size: 14),
+                          ),
+                          18.sbH,
+                          GestureDetector(
+                            onTap: () => NamedNavigatorImpl.push(const LayoutScreen()),
+                            child: AppText('guest view'.tr, color: AppColors.kRed, weight: FontWeight.w400, size: 22),
+                          ),
+                          18.sbH,
                         ],
                       ),
                     ),

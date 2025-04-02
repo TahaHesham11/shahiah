@@ -10,16 +10,16 @@ import '../../../../core/helpers/extensions.dart';
 import '../../../../core/helpers/local/user_preferences/user_preferences_helper.dart';
 import '../../../../core/helpers/translation/all_translation.dart';
 import '../../../../core/helpers/validator/order_validators.dart';
-import '../cubit/new_home_cubit.dart';
+import '../cubit/home_cubit.dart';
 
 class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   const HomeAppBar({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<NewHomeCubit, NewHomeState>(
+    return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state) {
-        final cubit = NewHomeCubit.of(context);
+        final cubit = HomeCubit.of(context);
         return Container(
           height: 170,
           padding: const EdgeInsets.symmetric(horizontal: 12),

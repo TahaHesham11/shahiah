@@ -12,8 +12,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void initState() {
     super.initState();
     final cubit = ProfileCubit.of(context);
-
+    // SplashCubit.of(NamedNavigatorImpl.context).getCitiesByRegionId(cubit.profileData?.regionId);
     cubit.nameController.text = cubit.profileData?.fullName ?? '';
+    cubit.phoneController.text = cubit.profileData?.phone ?? '';
+    cubit.emailController.text = cubit.profileData?.email ?? '';
     cubit.regionController = DropListModel(
       id: cubit.profileData?.regionId,
       // name: cubit.profileData?.region?.name,
@@ -60,44 +62,44 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           hint: 'enter first name'.tr,
                           label: 'first name'.tr,
                           labelColor: AppColors.kPrimary,
-                          // controller: cubit.nameController,
+                          controller: cubit.nameController,
                           validation: AppValidators.name,
                         ),
                         CustomTextField(
                           hint: 'Enter Phone Number'.tr,
                           label: 'phone number'.tr,
                           labelColor: AppColors.kPrimary,
-                          // controller: cubit.nameController,
+                          controller: cubit.phoneController,
                           validation: AppValidators.name,
                         ),
                         CustomTextField(
-                          hint: 'enter first name'.tr,
-                          label: 'البريد الالكتروني'.tr,
+                          hint: 'enter your email'.tr,
+                          label: 'email'.tr,
                           labelColor: AppColors.kPrimary,
-                          // controller: cubit.nameController,
+                          controller: cubit.emailController,
                           validation: AppValidators.name,
                         ),
-                        CustomTextField(
-                          hint: 'enter first name'.tr,
-                          label: 'المنطقة'.tr,
-                          labelColor: AppColors.kPrimary,
-                          // controller: cubit.nameController,
-                          validation: AppValidators.name,
-                        ),
-                        CustomTextField(
-                          hint: 'enter first name'.tr,
-                          label: 'المدينة'.tr,
-                          labelColor: AppColors.kPrimary,
-                          // controller: cubit.nameController,
-                          validation: AppValidators.name,
-                        ),
-                        CustomTextField(
-                          hint: 'enter first name'.tr,
-                          label: 'الحي'.tr,
-                          labelColor: AppColors.kPrimary,
-                          // controller: cubit.nameController,
-                          validation: AppValidators.name,
-                        ),
+                        // CustomTextField(
+                        //   hint: 'enter you region'.tr,
+                        //   label: 'region'.tr,
+                        //   labelColor: AppColors.kPrimary,
+                        //   // controller: cubit.nameController,
+                        //   validation: AppValidators.name,
+                        // ),
+                        // CustomTextField(
+                        //   hint: 'enter your city'.tr,
+                        //   label: 'city'.tr,
+                        //   labelColor: AppColors.kPrimary,
+                        //   // controller: cubit.nameController,
+                        //   validation: AppValidators.name,
+                        // ),
+                        // CustomTextField(
+                        //   hint: 'enter your city'.tr,
+                        //   label: 'city'.tr,
+                        //   labelColor: AppColors.kPrimary,
+                        //   // controller: cubit.nameController,
+                        //   validation: AppValidators.name,
+                        // ),
                         // id number
                         ///
                         16.sbH,

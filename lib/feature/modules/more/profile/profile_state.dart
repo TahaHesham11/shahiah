@@ -50,15 +50,6 @@ class GetCitiesErrorState extends ProfileState {
 
 class GetCitiesSuccessState extends ProfileState {}
 
-class GetSettingLoadingState extends ProfileState {}
-
-class GetSettingErrorState extends ProfileState {
-  final String msg;
-  GetSettingErrorState(this.msg);
-}
-
-class GetSettingSuccessState extends ProfileState {}
-
 class ChangeLangLoadingState extends ProfileState {}
 
 class ChangeLangErrorState extends ProfileState {

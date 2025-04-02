@@ -5,7 +5,7 @@ import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../../core/helpers/extensions.dart';
 import '../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../core/helpers/translation/all_translation.dart';
-import '../../cubit/new_home_cubit.dart';
+import '../../cubit/home_cubit.dart';
 import 'products_card.dart';
 import 'products_screen.dart';
 
@@ -14,12 +14,12 @@ class ProductSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<NewHomeCubit, NewHomeState>(
+    return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state) {
-        final cubit = NewHomeCubit.of(context);
-        final model = cubit.familiesResponse;
+        final cubit = HomeCubit.of(context);
+        final model = cubit.productsResponse;
         return Skeletonizer(
-          enabled: state is GetFamiliesLoadingState,
+          enabled: state is GetProductsLoadingState,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

@@ -7,15 +7,12 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   static ProfileCubit of(context) => BlocProvider.of(context);
 
-  Future<void> init() async {
-    await getProfile();
-    await getSetting();
-  }
-
   UserData? _profileData;
   UserData? get profileData => _profileData ?? UserPreferencesHelper().getUserPreference()?.user;
   final formKey = GlobalKey<FormState>();
   TextEditingController nameController = TextEditingController();
+  TextEditingController phoneController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
   DropListModel? regionController;
   DropListModel? cityController;
 
@@ -69,19 +66,6 @@ class ProfileCubit extends Cubit<ProfileState> {
     f.fold(
       (l) => emit(ErrorDeleteAccountState()),
       (r) => emit(SuccessDeleteAccountState(r.message.toString())),
-    );
-  }
-
-  SettingsResponse? settings;
-  Future<void> getSetting() async {
-    emit(GetSettingLoadingState());
-    final f = await repo.getSetting();
-    f.fold(
-      (l) => emit(GetSettingErrorState(l.toString())),
-      (r) {
-        settings = r;
-        emit(GetSettingSuccessState());
-      },
     );
   }
 }

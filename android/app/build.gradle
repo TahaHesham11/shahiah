@@ -38,8 +38,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.shahia.app"
-    testNamespace = "com.delivery.test"
+    namespace = "com.code7x.shahiah"
     compileSdk = 34
     ndkVersion = "27.0.12077973"
 
@@ -58,7 +57,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.shahia.app"
+        applicationId = "com.code7x.app"
         minSdk = 23
         targetSdk = flutter.targetSdkVersion
         versionCode = flutterVersionCode.toInteger()

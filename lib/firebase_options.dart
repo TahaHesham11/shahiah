@@ -50,6 +50,6 @@ class DefaultFirebaseOptions {
     messagingSenderId: '145035347125',
     projectId: 'mall-express-e5c7b',
     storageBucket: 'mall-express-e5c7b.firebasestorage.app',
-    iosBundleId: 'com.shahia.app',
+    iosBundleId: 'com.code7x.app',
   );
 }

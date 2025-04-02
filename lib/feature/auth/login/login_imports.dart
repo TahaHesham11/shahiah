@@ -25,6 +25,4 @@ part 'cubit/login_cubit.dart';
 part 'cubit/login_state.dart';
 part 'login_view.dart';
 part 'widgets/login_body/family_tab.dart';
-part 'widgets/login_body/user_tab.dart';
-part 'widgets/login_tab_widget.dart';
 part 'widgets/welcome_widget.dart';
