@@ -51,7 +51,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               errorBuilder: (context) => const SizedBox(),
               loadingBuilder: (context) => const AppLoader(),
               fallback: (context) {
-                PrintLog.w(cubit.profileData?.toJson());
+                // PrintLog.w(cubit.profileData?.toJson());
                 return Form(
                   key: cubit.formKey,
                   child: SingleChildScrollView(

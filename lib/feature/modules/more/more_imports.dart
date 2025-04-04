@@ -16,7 +16,6 @@ import '../../../common/loader/app_loader.dart';
 import '../../../common/services.dart';
 import '../../../common/state_conditional_builder.dart';
 import '../../../core/consts/app_colors.dart';
-import '../../../core/consts/logger.dart';
 import '../../../core/consts/strings.dart';
 import '../../../core/helpers/di/di.dart';
 import '../../../core/helpers/extensions.dart';

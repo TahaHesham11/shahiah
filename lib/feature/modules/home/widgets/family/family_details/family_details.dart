@@ -1,12 +1,12 @@
-import 'package:code7x/feature/modules/home/widgets/family/family_details/widgets.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../../common/app_text.dart';
-import '../../../../../../common/loader/app_loader.dart';
-import '../../../../../../core/consts/app_colors.dart';
-import '../../../cubit/home_cubit.dart';
+import 'widgets.dart';
 import 'family_details_widgets.dart';
+import 'package:flutter/material.dart';
+import '../../../cubit/home_cubit.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../../../common/app_text.dart';
+import '../../../../../../core/consts/app_colors.dart';
+import '../../../../../../common/loader/app_loader.dart';
+
 
 class FamilyDetailsScreen extends StatelessWidget {
   const FamilyDetailsScreen({super.key});

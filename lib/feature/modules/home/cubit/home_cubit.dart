@@ -20,10 +20,10 @@ class HomeCubit extends Cubit<HomeState> {
 
   TextEditingController searchController = TextEditingController();
 
-  void init() {
-    getHomeFamilies();
-    getHomeCategories();
-    getHomeProducts();
+  Future<void> init() async {
+    await getHomeFamilies();
+    await getHomeCategories();
+    await getHomeProducts();
   }
 
   FamiliesResponse? familiesResponse;

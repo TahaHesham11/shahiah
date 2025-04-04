@@ -1,8 +1,7 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../common/app_text.dart';
-import '../../../../../common/loader/app_loader.dart';
+import '../../../../../common/cached_network_image.dart';
 import '../../../../../core/consts/app_colors.dart';
 import '../../../../../core/helpers/extensions.dart';
 import '../../../../../core/models/home/products_model.dart';
@@ -30,12 +29,11 @@ class ProductCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CachedNetworkImage(
+            CachedImage(
               imageUrl: model?.image ?? '',
               width: double.infinity,
               fit: BoxFit.fill,
               height: 160,
-              placeholder: (context, url) => const AppLoader(),
             ),
             const Spacer(),
             Padding(

@@ -18,6 +18,7 @@ class CategorySection extends StatelessWidget {
       builder: (context, state) {
         final model = HomeCubit.of(context).categoriesResponse;
         return Skeletonizer(
+          effect: const PulseEffect(),
           enabled: state is GetCategoriesLoadingState,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

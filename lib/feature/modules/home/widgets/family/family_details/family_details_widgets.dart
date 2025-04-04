@@ -1,6 +1,6 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../../../common/cached_network_image.dart';
 import '../../../../../../core/consts/strings.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/models/home/families_details_model.dart';
@@ -50,17 +50,17 @@ Widget buildProductList([FamiliesDetailsData? model]) {
     physics: const NeverScrollableScrollPhysics(),
     itemCount: 2,
     itemBuilder: (context, index) {
-      return Card(
-        margin: const EdgeInsets.all(16),
+      return const Card(
+        margin: EdgeInsets.all(16),
         child: Column(
           children: [
-            CachedNetworkImage(
+            CachedImage(
               imageUrl: AppStrings.placeHolderImg,
               height: 150,
               width: double.infinity,
               fit: BoxFit.cover,
             ),
-            const Padding(
+            Padding(
               padding: EdgeInsets.all(8),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

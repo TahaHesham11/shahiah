@@ -1,6 +1,6 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../common/cached_network_image.dart';
 import '../../../../core/consts/strings.dart';
 import '../../../../core/helpers/extensions.dart';
 
@@ -14,7 +14,7 @@ class HomeBanners extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          CachedNetworkImage(
+          const CachedImage(
             imageUrl: AppStrings.placeHolderImg,
             height: 180,
             width: double.infinity,

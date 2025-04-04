@@ -5,7 +5,7 @@ class NamedNavigatorImpl {
   static final BuildContext context = navigatorState.currentContext!;
 
   static void pop({dynamic result}) {
-    if (Navigator.of(context).canPop()) Navigator.of(context).pop(result);
+    if (navigatorState.currentState!.canPop()) navigatorState.currentState!.pop(result);
   }
 
   static Future push(Widget screen, {bool replace = false, bool clean = false}) {

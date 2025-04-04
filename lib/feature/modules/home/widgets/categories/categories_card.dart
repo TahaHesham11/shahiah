@@ -1,7 +1,7 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../common/app_text.dart';
+import '../../../../../common/cached_network_image.dart';
 import '../../../../../core/helpers/extensions.dart';
 import '../../../../../core/models/home/categories_model.dart';
 
@@ -18,7 +18,12 @@ class CategoryCard extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
-            child: CachedNetworkImage(imageUrl: model?.image ?? '', width: 60, height: 60, fit: BoxFit.cover),
+            child: CachedImage(
+              imageUrl: model?.image ?? '',
+              width: 60,
+              height: 60,
+              fit: BoxFit.cover,
+            ),
           ),
           4.sbH,
           AppText(

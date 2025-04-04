@@ -19,6 +19,7 @@ class ProductSection extends StatelessWidget {
         final cubit = HomeCubit.of(context);
         final model = cubit.productsResponse;
         return Skeletonizer(
+          effect: const PulseEffect(),
           enabled: state is GetProductsLoadingState,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

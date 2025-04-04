@@ -14,7 +14,7 @@ class LayoutCubit extends Cubit<LayoutState> {
   List<Widget> screensList = [
     const HomeScreen(),
     const Center(child: Text('المفضلات')),
-    const Center(child: Text('الملف الشخصي')),
+    const Center(child: Text('Chats')),
     const ProfileScreen(),
     const MoreScreen(),
   ];

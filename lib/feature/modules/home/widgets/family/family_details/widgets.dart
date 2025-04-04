@@ -1,7 +1,9 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'dart:developer';
+
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../../../common/cached_network_image.dart';
 import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/models/home/families_details_model.dart';
@@ -26,14 +28,14 @@ class FamiliesDetailsSlider extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
           child: Stack(
             children: [
-              CachedNetworkImage(
+              CachedImage(
                   imageUrl: model?.gallery?[index].url ?? '', width: double.infinity, height: 200, fit: BoxFit.cover),
               Positioned(
                 top: 10,
                 left: 10,
                 child: InkWell(
                   onTap: () async {
-                    print('zzzzfsdas');
+                    log('zzzzfsdas');
                     // if (model != null) {
                     await cubit.toggleFavoriteFamilies(model?.id.toString() ?? '');
                     // if (cubit.familiesDetailsResponse != null) {

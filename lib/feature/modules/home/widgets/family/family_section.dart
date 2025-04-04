@@ -19,6 +19,7 @@ class FamilySection extends StatelessWidget {
         final cubit = HomeCubit.of(context);
         final model = cubit.familiesResponse;
         return Skeletonizer(
+          effect: const PulseEffect(),
           enabled: state is GetFamiliesLoadingState,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
