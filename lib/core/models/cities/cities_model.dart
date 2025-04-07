@@ -27,11 +27,7 @@ class CitiesModel {
   String? message;
   List<CitiesModelData?>? data;
 
-  CitiesModel({
-    this.success,
-    this.message,
-    this.data,
-  });
+  CitiesModel({this.success, this.message, this.data});
   CitiesModel.fromJson(Map<String, dynamic> json) {
     success = json['success'];
     message = json['message']?.toString();

@@ -144,18 +144,28 @@ class RepoImpl extends Repository {
 
   @override
   Future<Either<dynamic, UserData>> editProfile({
-    required String fname,
+    required String fullName,
     required String phone,
+    required String email,
+    required String gender,
+    required String countryId,
+    required String regionId,
     required String cityId,
+    required String districtId,
   }) {
     return responseHandling<UserData>(
       onSuccess: () async {
-        final f = await dioHelper.put(
+        final f = await dioHelper.post(
           EndPoints.profile,
           data: {
-            'fname': fname,
+            'full_name': fullName,
+            'email': email,
             'phone': phone,
+            'country_id': countryId,
+            'region_id': regionId,
             'city_id': cityId,
+            'district_id': districtId,
+            'gender': gender
           },
         );
         return UserData.fromJson(f.data['data']);

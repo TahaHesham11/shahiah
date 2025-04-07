@@ -30,60 +30,92 @@ class LoginData {
 
 class UserData {
   final String? fullName;
-  final String? email;
   final String? phone;
+  final String? email;
   final String? gender;
-  final int? districtId;
-  final int? cityId;
-  final int? regionId;
-  final String? phoneVerifiedAt;
-  final String? emailVerifiedAt;
-  final String? updatedAt;
-  final String? createdAt;
-  final int? id;
+  final String? region;
+  final String? city;
+  final String? district;
+  final CityData? cityData;
+  final RegionData? regionData;
+  final DistrictData? districtData;
+  final DateTime? createdAt;
 
   UserData({
     this.fullName,
-    this.email,
     this.phone,
+    this.email,
     this.gender,
-    this.districtId,
-    this.cityId,
-    this.regionId,
-    this.phoneVerifiedAt,
-    this.emailVerifiedAt,
-    this.updatedAt,
+    this.region,
+    this.city,
+    this.district,
+    this.cityData,
+    this.regionData,
+    this.districtData,
     this.createdAt,
-    this.id,
   });
 
   factory UserData.fromJson(Map<String, dynamic> json) => UserData(
         fullName: json['full_name'],
-        email: json['email'],
         phone: json['phone'],
+        email: json['email'],
         gender: json['gender'],
-        districtId: json['district_id'],
-        cityId: json['city_id'],
-        regionId: json['region_id'],
-        phoneVerifiedAt: json['phone_verified_at'],
-        emailVerifiedAt: json['email_verified_at'],
-        updatedAt: json['updated_at'],
-        createdAt: json['created_at'],
-        id: json['id'],
+        region: json['region'],
+        city: json['city'],
+        district: json['district'],
+        cityData: json['city_data'] == null ? null : CityData.fromJson(json['city_data']),
+        regionData: json['region_data'] == null ? null : RegionData.fromJson(json['region_data']),
+        districtData: json['district_data'] == null ? null : DistrictData.fromJson(json['district_data']),
+        createdAt: json['created_at'] == null ? null : DateTime.parse(json['created_at']),
       );
 
   Map<String, dynamic> toJson() => {
         'full_name': fullName,
-        'email': email,
         'phone': phone,
+        'email': email,
         'gender': gender,
-        'district_id': districtId,
-        'city_id': cityId,
-        'region_id': regionId,
-        'phone_verified_at': phoneVerifiedAt,
-        'email_verified_at': emailVerifiedAt,
-        'updated_at': updatedAt,
-        'created_at': createdAt,
-        'id': id,
+        'region': region,
+        'city': city,
+        'district': district,
+        'city_data': cityData?.toJson(),
+        'region_data': regionData?.toJson(),
+        'district_data': districtData?.toJson(),
+        'created_at': createdAt?.toIso8601String(),
       };
+}
+
+class CityData {
+  final String? name, region;
+  final int? id;
+
+  CityData({this.id, this.name, this.region});
+
+  factory CityData.fromJson(Map<String, dynamic> json) =>
+      CityData(id: json['id'], name: json['name'], region: json['region']);
+
+  Map<String, dynamic> toJson() => {'id': id, 'name': name, 'region': region};
+}
+
+class DistrictData {
+  final String? name, city;
+  final int? id;
+
+  DistrictData({this.id, this.name, this.city});
+
+  factory DistrictData.fromJson(Map<String, dynamic> json) =>
+      DistrictData(id: json['id'], name: json['name'], city: json['city']);
+
+  Map<String, dynamic> toJson() => {'id': id, 'name': name, 'city': city};
+}
+
+class RegionData {
+  final String? name, image;
+  final int? id;
+
+  RegionData({this.id, this.name, this.image});
+
+  factory RegionData.fromJson(Map<String, dynamic> json) =>
+      RegionData(id: json['id'], name: json['name'], image: json['image']);
+
+  Map<String, dynamic> toJson() => {'id': id, 'name': name, 'image': image};
 }

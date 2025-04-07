@@ -67,3 +67,43 @@ class ChangeNotificationErrorState extends ProfileState {
 }
 
 class ChangeNotificationSuccessState extends ProfileState {}
+
+class ProfileGetCountriesLoading extends ProfileState {}
+
+class ProfileGetCountriesFailed extends ProfileState {
+  final String msg;
+  ProfileGetCountriesFailed(this.msg);
+}
+
+class ProfileGetCountriesSuccess extends ProfileState {}
+
+class ProfileGetRegionsLoading extends ProfileState {}
+
+class ProfileGetRegionsFailed extends ProfileState {
+  final String msg;
+  ProfileGetRegionsFailed(this.msg);
+}
+
+class ProfileGetRegionsSuccess extends ProfileState {}
+
+class ProfileGetCitiesLoading extends ProfileState {}
+
+class ProfileGetCitiesFailed extends ProfileState {
+  final String msg;
+  ProfileGetCitiesFailed(this.msg);
+}
+
+class ProfileGetCitiesSuccess extends ProfileState {}
+
+class ProfileGetDistrictsLoading extends ProfileState {}
+
+class ProfileGetDistrictsFailed extends ProfileState {
+  final String msg;
+  ProfileGetDistrictsFailed(this.msg);
+}
+
+class ProfileGetDistrictsSuccess extends ProfileState {}
+
+class ProfileUpdateDropDownState extends ProfileState {}
+
+class ProfileEditSwitchState extends ProfileState {}

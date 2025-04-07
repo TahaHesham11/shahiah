@@ -74,7 +74,14 @@ class _CustomDropListState extends State<CustomDropList> {
             child: DropdownButtonFormField<DropListModel>(
               icon: Icon(Icons.arrow_drop_down, color: widget.iconColor ?? AppColors.kPrimary),
               value: widget.initialValue != null
-                  ? widget.list?.firstWhere((element) => element.id == widget.initialValue?.id)
+                  ? (() {
+                      // widget.list?.firstWhere((element) => element.id == widget.initialValue?.id);
+                      for (var element in widget.list!) {
+                        if (element.id == widget.initialValue?.id) {
+                          return element;
+                        }
+                      }
+                    }())
                   : null,
               isExpanded: true,
               onChanged: widget.isReadOnly == false
@@ -97,8 +104,13 @@ class _CustomDropListState extends State<CustomDropList> {
                       fontWeight: FontWeight.w700,
                       color: AppColors.textColor.withOpacity(0.45),
                     ),
-                focusedBorder: InputBorder.none,
-                border: InputBorder.none,
+                filled: true,
+                focusedBorder: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
+                border: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
+                disabledBorder: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
+                enabledBorder: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
+                focusedErrorBorder: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
+                errorBorder: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
               ),
               items: widget.list?.map((DropListModel value) {
                 return DropdownMenuItem<DropListModel>(
@@ -119,9 +131,12 @@ class _CustomDropListState extends State<CustomDropList> {
 }
 
 class DropListModel {
-  final int? id;
+  final int? id, value;
   final String? name;
-  final int? value;
 
   DropListModel({this.id, this.name, this.value});
+
+  Map<String, dynamic> toJson() {
+    return {'id': id, 'name': name, 'value': value};
+  }
 }

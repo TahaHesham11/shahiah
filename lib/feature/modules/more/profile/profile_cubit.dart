@@ -14,7 +14,12 @@ class ProfileCubit extends Cubit<ProfileState> {
   TextEditingController phoneController = TextEditingController();
   TextEditingController emailController = TextEditingController();
   DropListModel? regionController;
-  DropListModel? cityController;
+  bool isEdit = false;
+
+  void isEditSwitch() {
+    isEdit = !isEdit;
+    emit(ProfileEditSwitchState());
+  }
 
   Future<void> getProfile() async {
     emit(LoadingProfileState());
@@ -22,7 +27,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     f.fold(
       (l) => emit(ErrorProfileState()),
       (r) {
-        // _profileData = r;
+        _profileData = r;
         emit(SuccessProfileState());
       },
     );
@@ -31,9 +36,14 @@ class ProfileCubit extends Cubit<ProfileState> {
   Future<void> editProfile() async {
     emit(LoadingUpdateProfileState());
     final f = await repo.editProfile(
-      fname: nameController.text.trim(),
-      phone: profileData!.phone!,
-      cityId: '${cityController!.id}',
+      fullName: nameController.text.trim(),
+      phone: phoneController.text,
+      cityId: '${selectedCity?.id}',
+      email: emailController.text,
+      gender: 'ذكر',
+      countryId: '1',
+      regionId: '${selectedRegion!.id!}',
+      districtId: '${selectedDistricts!.id!}',
     );
     f.fold(
       (l) => emit(ErrorUpdateProfileState()),
@@ -68,4 +78,103 @@ class ProfileCubit extends Cubit<ProfileState> {
       (r) => emit(SuccessDeleteAccountState(r.message.toString())),
     );
   }
+
+  DropListModel? selectedRegion;
+  DropListModel? selectedCity;
+  DropListModel? selectedDistricts;
+  int? regionId;
+  int? cityId;
+  int? districtsId;
+  List<DropListModel>? regionsNameList;
+  List<DropListModel>? citiesNameList;
+  List<DropListModel>? districtsNameList;
+  List<CitiesModelData?>? citiesList;
+  List<RegionsModelData?>? regionsList;
+  List<CitiesModelData?>? districtsList;
+
+  String? gender;
+  List<String> genderList = ['male'.tr, 'female'.tr];
+  void selectGender(String value) {
+    gender = value;
+    updateDropDown();
+  }
+
+  Future<void> getRegionsByCountryId() async {
+    emit(ProfileGetRegionsLoading());
+    selectedRegion = null;
+    regionsList = null;
+    regionsNameList = null;
+    final f = await repo.getRegionsByCountryId(1);
+    f.fold(
+      (l) => emit(ProfileGetRegionsFailed(l)),
+      (r) async {
+        regionsList = r.data;
+        regionsNameList = regionsList!.map((e) => DropListModel(id: e!.id!, name: e.name!, value: e.id)).toList();
+        emit(ProfileGetRegionsSuccess());
+      },
+    );
+  }
+
+  Future<void> getCitiesByRegionId([int? id]) async {
+    emit(ProfileGetCitiesLoading());
+    selectedCity = null;
+    citiesList = null;
+    citiesNameList = null;
+    final response = await repo.getCitiesByRegionId(id ?? (regionId ?? 1));
+    response.fold(
+      (l) => emit(ProfileGetCitiesFailed(l)),
+      (r) async {
+        citiesList = r.data;
+        citiesNameList = citiesList!.map((e) => DropListModel(id: e!.id!, name: e.name!, value: e.id)).toList();
+        emit(ProfileGetCitiesSuccess());
+      },
+    );
+  }
+
+  Future<void> getDistrictsByCityId([int? id]) async {
+    emit(ProfileGetDistrictsLoading());
+    selectedDistricts = null;
+    districtsList = null;
+    districtsNameList = null;
+    final f = await repo.getDistrictsByCityId(id ?? cityId!);
+    f.fold(
+      (l) => emit(ProfileGetDistrictsFailed(l)),
+      (r) async {
+        districtsList = r.data;
+        districtsNameList = districtsList!.map((e) => DropListModel(id: e!.id!, name: e.name!, value: e.id)).toList();
+        emit(ProfileGetDistrictsSuccess());
+      },
+    );
+  }
+
+  void getRegionIdByName() {
+    for (var element in regionsList!) {
+      if (element!.id == selectedRegion?.id) {
+        regionId = element.id;
+      }
+    }
+    updateDropDown();
+  }
+
+  void getCityIdByName() {
+    for (var element in citiesList!) {
+      if (element!.id == selectedCity?.id) {
+        cityId = element.id;
+      }
+    }
+    updateDropDown();
+  }
+
+  void getDistrictIdByName() {
+    for (var element in districtsList!) {
+      if (element!.id == selectedDistricts?.id) {
+        districtsId = element.id;
+      }
+    }
+    log('districtsId ===> $districtsId');
+    log('selectedDistricts ===> $selectedDistricts');
+    updateDropDown();
+  }
+
+  void updateDropDown() => emit(ProfileUpdateDropDownState());
 }

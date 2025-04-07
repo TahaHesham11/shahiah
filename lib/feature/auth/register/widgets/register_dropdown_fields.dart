@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
+import '../../../../common/custom_drop_list.dart';
 import '../../../../core/helpers/extensions.dart';
 import '../../../../core/helpers/translation/all_translation.dart';
 import '../../../splash/cubit/splash/splash_cubit.dart';
-import 'register_drop_down.dart';
 
 class RegisterDropdownFields extends StatelessWidget {
   const RegisterDropdownFields({super.key});
@@ -23,10 +23,10 @@ class RegisterDropdownFields extends StatelessWidget {
             Skeletonizer(
               effect: const PulseEffect(),
               enabled: state is GetCountriesLoading,
-              child: RegisterDropDown(
-                hint: 'country'.tr,
-                value: cubit.selectedCountry,
-                items: cubit.countriesNameList ?? [],
+              child: CustomDropList(
+                hintText: 'country'.tr,
+                initialValue: cubit.selectedCountry,
+                list: cubit.countriesNameList ?? [],
                 onChanged: (p0) async {
                   cubit.selectedCountry = p0;
                   cubit.getCountryIdByName();
@@ -39,10 +39,10 @@ class RegisterDropdownFields extends StatelessWidget {
               Skeletonizer(
                 effect: const PulseEffect(),
                 enabled: state is GetRegionsLoading,
-                child: RegisterDropDown(
-                  hint: 'region'.tr,
-                  value: cubit.selectedRegion,
-                  items: cubit.regionsNameList ?? [],
+                child: CustomDropList(
+                  hintText: 'region'.tr,
+                  initialValue: cubit.selectedRegion,
+                  list: cubit.regionsNameList ?? [],
                   onChanged: (p0) async {
                     cubit.selectedRegion = p0;
                     cubit.getRegionIdByName();
@@ -56,10 +56,10 @@ class RegisterDropdownFields extends StatelessWidget {
               Skeletonizer(
                 effect: const PulseEffect(),
                 enabled: state is GetCitiesLoading,
-                child: RegisterDropDown(
-                  hint: 'city'.tr,
-                  value: cubit.selectedCity,
-                  items: cubit.citiesNameList ?? [],
+                child: CustomDropList(
+                  hintText: 'city'.tr,
+                  initialValue: cubit.selectedCity,
+                  list: cubit.citiesNameList ?? [],
                   onChanged: (p0) async {
                     cubit.selectedCity = p0;
                     cubit.getCityIdByName();
@@ -73,10 +73,10 @@ class RegisterDropdownFields extends StatelessWidget {
               Skeletonizer(
                 effect: const PulseEffect(),
                 enabled: state is GetDistrictsLoading,
-                child: RegisterDropDown(
-                  hint: 'districts'.tr,
-                  value: cubit.selectedDistricts,
-                  items: cubit.districtsNameList ?? [],
+                child: CustomDropList(
+                  hintText: 'districts'.tr,
+                  initialValue: cubit.selectedDistricts,
+                  list: cubit.districtsNameList ?? [],
                   onChanged: (p0) {
                     log(p0.toString());
                     cubit.selectedDistricts = p0;
@@ -108,10 +108,10 @@ class RegisterDropdownFieldsAsRow extends StatelessWidget {
               child: Skeletonizer(
                 effect: const PulseEffect(),
                 enabled: state is GetCountriesLoading,
-                child: RegisterDropDown(
-                  hint: 'country'.tr,
-                  value: cubit.selectedCountry,
-                  items: cubit.countriesNameList ?? [],
+                child: CustomDropList(
+                  hintText: 'country'.tr,
+                  initialValue: cubit.selectedCountry,
+                  list: cubit.countriesNameList ?? [],
                   onChanged: (p0) async {
                     cubit.selectedCountry = p0;
                     cubit.getCountryIdByName();
@@ -126,11 +126,11 @@ class RegisterDropdownFieldsAsRow extends StatelessWidget {
               child: Skeletonizer(
                 effect: const PulseEffect(),
                 enabled: state is GetRegionsLoading,
-                child: RegisterDropDown(
-                  hint: 'region'.tr,
-                  isEnabled: cubit.selectedCountry == null,
-                  value: cubit.selectedRegion,
-                  items: cubit.regionsNameList ?? [],
+                child: CustomDropList(
+                  hintText: 'region'.tr,
+                  isReadOnly: cubit.selectedCountry == null,
+                  initialValue: cubit.selectedRegion,
+                  list: cubit.regionsNameList ?? [],
                   onChanged: (p0) async {
                     cubit.selectedRegion = p0;
                     cubit.getRegionIdByName();
@@ -145,11 +145,11 @@ class RegisterDropdownFieldsAsRow extends StatelessWidget {
               child: Skeletonizer(
                 effect: const PulseEffect(),
                 enabled: state is GetCitiesLoading,
-                child: RegisterDropDown(
-                  hint: 'city'.tr,
-                  isEnabled: cubit.selectedRegion == null,
-                  value: cubit.selectedCity,
-                  items: cubit.citiesNameList ?? [],
+                child: CustomDropList(
+                  hintText: 'city'.tr,
+                  isReadOnly: cubit.selectedRegion == null,
+                  initialValue: cubit.selectedCity,
+                  list: cubit.citiesNameList ?? [],
                   onChanged: (p0) async {
                     cubit.selectedCity = p0;
                     cubit.getCityIdByName();
@@ -164,11 +164,11 @@ class RegisterDropdownFieldsAsRow extends StatelessWidget {
               child: Skeletonizer(
                 effect: const PulseEffect(),
                 enabled: state is GetDistrictsLoading,
-                child: RegisterDropDown(
-                  hint: 'districts'.tr,
-                  isEnabled: cubit.selectedCity == null,
-                  value: cubit.selectedDistricts,
-                  items: cubit.districtsNameList ?? [],
+                child: CustomDropList(
+                  hintText: 'districts'.tr,
+                  isReadOnly: cubit.selectedCity == null,
+                  initialValue: cubit.selectedDistricts,
+                  list: cubit.districtsNameList ?? [],
                   onChanged: (p0) {
                     log(p0.toString());
                     cubit.selectedDistricts = p0;

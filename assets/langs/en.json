@@ -2,7 +2,6 @@
   " Enter Name": " Enter Name",
   " Enter Valid Name": " Enter Valid Name",
   " Enter a valid full name (First Last)": " Enter a valid full name (First Last)",
-  "About By Bus": "About By Bus",
   "About Mall Express": "About Mall Express",
   "About Us": "About Us",
   "Account": "Account",
@@ -114,7 +113,6 @@
   "Locate on map": "Locate on map",
   "Log in to your account": "Log in to your account",
   "Login": "Login",
-  "Login to your account to continue your journey with By Bus": "Login to your account to continue your journey with By Bus",
   "Logout": "Logout",
   "MY PROFILE": "MY PROFILE",
   "Missed": "Missed",
@@ -648,5 +646,11 @@
   "families_list": "Families List",
   "view all": "View All",
   "families": "Families",
-  "rate app on store": "rate app on store"
+  "rate app on store": "rate app on store",
+
+
+
+
+
+
 }

@@ -22,6 +22,7 @@ class RegisterDropDown extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
+        color: Colors.white,
         border: Border.all(color: Colors.black38),
         borderRadius: const BorderRadius.all(Radius.circular(14)),
       ),

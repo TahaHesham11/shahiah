@@ -1,5 +1,4 @@
 {
-  "About By Bus": "عن باي باص",
   "About Mall Express": "حول مول اكسبريس",
   "About Us": "عن مطوري التطبيق",
   "Account": "الحساب",
@@ -115,7 +114,6 @@
   "Locate on map": "تحديد على الخريطة",
   "Log in to your account": "قم بتسجيل الدخول لحسابك",
   "Login": "تسجيل الدخول",
-  "Login to your account to continue your journey with By Bus": "سجل الدخول للمتابعة مع باي باص",
   "Logout": "تسجيل الخروج",
   "MY PROFILE": "الملف الشخصي",
   "Missed": "تم التفويت",
@@ -649,5 +647,6 @@
   "families_list": "قائمة الأسر",
   "view all": "عرض الكل",
   "families": "الأسر",
-  "rate app on store": "تقييم التطبيق على المتاجر"
+  "rate app on store": "تقييم التطبيق على المتاجر",
+  "phone number": "رقم الهاتف"
 }

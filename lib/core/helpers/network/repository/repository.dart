@@ -27,7 +27,16 @@ abstract class Repository {
 
   Future<Either<dynamic, UserData>> profile();
 
-  Future<Either<dynamic, UserData>> editProfile({required String fname, required String phone, required String cityId});
+  Future<Either<dynamic, UserData>> editProfile({
+    required String fullName,
+    required String phone,
+    required String email,
+    required String gender,
+    required String countryId,
+    required String regionId,
+    required String cityId,
+    required String districtId,
+  });
 
   Future<Either<dynamic, GeneralResponse>> resetPassword({required String password, required String confirmPassword});
 

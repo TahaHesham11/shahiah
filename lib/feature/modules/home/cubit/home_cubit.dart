@@ -9,6 +9,7 @@ import '../../../../core/models/home/categories_model.dart';
 import '../../../../core/models/home/families_details_model.dart';
 import '../../../../core/models/home/families_model.dart';
 import '../../../../core/models/home/products_model.dart';
+import '../../../../core/models/home/slider_res.dart';
 import '../../../splash/cubit/splash/splash_cubit.dart';
 
 part 'home_state.dart';
@@ -21,9 +22,23 @@ class HomeCubit extends Cubit<HomeState> {
   TextEditingController searchController = TextEditingController();
 
   Future<void> init() async {
+    await getHomeSlider();
     await getHomeFamilies();
     await getHomeCategories();
     await getHomeProducts();
+  }
+
+  SliderResponse? sliderResponse;
+  Future<void> getHomeSlider() async {
+    emit(GetFamiliesLoadingState());
+    final f = await repo.getHomeSlider();
+    f.fold(
+      (l) => emit(GetFamiliesErrorState(l)),
+      (r) {
+        sliderResponse = r;
+        emit(GetFamiliesSuccessState());
+      },
+    );
   }
 
   FamiliesResponse? familiesResponse;
@@ -68,7 +83,7 @@ class HomeCubit extends Cubit<HomeState> {
   Future<void> getHomeProducts() async {
     SplashCubit.of(NamedNavigatorImpl.context).getCountries();
     SplashCubit.of(NamedNavigatorImpl.context)
-        .getCitiesByRegionId(UserPreferencesHelper().getUserPreference()?.user?.regionId);
+        .getCitiesByRegionId(UserPreferencesHelper().getUserPreference()?.user?.regionData?.id);
     emit(GetProductsLoadingState());
     final f = await repo.getHomeProducts();
     f.fold(

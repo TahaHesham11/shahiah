@@ -80,6 +80,10 @@ class MoreScreen extends StatelessWidget {
                     label: 'Contact Us'.tr,
                     onItemTap: () => NamedNavigatorImpl.push(const ContactUsScreen()),
                   ),
+                  MoreItemRow(
+                    label: 'Change Password'.tr,
+                    onItemTap: () => NamedNavigatorImpl.push(const ResetPasswordView()),
+                  ),
 
                   const LogOutBtn(),
                   5.sbH,

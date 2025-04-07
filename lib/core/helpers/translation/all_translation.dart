@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../local/user_preferences/user_preferences_helper.dart';
@@ -19,11 +18,11 @@ class GlobalTranslations {
 
   String text(String key) {
     if ((_localizedValues == null || _localizedValues![key] == null)) {
-      if (!kDebugMode) {
-        return '** $key not found';
-      } else {
-        return key;
-      }
+      // if (!kDebugMode) {
+      //   return '** $key not found';
+      // } else {
+      return key;
+      // }
     } else {
       return _localizedValues![key];
     }

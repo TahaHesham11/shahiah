@@ -10,7 +10,7 @@ showToast(String? message) {
     msg: message.toString(),
     toastLength: Toast.LENGTH_SHORT,
     timeInSecForIosWeb: 2,
-    gravity: ToastGravity.BOTTOM,
+    gravity: ToastGravity.TOP,
   );
 }
 
@@ -21,7 +21,7 @@ showErrorToast(String? message) {
     msg: message.toString(),
     toastLength: Toast.LENGTH_SHORT,
     timeInSecForIosWeb: 2,
-    gravity: ToastGravity.BOTTOM,
+    gravity: ToastGravity.TOP,
   );
 }
 
@@ -32,6 +32,6 @@ showSuccessToast(String? message) {
     msg: message.toString(),
     toastLength: Toast.LENGTH_SHORT,
     timeInSecForIosWeb: 2,
-    gravity: ToastGravity.BOTTOM,
+    gravity: ToastGravity.TOP,
   );
 }

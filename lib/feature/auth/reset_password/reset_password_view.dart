@@ -5,12 +5,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../common/alert_message.dart';
 import '../../../common/app_text.dart';
 import '../../../common/btn/custom_button.dart';
-import '../../../common/password_input_field.dart';
+import '../../../common/custom_text_field.dart';
 import '../../../core/consts/app_colors.dart';
 import '../../../core/helpers/di/di.dart';
 import '../../../core/helpers/extensions.dart';
 import '../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../core/helpers/translation/all_translation.dart';
+import '../../../core/helpers/validator/order_validators.dart';
 import '../../layout/layout_screen.dart';
 import 'reset_password_cubit.dart';
 
@@ -32,14 +33,13 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      backgroundColor: AppColors.kScaffoldBg,
+      appBar: AppBar(backgroundColor: AppColors.kScaffoldBg),
       body: BlocProvider(
         create: (context) => di<ResetPasswordCubit>(),
         child: BlocConsumer<ResetPasswordCubit, ResetPasswordState>(
           listener: (context, state) {
-            if (state is ErrorResetPasswordState) {
-              showErrorToast(state.message);
-            }
+            if (state is ErrorResetPasswordState) showErrorToast(state.message);
             if (state is SuccessResetPasswordState) {
               showSuccessToast(state.message);
               NamedNavigatorImpl.push(const LayoutScreen(), clean: true);
@@ -47,61 +47,65 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
           },
           builder: (context, state) {
             final cubit = ResetPasswordCubit.of(context);
-            return Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  32.sbH,
-                  AppText(
-                    'تحقق من الرمز',
-                    size: 24.sp,
-                    weight: FontWeight.w700,
-                    color: AppColors.kBlack,
+            return Form(
+              key: formKey,
+              child: SingleChildScrollView(
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: AppColors.primaryColorLight,
+                    borderRadius: BorderRadius.all(Radius.circular(20.r)),
                   ),
-                  8.sbH,
-                  AppText(
-                    'قم بإدخال كلمة المرور الجديدة',
-                    size: 18.sp,
-                    maxLines: 2,
-                    weight: FontWeight.w400,
-                    color: AppColors.textColor,
-                  ),
-                  80.sbH,
-                  Form(
-                    key: formKey,
-                    child: Column(
-                      children: [
-                        PasswordTextField(
-                          controller: passwordController,
-                          labelText: 'Password'.tr,
+                  padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 8.h),
+                  margin: const EdgeInsets.all(16),
+                  height: context.height * 0.7,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Center(child: Image.asset(AppImages.logo, height: 115.w, width: 115.w, fit: BoxFit.contain)),
+                      32.sbH,
+                      Center(
+                        child: AppText(
+                          'تعديل كلمة المرور',
+                          size: 24.sp,
+                          weight: FontWeight.w700,
+                          color: AppColors.kBlack,
                         ),
-                        48.sbH,
-                        PasswordTextField(
-                          controller: confirmPasswordController,
-                          labelText: 'تأكيد كلمة المرور',
-                        ),
-                        48.sbH,
-                        CustomButton(
-                          isLoading: state is LoadingResetPasswordState,
-                          buttonText: 'Confirm'.tr,
-                          onBtnTap: () {
-                            if (formKey.currentState!.validate()) {
-                              if (passwordController.text != confirmPasswordController.text) {
-                                showErrorToast('Password does not match'.tr);
-                                return;
-                              }
-                              cubit.resetPassword(
-                                password: passwordController.text,
-                                passwordConfirm: confirmPasswordController.text,
-                              );
+                      ),
+                      40.sbH,
+                      CustomTextField(
+                        hint: 'Password'.tr,
+                        labelColor: AppColors.kPrimary,
+                        controller: passwordController,
+                        validation: AppValidators.password,
+                        isPassword: true,
+                      ),
+                      CustomTextField(
+                        hint: 'تأكيد كلمة المرور',
+                        labelColor: AppColors.kPrimary,
+                        controller: confirmPasswordController,
+                        validation: AppValidators.confirmPassword(passwordController.text),
+                        isPassword: true,
+                      ),
+                      48.sbH,
+                      CustomButton(
+                        isLoading: state is LoadingResetPasswordState,
+                        buttonText: 'Confirm'.tr,
+                        onBtnTap: () {
+                          if (formKey.currentState!.validate()) {
+                            if (passwordController.text != confirmPasswordController.text) {
+                              showErrorToast('Password does not match'.tr);
+                              return;
                             }
-                          },
-                        ),
-                      ],
-                    ),
+                            cubit.resetPassword(
+                              password: passwordController.text,
+                              passwordConfirm: confirmPasswordController.text,
+                            );
+                          }
+                        },
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             );
           },

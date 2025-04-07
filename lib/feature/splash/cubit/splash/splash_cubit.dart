@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../common/custom_drop_list.dart';
 import '../../../../core/helpers/di/di.dart';
 import '../../../../core/helpers/local/cache_helper.dart';
 import '../../../../core/helpers/local/enum_init.dart';
@@ -30,9 +31,7 @@ class SplashCubit extends Cubit<SplashState> {
   switchAnimation() {
     Future.delayed(const Duration(milliseconds: 5000), () {
       emit(UpdateState());
-      Future.delayed(const Duration(seconds: 1), () {
-        runSplash();
-      });
+      Future.delayed(const Duration(seconds: 1), () => runSplash());
     });
   }
 
@@ -67,12 +66,12 @@ class SplashCubit extends Cubit<SplashState> {
   Future<void> getCountries() async {
     emit(GetCountriesLoading());
     countriesList = null;
-    final response = await repo.getCountries();
-    response.fold(
+    final f = await repo.getCountries();
+    f.fold(
       (l) => emit(GetCountriesFailed(l)),
       (countriesModel) async {
         countriesList = countriesModel.data;
-        countriesNameList = countriesList!.map((e) => e!.name!).toList();
+        countriesNameList = countriesList!.map((e) => DropListModel(id: e!.id!, name: e.name!)).toList();
         emit(GetCountriesSuccess());
       },
     );
@@ -83,12 +82,12 @@ class SplashCubit extends Cubit<SplashState> {
     selectedRegion = null;
     regionsList = null;
     regionsNameList = null;
-    final response = await repo.getRegionsByCountryId(countryId!);
-    response.fold(
+    final f = await repo.getRegionsByCountryId(countryId ?? 1);
+    f.fold(
       (l) => emit(GetRegionsFailed(l)),
       (r) async {
         regionsList = r.data;
-        regionsNameList = regionsList!.map((e) => e!.name!).toList();
+        regionsNameList = regionsList!.map((e) => DropListModel(id: e!.id!, name: e.name!)).toList();
         emit(GetRegionsSuccess());
       },
     );
@@ -99,12 +98,12 @@ class SplashCubit extends Cubit<SplashState> {
     selectedCity = null;
     citiesList = null;
     citiesNameList = null;
-    final response = await repo.getCitiesByRegionId(id ?? regionId!);
+    final response = await repo.getCitiesByRegionId(id ?? (regionId ?? 1));
     response.fold(
       (l) => emit(GetCitiesFailed(l)),
       (r) async {
         citiesList = r.data;
-        citiesNameList = citiesList!.map((e) => e!.name!).toList();
+        citiesNameList = citiesList!.map((e) => DropListModel(id: e!.id!, name: e.name!)).toList();
         emit(GetCitiesSuccess());
       },
     );
@@ -115,12 +114,12 @@ class SplashCubit extends Cubit<SplashState> {
     selectedDistricts = null;
     districtsList = null;
     districtsNameList = null;
-    final response = await repo.getDistrictsByCityId(cityId!);
-    response.fold(
+    final f = await repo.getDistrictsByCityId(cityId!);
+    f.fold(
       (l) => emit(GetDistrictsFailed(l)),
       (r) async {
         districtsList = r.data;
-        districtsNameList = districtsList!.map((e) => e!.name!).toList();
+        districtsNameList = districtsList!.map((e) => DropListModel(id: e!.id!, name: e.name!)).toList();
         emit(GetDistrictsSuccess());
       },
     );
@@ -128,7 +127,7 @@ class SplashCubit extends Cubit<SplashState> {
 
   void getCountryIdByName() {
     for (var element in countriesList!) {
-      if (element!.name == selectedCountry) {
+      if (element!.id == selectedCountry?.id) {
         countryId = element.id;
       }
     }
@@ -137,7 +136,7 @@ class SplashCubit extends Cubit<SplashState> {
 
   void getRegionIdByName() {
     for (var element in regionsList!) {
-      if (element!.name == selectedRegion) {
+      if (element!.id == selectedRegion?.id) {
         regionId = element.id;
       }
     }
@@ -146,7 +145,7 @@ class SplashCubit extends Cubit<SplashState> {
 
   void getCityIdByName() {
     for (var element in citiesList!) {
-      if (element!.name == selectedCity) {
+      if (element!.id == selectedCity?.id) {
         cityId = element.id;
       }
     }
@@ -155,7 +154,7 @@ class SplashCubit extends Cubit<SplashState> {
 
   void getDistrictIdByName() {
     for (var element in districtsList!) {
-      if (element!.name == selectedDistricts) {
+      if (element!.id == selectedDistricts?.id) {
         districtsId = element.id;
       }
     }
@@ -164,12 +163,12 @@ class SplashCubit extends Cubit<SplashState> {
     updateDropDown();
   }
 
+  void updateDropDown() => emit(UpdateDropDownState());
+
   void selectGender(String value) {
     gender = value;
     updateDropDown();
   }
-
-  void updateDropDown() => emit(UpdateDropDownState());
 
   bool termsAndConditions = false;
 
@@ -181,18 +180,18 @@ class SplashCubit extends Cubit<SplashState> {
   String? gender;
   List<String> genderList = ['male'.tr, 'female'.tr];
 
-  String? selectedCountry;
-  String? selectedRegion;
-  String? selectedCity;
-  String? selectedDistricts;
+  DropListModel? selectedCountry;
+  DropListModel? selectedRegion;
+  DropListModel? selectedCity;
+  DropListModel? selectedDistricts;
   int? countryId;
   int? regionId;
   int? cityId;
   int? districtsId;
-  List<String>? countriesNameList;
-  List<String>? regionsNameList;
-  List<String>? citiesNameList;
-  List<String>? districtsNameList;
+  List<DropListModel>? countriesNameList;
+  List<DropListModel>? regionsNameList;
+  List<DropListModel>? citiesNameList;
+  List<DropListModel>? districtsNameList;
   List<CountriesModelData?>? countriesList;
   List<CitiesModelData?>? citiesList;
   List<RegionsModelData?>? regionsList;
