@@ -1,14 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 
 import '../../../common/app_text.dart';
+import '../../../common/btn/custom_button.dart';
 import '../../../common/cached_network_image.dart';
 import '../../../common/loader/app_loader.dart';
 import '../../../core/consts/app_colors.dart';
 import '../../../core/helpers/di/di.dart';
 import '../../../core/helpers/extensions.dart';
-import '../../../core/helpers/local/user_preferences/user_preferences_helper.dart';
+import '../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../core/models/favorites_response.dart';
+import '../home/cubit/home_cubit.dart';
+import '../home/widgets/family/family_details/categories_tabs.dart';
+import '../home/widgets/family/family_details/family_details.dart';
 import 'cubit/favorite_cubit.dart';
 
 class FavoritesScreen extends StatelessWidget {
@@ -26,7 +31,6 @@ class FavoritesScreen extends StatelessWidget {
             appBar: AppBar(
               backgroundColor: AppColors.kPrimary,
               title: const AppText('المفضلات', color: AppColors.kWhite, weight: FontWeight.w400, size: 18),
-              leading: const BackButton(color: AppColors.kWhite),
             ),
             body: state is GetFavoritesLoadingState
                 ? const AppLoader()
@@ -34,9 +38,8 @@ class FavoritesScreen extends StatelessWidget {
                     onRefresh: () => Future.delayed(Duration.zero, () async => await cubit.getFavorites()),
                     child: ListView.builder(
                       itemCount: model?.length,
-                      itemBuilder: (context, index) {
-                        return const FamiliesDetailsSlider();
-                      },
+                      padding: const EdgeInsets.all(12),
+                      itemBuilder: (context, index) => FavoritesSDetailsSlider(model: model?[index]),
                     ),
                   ),
           );
@@ -46,52 +49,133 @@ class FavoritesScreen extends StatelessWidget {
   }
 }
 
-class FamiliesDetailsSlider extends StatelessWidget {
+class FavoritesSDetailsSlider extends StatelessWidget {
   final FavoritesModel? model;
 
-  const FamiliesDetailsSlider({super.key, this.model});
+  const FavoritesSDetailsSlider({super.key, this.model});
 
   @override
   Widget build(BuildContext context) {
-    print(UserPreferencesHelper().getUserTokenPreference());
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(8),
-      child: Stack(
-        children: [
-          CachedImage(
-            imageUrl: model?.image ?? '',
-            width: double.infinity,
-            height: 200,
-            fit: BoxFit.fill,
+    return BlocBuilder<FavoritesCubit, FavoritesState>(
+      builder: (context, state) {
+        final cubit = FavoritesCubit.of(context);
+        return Container(
+          padding: const EdgeInsets.all(8),
+          margin: const EdgeInsets.symmetric(vertical: 8),
+          decoration: BoxDecoration(
+            color: const Color.fromRGBO(101, 101, 101, 0.15),
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: const Color.fromRGBO(101, 101, 101, 0.15)),
           ),
-          Positioned(
-            bottom: 10,
-            right: 10,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                FamiliesDetailsSliderContainer(
-                  text: '${model?.city} ، ${model?.name}',
-                  icon: Icons.location_on_outlined,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Stack(
+                  children: [
+                    CachedImage(
+                      imageUrl: model?.image ?? '',
+                      width: double.infinity,
+                      height: 200,
+                      fit: BoxFit.fill,
+                    ),
+                    Positioned(
+                      bottom: 10,
+                      right: 10,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          FavoritesSDetailsSliderContainer(
+                            text: '${model?.city} ، ${model?.name}',
+                            icon: Icons.location_on_outlined,
+                          ),
+                          12.sbH,
+                          FavoritesSDetailsSliderContainer(
+                            text: 'الحالة : ${(model?.isAvailable ?? true) ? 'متاح' : 'غير متاح'}',
+                          ),
+                        ],
+                      ),
+                    ),
+                    Positioned(
+                      top: 10,
+                      left: 10,
+                      child: InkWell(
+                        onTap: () async => await cubit.toggleFavoriteFamilies(model?.id.toString() ?? ''),
+                        child: Container(
+                          decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.kPrimary),
+                          padding: const EdgeInsets.all(4),
+                          child: const Icon(Icons.favorite, color: Colors.white),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-                12.sbH,
-                FamiliesDetailsSliderContainer(
-                  text: 'الحالة : ${(model?.isAvailable ?? true) ? 'متاح' : 'غير متاح'}',
+              ),
+              10.sbH,
+              AppText(
+                'اسم الأسرة : ${model?.name}',
+                size: 16,
+                weight: FontWeight.w400,
+                color: AppColors.textColor2,
+              ),
+              24.sbH,
+              Row(
+                children: [
+                  SvgPicture.asset(AppImages.category),
+                  4.sbW,
+                  const AppText('تصنيفات الأسرة', size: 14, weight: FontWeight.w400, color: AppColors.textColor3),
+                ],
+              ),
+
+              12.sbH,
+              Center(
+                child: Wrap(
+                  children: List.generate(
+                    model?.categories?.length ?? 0,
+                    (index) {
+                      return Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: FamiliesTabWidget(
+                          title: model?.categories?[index] ?? '',
+                          selectedIndex: false,
+                        ),
+                      );
+                    },
+                  ),
                 ),
-              ],
-            ),
+              ),
+
+              ///
+              20.sbH,
+              Center(
+                child: CustomButton(
+                  buttonText: 'عرض تفاصيل الاسرة',
+                  onBtnTap: () {
+                    NamedNavigatorImpl.push(
+                      BlocProvider(
+                        create: (context) => di<HomeCubit>()..getFamilyDetails(model!.id!.toString()),
+                        child: const FamilyDetailsScreen(),
+                      ),
+                    );
+                  },
+                  width: 311,
+                  height: 46,
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }
 
-class FamiliesDetailsSliderContainer extends StatelessWidget {
+class FavoritesSDetailsSliderContainer extends StatelessWidget {
   final String text;
   final IconData? icon;
 
-  const FamiliesDetailsSliderContainer({super.key, required this.text, this.icon});
+  const FavoritesSDetailsSliderContainer({super.key, required this.text, this.icon});
 
   @override
   Widget build(BuildContext context) {

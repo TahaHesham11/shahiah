@@ -39,4 +39,12 @@ class FavoritesCubit extends Cubit<FavoritesState> {
       },
     );
   }
+
+  int selectedIndex = 0;
+  int? selectedCategoryId;
+  void changeSelectedIndex(int index, int id) {
+    selectedIndex = index;
+    selectedCategoryId = id;
+    emit(ChangeSelectedIndexState());
+  }
 }

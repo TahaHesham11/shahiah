@@ -4,7 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../../../common/app_text.dart';
-import '../../../../../../common/btn/custom_button.dart';
 import '../../../../../../common/cached_network_image.dart';
 import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../core/helpers/extensions.dart';
@@ -45,10 +44,10 @@ class CategoriesTab extends StatelessWidget {
                     (index) {
                       return Padding(
                         padding: const EdgeInsets.only(left: 8),
-                        child: _btn(
-                          'نوابل',
-                          (cubit.selectedIndex == index) ? true : false,
-                          () => cubit.changeSelectedIndex(index, model?.categories?[index].id ?? 0),
+                        child: FamiliesTabWidget(
+                          title: model?.categories?[index].name ?? '',
+                          selectedIndex: (cubit.selectedIndex == index) ? true : false,
+                          onPressed: () => cubit.changeSelectedIndex(index, model?.categories?[index].id ?? 0),
                         ),
                       );
                     },
@@ -166,17 +165,38 @@ class CategoriesTab extends StatelessWidget {
       },
     );
   }
+}
 
-  Widget _btn(String title, bool selectedIndex, void Function() onPressed) {
-    return CustomButton(
-      buttonText: title,
-      onBtnTap: onPressed,
-      color: selectedIndex == true ? AppColors.kPrimary : Colors.white,
-      textColor: selectedIndex == true ? Colors.white : Colors.black,
-      width: (NamedNavigatorImpl.context.width / 3) - 30,
-      height: 35,
-      withPadding: false,
-      withMargin: false,
+class FamiliesTabWidget extends StatelessWidget {
+  final String title;
+  final bool selectedIndex;
+  final void Function()? onPressed;
+
+  const FamiliesTabWidget({super.key, required this.title, required this.selectedIndex, this.onPressed});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onPressed ?? () {},
+      child: Container(
+        width: (NamedNavigatorImpl.context.width / 3) - 30,
+        height: 35,
+        decoration: BoxDecoration(
+          color: selectedIndex == true ? AppColors.kPrimary : Colors.white,
+          borderRadius: BorderRadius.all(Radius.circular(4.r)),
+          border: Border.all(
+            color: selectedIndex == true ? Colors.transparent : AppColors.kPrimary,
+          ),
+        ),
+        child: Center(
+          child: AppText(
+            title,
+            weight: FontWeight.w400,
+            size: 14,
+            color: selectedIndex == true ? Colors.white : Colors.black,
+          ),
+        ),
+      ),
     );
   }
 }

@@ -22,3 +22,5 @@ class ToggleFavoriteFamiliesErrorState extends FavoritesState {
 }
 
 class ToggleFavoriteFamiliesSuccessState extends FavoritesState {}
+
+class ChangeSelectedIndexState extends FavoritesState {}
