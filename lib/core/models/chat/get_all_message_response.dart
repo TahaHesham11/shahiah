@@ -1,3 +1,5 @@
+import 'message.dart';
+
 class GetAllMessageResponse {
   final bool? success;
   final String? message;
@@ -29,7 +31,7 @@ class GetAllMessage {
   final int? unreadMessagesCount;
   final String? image;
   final String? thumbnail;
-  final LastMessage? lastMessage;
+  final Message? lastMessage;
 
   GetAllMessage({
     this.id,
@@ -48,7 +50,7 @@ class GetAllMessage {
         unreadMessagesCount: json['unread_messages_count'],
         image: json['image'],
         thumbnail: json['thumbnail'],
-        lastMessage: json['last_message'] == null ? null : LastMessage.fromJson(json['last_message']),
+        lastMessage: json['last_message'] == null ? null : Message.fromJson(json['last_message']),
       );
 
   Map<String, dynamic> toJson() => {

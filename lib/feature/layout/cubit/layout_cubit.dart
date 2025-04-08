@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../modules/chat/view/all_chats_screen.dart';
 import '../../modules/favorite/favorite_screen.dart';
 import '../../modules/home/home_screen.dart';
 import '../../modules/more/more_imports.dart';
@@ -15,7 +16,7 @@ class LayoutCubit extends Cubit<LayoutState> {
   List<Widget> screensList = [
     const HomeScreen(),
     const FavoritesScreen(),
-    const Center(child: Text('Chats')),
+    const AllChatScreen(),
     const ProfileScreen(),
     const MoreScreen(),
   ];

@@ -1,4 +1,4 @@
-import '../../../feature/modules/chat/domain/entities/chat.dart';
+import 'message.dart';
 
 class SendMessageResponse {
   final bool? success;

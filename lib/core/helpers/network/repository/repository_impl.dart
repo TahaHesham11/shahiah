@@ -392,35 +392,35 @@ class RepoImpl extends Repository {
   }
 
   @override
-  Future<Either<dynamic, GeneralResponse>> getAllChats() {
-    return responseHandling<GeneralResponse>(
+  Future<Either<dynamic, GetAllMessageResponse>> getAllChats() {
+    return responseHandling<GetAllMessageResponse>(
       onSuccess: () async {
         final f = await dioHelper.get(EndPoints.chats);
-        return GeneralResponse.fromJson(f.data);
+        return GetAllMessageResponse.fromJson(f.data);
       },
     );
   }
 
   @override
-  Future<Either<dynamic, GeneralResponse>> showShat(String id) {
-    return responseHandling<GeneralResponse>(
+  Future<Either<dynamic, ShowChatResponse>> showShat(String id) {
+    return responseHandling<ShowChatResponse>(
       onSuccess: () async {
-        final f = await dioHelper.get('${EndPoints.chats}$id');
-        return GeneralResponse.fromJson(f.data);
+        final f = await dioHelper.get('${EndPoints.chats}/$id');
+        return ShowChatResponse.fromJson(f.data);
       },
     );
   }
 
   @override
-  Future<Either<dynamic, GeneralResponse>> sendMessage({required String message, required String familyId}) {
-    return responseHandling<GeneralResponse>(
+  Future<Either<dynamic, SendMessageResponse>> sendMessage({required String message, required String familyId}) {
+    return responseHandling<SendMessageResponse>(
       onSuccess: () async {
         final f = await dioHelper.post(
-          EndPoints.chats,
+          EndPoints.sendChat,
           queryParams: {'family': familyId},
           data: {'message': message},
         );
-        return GeneralResponse.fromJson(f.data);
+        return SendMessageResponse.fromJson(f.data);
       },
     );
   }

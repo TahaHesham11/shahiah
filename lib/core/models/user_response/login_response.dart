@@ -29,6 +29,7 @@ class LoginData {
 }
 
 class UserData {
+  final int? id;
   final String? fullName;
   final String? phone;
   final String? email;
@@ -42,6 +43,7 @@ class UserData {
   final DateTime? createdAt;
 
   UserData({
+    this.id,
     this.fullName,
     this.phone,
     this.email,
@@ -56,6 +58,7 @@ class UserData {
   });
 
   factory UserData.fromJson(Map<String, dynamic> json) => UserData(
+        id: json['id'],
         fullName: json['full_name'],
         phone: json['phone'],
         email: json['email'],
@@ -70,6 +73,7 @@ class UserData {
       );
 
   Map<String, dynamic> toJson() => {
+        'id': id,
         'full_name': fullName,
         'phone': phone,
         'email': email,

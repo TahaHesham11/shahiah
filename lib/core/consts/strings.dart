@@ -11,14 +11,10 @@ class PusherConfig {
   PusherConfig._();
 
   /// default pusher data
-  static const String cluster = 'mt1';
-  static const String apiKey = '07c02efaeaf4fce2f065';
+  static const String cluster = 'eu';
+  static const String apiKey = '694a12651a756f5654d5';
 
   /// chat pusher data
-  static const String chatEventName = 'new_chat';
-  static const String chatChannelName = 'chat.';
-
-  /// trip pusher data
-  static const String tripEventName = 'user_create_trip';
-  static const String tripChannelName = 'new_trip.';
+  static const String chatEventName = '';
+  static const String chatChannelName = 'private-chat.';
 }

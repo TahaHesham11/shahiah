@@ -33,5 +33,6 @@ class EndPoints {
 
   /// chat
 
-  static const String chats = '/chat';
+  static const String chats = '/user/chat';
+  static const String sendChat = '/user/chat/send';
 }
