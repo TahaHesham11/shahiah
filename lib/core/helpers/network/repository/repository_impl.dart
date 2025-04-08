@@ -390,4 +390,38 @@ class RepoImpl extends Repository {
       },
     );
   }
+
+  @override
+  Future<Either<dynamic, GeneralResponse>> getAllChats() {
+    return responseHandling<GeneralResponse>(
+      onSuccess: () async {
+        final f = await dioHelper.get(EndPoints.chats);
+        return GeneralResponse.fromJson(f.data);
+      },
+    );
+  }
+
+  @override
+  Future<Either<dynamic, GeneralResponse>> showShat(String id) {
+    return responseHandling<GeneralResponse>(
+      onSuccess: () async {
+        final f = await dioHelper.get('${EndPoints.chats}$id');
+        return GeneralResponse.fromJson(f.data);
+      },
+    );
+  }
+
+  @override
+  Future<Either<dynamic, GeneralResponse>> sendMessage({required String message, required String familyId}) {
+    return responseHandling<GeneralResponse>(
+      onSuccess: () async {
+        final f = await dioHelper.post(
+          EndPoints.chats,
+          queryParams: {'family': familyId},
+          data: {'message': message},
+        );
+        return GeneralResponse.fromJson(f.data);
+      },
+    );
+  }
 }

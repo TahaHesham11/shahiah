@@ -21,11 +21,9 @@ class LayoutCubit extends Cubit<LayoutState> {
   ];
 
   int currentIndex = 0;
-  // Widget currentWidget = const HomeScreen();
 
   void updatePageIndex(int val) {
     currentIndex = val;
-    // currentWidget = screensList[currentIndex];
     emit(UpdatePageIndexState());
   }
 }

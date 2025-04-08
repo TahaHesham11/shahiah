@@ -37,19 +37,20 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBEYchSrhFWM93NaJ6tS2bZ-K81nBpyJ0w',
-    appId: '1:145035347125:android:7179546439e2fbc2932afc',
-    messagingSenderId: '145035347125',
-    projectId: 'mall-express-e5c7b',
-    storageBucket: 'mall-express-e5c7b.firebasestorage.app',
+    apiKey: 'AIzaSyDVzego_L_l9tLgsVkrATl5D7P8wsPultA',
+    appId: '1:714758190210:android:f4ba89c05270ef7f60709b',
+    messagingSenderId: '714758190210',
+    projectId: 'shahia-91737',
+    storageBucket: 'shahia-91737.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyAwBzb9jkxRAsD5I7GTunvhRUoxodWCF1Q',
-    appId: '1:145035347125:ios:af3fb2d365afd57e932afc',
-    messagingSenderId: '145035347125',
-    projectId: 'mall-express-e5c7b',
-    storageBucket: 'mall-express-e5c7b.firebasestorage.app',
-    iosBundleId: 'com.code7x.app',
+    apiKey: 'AIzaSyDGKlPMhmxE2rlNuZ3EimxajdZSA7PpZII',
+    appId: '1:714758190210:ios:7e56ebc7b556467e60709b',
+    messagingSenderId: '714758190210',
+    projectId: 'shahia-91737',
+    storageBucket: 'shahia-91737.firebasestorage.app',
+    iosBundleId: 'com.shahia.shahiah',
   );
+
 }

@@ -1,3 +1,5 @@
+// ignore_for_file: type_literal_in_constant_pattern
+
 import 'package:flutter/cupertino.dart';
 
 import '../../common/alert_message.dart';

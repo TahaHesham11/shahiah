@@ -1,0 +1,63 @@
+class GetAllMessageResponse {
+  final bool? success;
+  final String? message;
+  final List<GetAllMessage>? data;
+
+  GetAllMessageResponse({
+    this.success,
+    this.message,
+    this.data,
+  });
+
+  factory GetAllMessageResponse.fromJson(Map<String, dynamic> json) => GetAllMessageResponse(
+        success: json['success'],
+        message: json['message'],
+        data: json['data'] == null ? [] : List<GetAllMessage>.from(json['data']!.map((x) => GetAllMessage.fromJson(x))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        'success': success,
+        'message': message,
+        'data': data == null ? [] : List<dynamic>.from(data!.map((x) => x.toJson())),
+      };
+}
+
+class GetAllMessage {
+  final int? id;
+  final String? family;
+  final int? familyId;
+  final int? unreadMessagesCount;
+  final String? image;
+  final String? thumbnail;
+  final LastMessage? lastMessage;
+
+  GetAllMessage({
+    this.id,
+    this.family,
+    this.familyId,
+    this.unreadMessagesCount,
+    this.image,
+    this.thumbnail,
+    this.lastMessage,
+  });
+
+  factory GetAllMessage.fromJson(Map<String, dynamic> json) => GetAllMessage(
+        id: json['id'],
+        family: json['family'],
+        familyId: json['family_id'],
+        unreadMessagesCount: json['unread_messages_count'],
+        image: json['image'],
+        thumbnail: json['thumbnail'],
+        lastMessage: json['last_message'] == null ? null : LastMessage.fromJson(json['last_message']),
+      );
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'family': family,
+        'family_id': familyId,
+        'unread_messages_count': unreadMessagesCount,
+        'image': image,
+        'thumbnail': thumbnail,
+        'last_message': lastMessage?.toJson(),
+      };
+}

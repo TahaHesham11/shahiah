@@ -1,4 +1,4 @@
-name: code7x
+name: shahia
 description: A new Flutter application.
 
 publish_to: 'none'
@@ -6,7 +6,7 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: '>=2.19.6 <3.0.0'
+  sdk: ^3.6.0
 
 dependencies:
   flutter:
@@ -44,6 +44,8 @@ dependencies:
   flutter_widget_from_html: ^0.16.0
   carousel_slider: ^5.0.0
   flutter_easy_faq: ^1.0.1
+  pusher_channels_flutter: ^2.2.0
+  shimmer: ^3.0.0
 
 
 dev_dependencies:

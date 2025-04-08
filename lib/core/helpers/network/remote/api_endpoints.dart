@@ -30,4 +30,8 @@ class EndPoints {
   static const String contactUs = '/api/contact-us';
   static const String faqs = '/api/faqs';
   static const String settings = '/api/settings';
+
+  /// chat
+
+  static const String chats = '/chat';
 }
