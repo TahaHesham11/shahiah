@@ -173,9 +173,52 @@ class _ChatDetailsViewState extends State<ChatDetailsView> {
                       itemCount: cubit.showChatModel?.data?.messages?.length,
                       itemBuilder: (context, index) {
                         final model = cubit.showChatModel?.data?.messages?[index];
-                        return ChatUserItem(
-                          message: model?.message ?? '',
-                          senderId: model?.senderId.toString() ?? '',
+                        final String senderId = model?.senderId.toString() ?? '';
+                        final String message = model?.message ?? '';
+                        return Padding(
+                          padding: EdgeInsets.all(8.r),
+                          child: Column(
+                            crossAxisAlignment: senderId == isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                padding: EdgeInsetsDirectional.all(5.r),
+                                height: 70.h,
+                                width: 250.w,
+                                margin: senderId == isMe ? EdgeInsets.only(right: 10.r) : EdgeInsets.only(left: 10.r),
+                                decoration: BoxDecoration(
+                                  border: Border.all(color: AppColors.kPrimary),
+                                  borderRadius: senderId == isMe
+                                      ? BorderRadius.only(
+                                          bottomRight: Radius.circular(40.r),
+                                          topLeft: Radius.circular(20.r),
+                                          bottomLeft: Radius.circular(20.r),
+                                        )
+                                      : BorderRadius.only(
+                                          bottomLeft: Radius.circular(40.r),
+                                          topRight: Radius.circular(20.r),
+                                          bottomRight: Radius.circular(20.r),
+                                        ),
+                                  color: senderId == isMe ? AppColors.kPrimary : Colors.white,
+                                ),
+                                child: Padding(
+                                  padding: EdgeInsetsDirectional.all(5.r),
+                                  child: AppText(message, color: senderId == isMe ? Colors.white : AppColors.kPrimary),
+                                ),
+                              ),
+
+                              // Container(
+                              //   margin: senderId=='User' ?  EdgeInsets.only(right: 200.r, top: 10.r, bottom: 10.r) : EdgeInsets.only(left: 200.r, top: 10.r, bottom: 10.r),
+                              //   child: Text(
+                              //     createdTime,
+                              //     style: TextStyle(
+                              //       fontSize: 12.sp,
+                              //       fontWeight: FontWeight.w300,
+                              //       color: const Color(0xff565656),
+                              //     ),
+                              //   ),
+                              // ),
+                            ],
+                          ),
                         );
                       },
                     ),
