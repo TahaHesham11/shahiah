@@ -7,6 +7,7 @@ import '../../../feature/auth/pin_code_screen/pin_code_cubit.dart';
 import '../../../feature/auth/register/cubit/sign_up_cubit.dart';
 import '../../../feature/auth/reset_password/reset_password_cubit.dart';
 import '../../../feature/layout/cubit/layout_cubit.dart';
+import '../../../feature/modules/favorite/cubit/favorite_cubit.dart';
 import '../../../feature/modules/home/cubit/home_cubit.dart';
 import '../../../feature/modules/more/more_imports.dart';
 import '../../../feature/splash/cubit/onboarding/on_boarding_cubit.dart';
@@ -44,6 +45,7 @@ Future init() async {
   di.registerFactory<PinCodeCubit>(() => PinCodeCubit(di<Repository>()));
 
   di.registerFactory<HomeCubit>(() => HomeCubit(di<Repository>()));
+  di.registerFactory<FavoritesCubit>(() => FavoritesCubit(di<Repository>()));
   di.registerFactory<ProfileCubit>(() => ProfileCubit(di<Repository>()));
 
   di.registerFactory<StaticPagesCubit>(() => StaticPagesCubit(di<Repository>()));

@@ -30,7 +30,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
         backgroundColor: AppColors.kPrimary,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios, color: AppColors.kWhite),
-          onPressed: () => Navigator.pop(context),
+          onPressed: () => NamedNavigatorImpl.pop(),
         ),
         title: AppText('Contact Us'.tr, size: 16, color: AppColors.kWhite, weight: FontWeight.w700),
       ),
@@ -43,7 +43,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
               _typeController.clear();
               _titleController.clear();
               _messageController.clear();
-              Navigator.pop(context);
+              NamedNavigatorImpl.pop();
             }
             if (state is ErrorContactUsState) {
               showErrorToast(state.message);

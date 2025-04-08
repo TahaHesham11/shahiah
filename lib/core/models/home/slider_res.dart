@@ -22,7 +22,7 @@ class SliderData {
   final int? id;
   final String? title;
   final String? image;
-  final dynamic link;
+  final String? link;
 
   SliderData({
     this.id,

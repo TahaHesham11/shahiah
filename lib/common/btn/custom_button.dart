@@ -13,7 +13,7 @@ class CustomButton extends StatelessWidget {
   final Widget? icon;
   final Color? color, borderColor, textColor;
   final bool? withMargin, withPadding;
-  final double? width;
+  final double? width, height;
   final bool? isLoading;
 
   const CustomButton({
@@ -27,6 +27,7 @@ class CustomButton extends StatelessWidget {
     this.withMargin,
     this.withPadding,
     this.width,
+    this.height,
     this.isLoading = false,
   });
 
@@ -36,7 +37,7 @@ class CustomButton extends StatelessWidget {
       onPressed: isLoading == true ? null : onBtnTap,
       style: OutlinedButton.styleFrom(
         foregroundColor: textColor ?? AppColors.kWhite,
-        minimumSize: Size(width ?? 342.w, 56.h),
+        minimumSize: Size(width ?? 342.w, height ?? 56.h),
         // NEW
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
         backgroundColor: color ?? AppColors.kPrimary,

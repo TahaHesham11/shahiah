@@ -254,6 +254,16 @@ class RepoImpl extends Repository {
   }
 
   @override
+  Future<Either<dynamic, FavoritesResponse>> getFavorites() async {
+    return responseHandling<FavoritesResponse>(
+      onSuccess: () async {
+        final f = await dioHelper.get(EndPoints.favorites);
+        return FavoritesResponse.fromJson(f.data);
+      },
+    );
+  }
+
+  @override
   Future<Either<dynamic, FamiliesResponse>> getHomeFamilies() async {
     return responseHandling<FamiliesResponse>(
       onSuccess: () async {

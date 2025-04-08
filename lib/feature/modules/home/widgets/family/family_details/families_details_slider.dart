@@ -1,19 +1,14 @@
-import 'dart:developer';
-
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../../common/cached_network_image.dart';
-import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/models/home/families_details_model.dart';
-import '../../../cubit/home_cubit.dart';
 
 class FamiliesDetailsSlider extends StatelessWidget {
   final FamiliesDetailsData? model;
-  final HomeCubit cubit;
 
-  const FamiliesDetailsSlider({super.key, this.model, required this.cubit});
+  const FamiliesDetailsSlider({super.key, this.model});
 
   @override
   Widget build(BuildContext context) {
@@ -29,27 +24,10 @@ class FamiliesDetailsSlider extends StatelessWidget {
           child: Stack(
             children: [
               CachedImage(
-                  imageUrl: model?.gallery?[index].url ?? '', width: double.infinity, height: 200, fit: BoxFit.cover),
-              Positioned(
-                top: 10,
-                left: 10,
-                child: InkWell(
-                  onTap: () async {
-                    log('zzzzfsdas');
-                    // if (model != null) {
-                    await cubit.toggleFavoriteFamilies(model?.id.toString() ?? '');
-                    // if (cubit.familiesDetailsResponse != null) {
-                    //   cubit.familiesDetailsResponse = null;
-                    //   await cubit.getFamilyDetails(model.id.toString());
-                    // }
-                    // }
-                  },
-                  child: Container(
-                    decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.kPrimary),
-                    padding: const EdgeInsets.all(4),
-                    child: const Icon(Icons.favorite_border, color: Colors.white),
-                  ),
-                ),
+                imageUrl: model?.gallery?[index].url ?? '',
+                width: double.infinity,
+                height: 200,
+                fit: BoxFit.fill,
               ),
               Positioned(
                 bottom: 10,

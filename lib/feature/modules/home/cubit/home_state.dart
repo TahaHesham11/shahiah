@@ -89,3 +89,5 @@ class ToggleFavoriteFamiliesErrorState extends HomeState {
 }
 
 class ToggleFavoriteFamiliesSuccessState extends HomeState {}
+
+class ChangeSelectedIndexState extends HomeState {}

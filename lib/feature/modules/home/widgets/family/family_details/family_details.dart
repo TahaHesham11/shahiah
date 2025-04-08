@@ -1,12 +1,16 @@
-import 'widgets.dart';
-import 'family_details_widgets.dart';
 import 'package:flutter/material.dart';
-import '../../../cubit/home_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../../../common/app_text.dart';
-import '../../../../../../core/consts/app_colors.dart';
-import '../../../../../../common/loader/app_loader.dart';
 
+import '../../../../../../common/app_text.dart';
+import '../../../../../../common/btn/custom_button.dart';
+import '../../../../../../common/loader/app_loader.dart';
+import '../../../../../../core/consts/app_colors.dart';
+import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../more/more_imports.dart';
+import '../../../cubit/home_cubit.dart';
+import 'categories_tabs.dart';
+import 'families_details_slider.dart';
+import 'family_info_widget.dart';
 
 class FamilyDetailsScreen extends StatelessWidget {
   const FamilyDetailsScreen({super.key});
@@ -29,11 +33,13 @@ class FamilyDetailsScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                FamiliesDetailsSlider(model: model, cubit: cubit),
-                buildFamilyInfo(model),
-                buildCategories(model),
-                buildProductList(model),
-                buildReportButton(model),
+                FamiliesDetailsSlider(model: model),
+                FamilyInfoWidget(model: model),
+                CategoriesTab(model: model),
+                CustomButton(
+                  buttonText: 'الإبلاغ عن مشكلة',
+                  onBtnTap: () => NamedNavigatorImpl.push(const ContactUsScreen()),
+                ),
               ],
             ),
           );

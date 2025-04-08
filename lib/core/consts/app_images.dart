@@ -35,4 +35,5 @@ class AppImages {
   static const String whoWeAreSvg = 'assets/svgs/who_we_are_svg.svg';
   static const String expandedIcon = 'assets/svgs/expandedIcon.svg';
   static const String collapsedIcon = 'assets/svgs/collapsedIcon.svg';
+  static const String category = 'assets/svgs/category.svg';
 }

@@ -8,6 +8,7 @@ import '../../../../feature/auth/login/login_imports.dart';
 import '../../../models/cities/cities_model.dart';
 import '../../../models/cities/countries_model.dart';
 import '../../../models/cities/regions_model.dart';
+import '../../../models/favorites_response.dart';
 import '../../../models/general_response.dart';
 import '../../../models/home/categories_model.dart';
 import '../../../models/home/families_details_model.dart';

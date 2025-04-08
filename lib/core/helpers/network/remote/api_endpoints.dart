@@ -22,7 +22,7 @@ class EndPoints {
   static const String slider = '/api/sliders';
   static const String families = '/user/families';
   static String toggleFavoriteFamilies(String id) => '/user/families/$id/favorite';
-
   static const String categories = '/user/categories';
   static const String meals = '/user/meals';
+  static const String favorites = '/user/favorites';
 }

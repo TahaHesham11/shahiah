@@ -28,6 +28,7 @@ class HomeCubit extends Cubit<HomeState> {
     await getHomeProducts();
   }
 
+  int currentIndex = 0;
   SliderResponse? sliderResponse;
   Future<void> getHomeSlider() async {
     emit(GetFamiliesLoadingState());
@@ -115,8 +116,17 @@ class HomeCubit extends Cubit<HomeState> {
       (l) => emit(ToggleFavoriteFamiliesErrorState(l)),
       (r) {
         showSuccessToast(r.message);
+        getFamilyDetails(id);
         emit(ToggleFavoriteFamiliesSuccessState());
       },
     );
+  }
+
+  int selectedIndex = 0;
+  int? selectedCategoryId;
+  void changeSelectedIndex(int index, int id) {
+    selectedIndex = index;
+    selectedCategoryId = id;
+    emit(ChangeSelectedIndexState());
   }
 }

@@ -35,7 +35,7 @@ class FamiliesDetailsData {
   final String? image;
   final String? thumbnail;
   final List<Gallery>? gallery;
-  final bool? isAvailable;
+  final bool? isAvailable, isFavorite;
 
   FamiliesDetailsData({
     this.id,
@@ -49,6 +49,7 @@ class FamiliesDetailsData {
     this.thumbnail,
     this.gallery,
     this.isAvailable,
+    this.isFavorite,
   });
 
   factory FamiliesDetailsData.fromJson(Map<String, dynamic> json) => FamiliesDetailsData(
@@ -64,6 +65,7 @@ class FamiliesDetailsData {
         thumbnail: json['thumbnail'],
         gallery: json['gallery'] == null ? [] : List<Gallery>.from(json['gallery']!.map((x) => Gallery.fromJson(x))),
         isAvailable: json['is_available'],
+        isFavorite: json['is_favorite'],
       );
 
   Map<String, dynamic> toJson() => {
@@ -78,6 +80,7 @@ class FamiliesDetailsData {
         'thumbnail': thumbnail,
         'gallery': gallery == null ? [] : List<dynamic>.from(gallery!.map((x) => x.toJson())),
         'is_available': isAvailable,
+        'is_favorite': isFavorite,
       };
 }
 

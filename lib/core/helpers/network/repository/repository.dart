@@ -57,9 +57,14 @@ abstract class Repository {
   /// home
   Future<Either<dynamic, SliderResponse>> getHomeSlider();
 
+  Future<Either<dynamic, FavoritesResponse>> getFavorites();
+
   Future<Either<dynamic, FamiliesResponse>> getHomeFamilies();
+
   Future<Either<dynamic, CategoriesResponse>> getHomeCategories();
+
   Future<Either<dynamic, ProductsResponse>> getHomeProducts();
+
   Future<Either<dynamic, FamiliesDetailsResponse>> getFamilyDetails(String id);
 
   // Future<Either<dynamic, CategoriesResponse>> getHomeCategoriesId(String id);
