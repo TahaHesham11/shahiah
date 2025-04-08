@@ -70,7 +70,7 @@ abstract class Repository {
   // Future<Either<dynamic, CategoriesResponse>> getHomeCategoriesId(String id);
   Future<Either<dynamic, GeneralResponse>> toggleFavoriteFamilies(String id);
 
-  Future<Either<dynamic, SettingsResponse>> getSetting();
+  Future<Either<dynamic, SettingsResponse>> getSetting([SettingsStatus? page]);
 
   Future<Either<dynamic, ContentResponse>> getStaticPages(int value);
 

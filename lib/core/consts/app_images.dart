@@ -24,6 +24,8 @@ class AppImages {
   static const String tiktok = 'assets/svgs/tiktok.svg';
   static const String snapchat = 'assets/svgs/snapchat.svg';
   static const String linkedin = 'assets/svgs/linkedin.svg';
+  static const String appStore = 'assets/svgs/appStore.svg';
+  static const String playStore = 'assets/svgs/playStore.svg';
   static const String filter = 'assets/svgs/filter.svg';
 
   static const String hide = 'assets/svgs/hide.svg';

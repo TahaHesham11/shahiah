@@ -19,3 +19,13 @@ class SuccessContactUsState extends ContactUsState {
 }
 
 class ContactUsUpdatedState extends ContactUsState {}
+
+class GetSocialDataLoadingState extends ContactUsState {}
+
+class GetSocialDataErrorState extends ContactUsState {
+  final String message;
+
+  GetSocialDataErrorState(this.message);
+}
+
+class GetSocialDataSuccessState extends ContactUsState {}

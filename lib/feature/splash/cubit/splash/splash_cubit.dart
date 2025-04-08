@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../common/custom_drop_list.dart';
+import '../../../../core/consts/enums.dart';
 import '../../../../core/helpers/di/di.dart';
 import '../../../../core/helpers/local/cache_helper.dart';
 import '../../../../core/helpers/local/enum_init.dart';
@@ -50,9 +51,9 @@ class SplashCubit extends Cubit<SplashState> {
   }
 
   SettingsResponse? settings;
-  Future<void> getSetting() async {
+  Future<void> getSetting([SettingsStatus? page]) async {
     emit(GetSettingLoadingState());
-    final f = await repo.getSetting();
+    final f = await repo.getSetting(page);
     f.fold(
       (l) => emit(GetSettingErrorState(l.toString())),
       (r) {

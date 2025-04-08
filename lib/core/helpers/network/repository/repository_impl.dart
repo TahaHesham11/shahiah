@@ -341,17 +341,20 @@ class RepoImpl extends Repository {
   Future<Either<dynamic, ContentResponse>> getStaticPages(int value) {
     return responseHandling<ContentResponse>(
       onSuccess: () async {
-        final f = await dioHelper.get('https://mall-express.code7x.com/api/pages/$value');
+        final f = await dioHelper.get('/pages/$value');
         return ContentResponse.fromJson(f.data);
       },
     );
   }
 
   @override
-  Future<Either<dynamic, SettingsResponse>> getSetting() {
+  Future<Either<dynamic, SettingsResponse>> getSetting([SettingsStatus? page]) {
     return responseHandling<SettingsResponse>(
       onSuccess: () async {
-        final f = await dioHelper.get('https://mall-express.code7x.com/api/settings?page=social');
+        final f = await dioHelper.get(
+          EndPoints.settings,
+          queryParams: {if (page != null) 'page': page.name},
+        );
         return SettingsResponse.fromJson(f.data);
       },
     );
@@ -361,7 +364,7 @@ class RepoImpl extends Repository {
   Future<Either<dynamic, FaqsResponse>> getFaqs() {
     return responseHandling<FaqsResponse>(
       onSuccess: () async {
-        final f = await dioHelper.get('https://mall-express.code7x.com/api/faqs');
+        final f = await dioHelper.get(EndPoints.faqs);
         return FaqsResponse.fromJson(f.data);
       },
     );
@@ -373,11 +376,14 @@ class RepoImpl extends Repository {
     return responseHandling<GeneralResponse>(
       onSuccess: () async {
         final f = await dioHelper.post(
-          'https://mall-express.code7x.com/api/contact-us',
+          EndPoints.contactUs,
           data: FormData.fromMap({
             'subject': subject,
             'type': type,
             'message': message,
+            'name': UserPreferencesHelper().getUserPreference()?.user?.fullName,
+            'email': UserPreferencesHelper().getUserPreference()?.user?.email,
+            'phone': UserPreferencesHelper().getUserPreference()?.user?.phone,
           }),
         );
         return GeneralResponse.fromJson(f.data);

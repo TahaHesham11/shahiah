@@ -24,7 +24,7 @@ class SettingsData {
   final String? page;
   final String? type;
   final String? image;
-  final dynamic value;
+  final String? value;
 
   SettingsData({this.id, this.key, this.page, this.type, this.image, this.value});
 
@@ -34,7 +34,7 @@ class SettingsData {
         page: json['page'],
         type: json['type'],
         image: json['image'],
-        value: json['value'],
+        value: json['value'].toString(),
       );
 
   Map<String, dynamic> toJson() => {'id': id, 'key': key, 'page': page, 'type': type, 'image': image, 'value': value};

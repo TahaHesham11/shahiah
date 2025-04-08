@@ -2,27 +2,8 @@
 
 part of '../../more_imports.dart';
 
-class ContactUsScreen extends StatefulWidget {
+class ContactUsScreen extends StatelessWidget {
   const ContactUsScreen({super.key});
-
-  @override
-  State<ContactUsScreen> createState() => _ContactUsScreenState();
-}
-
-class _ContactUsScreenState extends State<ContactUsScreen> {
-  final _formKey = GlobalKey<FormState>();
-  final TextEditingController _typeController = TextEditingController();
-  final TextEditingController _titleController = TextEditingController();
-  final TextEditingController _messageController = TextEditingController();
-
-  @override
-  void dispose() {
-    _typeController.dispose();
-    _titleController.dispose();
-    _messageController.dispose();
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -35,44 +16,40 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
         title: AppText('Contact Us'.tr, size: 16, color: AppColors.kWhite, weight: FontWeight.w700),
       ),
       body: BlocProvider(
-        create: (context) => di<ContactUsCubit>(),
+        create: (context) => di<ContactUsCubit>()..getSocialData(),
         child: BlocConsumer<ContactUsCubit, ContactUsState>(
           listener: (context, state) {
+            final cubit = ContactUsCubit.of(context);
             if (state is SuccessContactUsState) {
+              cubit.clear();
               showSuccessToast(state.message);
-              _typeController.clear();
-              _titleController.clear();
-              _messageController.clear();
               NamedNavigatorImpl.pop();
             }
-            if (state is ErrorContactUsState) {
-              showErrorToast(state.message);
-            }
+            if (state is ErrorContactUsState) showErrorToast(state.message);
           },
           builder: (context, state) {
             final cubit = ContactUsCubit.of(context);
-            // final profileCubit = ProfileCubit.of(context);
             return SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
               child: Column(
                 children: [
                   Form(
-                    key: _formKey,
+                    key: cubit.formKey,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         AppText('message type'.tr, size: 12.sp, weight: FontWeight.w500),
                         5.sbH,
-                        TextFormField(
-                          controller: _typeController,
-                          decoration: _inputDecoration(hint: 'message type'.tr),
-                          validator: AppValidators.defaultValidator,
+                        CustomDropList(
+                          hintText: 'message type'.tr,
+                          list: cubit.messageType,
+                          onChanged: (v) => cubit.selectMessageType(v),
                         ),
                         20.sbH,
                         AppText('message title'.tr, size: 12.sp, weight: FontWeight.w500),
                         5.sbH,
                         TextFormField(
-                          controller: _titleController,
+                          controller: cubit.titleController,
                           decoration: _inputDecoration(hint: 'message title'.tr),
                           validator: AppValidators.defaultValidator,
                         ),
@@ -80,7 +57,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                         AppText('message description'.tr, size: 12.sp, weight: FontWeight.w500),
                         5.sbH,
                         TextFormField(
-                          controller: _messageController,
+                          controller: cubit.messageController,
                           maxLines: 4,
                           decoration: _inputDecoration(hint: 'write here'.tr),
                           validator: AppValidators.defaultValidator,
@@ -95,29 +72,41 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
                             ),
                             onPressed: () {
-                              if (!_formKey.currentState!.validate()) return;
-                              cubit.contactUs(
-                                type: _typeController.text,
-                                subject: _titleController.text,
-                                message: _messageController.text,
-                              );
+                              if (cubit.selectedMessageType.id == 0) {
+                                showErrorToast('please select message type'.tr);
+                                return;
+                              }
+                              if (cubit.formKey.currentState!.validate()) {
+                                cubit.contactUs(
+                                  type: cubit.selectedMessageType.name.toString(),
+                                  subject: cubit.titleController.text,
+                                  message: cubit.messageController.text,
+                                );
+                              }
                             },
                             child: AppText('send'.tr, size: 18, color: Colors.white),
                           ),
                         ),
                         30.sbH,
-                        // if (profileCubit.settings?.data?.isEmpty ?? true)
-                        //   Wrap(
-                        //     alignment: WrapAlignment.center,
-                        //     children: List.generate(
-                        //       profileCubit.settings?.data?.length ?? 0,
-                        //       (index) {
-                        //         final model = profileCubit.settings?.data?[index];
-                        //         return _socialIcon(model?.key ?? '', model?.link ?? '');
-                        //       },
-                        //     ),
-                        //   ),
-                        // SettingsIconsWidget(settings: profileCubit.settings!.data!),
+                        if (state is GetSocialDataLoadingState)
+                          const AppLoader()
+                        else
+                          // if (cubit.model?.data?.isEmpty ?? true)
+                          ...[
+                          Center(
+                            child: Wrap(
+                              alignment: WrapAlignment.center,
+                              children: List.generate(
+                                cubit.model?.data?.length ?? 0,
+                                (index) {
+                                  final model = cubit.model?.data?[index];
+                                  return _socialIcon(model?.key ?? '', model?.value.toString() ?? '');
+                                },
+                              ),
+                            ),
+                          ),
+                          SettingsIconsWidget(settings: cubit.model!.data!),
+                        ],
                       ],
                     ),
                   ),
@@ -135,9 +124,7 @@ InputDecoration _inputDecoration({String? hint}) {
   return InputDecoration(
     hintText: hint,
     contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-    border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8),
-    ),
+    border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
   );
 }
 
@@ -145,33 +132,34 @@ Widget _socialIcon(String key, String url) {
   if (_getImage(key) == '') return const SizedBox();
   return IconButton(
     padding: const EdgeInsets.symmetric(horizontal: 8),
-    icon: SvgPicture.asset(
-      _getImage(key),
-      width: 30,
-      height: 30,
-    ),
+    icon: SvgPicture.asset(_getImage(key), width: 25, height: 25),
     onPressed: () => launchURL(url),
   );
 }
 
 String _getImage(String key) {
   switch (key) {
-    case 'twitter':
+    case 'twitter_link':
       return AppImages.twitter;
-    case 'instagram':
+    case 'instagram_link':
       return AppImages.instagram;
-    case 'facebook':
+    case 'facebook_link':
       return AppImages.facebook;
-    case 'youtube':
+    case 'youtube_link':
       return AppImages.youtube;
-    case 'whatsapp':
+    case 'whatsapp_link':
       return AppImages.whatsapp;
-    case 'tiktok':
+    case 'tiktok_link':
       return AppImages.tiktok;
-    case 'snapchat':
+    case 'snapchat_link':
       return AppImages.snapchat;
-    case 'linkedin':
+    case 'linkedin_link':
       return AppImages.linkedin;
+    case 'app_store_link':
+      return AppImages.appStore;
+    case 'play_store_link':
+      return AppImages.playStore;
+
     default:
       return '';
   }

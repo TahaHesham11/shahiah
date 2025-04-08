@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../common/app_text.dart';
 import '../../core/consts/app_colors.dart';
+import '../../core/helpers/extensions.dart';
 
 class CustomBottomNavigationBar extends StatelessWidget {
   final int currentIndex;
@@ -46,15 +47,17 @@ class CustomBottomNavigationBar extends StatelessWidget {
         children: [
           SvgPicture.asset(
             icon,
-            width: 25.w,
-            height: 25.h,
-            colorFilter: ColorFilter.mode(
-              index == currentIndex ? AppColors.kPrimary : AppColors.kBlack,
-              BlendMode.srcIn,
-            ),
+            width: index == 2 ? 35 : 25.w,
+            height: index == 2 ? 35 : 25.h,
+            colorFilter: index == 2
+                ? null
+                : ColorFilter.mode(
+                    index == currentIndex ? AppColors.kPrimary : AppColors.kBlack,
+                    BlendMode.srcIn,
+                  ),
           ),
-          // 10.sbH,
           AppText(title),
+          if (index == 2) 8.sbH,
         ],
       ),
     );

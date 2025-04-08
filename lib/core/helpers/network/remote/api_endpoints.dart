@@ -25,4 +25,9 @@ class EndPoints {
   static const String categories = '/user/categories';
   static const String meals = '/user/meals';
   static const String favorites = '/user/favorites';
+
+  /// settings
+  static const String contactUs = '/api/contact-us';
+  static const String faqs = '/api/faqs';
+  static const String settings = '/api/settings';
 }

@@ -647,10 +647,9 @@
   "view all": "View All",
   "families": "Families",
   "rate app on store": "rate app on store",
-
-
-
-
-
-
+  "phone number": "Phone Number",
+  "Name must be at least 3 characters": "Name must be at least 3 characters",
+  "This field is required": "This field is required",
+  "This field must be at least 3 characters": "This field must be at least 3 characters",
+  "please select message type": "please select message type"
 }
