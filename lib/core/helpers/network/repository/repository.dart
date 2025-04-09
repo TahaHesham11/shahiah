@@ -80,6 +80,8 @@ abstract class Repository {
       {required String subject, required String type, required String message});
 
   Future<Either<dynamic, SendMessageResponse>> sendMessage({required String message, required String familyId});
+
   Future<Either<dynamic, GetAllMessageResponse>> getAllChats();
+
   Future<Either<dynamic, ShowChatResponse>> showShat(String id);
 }
