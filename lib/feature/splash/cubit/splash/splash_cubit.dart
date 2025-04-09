@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../common/custom_drop_list.dart';
@@ -78,12 +76,12 @@ class SplashCubit extends Cubit<SplashState> {
     );
   }
 
-  Future<void> getRegionsByCountryId() async {
+  Future<void> getRegionsByCountryId([int? id]) async {
     emit(GetRegionsLoading());
     selectedRegion = null;
     regionsList = null;
     regionsNameList = null;
-    final f = await repo.getRegionsByCountryId(countryId ?? 1);
+    final f = await repo.getRegionsByCountryId(id ?? countryId ?? 1);
     f.fold(
       (l) => emit(GetRegionsFailed(l)),
       (r) async {
@@ -110,12 +108,12 @@ class SplashCubit extends Cubit<SplashState> {
     );
   }
 
-  Future<void> getDistrictsByCityId() async {
+  Future<void> getDistrictsByCityId([int? id]) async {
     emit(GetDistrictsLoading());
     selectedDistricts = null;
     districtsList = null;
     districtsNameList = null;
-    final f = await repo.getDistrictsByCityId(cityId!);
+    final f = await repo.getDistrictsByCityId(id ?? cityId!);
     f.fold(
       (l) => emit(GetDistrictsFailed(l)),
       (r) async {
@@ -126,43 +124,43 @@ class SplashCubit extends Cubit<SplashState> {
     );
   }
 
-  void getCountryIdByName() {
-    for (var element in countriesList!) {
-      if (element!.id == selectedCountry?.id) {
-        countryId = element.id;
-      }
-    }
-    updateDropDown();
-  }
-
-  void getRegionIdByName() {
-    for (var element in regionsList!) {
-      if (element!.id == selectedRegion?.id) {
-        regionId = element.id;
-      }
-    }
-    updateDropDown();
-  }
-
-  void getCityIdByName() {
-    for (var element in citiesList!) {
-      if (element!.id == selectedCity?.id) {
-        cityId = element.id;
-      }
-    }
-    updateDropDown();
-  }
-
-  void getDistrictIdByName() {
-    for (var element in districtsList!) {
-      if (element!.id == selectedDistricts?.id) {
-        districtsId = element.id;
-      }
-    }
-    log('districtsId ===> $districtsId');
-    log('selectedDistricts ===> $selectedDistricts');
-    updateDropDown();
-  }
+  // void getCountryIdByName() {
+  //   for (var element in countriesList!) {
+  //     if (element!.id == selectedCountry?.id) {
+  //       countryId = element.id;
+  //     }
+  //   }
+  //   updateDropDown();
+  // }
+  //
+  // void getRegionIdByName() {
+  //   for (var element in regionsList!) {
+  //     if (element!.id == selectedRegion?.id) {
+  //       regionId = element.id;
+  //     }
+  //   }
+  //   updateDropDown();
+  // }
+  //
+  // void getCityIdByName() {
+  //   for (var element in citiesList!) {
+  //     if (element!.id == selectedCity?.id) {
+  //       cityId = element.id;
+  //     }
+  //   }
+  //   updateDropDown();
+  // }
+  //
+  // void getDistrictIdByName() {
+  //   for (var element in districtsList!) {
+  //     if (element!.id == selectedDistricts?.id) {
+  //       districtsId = element.id;
+  //     }
+  //   }
+  //   log('districtsId ===> $districtsId');
+  //   log('selectedDistricts ===> $selectedDistricts');
+  //   updateDropDown();
+  // }
 
   void updateDropDown() => emit(UpdateDropDownState());
 

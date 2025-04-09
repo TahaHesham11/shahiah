@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../common/app_text.dart';
+import '../../../../common/cached_network_image.dart';
 import '../../../../core/consts/app_colors.dart';
 import '../../../../core/helpers/extensions.dart';
 import '../../../../core/models/chat/get_all_message_response.dart';
@@ -23,17 +24,21 @@ class AllChatCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              CircleAvatar(radius: 40.r, child: Image.asset(AppImages.logo)),
+              CircleAvatar(radius: 40.r, child: CachedImage(imageUrl: chatData?.thumbnail)),
               Padding(
                 padding: EdgeInsetsDirectional.only(start: 10.r),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     AppText(chatData?.family ?? '', color: AppColors.kBlack, size: 16.sp, weight: FontWeight.w600),
-                    AppText(
-                      chatData?.lastMessage!.message ?? '',
-                      color: AppColors.textColor3,
-                      size: 11.sp,
+                    SizedBox(
+                      width: context.width * 0.5,
+                      child: AppText(
+                        chatData?.lastMessage!.message ?? '',
+                        color: AppColors.textColor3,
+                        size: 11.sp,
+                        maxLines: 2,
+                      ),
                     ),
                   ],
                 ),

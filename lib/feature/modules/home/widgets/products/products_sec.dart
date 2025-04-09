@@ -32,7 +32,9 @@ class ProductSection extends StatelessWidget {
                     style: const TextStyle(fontWeight: FontWeight.w400, fontSize: 20),
                   ),
                   InkWell(
-                    onTap: () => NamedNavigatorImpl.push(ProductScreen(model: model)),
+                    onTap: () => NamedNavigatorImpl.push(
+                      BlocProvider.value(value: cubit, child: ProductScreen(model: model)),
+                    ),
                     child: Row(
                       children: [
                         Text(

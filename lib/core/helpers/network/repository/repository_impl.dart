@@ -289,12 +289,8 @@ class RepoImpl extends Repository {
   }
 
   @override
-  Future<Either<dynamic, ProductsResponse>> getHomeProducts({
-    String? category,
-    String? name,
-    String? region,
-    String? city,
-  }) async {
+  Future<Either<dynamic, ProductsResponse>> getHomeProducts(
+      {String? category, String? name, String? region, String? city}) async {
     return responseHandling<ProductsResponse>(
       onSuccess: () async {
         final f = await dioHelper.get(

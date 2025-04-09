@@ -7,6 +7,7 @@ import '../../../../common/app_text.dart';
 import '../../../../core/consts/app_colors.dart';
 import '../../../../core/helpers/local/user_preferences/user_preferences_helper.dart';
 import '../../../../core/models/chat/message.dart';
+import '../cubit/chat_cubit.dart';
 
 class ChatUserItem extends StatelessWidget {
   final Message model;
@@ -35,9 +36,11 @@ class ChatUserItem extends StatelessWidget {
               child: AppText(
                 model.message ?? '',
                 color: _isMe ? Colors.white : AppColors.kPrimary,
+                maxLines: 100,
               ),
             ),
           ),
+          AppText(ChatCubit.of(context).formatSmartDateTime(model.createdAt.toString())),
         ],
       ),
     );

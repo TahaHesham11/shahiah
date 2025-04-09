@@ -63,7 +63,8 @@ abstract class Repository {
 
   Future<Either<dynamic, CategoriesResponse>> getHomeCategories();
 
-  Future<Either<dynamic, ProductsResponse>> getHomeProducts();
+  Future<Either<dynamic, ProductsResponse>> getHomeProducts(
+      {String? category, String? name, String? region, String? city});
 
   Future<Either<dynamic, FamiliesDetailsResponse>> getFamilyDetails(String id);
 

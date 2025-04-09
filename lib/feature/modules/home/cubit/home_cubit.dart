@@ -2,15 +2,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../common/alert_message.dart';
-import '../../../../core/helpers/local/user_preferences/user_preferences_helper.dart';
-import '../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../core/helpers/network/repository/repository_imports.dart';
 import '../../../../core/models/home/categories_model.dart';
 import '../../../../core/models/home/families_details_model.dart';
 import '../../../../core/models/home/families_model.dart';
 import '../../../../core/models/home/products_model.dart';
 import '../../../../core/models/home/slider_res.dart';
-import '../../../splash/cubit/splash/splash_cubit.dart';
 
 part 'home_state.dart';
 
@@ -81,12 +78,9 @@ class HomeCubit extends Cubit<HomeState> {
 // }
 
   ProductsResponse? productsResponse;
-  Future<void> getHomeProducts() async {
-    SplashCubit.of(NamedNavigatorImpl.context).getCountries();
-    SplashCubit.of(NamedNavigatorImpl.context)
-        .getCitiesByRegionId(UserPreferencesHelper().getUserPreference()?.user?.regionData?.id);
+  Future<void> getHomeProducts({String? category, String? name, String? region, String? city}) async {
     emit(GetProductsLoadingState());
-    final f = await repo.getHomeProducts();
+    final f = await repo.getHomeProducts(category: category, name: name, region: region, city: city);
     f.fold(
       (l) => emit(GetProductsErrorState(l)),
       (r) {
