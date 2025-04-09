@@ -122,9 +122,13 @@ class ChatCubit extends Cubit<ChatStates> {
     response.fold(
       (l) => emit(SendMessageErrorState(l.toString())),
       (r) {
-        // add new message to the list
-        messageController.clear();
-        emit(SendMessageSuccessState());
+        if (r.success == true && r.data != null) {
+          showChatModel?.data?.messages?.addAll(r.data!.messages ?? []);
+          messageController.clear();
+          emit(SendMessageSuccessState());
+        } else {
+          emit(SendMessageErrorState(r.message ?? 'Error sending message'));
+        }
       },
     );
   }
