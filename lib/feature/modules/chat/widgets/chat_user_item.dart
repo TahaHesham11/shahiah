@@ -1,10 +1,9 @@
-// ignore_for_file: no_leading_underscores_for_local_identifiers
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../common/app_text.dart';
 import '../../../../core/consts/app_colors.dart';
+import '../../../../core/helpers/extensions.dart';
 import '../../../../core/helpers/local/user_preferences/user_preferences_helper.dart';
 import '../../../../core/models/chat/message.dart';
 import '../cubit/chat_cubit.dart';
@@ -32,10 +31,12 @@ class ChatUserItem extends StatelessWidget {
                   : BorderRadius.only(bottomRight: _r20, topLeft: _r20, bottomLeft: _r20),
               color: _isMe ? AppColors.kPrimary : Colors.white,
             ),
-            child: Padding(
+            child: Container(
               padding: EdgeInsets.all(5.r),
+              constraints: BoxConstraints(maxWidth: context.width - 100),
               child: AppText(
                 model.message ?? '',
+                textAlign: _isMe ? TextAlign.start : TextAlign.end,
                 color: _isMe ? Colors.white : AppColors.kPrimary,
                 maxLines: 100,
               ),
