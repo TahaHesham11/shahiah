@@ -6,6 +6,7 @@ import '../../../../../core/helpers/extensions.dart';
 import '../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../core/helpers/translation/all_translation.dart';
 import '../../cubit/home_cubit.dart';
+import '../family/family_details/family_details.dart';
 import 'products_card.dart';
 import 'products_screen.dart';
 
@@ -53,7 +54,19 @@ class ProductSection extends StatelessWidget {
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
                   itemCount: (model?.data?.data?.length ?? 0) > 5 ? 5 : model?.data?.data?.length,
-                  itemBuilder: (context, index) => ProductCard(model: model?.data?.data?[index]),
+                  itemBuilder: (context, index) {
+                    var _model = model?.data?.data?[index];
+                    return GestureDetector(
+                        onTap: () {
+                          NamedNavigatorImpl.push(
+                            BlocProvider.value(
+                              value: cubit..getFamilyDetails(_model?.familyId.toString() ?? ''),
+                              child: const FamilyDetailsScreen(),
+                            ),
+                          );
+                        },
+                        child: ProductCard(model: _model));
+                  },
                 ),
               ),
             ],

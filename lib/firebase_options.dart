@@ -52,5 +52,4 @@ class DefaultFirebaseOptions {
     storageBucket: 'shahia-91737.firebasestorage.app',
     iosBundleId: 'com.user.shahiah',
   );
-
 }

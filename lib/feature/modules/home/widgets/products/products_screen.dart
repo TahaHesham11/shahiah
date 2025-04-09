@@ -15,6 +15,7 @@ import '../../../../../core/helpers/validator/order_validators.dart';
 import '../../../../../core/models/home/products_model.dart';
 import '../../../../splash/cubit/splash/splash_cubit.dart';
 import '../../cubit/home_cubit.dart';
+import '../family/family_details/family_details.dart';
 import 'products_card.dart';
 
 class ProductScreen extends StatefulWidget {
@@ -175,10 +176,20 @@ class _ProductScreenState extends State<ProductScreen> {
                         ? const AppLoader()
                         : ListView.builder(
                             itemCount: widget.model?.data!.data!.length,
-                            itemBuilder: (context, index) => ProductCard(
-                              showPrice: true,
-                              model: widget.model?.data!.data![index],
-                            ),
+                            itemBuilder: (context, index) {
+                              var _model = widget.model?.data!.data![index];
+                              return GestureDetector(
+                                onTap: () {
+                                  NamedNavigatorImpl.push(
+                                    BlocProvider.value(
+                                      value: cubit..getFamilyDetails(_model?.familyId.toString() ?? ''),
+                                      child: const FamilyDetailsScreen(),
+                                    ),
+                                  );
+                                },
+                                child: ProductCard(showPrice: true, model: _model),
+                              );
+                            },
                           ),
                   ),
                 ],

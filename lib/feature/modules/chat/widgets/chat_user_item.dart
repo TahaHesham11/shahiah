@@ -15,8 +15,9 @@ class ChatUserItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool? _isMe = model.senderId.toString() == UserPreferencesHelper().getUserPreference()?.user?.id.toString();
-
+    bool _isMe = model.senderId.toString() != UserPreferencesHelper().getUserPreference()!.user!.id.toString();
+    // log(model.senderId.toString(), name: 'senderId');
+    // log(UserPreferencesHelper().getUserPreference()!.user!.id.toString(), name: 'user');
     return Padding(
       padding: EdgeInsets.all(8.r),
       child: Column(

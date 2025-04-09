@@ -29,8 +29,7 @@ class FCMModel {
 
   factory FCMModel.fromJson(Map<String, dynamic> json) => FCMModel(
         messageId: json['messageId'],
-        notification:
-            json['notification'] == null ? null : Notification.fromJson(json['notification']),
+        notification: json['notification'] == null ? null : Notification.fromJson(json['notification']),
         // senderId: json['senderId'],
         category: json['category'],
         // collapseKey: json['collapseKey'] ?? '',
