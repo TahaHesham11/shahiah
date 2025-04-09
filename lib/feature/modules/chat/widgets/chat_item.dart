@@ -7,11 +7,11 @@ import '../../../../core/helpers/extensions.dart';
 import '../../../../core/models/chat/get_all_message_response.dart';
 import '../cubit/chat_cubit.dart';
 
-class ChatItem extends StatelessWidget {
+class AllChatCard extends StatelessWidget {
   final GetAllMessage? chatData;
   final ChatCubit cubit;
 
-  const ChatItem({super.key, required this.chatData, required this.cubit});
+  const AllChatCard({super.key, required this.chatData, required this.cubit});
 
   @override
   Widget build(BuildContext context) {

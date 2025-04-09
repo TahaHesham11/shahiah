@@ -47,7 +47,7 @@ class AllChatScreen extends StatelessWidget {
                         ),
                       );
                     },
-                    child: ChatItem(chatData: cubit.allMessageResponse?.data?[index], cubit: cubit),
+                    child: AllChatCard(chatData: cubit.allMessageResponse?.data?[index], cubit: cubit),
                   );
                 },
               );

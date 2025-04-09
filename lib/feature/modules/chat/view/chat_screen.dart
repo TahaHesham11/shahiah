@@ -181,43 +181,7 @@ class _ChatDetailsViewState extends State<ChatDetailsView> {
                       shrinkWrap: true,
                       controller: _scrollController,
                       itemCount: cubit.message.length,
-                      itemBuilder: (context, index) {
-                        final model = cubit.message[index];
-                        final String senderId = model.senderId.toString();
-                        return Padding(
-                          padding: EdgeInsets.all(8.r),
-                          child: Column(
-                            crossAxisAlignment: senderId == isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
-                            children: [
-                              Container(
-                                padding: EdgeInsets.all(5.r),
-                                decoration: BoxDecoration(
-                                  border: Border.all(color: AppColors.kPrimary),
-                                  borderRadius: senderId == isMe
-                                      ? BorderRadius.only(
-                                          bottomLeft: Radius.circular(20.r),
-                                          topRight: Radius.circular(20.r),
-                                          bottomRight: Radius.circular(20.r),
-                                        )
-                                      : BorderRadius.only(
-                                          bottomRight: Radius.circular(20.r),
-                                          topLeft: Radius.circular(20.r),
-                                          bottomLeft: Radius.circular(20.r),
-                                        ),
-                                  color: senderId == isMe ? AppColors.kPrimary : Colors.white,
-                                ),
-                                child: Padding(
-                                  padding: EdgeInsets.all(5.r),
-                                  child: AppText(
-                                    model.message ?? '',
-                                    color: senderId == isMe ? Colors.white : AppColors.kPrimary,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        );
-                      },
+                      itemBuilder: (context, index) => ChatUserItem(model: cubit.message[index]),
                     ),
                   ),
               ],
