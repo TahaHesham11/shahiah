@@ -42,6 +42,7 @@ class AllChatScreen extends StatelessWidget {
                             userId: cubit.allMessageResponse!.data![index].id!,
                             familyId: cubit.allMessageResponse!.data![index].familyId!.toString(),
                             userName: cubit.allMessageResponse!.data![index].family!,
+                            onBack: () async => await cubit.getAllChats(),
                           ),
                         ),
                       );

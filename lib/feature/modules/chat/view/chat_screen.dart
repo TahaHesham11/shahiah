@@ -16,7 +16,8 @@ import '../widgets/chat_user_item.dart';
 class ChatDetailsView extends StatefulWidget {
   final int userId;
   final String userName, familyId;
-  const ChatDetailsView({super.key, required this.userId, required this.userName, required this.familyId});
+  final VoidCallback? onBack;
+  const ChatDetailsView({super.key, required this.userId, required this.userName, required this.familyId, this.onBack});
 
   @override
   State<ChatDetailsView> createState() => _ChatDetailsViewState();
@@ -26,12 +27,9 @@ class _ChatDetailsViewState extends State<ChatDetailsView> {
   final controller = TextEditingController();
   @override
   void initState() {
-    ChatCubit.of(context).showShat('${widget.userId}');
-    _scrollController.animateTo(
-      _scrollController.position.maxScrollExtent,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeOut,
-    );
+    final cubit = ChatCubit.of(context);
+    cubit.showShat('${widget.userId}');
+    cubit.connectChatChannel(widget.userId);
     super.initState();
   }
 
@@ -52,14 +50,6 @@ class _ChatDetailsViewState extends State<ChatDetailsView> {
             curve: Curves.easeOut,
           );
         }
-        if (state is ShowChatSuccessState) {
-          cubit.messageController.clear();
-          _scrollController.animateTo(
-            _scrollController.position.maxScrollExtent,
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.easeOut,
-          );
-        }
       },
       builder: (context, state) {
         final cubit = ChatCubit.of(context);
@@ -70,7 +60,10 @@ class _ChatDetailsViewState extends State<ChatDetailsView> {
             centerTitle: false,
             title: AppText(widget.userName, color: AppColors.kWhite, weight: FontWeight.w400, size: 18),
             leading: IconButton(
-              onPressed: () => NamedNavigatorImpl.pop(),
+              onPressed: () {
+                widget.onBack?.call();
+                NamedNavigatorImpl.pop();
+              },
               icon: const Icon(Icons.arrow_back, color: AppColors.kWhite),
             ),
           ),
@@ -132,7 +125,6 @@ class _ChatDetailsViewState extends State<ChatDetailsView> {
                   offstage: !_emojiShowing,
                   child: EmojiPicker(
                     textEditingController: cubit.messageController,
-                    scrollController: _scrollController,
                     config: Config(
                       height: 256,
                       checkPlatformCompatibility: true,
@@ -167,61 +159,99 @@ class _ChatDetailsViewState extends State<ChatDetailsView> {
                   Padding(
                     padding: EdgeInsets.only(bottom: 100.r),
                     child: ListView.builder(
-                      physics: const NeverScrollableScrollPhysics(),
-                      shrinkWrap: true,
-                      controller: _scrollController,
-                      itemCount: cubit.showChatModel?.data?.messages?.length,
-                      itemBuilder: (context, index) {
-                        final model = cubit.showChatModel?.data?.messages?[index];
-                        final String senderId = model?.senderId.toString() ?? '';
-                        final String message = model?.message ?? '';
-                        return Padding(
-                          padding: EdgeInsets.all(8.r),
-                          child: Column(
-                            crossAxisAlignment: senderId == isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
-                            children: [
-                              Container(
-                                padding: EdgeInsetsDirectional.all(5.r),
-                                height: 70.h,
-                                width: 250.w,
-                                margin: senderId == isMe ? EdgeInsets.only(right: 10.r) : EdgeInsets.only(left: 10.r),
-                                decoration: BoxDecoration(
-                                  border: Border.all(color: AppColors.kPrimary),
-                                  borderRadius: senderId == isMe
-                                      ? BorderRadius.only(
-                                          bottomRight: Radius.circular(40.r),
-                                          topLeft: Radius.circular(20.r),
-                                          bottomLeft: Radius.circular(20.r),
-                                        )
-                                      : BorderRadius.only(
-                                          bottomLeft: Radius.circular(40.r),
-                                          topRight: Radius.circular(20.r),
-                                          bottomRight: Radius.circular(20.r),
-                                        ),
-                                  color: senderId == isMe ? AppColors.kPrimary : Colors.white,
-                                ),
-                                child: Padding(
-                                  padding: EdgeInsetsDirectional.all(5.r),
-                                  child: AppText(message, color: senderId == isMe ? Colors.white : AppColors.kPrimary),
-                                ),
-                              ),
+                        physics: const NeverScrollableScrollPhysics(),
+                        shrinkWrap: true,
+                        controller: _scrollController,
+                        // itemCount: cubit.showChatModel?.data?.messages?.length,
+                        // itemBuilder: (context, index) {
+                        //   final model = cubit.showChatModel?.data?.messages?[index];
+                        //   final String senderId = model?.senderId.toString() ?? '';
+                        //   final String message = model?.message ?? '';
+                        //   return Padding(
+                        //     padding: EdgeInsets.all(8.r),
+                        //     child: Column(
+                        //       crossAxisAlignment: senderId == isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+                        //       children: [
+                        //         Container(
+                        //           padding: EdgeInsetsDirectional.all(5.r),
+                        //           height: 70.h,
+                        //           width: 250.w,
+                        //           margin: senderId == isMe ? EdgeInsets.only(right: 10.r) : EdgeInsets.only(left: 10.r),
+                        //           decoration: BoxDecoration(
+                        //             border: Border.all(color: AppColors.kPrimary),
+                        //             borderRadius: senderId == isMe
+                        //                 ? BorderRadius.only(
+                        //                     bottomRight: Radius.circular(40.r),
+                        //                     topLeft: Radius.circular(20.r),
+                        //                     bottomLeft: Radius.circular(20.r),
+                        //                   )
+                        //                 : BorderRadius.only(
+                        //                     bottomLeft: Radius.circular(40.r),
+                        //                     topRight: Radius.circular(20.r),
+                        //                     bottomRight: Radius.circular(20.r),
+                        //                   ),
+                        //             color: senderId == isMe ? AppColors.kPrimary : Colors.white,
+                        //           ),
+                        //           child: Padding(
+                        //             padding: EdgeInsetsDirectional.all(5.r),
+                        //             child: AppText(message, color: senderId == isMe ? Colors.white : AppColors.kPrimary),
+                        //           ),
+                        //         ),
+                        //
+                        //         // Container(
+                        //         //   margin: senderId=='User' ?  EdgeInsets.only(right: 200.r, top: 10.r, bottom: 10.r) : EdgeInsets.only(left: 200.r, top: 10.r, bottom: 10.r),
+                        //         //   child: Text(
+                        //         //     createdTime,
+                        //         //     style: TextStyle(
+                        //         //       fontSize: 12.sp,
+                        //         //       fontWeight: FontWeight.w300,
+                        //         //       color: const Color(0xff565656),
+                        //         //     ),
+                        //         //   ),
+                        //         // ),
+                        //       ],
+                        //     ),
+                        //   );
+                        // },
 
-                              // Container(
-                              //   margin: senderId=='User' ?  EdgeInsets.only(right: 200.r, top: 10.r, bottom: 10.r) : EdgeInsets.only(left: 200.r, top: 10.r, bottom: 10.r),
-                              //   child: Text(
-                              //     createdTime,
-                              //     style: TextStyle(
-                              //       fontSize: 12.sp,
-                              //       fontWeight: FontWeight.w300,
-                              //       color: const Color(0xff565656),
-                              //     ),
-                              //   ),
-                              // ),
-                            ],
-                          ),
-                        );
-                      },
-                    ),
+                        ///
+                        itemCount: cubit.message.length,
+                        itemBuilder: (context, index) {
+                          final model = cubit.message[index];
+                          final String senderId = model.senderId.toString();
+                          return Padding(
+                            padding: EdgeInsets.all(8.r),
+                            child: Column(
+                              crossAxisAlignment: senderId == isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  padding: EdgeInsets.all(5.r),
+                                  width: 250.w,
+                                  decoration: BoxDecoration(
+                                    border: Border.all(color: AppColors.kPrimary),
+                                    borderRadius: senderId == isMe
+                                        ? BorderRadius.only(
+                                            bottomRight: Radius.circular(40.r),
+                                            topLeft: Radius.circular(20.r),
+                                            bottomLeft: Radius.circular(20.r),
+                                          )
+                                        : BorderRadius.only(
+                                            bottomLeft: Radius.circular(40.r),
+                                            topRight: Radius.circular(20.r),
+                                            bottomRight: Radius.circular(20.r),
+                                          ),
+                                    color: senderId == isMe ? AppColors.kPrimary : Colors.white,
+                                  ),
+                                  child: Padding(
+                                    padding: EdgeInsets.all(5.r),
+                                    child: AppText(model.message ?? '',
+                                        color: senderId == isMe ? Colors.white : AppColors.kPrimary),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        }),
                   ),
               ],
             ),

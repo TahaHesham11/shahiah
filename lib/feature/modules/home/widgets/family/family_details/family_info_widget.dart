@@ -41,6 +41,26 @@ class FamilyInfoWidget extends StatelessWidget {
                       ),
                     ),
                   ),
+                  4.sbW,
+
+                  /// todo: check the correct id with hossam
+                  // InkWell(
+                  //   onTap: () => NamedNavigatorImpl.push(
+                  //     ChatDetailsView(
+                  //       userId: userId,
+                  //       userName: model?.name ?? '',
+                  //       familyId: model?.id.toString() ?? '',
+                  //     ),
+                  //   ),
+                  //   child: Container(
+                  //     decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.kPrimary),
+                  //     padding: const EdgeInsets.all(4),
+                  //     child: Icon(
+                  //       model?.isFavorite == true ? Icons.favorite : Icons.favorite_border,
+                  //       color: Colors.white,
+                  //     ),
+                  //   ),
+                  // ),
                 ],
               ),
               12.sbH,

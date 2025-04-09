@@ -6,7 +6,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
 
-import '../../../../core/consts/logger.dart';
 import '../../../../core/consts/strings.dart';
 import '../../../../core/helpers/di/di.dart';
 import '../../../../core/helpers/network/repository/repository_imports.dart';
@@ -20,23 +19,7 @@ class ChatCubit extends Cubit<ChatStates> {
   final Repository repo;
   ChatCubit(this.repo) : super(ChatInitialState());
 
-  final TextEditingController messageController = TextEditingController();
   static ChatCubit of(context) => BlocProvider.of(context);
-  String formatSmartDateTime(String inputDate) {
-    final date = DateTime.parse(inputDate);
-    final now = DateTime.now();
-    final difference = now.difference(date);
-
-    if (difference.inDays == 0) {
-      return DateFormat('h:mm a').format(date); // اليوم: الوقت فقط
-    } else if (difference.inDays == 1) {
-      return 'Yesterday ${DateFormat('h:mm a').format(date)}'; // أمس
-    } else if (difference.inDays < 7) {
-      return DateFormat('EEEE, h:mm a').format(date); // الأسبوع: اسم اليوم
-    } else {
-      return DateFormat('dd MMM yyyy, h:mm a').format(date); // التاريخ الكامل
-    }
-  }
 
   GetAllMessageResponse? allMessageResponse;
   Future<void> getAllChats() async {
@@ -70,12 +53,15 @@ class ChatCubit extends Cubit<ChatStates> {
     response.fold(
       (l) => emit(SendMessageErrorState(l.toString())),
       (r) {
-        showShat(id);
+        messageController.clear();
         emit(SendMessageSuccessState());
       },
     );
   }
 
+  final TextEditingController messageController = TextEditingController();
+  List<Message> get message => showChatModel?.data?.messages ?? [];
+  PusherChannelsFlutter pusher = PusherChannelsFlutter.getInstance();
   PusherChannel? pusherChannel;
   void connectChatChannel(int chatId) async {
     try {
@@ -88,26 +74,36 @@ class ChatCubit extends Cubit<ChatStates> {
       );
       log(pusherChannel!.members.toString());
     } catch (e) {
-      log('ERROR: $e');
+      log('Pusher error: $e');
     }
   }
 
-  final List<Message> _message = <Message>[];
-  List<Message> get message => _message;
-  void onEvent(dynamic event) {
-    // PrintLog.i(event);
+  void onEvent(PusherEvent event) {
     try {
-      log('onEvent: $event');
-      if (event.eventName == PusherConfig.chatEventName) {
-        emit(GetChatInitial());
-        final jsonData = json.decode(event.data);
-        log('sssssssssss');
-        _message.insert(0, Message.fromJson(jsonData['message']));
-        log('bbbbbbbbbbb');
+      if (event.eventName == 'new-message') {
+        final data = json.decode(event.data ?? '{}');
+        final message = Message.fromJson(data['message']);
+        showChatModel?.data?.messages?.insert(0, message);
         emit(GetChatSuccess());
       }
     } catch (e) {
-      PrintLog.e(e.toString());
+      log('onEvent error: $e');
+    }
+  }
+
+  String formatSmartDateTime(String inputDate) {
+    final date = DateTime.parse(inputDate);
+    final now = DateTime.now();
+    final difference = now.difference(date);
+
+    if (difference.inDays == 0) {
+      return DateFormat('h:mm a').format(date);
+    } else if (difference.inDays == 1) {
+      return 'Yesterday ${DateFormat('h:mm a').format(date)}';
+    } else if (difference.inDays < 7) {
+      return DateFormat('EEEE, h:mm a').format(date);
+    } else {
+      return DateFormat('dd MMM yyyy, h:mm a').format(date);
     }
   }
 }

@@ -23,6 +23,7 @@ import '../../../models/pages/content_response.dart';
 import '../../../models/pages/faqs_response.dart';
 import '../../../models/pages/settings_response.dart';
 import '../../../models/user_response/login_response.dart';
+import '../../di/di.dart';
 import '../../local/user_preferences/user_preferences_helper.dart';
 import '../../navigator/named_navigator_impl.dart';
 import '../dio/dio_helper.dart';

@@ -11,7 +11,11 @@ class RepoImpl extends Repository {
       onSuccess: () async {
         final f = await dioHelper.post(
           EndPoints.login,
-          data: FormData.fromMap({'phone': phone, 'password': password}),
+          data: FormData.fromMap({
+            'phone': phone,
+            'password': password,
+            'device_token': fcmToken,
+          }),
         );
         return LoginResponse.fromJson(f.data);
       },
@@ -44,6 +48,7 @@ class RepoImpl extends Repository {
             'city_id': cityId,
             'district_id': districtId,
             'gender': gender,
+            'device_token': fcmToken,
           }),
         );
         return LoginResponse.fromJson(f.data);
