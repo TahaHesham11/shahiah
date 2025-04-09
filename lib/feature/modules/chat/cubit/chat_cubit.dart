@@ -36,27 +36,15 @@ class ChatCubit extends Cubit<ChatStates> {
       await pusher.init(
         apiKey: PusherConfig.apiKey,
         cluster: PusherConfig.cluster,
-        onConnectionStateChange: onConnectionStateChange,
+        onConnectionStateChange: (currentState, previousState) => PrintLog.i('Connection: $currentState'),
         onError: (message, code, error) => PrintLog.e('Pusher error: $message | $code | $error'),
-
-        ///
         onSubscriptionSucceeded: (channelName, data) => PrintLog.i('onSubscriptionSucceeded: $channelName data: $data'),
         onEvent: onEvent,
-        // onSubscriptionError: onSubscriptionError,
-        // onDecryptionFailure: onDecryptionFailure,
-        // onMemberAdded: onMemberAdded,
-        // onMemberRemoved: onMemberRemoved,
-        // authEndpoint: "<Your Authendpoint>",
-        // onAuthorizer: onAuthorizer
       );
       await pusher.connect();
     } catch (e) {
       PrintLog.e('Failed to init Pusher: $e');
     }
-  }
-
-  void onConnectionStateChange(dynamic currentState, dynamic previousState) {
-    PrintLog.i('Connection: $currentState');
   }
 
   // Connect to the chat channel
@@ -81,6 +69,7 @@ class ChatCubit extends Cubit<ChatStates> {
         final data = json.decode(event.data ?? '{}');
         final message = Message.fromJson(data['message']);
         showChatModel?.data?.messages?.insert(0, message); // Add the new message at the top
+        emit(NewMessageReceivedState(message));
         emit(GetChatSuccess());
       }
     } catch (e) {

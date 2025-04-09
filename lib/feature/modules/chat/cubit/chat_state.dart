@@ -41,3 +41,9 @@ class ChatChannelError extends ChatStates {
   final String error;
   ChatChannelError(this.error);
 }
+
+class NewMessageReceivedState extends ChatStates {
+  final Message newMessage;
+
+  NewMessageReceivedState(this.newMessage);
+}
