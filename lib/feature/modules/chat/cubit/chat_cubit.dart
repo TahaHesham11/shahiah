@@ -8,7 +8,6 @@ import 'package:intl/intl.dart';
 import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
 
 import '../../../../core/consts/strings.dart';
-import '../../../../core/helpers/di/di.dart';
 import '../../../../core/helpers/network/repository/repository_imports.dart';
 import '../../../../core/models/chat/get_all_message_response.dart';
 import '../../../../core/models/chat/message.dart';
@@ -17,17 +16,16 @@ import '../../../../core/models/chat/show_chat_response.dart';
 part 'chat_state.dart';
 
 class ChatCubit extends Cubit<ChatStates> {
-  final Repository repo;
   ChatCubit(this.repo) : super(ChatInitialState());
 
-  static ChatCubit of(context) => BlocProvider.of(context);
+  final Repository repo;
+  static ChatCubit of(BuildContext context) => BlocProvider.of(context);
 
   final TextEditingController messageController = TextEditingController();
+  List<Message> get message => showChatModel?.data?.messages ?? [];
 
   GetAllMessageResponse? allMessageResponse;
   ShowChatResponse? showChatModel;
-
-  List<Message> get message => showChatModel?.data?.messages ?? [];
 
   Future<void> getAllChats() async {
     emit(GetAllChatsLoadingState());
@@ -39,6 +37,51 @@ class ChatCubit extends Cubit<ChatStates> {
         emit(GetAllChatsSuccessState());
       },
     );
+  }
+
+  final PusherChannelsFlutter pusher = PusherChannelsFlutter.getInstance();
+  PusherChannel? pusherChannel;
+
+  Future<void> initPusher() async {
+    try {
+      await pusher.init(
+        apiKey: PusherConfig.apiKey,
+        cluster: PusherConfig.cluster,
+        onError: (message, code, error) => log('Pusher error: $message'),
+        onSubscriptionSucceeded: (channelName, data) => log('Subscribed: $channelName'),
+      );
+      await pusher.connect();
+    } catch (e) {
+      log('Pusher init error: $e');
+    }
+  }
+
+  void connectChatChannel(int chatId) async {
+    try {
+      pusherChannel?.unsubscribe();
+
+      pusherChannel = await pusher.subscribe(
+        channelName: '${PusherConfig.chatChannelName}$chatId',
+        onEvent: (event) => onEvent(event as PusherEvent),
+        onSubscriptionError: (err) => log('Subscription error: $err'),
+        onSubscriptionSucceeded: (data) => log('Subscribed successfully'),
+      );
+    } catch (e) {
+      log('connectChatChannel error: $e');
+    }
+  }
+
+  void onEvent(PusherEvent event) {
+    try {
+      if (event.eventName == 'new-message') {
+        final data = json.decode(event.data ?? '{}');
+        final newMessage = Message.fromJson(data['message']);
+        showChatModel?.data?.messages?.insert(0, newMessage);
+        emit(GetChatSuccess());
+      }
+    } catch (e) {
+      log('onEvent error: $e');
+    }
   }
 
   Future<void> showShat(String id) async {
@@ -53,9 +96,12 @@ class ChatCubit extends Cubit<ChatStates> {
     );
   }
 
-  Future<void> sendMessage(String familyId, String id) async {
+  Future<void> sendMessage(String familyId, String userId) async {
     emit(SendMessageLoadingState());
-    final response = await repo.sendMessage(familyId: familyId, message: messageController.text);
+    final response = await repo.sendMessage(
+      familyId: familyId,
+      message: messageController.text,
+    );
     response.fold(
       (l) => emit(SendMessageErrorState(l.toString())),
       (r) {
@@ -63,48 +109,6 @@ class ChatCubit extends Cubit<ChatStates> {
         emit(SendMessageSuccessState());
       },
     );
-  }
-
-  final PusherChannelsFlutter pusher = PusherChannelsFlutter.getInstance();
-  PusherChannel? pusherChannel;
-  int? currentChatId;
-
-  void connectChatChannel(int chatId) async {
-    if (currentChatId == chatId) return;
-    currentChatId = chatId;
-
-    emit(ChatChannelConnecting());
-    try {
-      pusherChannel?.unsubscribe();
-      pusherChannel = await di<PusherChannelsFlutter>().subscribe(
-        channelName: '${PusherConfig.chatChannelName}$chatId',
-        onSubscriptionError: (e) {
-          log('Subscription error: $e');
-          emit(ChatChannelError(e.toString()));
-        },
-        onSubscriptionSucceeded: (d) {
-          log('Subscription succeeded: $d');
-          emit(ChatChannelConnected());
-        },
-        onEvent: onEvent,
-      );
-    } catch (e) {
-      log('Pusher error: $e');
-      emit(ChatChannelError(e.toString()));
-    }
-  }
-
-  void onEvent(PusherEvent event) {
-    try {
-      if (event.eventName == 'new-message') {
-        final data = json.decode(event.data ?? '{}');
-        final message = Message.fromJson(data['message']);
-        showChatModel?.data?.messages?.insert(0, message);
-        emit(GetChatSuccess());
-      }
-    } catch (e) {
-      log('Event error: $e');
-    }
   }
 
   String formatSmartDateTime(String inputDate) {
@@ -121,11 +125,5 @@ class ChatCubit extends Cubit<ChatStates> {
     } else {
       return DateFormat('dd MMM yyyy, h:mm a').format(date);
     }
-  }
-
-  @override
-  Future<void> close() {
-    pusherChannel?.unsubscribe();
-    return super.close();
   }
 }

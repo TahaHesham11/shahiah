@@ -44,7 +44,7 @@ dependencies:
   flutter_widget_from_html: ^0.16.0
   carousel_slider: ^5.0.0
   flutter_easy_faq: ^1.0.1
-  pusher_channels_flutter: ^2.4.0
+  pusher_channels_flutter: ^2.5.0
   emoji_picker_flutter: ^4.3.0
 
 
