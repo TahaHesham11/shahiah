@@ -58,7 +58,6 @@ Future init() async {
   /// pusher=================
 
   final pusher = PusherChannelsFlutter.getInstance();
-
   await pusher.init(
     apiKey: PusherConfig.apiKey,
     cluster: PusherConfig.cluster,
@@ -80,3 +79,4 @@ void injectFCMToken(String? fcmToken) {
 }
 
 String get fcmToken => di<String>(instanceName: 'fcmToken');
+final pusherClient = di<PusherChannelsFlutter>();

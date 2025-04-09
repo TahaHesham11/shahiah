@@ -66,6 +66,14 @@ class _ChatDetailsViewState extends State<ChatDetailsView> {
               },
               icon: const Icon(Icons.arrow_back, color: Colors.white),
             ),
+            actions: [
+              IconButton(
+                onPressed: () {
+                  cubit.connectChatChannel(widget.userId);
+                },
+                icon: const Icon(Icons.connect_without_contact, color: Colors.white),
+              ),
+            ],
           ),
           bottomSheet: SizedBox(
             height: !_emojiShowing ? 80.h : 300.h,

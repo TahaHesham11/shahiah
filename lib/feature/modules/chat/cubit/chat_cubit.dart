@@ -7,7 +7,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
 
+import '../../../../core/consts/logger.dart';
 import '../../../../core/consts/strings.dart';
+import '../../../../core/helpers/di/di.dart';
 import '../../../../core/helpers/network/repository/repository_imports.dart';
 import '../../../../core/models/chat/get_all_message_response.dart';
 import '../../../../core/models/chat/message.dart';
@@ -39,32 +41,33 @@ class ChatCubit extends Cubit<ChatStates> {
     );
   }
 
-  final PusherChannelsFlutter pusher = PusherChannelsFlutter.getInstance();
   PusherChannel? pusherChannel;
 
   Future<void> initPusher() async {
     try {
-      await pusher.init(
+      await pusherClient.init(
         apiKey: PusherConfig.apiKey,
         cluster: PusherConfig.cluster,
         onError: (message, code, error) => log('Pusher error: $message'),
         onSubscriptionSucceeded: (channelName, data) => log('Subscribed: $channelName'),
       );
-      await pusher.connect();
+      await pusherClient.connect();
     } catch (e) {
       log('Pusher init error: $e');
     }
   }
 
   void connectChatChannel(int chatId) async {
+    pusherChannel?.unsubscribe();
+    print('x' * 100);
+    print(chatId);
+    print('x' * 100);
     try {
-      pusherChannel?.unsubscribe();
-
-      pusherChannel = await pusher.subscribe(
+      pusherChannel = await pusherClient.subscribe(
         channelName: '${PusherConfig.chatChannelName}$chatId',
         onEvent: (event) => onEvent(event as PusherEvent),
-        onSubscriptionError: (err) => log('Subscription error: $err'),
-        onSubscriptionSucceeded: (data) => log('Subscribed successfully'),
+        onSubscriptionError: (err) => PrintLog.e('Subscription error: $err'),
+        onSubscriptionSucceeded: (data) => PrintLog.i('Subscribed successfully'),
       );
     } catch (e) {
       log('connectChatChannel error: $e');
@@ -72,6 +75,7 @@ class ChatCubit extends Cubit<ChatStates> {
   }
 
   void onEvent(PusherEvent event) {
+    print('a' * 100);
     try {
       if (event.eventName == 'new-message') {
         final data = json.decode(event.data ?? '{}');
