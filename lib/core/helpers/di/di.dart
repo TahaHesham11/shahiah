@@ -1,6 +1,4 @@
 import 'package:get_it/get_it.dart';
-import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
-// import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../feature/auth/forget_password/forget_password_cubit.dart';
@@ -15,8 +13,6 @@ import '../../../feature/modules/home/cubit/home_cubit.dart';
 import '../../../feature/modules/more/more_imports.dart';
 import '../../../feature/splash/cubit/onboarding/on_boarding_cubit.dart';
 import '../../../feature/splash/cubit/splash/splash_cubit.dart';
-import '../../consts/logger.dart';
-import '../../consts/strings.dart';
 import '../local/cache_helper.dart';
 import '../network/cubit/cubit.dart';
 import '../network/dio/dio_helper.dart';
@@ -54,21 +50,6 @@ Future init() async {
   di.registerFactory<FaqsCubit>(() => FaqsCubit(di<Repository>()));
   di.registerFactory<ContactUsCubit>(() => ContactUsCubit(di<Repository>()));
   di.registerFactory<ChatCubit>(() => ChatCubit(di<Repository>()));
-
-  /// pusher=================
-
-  final pusher = PusherChannelsFlutter.getInstance();
-  await pusher.init(
-    apiKey: PusherConfig.apiKey,
-    cluster: PusherConfig.cluster,
-    onError: (message, code, error) => PrintLog.e('Pusher error: $message'),
-    onConnectionStateChange: (currentState, previousState) =>
-        PrintLog.i('Pusher state: $previousState ➜ $currentState'),
-  );
-  await pusher.connect();
-  di.registerLazySingleton<PusherChannelsFlutter>(() => pusher);
-
-  ///
 }
 
 void injectFCMToken(String? fcmToken) {
@@ -79,4 +60,3 @@ void injectFCMToken(String? fcmToken) {
 }
 
 String get fcmToken => di<String>(instanceName: 'fcmToken');
-final pusherClient = di<PusherChannelsFlutter>();
