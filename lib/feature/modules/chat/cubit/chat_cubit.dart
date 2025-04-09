@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
@@ -21,7 +22,13 @@ class ChatCubit extends Cubit<ChatStates> {
 
   static ChatCubit of(context) => BlocProvider.of(context);
 
+  final TextEditingController messageController = TextEditingController();
+
   GetAllMessageResponse? allMessageResponse;
+  ShowChatResponse? showChatModel;
+
+  List<Message> get message => showChatModel?.data?.messages ?? [];
+
   Future<void> getAllChats() async {
     emit(GetAllChatsLoadingState());
     final response = await repo.getAllChats();
@@ -34,7 +41,6 @@ class ChatCubit extends Cubit<ChatStates> {
     );
   }
 
-  ShowChatResponse? showChatModel;
   Future<void> showShat(String id) async {
     emit(ShowChatLoadingState());
     final response = await repo.showShat(id);
@@ -59,22 +65,32 @@ class ChatCubit extends Cubit<ChatStates> {
     );
   }
 
-  final TextEditingController messageController = TextEditingController();
-  List<Message> get message => showChatModel?.data?.messages ?? [];
-  PusherChannelsFlutter pusher = PusherChannelsFlutter.getInstance();
+  final PusherChannelsFlutter pusher = PusherChannelsFlutter.getInstance();
   PusherChannel? pusherChannel;
+  int? currentChatId;
+
   void connectChatChannel(int chatId) async {
+    if (currentChatId == chatId) return;
+    currentChatId = chatId;
+
+    emit(ChatChannelConnecting());
     try {
       pusherChannel?.unsubscribe();
       pusherChannel = await di<PusherChannelsFlutter>().subscribe(
         channelName: '${PusherConfig.chatChannelName}$chatId',
-        onSubscriptionError: (e) => log('onSubscriptionError: $e'),
-        onSubscriptionSucceeded: (d) => log('onSubscriptionSucceeded: $d'),
+        onSubscriptionError: (e) {
+          log('Subscription error: $e');
+          emit(ChatChannelError(e.toString()));
+        },
+        onSubscriptionSucceeded: (d) {
+          log('Subscription succeeded: $d');
+          emit(ChatChannelConnected());
+        },
         onEvent: onEvent,
       );
-      log(pusherChannel!.members.toString());
     } catch (e) {
       log('Pusher error: $e');
+      emit(ChatChannelError(e.toString()));
     }
   }
 
@@ -87,7 +103,7 @@ class ChatCubit extends Cubit<ChatStates> {
         emit(GetChatSuccess());
       }
     } catch (e) {
-      log('onEvent error: $e');
+      log('Event error: $e');
     }
   }
 
@@ -105,5 +121,11 @@ class ChatCubit extends Cubit<ChatStates> {
     } else {
       return DateFormat('dd MMM yyyy, h:mm a').format(date);
     }
+  }
+
+  @override
+  Future<void> close() {
+    pusherChannel?.unsubscribe();
+    return super.close();
   }
 }
