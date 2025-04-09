@@ -26,6 +26,7 @@ class FamiliesDetailsResponse {
 
 class FamiliesDetailsData {
   final int? id;
+  final int? chatId;
   final String? name;
   final String? description;
   final String? city;
@@ -39,6 +40,7 @@ class FamiliesDetailsData {
 
   FamiliesDetailsData({
     this.id,
+    this.chatId,
     this.name,
     this.description,
     this.city,
@@ -54,6 +56,7 @@ class FamiliesDetailsData {
 
   factory FamiliesDetailsData.fromJson(Map<String, dynamic> json) => FamiliesDetailsData(
         id: json['id'],
+        chatId: json['chat_id'],
         name: json['name'],
         description: json['description'],
         city: json['city'],
@@ -70,6 +73,7 @@ class FamiliesDetailsData {
 
   Map<String, dynamic> toJson() => {
         'id': id,
+        'chat_id': chatId,
         'name': name,
         'description': description,
         'city': city,

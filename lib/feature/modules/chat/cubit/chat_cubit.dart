@@ -102,17 +102,16 @@ class ChatCubit extends Cubit<ChatStates> {
     );
   }
 
-  Future<void> sendMessage(String familyId, String userId) async {
+  Future<void> sendMessage(String familyId) async {
     emit(SendMessageLoadingState());
-    final response = await repo.sendMessage(
-      familyId: familyId,
-      message: messageController.text,
-    );
+    final response = await repo.sendMessage(familyId: familyId, message: messageController.text);
     response.fold(
       (l) => emit(SendMessageErrorState(l.toString())),
       (r) {
         if (r.success == true && r.data != null) {
-          showChatModel?.data?.messages?.addAll(r.data!.messages ?? []);
+          // showChatModel?.data?.messages?.addAll(r.data!.messages ?? []);
+          // add r.data.lastMessage  to showChatModel?.data?.messages
+          showChatModel?.data?.messages?.insert(0, r.data!.lastMessage!);
           messageController.clear();
           emit(SendMessageSuccessState());
         } else {

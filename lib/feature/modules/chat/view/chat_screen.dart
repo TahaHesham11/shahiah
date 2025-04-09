@@ -14,13 +14,13 @@ import '../cubit/chat_cubit.dart';
 import '../widgets/chat_user_item.dart';
 
 class ChatDetailsView extends StatefulWidget {
-  final int userId;
+  final int chatId;
   final String userName, familyId;
   final VoidCallback? onBack;
 
   const ChatDetailsView({
     super.key,
-    required this.userId,
+    required this.chatId,
     required this.userName,
     required this.familyId,
     this.onBack,
@@ -39,8 +39,8 @@ class _ChatDetailsViewState extends State<ChatDetailsView> {
   void initState() {
     super.initState();
     final cubit = ChatCubit.of(context);
-    cubit.showShat('${widget.userId}');
-    cubit.connectChatChannel(widget.userId);
+    cubit.connectChatChannel(widget.chatId);
+    cubit.showShat('${widget.chatId}');
 
     WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom());
   }
@@ -63,7 +63,12 @@ class _ChatDetailsViewState extends State<ChatDetailsView> {
   Widget build(BuildContext context) {
     return BlocConsumer<ChatCubit, ChatStates>(
       listener: (context, state) {
-        if (state is SendMessageSuccessState || state is NewMessageReceivedState) _scrollToBottom();
+        if (state is SendMessageSuccessState || state is NewMessageReceivedState) {
+          _scrollToBottom();
+          if (_emojiShowing == true) {
+            setState(() => _emojiShowing = false);
+          }
+        }
       },
       builder: (context, state) {
         final cubit = ChatCubit.of(context);
@@ -131,10 +136,7 @@ class _ChatDetailsViewState extends State<ChatDetailsView> {
                         child: IconButton(
                           icon: const Icon(Icons.send),
                           color: Colors.white,
-                          onPressed: () => cubit.sendMessage(
-                            widget.familyId.toString(),
-                            widget.userId.toString(),
-                          ),
+                          onPressed: () => cubit.sendMessage(widget.familyId.toString()),
                         ),
                       ),
                     ],
@@ -181,7 +183,10 @@ class _ChatDetailsViewState extends State<ChatDetailsView> {
                       shrinkWrap: true,
                       controller: _scrollController,
                       itemCount: cubit.message.length,
-                      itemBuilder: (context, index) => ChatUserItem(model: cubit.message[index]),
+                      itemBuilder: (context, i) {
+                        var reversedIndex = cubit.message.length - 1 - i;
+                        return ChatUserItem(model: cubit.message[reversedIndex]);
+                      },
                     ),
                   ),
               ],

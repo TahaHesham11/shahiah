@@ -39,7 +39,7 @@ class AllChatScreen extends StatelessWidget {
                         BlocProvider.value(
                           value: cubit,
                           child: ChatDetailsView(
-                            userId: cubit.allMessageResponse!.data![index].id!,
+                            chatId: cubit.allMessageResponse!.data![index].id!,
                             familyId: cubit.allMessageResponse!.data![index].familyId!.toString(),
                             userName: cubit.allMessageResponse!.data![index].family!,
                             onBack: () async => await cubit.getAllChats(),
