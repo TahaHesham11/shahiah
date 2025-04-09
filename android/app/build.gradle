@@ -38,7 +38,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.code7x.shahiah"
+    namespace = "com.user.shahiah"
     compileSdk = 35
     ndkVersion = "27.0.12077973"
 
@@ -57,7 +57,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.code7x.app"
+        applicationId = "com.user.shahiah"
         minSdk = 23
         targetSdk = flutter.targetSdkVersion
         versionCode = flutterVersionCode.toInteger()

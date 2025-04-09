@@ -4,26 +4,6 @@
     "project_id": "shahia-91737",
     "storage_bucket": "shahia-91737.firebasestorage.app"
   },
-  "client": [
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:714758190210:android:f4ba89c05270ef7f60709b",
-        "android_client_info": {
-          "package_name": "com.code7x.app"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyDVzego_L_l9tLgsVkrATl5D7P8wsPultA"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    }
-  ],
+  "client": [],
   "configuration_version": "1"
 }

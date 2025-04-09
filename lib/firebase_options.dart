@@ -50,7 +50,6 @@ class DefaultFirebaseOptions {
     messagingSenderId: '714758190210',
     projectId: 'shahia-91737',
     storageBucket: 'shahia-91737.firebasestorage.app',
-    iosBundleId: 'com.shahia.shahiah',
+    iosBundleId: 'com.user.shahiah',
   );
-
 }

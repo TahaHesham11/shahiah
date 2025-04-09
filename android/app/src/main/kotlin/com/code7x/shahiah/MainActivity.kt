@@ -1,4 +1,4 @@
-package com.code7x.shahiah
+package com.user.shahiah
 
 import io.flutter.embedding.android.FlutterActivity
 
