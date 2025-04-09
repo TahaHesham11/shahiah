@@ -14,35 +14,38 @@ class ChatUserItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool _isMe = model.senderId.toString() != UserPreferencesHelper().getUserPreference()!.user!.id.toString();
-    // log(model.senderId.toString(), name: 'senderId');
-    // log(UserPreferencesHelper().getUserPreference()!.user!.id.toString(), name: 'user');
+    final currentUserId = UserPreferencesHelper().getUserPreference()?.user?.id.toString();
+    final isSenderMe = model.senderId.toString() != currentUserId;
+    final messageText = model.message ?? '';
+    final messageTime = ChatCubit.of(context).formatSmartDateTime(model.createdAt.toString());
+
     return Padding(
       padding: EdgeInsets.all(8.r),
       child: Column(
-        crossAxisAlignment: _isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+        crossAxisAlignment: isSenderMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
         children: [
           Container(
-            padding: EdgeInsets.all(5.r),
+            padding: EdgeInsets.all(10.r),
+            constraints: BoxConstraints(maxWidth: context.width - 100),
             decoration: BoxDecoration(
+              color: isSenderMe ? AppColors.kPrimary : Colors.white,
               border: Border.all(color: AppColors.kPrimary),
-              borderRadius: _isMe
-                  ? BorderRadius.only(bottomLeft: _r20, topRight: _r20, bottomRight: _r20)
-                  : BorderRadius.only(bottomRight: _r20, topLeft: _r20, bottomLeft: _r20),
-              color: _isMe ? AppColors.kPrimary : Colors.white,
-            ),
-            child: Container(
-              padding: EdgeInsets.all(5.r),
-              constraints: BoxConstraints(maxWidth: context.width - 100),
-              child: AppText(
-                model.message ?? '',
-                textAlign: _isMe ? TextAlign.start : TextAlign.end,
-                color: _isMe ? Colors.white : AppColors.kPrimary,
-                maxLines: 100,
+              borderRadius: BorderRadius.only(
+                topLeft: isSenderMe ? Radius.zero : _r20,
+                topRight: isSenderMe ? _r20 : Radius.zero,
+                bottomLeft: _r20,
+                bottomRight: _r20,
               ),
             ),
+            child: AppText(
+              messageText,
+              textAlign: TextAlign.start,
+              color: isSenderMe ? Colors.white : AppColors.kPrimary,
+              maxLines: 100,
+            ),
           ),
-          AppText(ChatCubit.of(context).formatSmartDateTime(model.createdAt.toString())),
+          SizedBox(height: 4.h),
+          AppText(messageTime, size: 10.sp, color: Colors.grey),
         ],
       ),
     );
