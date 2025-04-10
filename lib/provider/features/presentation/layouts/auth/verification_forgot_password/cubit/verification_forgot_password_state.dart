@@ -2,8 +2,7 @@ part of 'verification_forgot_password_cubit.dart';
 
 class VerificationForgotPasswordState {}
 
-final class VerificationForgotPasswordInitial
-    extends VerificationForgotPasswordState {}
+final class VerificationForgotPasswordInitial extends VerificationForgotPasswordState {}
 
 final class TimerState extends VerificationForgotPasswordState {}
 
@@ -14,27 +13,27 @@ final class TimerCompletedState extends VerificationForgotPasswordState {}
 final class SendOtpLoading extends VerificationForgotPasswordState {}
 
 final class SendOtpFailed extends VerificationForgotPasswordState {
-  final String? errMessage;
+  final String? error;
 
-  SendOtpFailed({this.errMessage, required String message});
+  SendOtpFailed({this.error, required String message});
 }
 
 final class SendOtpSuccess extends VerificationForgotPasswordState {
-  final String? errMessage;
+  final String? error;
 
-  SendOtpSuccess({this.errMessage, required String message});
+  SendOtpSuccess({this.error, required String message});
 }
 
 final class VerifyOtpLoading extends VerificationForgotPasswordState {}
 
 final class VerifyOtpFailed extends VerificationForgotPasswordState {
-  final String? errMessage;
+  final String? error;
 
-  VerifyOtpFailed({this.errMessage});
+  VerifyOtpFailed({this.error});
 }
 
 final class VerifyOtpSuccess extends VerificationForgotPasswordState {
-  final String? errMessage;
+  final String? error;
 
-  VerifyOtpSuccess({this.errMessage, required String message});
+  VerifyOtpSuccess({this.error, required String message});
 }

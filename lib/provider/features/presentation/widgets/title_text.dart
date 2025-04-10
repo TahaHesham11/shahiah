@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '../../../core/app_color.dart';
+import '../../../../core/consts/app_colors.dart';
 
 class TitleText extends StatelessWidget {
   final String title;
@@ -10,13 +9,7 @@ class TitleText extends StatelessWidget {
   final double? fontSize;
   final EdgeInsetsGeometry? margin;
 
-  const TitleText(
-      {super.key,
-      required this.title,
-      this.color,
-      this.margin,
-      this.textAlign,
-      this.fontSize});
+  const TitleText({super.key, required this.title, this.color, this.margin, this.textAlign, this.fontSize});
 
   @override
   Widget build(BuildContext context) {
@@ -25,10 +18,7 @@ class TitleText extends StatelessWidget {
       child: Text(
         title,
         textAlign: textAlign,
-        style: TextStyle(
-            fontSize: fontSize ?? 24.sp,
-            fontWeight: FontWeight.w400,
-            color: color ?? AppColor.myBlack),
+        style: TextStyle(fontSize: fontSize ?? 24.sp, fontWeight: FontWeight.w400, color: color ?? AppColors.kBlack),
       ),
     );
   }

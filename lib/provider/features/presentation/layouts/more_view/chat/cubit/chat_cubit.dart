@@ -1,27 +1,24 @@
 import 'dart:convert';
 import 'dart:developer';
 
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
-import 'package:shahiah/features/data/models/provider/chat/get_all_chat_provider_model.dart';
-import 'package:shahiah/features/data/models/provider/chat/send_message_provider_model.dart';
+import '../../../../../data/models/provider/chat/get_all_chat_provider_model.dart';
+import '../../../../../data/models/provider/chat/send_message_provider_model.dart';
 
-import '../../../../../data/date_source/local/cache_helper.dart';
-import '../../../../../data/date_source/remote/api/dio_consumer.dart';
+import '../../../../../../../core/helpers/di/di.dart';
+import '../../../../../../../core/helpers/network/repository/repository_imports.dart';
 import '../../../../../data/models/provider/chat/get_one_chat_provider_model.dart';
-import '../../../../../data/repositories/provider_repository.dart';
 import '../pusher/pusher_handler.dart';
 
 part 'chat_state.dart';
 
 class ChatCubit extends Cubit<ChatState> {
   ChatCubit() : super(ChatInitial());
-  UserRepository userRepository = UserRepository(api: DioConsumer(dio: Dio()));
 
-  static ChatCubit get(context) => BlocProvider.of(context);
+  static ChatCubit of(context) => BlocProvider.of(context);
   final messageController = TextEditingController();
   String formatSmartDateTime(String inputDate) {
     final date = DateTime.parse(inputDate);
@@ -44,7 +41,7 @@ class ChatCubit extends Cubit<ChatState> {
   void initializePusher() async {
     log('Initializing Pusher...');
     pusherConfig = PusherConfig();
-    pusherConfig.initPusher(channelName: 'private-chat.${CacheHelper.getData(key: 'chat_id')}', onEvent);
+    pusherConfig.initPusher(channelName: 'private-chat. {CacheHelper.getData(key: chat_id)}', onEvent);
   }
 
   String? msg;
@@ -53,8 +50,8 @@ class ChatCubit extends Cubit<ChatState> {
   onEvent(PusherEvent event) {
     log('===');
 
-    log("Received event: ${event.eventName}");
-    log("Event data: ${event.data}");
+    log('Received event: ${event.eventName}');
+    log('Event data: ${event.data}');
     log('5555555555');
 
     if (event.eventName == 'App\\Events\\MessageSent') {
@@ -76,7 +73,7 @@ class ChatCubit extends Cubit<ChatState> {
 
         createdTimeList!.add(decodedData['created_at']); // استخدم created_at بدلًا من sender_type
 
-        log("New message: $receivedMessage from sender type: $receivedSenderType");
+        log('New message: $receivedMessage from sender type: $receivedSenderType');
 
         emit(UseMessage());
         animateListToTheEnd();
@@ -102,7 +99,7 @@ class ChatCubit extends Cubit<ChatState> {
   Future<void> getAllChat() async {
     emit(GetAllChatLoading());
 
-    final response = await userRepository.getAllChat();
+    final response = await di<UserRepository>().getAllChat();
     response.fold(
       (errorMessage) => emit(GetAllChatError()),
       (signInModel) async {
@@ -117,7 +114,7 @@ class ChatCubit extends Cubit<ChatState> {
   Future<void> getOneChat({required int id}) async {
     emit(GetOneChatLoading());
 
-    final response = await userRepository.getOneChat(id: id);
+    final response = await di<UserRepository>().getOneChat(id: id);
     response.fold(
       (errorMessage) => emit(GetOneChatError()),
       (signInModel) async {
@@ -137,7 +134,7 @@ class ChatCubit extends Cubit<ChatState> {
   Future<void> sendMessage({required int userId}) async {
     emit(SendChatLoading());
 
-    final response = await userRepository.sendMessage(userId: userId, message: messageController);
+    final response = await di<UserRepository>().sendMessage(userId: userId, message: messageController.text);
     response.fold(
       (errorMessage) => emit(SendChatError()),
       (signInModel) async {
@@ -147,7 +144,7 @@ class ChatCubit extends Cubit<ChatState> {
           ...?messages,
         ];
         log('////////////***********');
-        senderTypeList = [...?senderTypeList, "seller"];
+        senderTypeList = [...?senderTypeList, 'seller'];
         log('MMMMMMEEEEEESSSSSSSSage$messages');
         animateListToTheEnd();
         getAllChat();

@@ -11,27 +11,27 @@ final class TimerCompletedState extends VerificationState {}
 final class VerifyAccountLoading extends VerificationState {}
 
 final class VerifyAccountSuccess extends VerificationState {
-  final String? errMessage;
+  final String? error;
 
-  VerifyAccountSuccess({this.errMessage, required String message});
+  VerifyAccountSuccess({this.error, required String message});
 }
 
 final class VerifyAccountFailed extends VerificationState {
-  final String? errMessage;
+  final String? error;
 
-  VerifyAccountFailed({this.errMessage, required String message});
+  VerifyAccountFailed({this.error, required String message});
 }
 
 final class SendOtpLoading extends VerificationState {}
 
 final class SendOtpFailed extends VerificationState {
-  final String? errMessage;
+  final String? error;
 
-  SendOtpFailed({this.errMessage, required String message});
+  SendOtpFailed({this.error, required String message});
 }
 
 final class SendOtpSuccess extends VerificationState {
-  final String? errMessage;
+  final String? error;
 
-  SendOtpSuccess({this.errMessage, required String message});
+  SendOtpSuccess({this.error, required String message});
 }

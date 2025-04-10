@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '../../../core/app_color.dart';
+import '../../../../core/consts/app_colors.dart';
 
 class MyText extends StatelessWidget {
   final String text;
@@ -61,10 +60,10 @@ class MyText extends StatelessWidget {
                 height: height ?? 0,
                 fontWeight: fontWeight ?? FontWeight.w400,
                 fontSize: fontSize ?? 15.sp,
-                color: color ?? AppColor.myGrey,
+                color: color ?? AppColors.textColor,
                 backgroundColor: backgroundColor,
                 decoration: decoration,
-                decorationColor: decorationColor ?? AppColor.myGrey),
+                decorationColor: decorationColor ?? AppColors.textColor),
       ),
     );
   }

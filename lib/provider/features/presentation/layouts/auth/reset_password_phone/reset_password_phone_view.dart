@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/core/app_images.dart';
-import 'package:shahiah/features/presentation/layouts/auth/reset_password_phone/cubit/reset_password_phone_cubit.dart';
-import 'package:shahiah/features/presentation/widgets/my_button.dart';
-import 'package:shahiah/features/presentation/widgets/text_form_field.dart';
-import 'package:shahiah/features/presentation/widgets/validate.dart';
-import 'package:shahiah/translation/all_translation.dart';
+import '../../../../../../core/consts/app_colors.dart';
 
-import '../../../../../core/show_toast.dart';
+import '../../../../../../common/alert_message.dart';
+import '../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../../core/app_images.dart';
+import '../../../widgets/my_button.dart';
 import '../../../widgets/my_text.dart';
+import '../../../widgets/text_form_field.dart';
+import '../../../widgets/validate.dart';
+import 'cubit/reset_password_phone_cubit.dart';
 
 class ResetPasswordPhoneView extends StatelessWidget {
   const ResetPasswordPhoneView({super.key});
@@ -22,15 +22,15 @@ class ResetPasswordPhoneView extends StatelessWidget {
       child: BlocConsumer<ResetPasswordPhoneCubit, ResetPasswordPhoneState>(
         listener: (context, state) {
           if (state is ResetPasswordPhoneFailed) {
-            showErrorToast(context, errorMessage: state.errMessage);
+            showErrorToast(context, errorMessage: state.error);
           }
           if (state is ResetPasswordPhoneSuccess) {
-            final cubit = ResetPasswordPhoneCubit.get(context);
+            final cubit = ResetPasswordPhoneCubit.of(context);
             showSuccessToast(context, successMessage: cubit.resetPasswordCodeModelProvider!.message);
           }
         },
         builder: (context, state) {
-          final cubit = ResetPasswordPhoneCubit.get(context);
+          final cubit = ResetPasswordPhoneCubit.of(context);
           return Scaffold(
             body: SingleChildScrollView(
               child: Padding(
@@ -47,12 +47,12 @@ class ResetPasswordPhoneView extends StatelessWidget {
                           Icon(
                             Icons.lock,
                             size: 30.sp,
-                            color: AppColor.myColor,
+                            color: AppColors.kPrimary,
                           ),
                           MyText(
                             text: 'Forgot Password'.tr,
                             fontSize: 20.sp,
-                            color: AppColor.myBlack,
+                            color: AppColors.kBlack,
                           ),
                         ],
                       ),

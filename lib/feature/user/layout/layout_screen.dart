@@ -1,9 +1,9 @@
-import 'cubit/layout_cubit.dart';
-import 'bottom_navigation_bar.dart';
 import 'package:flutter/material.dart';
-import '../../../core/helpers/di/di.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/helpers/di/di.dart';
+import 'bottom_navigation_bar.dart';
+import 'cubit/layout_cubit.dart';
 
 class LayoutScreen extends StatelessWidget {
   const LayoutScreen({super.key});
@@ -17,10 +17,14 @@ class LayoutScreen extends StatelessWidget {
           final cubit = LayoutCubit.of(context);
           return Scaffold(
             body: cubit.screensList[cubit.currentIndex],
-            bottomNavigationBar: CustomBottomNavigationBar(
-              currentIndex: cubit.currentIndex,
-              onItemTap: (int index) => cubit.updatePageIndex(index),
-            ),
+            bottomNavigationBar: CustomBtnBar(index: cubit.currentIndex, onTap: (i) => cubit.updatePageIndex(i)),
+            // body: cubit.bodyScreens[cubit.bottomNavIndex], // ✅ عرض الشاشة الحالية مباشرة
+            // bottomNavigationBar: CustomBottomNavBar(
+            //   current: cubit.bottomNavIndex,
+            //   onTap: (index) {
+            //     cubit.changePage(index); // ✅ تغيير الفهرس فقط
+            //   },
+            // ),
           );
         },
       ),

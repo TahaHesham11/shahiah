@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../core/consts/app_colors.dart';
 
-import '../../../core/app_color.dart';
 import 'my_text.dart';
 
 class MyButton extends StatefulWidget {
@@ -71,15 +71,13 @@ class _MyButtonState extends State<MyButton> {
         width: widget.width ?? 311.h,
         decoration: BoxDecoration(
             borderRadius: widget.borderRadius ?? BorderRadius.circular(40.r),
-            color: widget.background ?? AppColor.myColor,
+            color: widget.background ?? AppColors.kPrimary,
             border: widget.border),
         child: MaterialButton(
             padding: widget.padding,
-            onPressed:
-                widget.isLoading || widget.isError ? null : widget.onPressed,
+            onPressed: widget.isLoading || widget.isError ? null : widget.onPressed,
             child: widget.isLoading
-                ? const CircularProgressIndicator(
-                    color: Colors.white) // مؤشر التحميل
+                ? const CircularProgressIndicator(color: Colors.white) // مؤشر التحميل
                 : (widget.isImage
                     ? Text(
                         widget.text!,
@@ -90,8 +88,7 @@ class _MyButtonState extends State<MyButton> {
                             fontWeight: widget.fontWeight),
                       )
                     : Row(
-                        mainAxisAlignment: widget.mainAxisAlignment ??
-                            MainAxisAlignment.spaceAround,
+                        mainAxisAlignment: widget.mainAxisAlignment ?? MainAxisAlignment.spaceAround,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           MyText(

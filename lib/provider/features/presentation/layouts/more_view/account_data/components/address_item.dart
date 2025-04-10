@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/features/presentation/layouts/more_view/account_data/cubit/account_data_cubit.dart';
-import 'package:shahiah/features/presentation/widgets/custom_drop_down.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
-import 'package:shahiah/translation/all_translation.dart';
+import '../../../../../../../core/consts/app_colors.dart';
+
+import '../../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../widgets/custom_drop_down.dart';
+import '../../../../widgets/my_text.dart';
+import '../cubit/account_data_cubit.dart';
 
 class AddressItem extends StatelessWidget {
   final AccountDataCubit cubit;
@@ -17,20 +18,20 @@ class AddressItem extends StatelessWidget {
         Align(
           alignment: AlignmentDirectional.topStart,
           child: MyText(
-            color: AppColor.myColor,
+            color: AppColors.kPrimary,
             text: 'Region'.tr,
             fontSize: 14.sp,
             margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
           ),
         ),
         DropDown(
-            border: Border.all(color: AppColor.myBlack),
+            border: Border.all(color: AppColors.kBlack),
             list: const [],
             hintText: cubit.getProfileProviderModel!.data!.family!.region!.name!),
         Align(
           alignment: AlignmentDirectional.topStart,
           child: MyText(
-            color: AppColor.myColor,
+            color: AppColors.kPrimary,
             text: 'City'.tr,
             fontSize: 14.sp,
             margin: EdgeInsetsDirectional.symmetric(
@@ -39,20 +40,20 @@ class AddressItem extends StatelessWidget {
           ),
         ),
         DropDown(
-            border: Border.all(color: AppColor.myBlack),
+            border: Border.all(color: AppColors.kBlack),
             list: const [],
             hintText: cubit.getProfileProviderModel!.data!.family!.city!.name!),
         Align(
           alignment: AlignmentDirectional.topStart,
           child: MyText(
-            color: AppColor.myColor,
+            color: AppColors.kPrimary,
             text: 'District'.tr,
             fontSize: 14.sp,
             margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
           ),
         ),
         DropDown(
-            border: Border.all(color: AppColor.myBlack),
+            border: Border.all(color: AppColors.kBlack),
             list: const [],
             hintText: cubit.getProfileProviderModel!.data!.family!.district!.name!),
       ],

@@ -21,7 +21,7 @@ class LoginCubit extends Cubit<LoginState> {
           LoginResponse response = r;
           di<CacheHelper>().put(CachingKey.token, response.data!.token);
           UserPreferencesHelper().saveUserPreference(userData: response.data);
-          showSuccessToast(r.message);
+          showSuccessToastNormal(r.message);
           emit(SuccessLoginState());
         },
       );

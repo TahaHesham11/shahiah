@@ -107,3 +107,45 @@ class ProfileGetDistrictsSuccess extends ProfileState {}
 class ProfileUpdateDropDownState extends ProfileState {}
 
 class ProfileEditSwitchState extends ProfileState {}
+
+///
+
+class ProfileInitial extends ProfileState {}
+
+class ChangeSwitch extends ProfileState {}
+
+class ProviderLogoutLoading extends ProfileState {}
+
+class ProfileGetUserLoading extends ProfileState {}
+
+class ProfileGetUserFailed extends ProfileState {
+  final String error;
+
+  ProfileGetUserFailed(this.error);
+}
+
+class ProfileGetUserSuccess extends ProfileState {}
+
+class ProviderLogoutSuccess extends ProfileState {
+  final String? message;
+
+  ProviderLogoutSuccess(this.message);
+}
+
+class ProviderLogoutFailed extends ProfileState {
+  final String? error;
+
+  ProviderLogoutFailed({this.error});
+}
+
+class GetSettingLoading extends ProfileState {}
+
+class GetSettingFailed extends ProfileState {
+  final String error;
+
+  GetSettingFailed(this.error);
+}
+
+class GetSettingSuccess extends ProfileState {}
+
+class ChangeCheckState extends ProfileState {}

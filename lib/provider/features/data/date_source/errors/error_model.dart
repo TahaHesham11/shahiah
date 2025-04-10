@@ -1,4 +1,4 @@
-import 'package:shahiah/translation/all_translation.dart';
+import '../../../../../core/helpers/translation/all_translation.dart';
 
 class ErrorModel {
   String message;

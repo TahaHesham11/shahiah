@@ -7,7 +7,7 @@ import 'alert_message.dart';
 void launchURL(String? url) async {
   final Uri launcher = Uri(scheme: 'https', path: url!.replaceAll('https', ''));
   if (url == null || url == '') {
-    showErrorToast('url not found');
+    showErrorToastNormal('url not found');
   }
   if (!await launchUrl(launcher)) {
     throw 'Could not launch $url';

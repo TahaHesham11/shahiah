@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../../common/alert_message.dart';
-import '../../../../../core/models/favorites_response.dart';
-import '../../../../../core/helpers/network/repository/repository_imports.dart';
 
+import '../../../../../common/alert_message.dart';
+import '../../../../../core/helpers/network/repository/repository_imports.dart';
+import '../../../../../core/models/favorites_response.dart';
 
 part 'favorite_state.dart';
 
@@ -33,7 +33,7 @@ class FavoritesCubit extends Cubit<FavoritesState> {
     f.fold(
       (l) => emit(ToggleFavoriteFamiliesErrorState(l)),
       (r) {
-        showSuccessToast(r.message);
+        showSuccessToastNormal(r.message);
         getFavorites();
         emit(ToggleFavoriteFamiliesSuccessState());
       },

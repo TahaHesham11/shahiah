@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
-import '../../../common/app_text.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../../common/app_text.dart';
 import '../../../core/consts/app_colors.dart';
 import '../../../core/helpers/extensions.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+class CustomBtnBar extends StatelessWidget {
+  final int index;
+  final Function(int index) onTap;
 
-class CustomBottomNavigationBar extends StatelessWidget {
-  final int currentIndex;
-  final Function(int index) onItemTap;
-
-  const CustomBottomNavigationBar({super.key, required this.currentIndex, required this.onItemTap});
+  const CustomBtnBar({super.key, required this.index, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +41,7 @@ class CustomBottomNavigationBar extends StatelessWidget {
 
   Widget bottomNavigationItem({required String icon, required int index, required String title}) {
     return GestureDetector(
-      onTap: () => onItemTap(index),
+      onTap: () => onTap(index),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -52,7 +52,7 @@ class CustomBottomNavigationBar extends StatelessWidget {
             colorFilter: index == 2
                 ? null
                 : ColorFilter.mode(
-                    index == currentIndex ? AppColors.kPrimary : AppColors.kBlack,
+                    index == index ? AppColors.kPrimary : AppColors.kBlack,
                     BlendMode.srcIn,
                   ),
           ),

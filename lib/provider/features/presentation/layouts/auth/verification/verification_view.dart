@@ -2,18 +2,19 @@ import 'package:circular_countdown_timer/circular_countdown_timer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/core/app_images.dart';
-import 'package:shahiah/core/core_nav.dart';
-import 'package:shahiah/core/show_toast.dart';
-import 'package:shahiah/features/presentation/layouts/auth/registration_successfully/view/registration_successfully_view.dart';
-import 'package:shahiah/features/presentation/layouts/auth/verification/components/code_pin.dart';
-import 'package:shahiah/features/presentation/layouts/auth/verification/cubit/verification_cubit.dart';
-import 'package:shahiah/features/presentation/widgets/custom_text_button.dart';
-import 'package:shahiah/features/presentation/widgets/my_button.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
-import 'package:shahiah/features/presentation/widgets/title_text.dart';
-import 'package:shahiah/translation/all_translation.dart';
+
+import '../../../../../../common/alert_message.dart';
+import '../../../../../../core/consts/app_colors.dart';
+import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../../core/app_images.dart';
+import '../../../widgets/custom_text_button.dart';
+import '../../../widgets/my_button.dart';
+import '../../../widgets/my_text.dart';
+import '../../../widgets/title_text.dart';
+import '../registration_successfully/view/registration_successfully_view.dart';
+import 'components/code_pin.dart';
+import 'cubit/verification_cubit.dart';
 
 class VerificationView extends StatelessWidget {
   final String phone;
@@ -27,19 +28,19 @@ class VerificationView extends StatelessWidget {
       child: BlocConsumer<VerificationCubit, VerificationState>(
         listener: (context, state) {
           if (state is VerifyAccountFailed) {
-            showErrorToast(context, errorMessage: state.errMessage);
+            showErrorToast(context, errorMessage: state.error);
           }
           if (state is VerifyAccountSuccess) {
-            final cubit = VerificationCubit.get(context);
+            final cubit = VerificationCubit.of(context);
             showSuccessToast(context, successMessage: cubit.providerVerifyAccountModel!.message);
 
-            CoreNav.pushReplacement(const RegistrationSuccessfully());
+            NamedNavigatorImpl.pushReplacement(const RegistrationSuccessfully());
           }
         },
         builder: (context, state) {
           return Scaffold(body: Builder(
             builder: (BuildContext context) {
-              final cubit = VerificationCubit.get(context);
+              final cubit = VerificationCubit.of(context);
               return Column(
                 children: [
                   Expanded(
@@ -48,7 +49,7 @@ class VerificationView extends StatelessWidget {
                       child: Container(
                         height: 712.h,
                         width: 343.w,
-                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(10.r), color: AppColor.myWhite),
+                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(10.r), color: AppColors.kWhite),
                         child: Padding(
                           padding: EdgeInsets.all(15.0.r),
                           child: SingleChildScrollView(
@@ -78,7 +79,7 @@ class VerificationView extends StatelessWidget {
                                   MyText(
                                     text: phone,
                                     fontSize: 18.sp,
-                                    color: AppColor.myBlack,
+                                    color: AppColors.kBlack,
                                   ),
                                   PinCode(controller: cubit.verificationOtp),
                                   MyButton(
@@ -104,7 +105,7 @@ class VerificationView extends StatelessWidget {
                                                 : Text(
                                                     'Resend the code'.tr,
                                                     style: TextStyle(
-                                                      color: cubit.isTimerFinished ? Colors.green : AppColor.myGrey,
+                                                      color: cubit.isTimerFinished ? Colors.green : AppColors.textColor,
                                                       fontSize: 15.sp,
                                                     ),
                                                   ),
@@ -114,11 +115,11 @@ class VerificationView extends StatelessWidget {
                                             height: 50.h,
                                             duration: 60,
                                             isReverse: true,
-                                            textFormat: "mm:ss",
+                                            textFormat: 'mm:ss',
                                             controller: cubit.countDownController,
-                                            textStyle: TextStyle(
+                                            textStyle: const TextStyle(
                                               fontWeight: FontWeight.bold,
-                                              color: AppColor.myColor,
+                                              color: AppColors.kPrimary,
                                             ),
                                             fillColor: Colors.transparent,
                                             isReverseAnimation: true,
@@ -132,14 +133,14 @@ class VerificationView extends StatelessWidget {
                                           Row(
                                             mainAxisAlignment: MainAxisAlignment.center,
                                             children: [
-                                              Icon(
+                                              const Icon(
                                                 Icons.arrow_back,
-                                                color: AppColor.myGrey,
+                                                color: AppColors.textColor,
                                               ),
                                               CustomTextButton(
                                                 text: 'Back to register'.tr,
                                                 onPressed: () {
-                                                  CoreNav.pop();
+                                                  NamedNavigatorImpl.pop();
                                                 },
                                               ),
                                             ],

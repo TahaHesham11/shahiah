@@ -19,9 +19,9 @@ final class CommissionBankFailed extends CommissionState {}
 final class BusinessImagePickedLoadingState extends CommissionState {}
 
 final class BusinessImagePickedErrorState extends CommissionState {
-  final String? errMessage;
+  final String? error;
 
-  BusinessImagePickedErrorState({this.errMessage});
+  BusinessImagePickedErrorState({this.error});
 }
 
 final class BusinessImagePickedSuccessState extends CommissionState {}

@@ -14,7 +14,7 @@ class LoginScreen extends StatelessWidget {
         child: BlocConsumer<LoginCubit, LoginState>(
           listener: (context, state) {
             if (state is SuccessLoginState) NamedNavigatorImpl.push(const LayoutScreen(), clean: true);
-            if (state is ErrorLoginState) showErrorToast(state.message);
+            if (state is ErrorLoginState) showErrorToastNormal(state.message);
           },
           builder: (context, state) {
             final cubit = LoginCubit.of(context);

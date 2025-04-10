@@ -1,3 +1,5 @@
+import '../../../../../../core/models/user_response/login_response.dart';
+
 class GetRegionsProviderModel {
   bool? success;
   String? message;
@@ -23,28 +25,6 @@ class GetRegionsProviderModel {
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
-    return data;
-  }
-}
-
-class RegionData {
-  int? id;
-  String? name;
-  String? image;
-
-  RegionData({this.id, this.name, this.image});
-
-  RegionData.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    name = json['name'];
-    image = json['image'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['name'] = name;
-    data['image'] = image;
     return data;
   }
 }

@@ -1,23 +1,23 @@
-import 'cubit/sign_up_cubit.dart';
-import '../login/login_imports.dart';
 import 'package:flutter/material.dart';
-import 'widgets/register_drop_down.dart';
-import '../../../../common/app_text.dart';
-import '../../../../core/helpers/di/di.dart';
-import '../../../../common/alert_message.dart';
-import '../pin_code_screen/pin_code_view.dart';
-import 'widgets/register_dropdown_fields.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/consts/app_colors.dart';
-import '../../../../core/helpers/extensions.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../common/alert_message.dart';
+import '../../../../common/app_text.dart';
 import '../../../../common/btn/custom_button.dart';
 import '../../../../common/custom_text_field.dart';
-import '../../splash/cubit/splash/splash_cubit.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/helpers/validator/order_validators.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
+import '../../../../core/consts/app_colors.dart';
+import '../../../../core/helpers/di/di.dart';
+import '../../../../core/helpers/extensions.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
-
+import '../../../../core/helpers/translation/all_translation.dart';
+import '../../../../core/helpers/validator/order_validators.dart';
+import '../../splash/cubit/splash/splash_cubit.dart';
+import '../login/login_imports.dart';
+import '../pin_code_screen/pin_code_view.dart';
+import 'cubit/sign_up_cubit.dart';
+import 'widgets/register_drop_down.dart';
+import 'widgets/register_dropdown_fields.dart';
 
 class SignUpView extends StatelessWidget {
   const SignUpView({super.key});
@@ -43,7 +43,7 @@ class SignUpView extends StatelessWidget {
             listener: (context, state) {
               final cubit = SignUpCubit.of(context);
               if (state is ErrorSignUpState) {
-                showErrorToast(state.message);
+                showErrorToastNormal(state.message);
               }
               if (state is SuccessSignUpState) {
                 NamedNavigatorImpl.push(PinCodeView(
@@ -161,24 +161,24 @@ class SignUpView extends StatelessWidget {
                           onBtnTap: () async {
                             if (cubit.formKey.currentState!.validate()) {
                               if (splashCubit.selectedCountry == null) {
-                                showErrorToast('please_select_country'.tr);
+                                showErrorToastNormal('please_select_country'.tr);
                                 return;
                               }
                               if (splashCubit.selectedRegion == null) {
-                                showErrorToast('please_select_region'.tr);
+                                showErrorToastNormal('please_select_region'.tr);
                                 return;
                               }
                               if (splashCubit.selectedCity == null) {
-                                showErrorToast('please_select_city'.tr);
+                                showErrorToastNormal('please_select_city'.tr);
                                 return;
                               }
                               if (cubit.passwordController.value.text.trim() !=
                                   cubit.confirmPasswordController.value.text.trim()) {
-                                showErrorToast('same_password'.tr);
+                                showErrorToastNormal('same_password'.tr);
                                 return;
                               }
                               if (!splashCubit.termsAndConditions) {
-                                showErrorToast('accept_terms_and_conditions'.tr);
+                                showErrorToastNormal('accept_terms_and_conditions'.tr);
                                 return;
                               }
                               await cubit.register(

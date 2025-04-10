@@ -1,13 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../../../common/alert_message.dart';
-import '../../../../../core/models/home/slider_res.dart';
-import '../../../../../core/models/home/families_model.dart';
-import '../../../../../core/models/home/products_model.dart';
+import '../../../../../core/helpers/network/repository/repository_imports.dart';
 import '../../../../../core/models/home/categories_model.dart';
 import '../../../../../core/models/home/families_details_model.dart';
-import '../../../../../core/helpers/network/repository/repository_imports.dart';
-
+import '../../../../../core/models/home/families_model.dart';
+import '../../../../../core/models/home/products_model.dart';
+import '../../../../../core/models/home/slider_res.dart';
 
 part 'home_state.dart';
 
@@ -109,7 +109,7 @@ class HomeCubit extends Cubit<HomeState> {
     f.fold(
       (l) => emit(ToggleFavoriteFamiliesErrorState(l)),
       (r) {
-        showSuccessToast(r.message);
+        showSuccessToastNormal(r.message);
         getFamilyDetails(id);
         emit(ToggleFavoriteFamiliesSuccessState());
       },

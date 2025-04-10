@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/core/app_images.dart';
-import 'package:shahiah/core/core_nav.dart';
-import 'package:shahiah/features/presentation/layouts/auth/login/login_view.dart';
-import 'package:shahiah/features/presentation/widgets/custom_text_button.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
-import 'package:shahiah/translation/all_translation.dart';
+import '../../../../../../../core/consts/app_colors.dart';
+
+import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../../../core/app_images.dart';
+import '../../../../widgets/custom_text_button.dart';
+import '../../../../widgets/my_text.dart';
+import '../../login/login_view.dart';
 
 class RegistrationSuccessfully extends StatelessWidget {
   const RegistrationSuccessfully({super.key});
@@ -32,17 +33,14 @@ class RegistrationSuccessfully extends StatelessWidget {
               children: [
                 IconButton(
                     onPressed: () {
-                      CoreNav.pop();
+                      NamedNavigatorImpl.pop();
                     },
-                    icon: Icon(
-                      Icons.arrow_back,
-                      color: AppColor.myColor,
-                    )),
+                    icon: const Icon(Icons.arrow_back, color: AppColors.kPrimary)),
                 CustomTextButton(
-                  color: AppColor.myColor,
+                  color: AppColors.kPrimary,
                   text: 'Back to register'.tr,
                   onPressed: () {
-                    CoreNav.pushReplacement(const ProviderLoginView());
+                    NamedNavigatorImpl.pushReplacement(const ProviderLoginView());
                   },
                 ),
               ],

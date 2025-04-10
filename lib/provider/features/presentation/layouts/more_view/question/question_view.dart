@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/features/presentation/layouts/more_view/question/components/question_item.dart';
-import 'package:shahiah/features/presentation/layouts/more_view/question/cubit/question_cubit.dart';
-import 'package:shahiah/features/presentation/widgets/custom_app_bar.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
-import 'package:shahiah/translation/all_translation.dart';
+import '../../../../../../core/consts/app_colors.dart';
+import 'components/question_item.dart';
+import 'cubit/question_cubit.dart';
+import '../../../widgets/custom_app_bar.dart';
+import '../../../widgets/my_text.dart';
 
-import '../../../../../core/my_loader.dart';
+import '../../../../../../common/loader/app_loader.dart';
+import '../../../../../../core/helpers/translation/all_translation.dart';
 
 class QuestionView extends StatelessWidget {
   const QuestionView({super.key});
@@ -26,14 +26,14 @@ class QuestionView extends StatelessWidget {
               ),
               BlocBuilder<QuestionCubit, QuestionState>(
                 builder: (context, state) {
-                  final cubit = QuestionCubit.get(context);
+                  final cubit = QuestionCubit.of(context);
                   return cubit.questionProviderModel != null
                       ? Container(
                           margin: EdgeInsetsDirectional.all(10.r),
                           width: 343.w,
                           height: 632.h,
                           decoration:
-                              BoxDecoration(borderRadius: BorderRadius.circular(10.r), color: AppColor.pinColor),
+                              BoxDecoration(borderRadius: BorderRadius.circular(10.r), color: AppColors.pinColor),
                           child: SingleChildScrollView(
                             child: Column(
                               children: [
@@ -42,7 +42,7 @@ class QuestionView extends StatelessWidget {
                                   width: 311.w,
                                   height: 152.h,
                                   decoration:
-                                      BoxDecoration(color: AppColor.myWhite, borderRadius: BorderRadius.circular(10.r)),
+                                      BoxDecoration(color: AppColors.kWhite, borderRadius: BorderRadius.circular(10.r)),
                                   child: Column(
                                     children: [
                                       Row(
@@ -51,7 +51,7 @@ class QuestionView extends StatelessWidget {
                                             text: 'Can I try for free?'.tr,
                                             fontWeight: FontWeight.w400,
                                             fontSize: 16.sp,
-                                            color: AppColor.myColor,
+                                            color: AppColors.kPrimary,
                                           ),
                                           const Spacer(),
                                           const Icon(Icons.minimize)

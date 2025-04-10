@@ -11,13 +11,13 @@ final class ChangeConfirmPassword extends ResetPasswordState {}
 final class ResetPasswordLoading extends ResetPasswordState {}
 
 final class ResetPasswordSuccess extends ResetPasswordState {
-  final String? errMessage;
+  final String? error;
 
-  ResetPasswordSuccess({this.errMessage});
+  ResetPasswordSuccess({this.error});
 }
 
 final class ResetPasswordError extends ResetPasswordState {
-  final String? errMessage;
+  final String? error;
 
-  ResetPasswordError({this.errMessage});
+  ResetPasswordError({this.error});
 }

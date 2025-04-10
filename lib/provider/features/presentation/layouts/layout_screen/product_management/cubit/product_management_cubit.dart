@@ -5,22 +5,21 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:shahiah/features/data/models/provider/meals/delete_one_meals_provider_model.dart';
-import 'package:shahiah/features/data/models/provider/meals/get_all_meals_provider_model.dart';
-import 'package:shahiah/features/data/models/provider/meals/show_one_meal_provider_model.dart';
 
-import '../../../../../data/date_source/remote/api/dio_consumer.dart';
+import '../../../../../../../core/helpers/di/di.dart';
+import '../../../../../../../core/helpers/network/repository/repository_imports.dart';
 import '../../../../../data/models/provider/meals/add_meals_provider_model.dart';
+import '../../../../../data/models/provider/meals/delete_one_meals_provider_model.dart';
+import '../../../../../data/models/provider/meals/get_all_meals_provider_model.dart';
 import '../../../../../data/models/provider/meals/get_category_provider_model.dart';
-import '../../../../../data/repositories/provider_repository.dart';
+import '../../../../../data/models/provider/meals/show_one_meal_provider_model.dart';
 
 part 'product_management_state.dart';
 
 class ProductManagementCubit extends Cubit<ProductManagementState> {
   ProductManagementCubit() : super(ProductManagementInitial());
-  UserRepository userRepository = UserRepository(api: DioConsumer(dio: Dio()));
 
-  static ProductManagementCubit get(context) => BlocProvider.of(context);
+  static ProductManagementCubit of(context) => BlocProvider.of(context);
 
   final TextEditingController searchController = TextEditingController();
   String? searchName = '';
@@ -31,9 +30,9 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
   Future<void> getAllMeals({String? name, int? categoryId}) async {
     emit(GetAllMealsLoading());
 
-    final response = await userRepository.getAllMeals(name: name, categoryId: categoryId);
+    final response = await di<UserRepository>().getAllMeals(name: name, categoryId: categoryId);
     response.fold(
-      (errorMessage) => emit(GetAllMealsFailed(errMessage: errorMessage)),
+      (errorMessage) => emit(GetAllMealsFailed(errorMessage)),
       (signInModel) async {
         getAllMealsProviderModel = signInModel;
 
@@ -46,9 +45,9 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
   Future<void> deleteOneMeals({required int id}) async {
     emit(DeleteOneMealsLoading());
 
-    final response = await userRepository.deleteOneMeals(id: id);
+    final response = await di<UserRepository>().deleteOneMeals(id: id);
     response.fold(
-      (errorMessage) => emit(DeleteOneMealsFailed(errMessage: errorMessage)),
+      (errorMessage) => emit(DeleteOneMealsFailed(errorMessage)),
       (signInModel) async {
         deleteOneMealsProviderModel = signInModel;
 
@@ -62,9 +61,9 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
   Future<void> getCategory() async {
     emit(GetCategoryLoading());
 
-    final response = await userRepository.getCategory();
+    final response = await di<UserRepository>().getCategory();
     response.fold(
-      (errorMessage) => emit(GetCategoryFailed(errMessage: errorMessage)),
+      (errorMessage) => emit(GetCategoryFailed(errorMessage)),
       (signInModel) async {
         getCategoryProviderModel = signInModel;
 
@@ -97,7 +96,7 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
   Future<void> addMeals() async {
     emit(AddMealsLoadingState());
 
-    final response = await userRepository.addMeals(
+    final response = await di<UserRepository>().addMeals(
       categoryId: categoryId!,
       name: nameProductController.text,
       price: int.tryParse(productPriceController.text) ?? 0,
@@ -106,7 +105,7 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
     );
 
     response.fold(
-      (errorMessage) => emit(AddMealsFailedState(error: errorMessage)),
+      (errorMessage) => emit(AddMealsFailedState(errorMessage)),
       (signInModel) async {
         addMealsProviderModel = signInModel;
         emit(AddMealsSuccessState());
@@ -148,9 +147,9 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
   Future<void> showOneMeal({required int id}) async {
     emit(ShowOneMealsLoadingState());
 
-    final response = await userRepository.showOneMeals(id: id);
+    final response = await di<UserRepository>().showOneMeals(id: id);
     response.fold(
-      (errorMessage) => emit(ShowOneMealsFailedState(error: errorMessage)),
+      (errorMessage) => emit(ShowOneMealsFailedState(errorMessage)),
       (signInModel) async {
         showOneMealsProviderModel = signInModel;
 
@@ -190,26 +189,26 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
     }
 
     final formData = FormData.fromMap({
-      "category_id": categoryId ?? addMealsProviderModel?.data?.categoryId ?? 0,
-      "name": nameProductController.text.isEmpty ? addMealsProviderModel!.data!.name! : nameProductController.text,
-      "price": productPriceController.text.isEmpty
+      'category_id': categoryId ?? addMealsProviderModel?.data?.categoryId ?? 0,
+      'name': nameProductController.text.isEmpty ? addMealsProviderModel!.data!.name! : nameProductController.text,
+      'price': productPriceController.text.isEmpty
           ? int.tryParse(addMealsProviderModel!.data!.price!) ?? 1
           : int.tryParse(productPriceController.text) ?? 1,
-      "description": productDescriptionsController.text.isEmpty
+      'description': productDescriptionsController.text.isEmpty
           ? addMealsProviderModel!.data!.description!
           : productDescriptionsController.text,
-      "image": imageFile,
+      'image': imageFile,
     });
 
     try {
-      final response = await userRepository.updateMeals(
+      final response = await di<UserRepository>().updateMeals(
         id: id,
         formData: formData,
       );
 
       response.fold(
         (errorMessage) {
-          emit(UpdateMealsFailedState(error: errorMessage));
+          emit(UpdateMealsFailedState(errorMessage));
         },
         (signInModel) async {
           addMealsProviderModel = signInModel;
@@ -223,7 +222,7 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
         },
       );
     } catch (e) {
-      emit(UpdateMealsFailedState(error: 'Failed to update: ${e.toString()}'));
+      emit(UpdateMealsFailedState('Failed to update: ${e.toString()}'));
     }
   }
 }

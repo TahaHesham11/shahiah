@@ -1,3 +1,5 @@
+import '../../../../../../core/models/user_response/login_response.dart';
+
 class GetDistrictProviderModel {
   bool? success;
   String? message;
@@ -12,17 +14,5 @@ class GetDistrictProviderModel {
         data!.add(DistrictData.fromJson(v));
       });
     }
-  }
-}
-
-class DistrictData {
-  int? id;
-  String? name;
-  String? city;
-
-  DistrictData.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    name = json['name'];
-    city = json['city'];
   }
 }

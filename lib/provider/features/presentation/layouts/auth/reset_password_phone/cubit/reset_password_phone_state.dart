@@ -9,7 +9,7 @@ final class ResetPasswordPhoneLoading extends ResetPasswordPhoneState {}
 final class ResetPasswordPhoneSuccess extends ResetPasswordPhoneState {}
 
 final class ResetPasswordPhoneFailed extends ResetPasswordPhoneState {
-  final String? errMessage;
+  final String? error;
 
-  ResetPasswordPhoneFailed({this.errMessage});
+  ResetPasswordPhoneFailed({this.error});
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../core/app_color.dart';
+import '../../../../core/consts/app_colors.dart';
 
 class CustomTextButton extends StatelessWidget {
   final void Function()? onPressed;
@@ -33,8 +33,8 @@ class CustomTextButton extends StatelessWidget {
             maxLines: maxLines,
             style: TextStyle(
               decoration: decoration,
-              decorationColor: AppColor.myGrey,
-              color: color ?? AppColor.myGrey,
+              decorationColor: AppColors.textColor,
+              color: color ?? AppColors.textColor,
               fontSize: fontSize ?? 14.0.sp,
             ),
           )),

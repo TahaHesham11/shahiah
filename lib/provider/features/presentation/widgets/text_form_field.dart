@@ -2,8 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '../../../core/app_color.dart';
+import '../../../../core/consts/app_colors.dart';
 
 class CustomFormField extends StatelessWidget {
   final String hintText;
@@ -48,7 +47,7 @@ class CustomFormField extends StatelessWidget {
     return Directionality(
       textDirection: ui.TextDirection.ltr,
       child: TextFormField(
-        cursorColor: AppColor.myColor,
+        cursorColor: AppColors.kPrimary,
         readOnly: readOnly,
         controller: controller,
         keyboardType: keyboardType,
@@ -62,21 +61,21 @@ class CustomFormField extends StatelessWidget {
           hintText: hintText,
           suffixIcon: suffixIcon,
           hintStyle: TextStyle(
-            color: hintColor ?? AppColor.myGrey,
+            color: hintColor ?? AppColors.textColor,
             fontSize: 15.sp,
             shadows: boxShadow ?? [],
             fontWeight: FontWeight.w400,
           ),
           focusedBorder: OutlineInputBorder(
-            borderSide: BorderSide(
-              color: AppColor.myGrey,
+            borderSide: const BorderSide(
+              color: AppColors.textColor,
               width: 2.0,
             ),
             borderRadius: BorderRadius.circular(10.0.r),
           ),
           enabledBorder: OutlineInputBorder(
             borderSide: BorderSide(
-              color: colorLine ?? AppColor.myGrey,
+              color: colorLine ?? AppColors.textColor,
               width: 1.0,
             ),
             borderRadius: BorderRadius.circular(10.0.r),

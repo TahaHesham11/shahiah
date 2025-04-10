@@ -34,7 +34,7 @@ class DeleteAccountBtn extends StatelessWidget {
         if (state is SuccessDeleteAccountState) {
           UserPreferencesHelper().logout();
           NamedNavigatorImpl.push(const LoginScreen(), clean: true);
-          showSuccessToast(state.msg);
+          showSuccessToastNormal(state.msg);
         }
       },
       builder: (context, state) {

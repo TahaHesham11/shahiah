@@ -34,7 +34,7 @@ class Images extends StatelessWidget {
             errorBuilder: (context, error, stackTrace) => const Icon(Icons.error),
             loadingBuilder: (context, child, loadingProgress) {
               if (loadingProgress == null) return child;
-              return const AppLoading();
+              return const AppLoader();
             },
           ),
         );

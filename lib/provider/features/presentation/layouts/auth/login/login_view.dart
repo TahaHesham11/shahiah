@@ -1,22 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/core/app_images.dart';
-import 'package:shahiah/core/core_nav.dart';
-import 'package:shahiah/features/presentation/layouts/auth/login/cubit/login_cubit.dart';
-import 'package:shahiah/features/presentation/layouts/auth/reset_password_phone/reset_password_phone_view.dart';
-import 'package:shahiah/features/presentation/widgets/custom_text_button.dart';
-import 'package:shahiah/features/presentation/widgets/my_button.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
-import 'package:shahiah/features/presentation/widgets/text_form_field.dart';
-import 'package:shahiah/features/presentation/widgets/title_text.dart';
-import 'package:shahiah/features/presentation/widgets/validate.dart';
-import 'package:shahiah/translation/all_translation.dart';
+import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 
-import '../../../../../core/show_toast.dart';
-import '../../layout_core/layout_view.dart';
+import '../../../../../../common/alert_message.dart';
+import '../../../../../../core/consts/app_colors.dart';
+import '../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../../../feature/user/layout/layout_screen.dart';
+import '../../../../../core/app_images.dart';
+import '../../../widgets/custom_text_button.dart';
+import '../../../widgets/my_button.dart';
+import '../../../widgets/my_text.dart';
+import '../../../widgets/text_form_field.dart';
+import '../../../widgets/title_text.dart';
+import '../../../widgets/validate.dart';
 import '../register/view/register_view.dart';
+import '../reset_password_phone/reset_password_phone_view.dart';
+import 'cubit/login_cubit.dart';
 
 class ProviderLoginView extends StatelessWidget {
   const ProviderLoginView({super.key});
@@ -27,7 +27,7 @@ class ProviderLoginView extends StatelessWidget {
       create: (context) => ProviderLoginCubit(),
       child: Scaffold(body: Builder(
         builder: (BuildContext context) {
-          final cubit = ProviderLoginCubit.get(context);
+          final cubit = ProviderLoginCubit.of(context);
           return Column(
             children: [
               Expanded(
@@ -36,7 +36,7 @@ class ProviderLoginView extends StatelessWidget {
                   child: Container(
                     height: 712.h,
                     width: 343.w,
-                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(10.r), color: AppColor.myWhite),
+                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(10.r), color: AppColors.kWhite),
                     child: Padding(
                       padding: EdgeInsets.all(15.0.r),
                       child: SingleChildScrollView(
@@ -112,9 +112,9 @@ class ProviderLoginView extends StatelessWidget {
                                 alignment: AlignmentDirectional.topStart,
                                 child: CustomTextButton(
                                   text: 'Forgot password ?'.tr,
-                                  color: AppColor.myColor,
+                                  color: AppColors.kPrimary,
                                   onPressed: () {
-                                    CoreNav.push(const ResetPasswordPhoneView());
+                                    NamedNavigatorImpl.push(const ResetPasswordPhoneView());
                                   },
                                 ),
                               ),
@@ -123,7 +123,7 @@ class ProviderLoginView extends StatelessWidget {
                                   if (state is ProviderLoginFailed) {
                                     showErrorToast(
                                       context,
-                                      errorMessage: state.errMessage,
+                                      errorMessage: state.error,
                                     );
                                   }
                                   if (state is ProviderLoginSuccess) {
@@ -131,7 +131,7 @@ class ProviderLoginView extends StatelessWidget {
                                       context,
                                       successMessage: state.message,
                                     );
-                                    CoreNav.pushReplacement(const LayoutView());
+                                    NamedNavigatorImpl.pushReplacement(const LayoutScreen());
                                   }
                                 },
                                 builder: (context, state) {
@@ -151,13 +151,13 @@ class ProviderLoginView extends StatelessWidget {
                               CustomTextButton(
                                 text: 'Create a new account'.tr,
                                 onPressed: () {
-                                  CoreNav.push(RegisterView());
+                                  NamedNavigatorImpl.push(RegisterView());
                                 },
                               ),
                               // CustomTextButton(
                               //   text: 'Login as a visitor'.tr,
                               //   onPressed: () {},
-                              //   color: AppColor.myColor,
+                              //   color: AppColors.kPrimary,
                               // )
                             ],
                           ),

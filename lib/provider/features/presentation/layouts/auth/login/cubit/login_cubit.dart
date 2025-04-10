@@ -1,20 +1,18 @@
-import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shahiah/features/data/date_source/local/cache_helper.dart';
-import 'package:shahiah/features/data/models/provider/auth/login_model_provider.dart';
 
-import '../../../../../../core/auth_token.dart';
-import '../../../../../data/date_source/remote/api/dio_consumer.dart';
-import '../../../../../data/repositories/provider_repository.dart';
+import '../../../../../../../core/helpers/di/di.dart';
+import '../../../../../../../core/helpers/local/cache_helper.dart';
+import '../../../../../../../core/helpers/local/enum_init.dart';
+import '../../../../../../../core/helpers/network/repository/repository_imports.dart';
+import '../../../../../data/models/provider/auth/login_model_provider.dart';
 
 part 'login_state.dart';
 
 class ProviderLoginCubit extends Cubit<ProviderLoginState> {
   ProviderLoginCubit() : super(LoginInitial());
-  UserRepository userRepository = UserRepository(api: DioConsumer(dio: Dio()));
 
-  static ProviderLoginCubit get(context) => BlocProvider.of(context);
+  static ProviderLoginCubit of(context) => BlocProvider.of(context);
   final loginFormKey = GlobalKey<FormState>();
 
   final TextEditingController phoneNumberController = TextEditingController();
@@ -27,16 +25,15 @@ class ProviderLoginCubit extends Cubit<ProviderLoginState> {
   }
 
   ProviderLoginModel? providerLoginModel;
-
   Future<void> login() async {
     emit(ProviderLoginLoading());
     String phoneNumber = phoneNumberController.text;
 
-    if (!phoneNumber.startsWith("966")) {
-      phoneNumber = "966$phoneNumber";
+    if (!phoneNumber.startsWith('966')) {
+      phoneNumber = '966$phoneNumber';
     }
 
-    final response = await userRepository.providerLogin(
+    final response = await di<UserRepository>().providerLogin(
       phone: phoneNumber,
       password: passwordController.text,
     );
@@ -48,15 +45,12 @@ class ProviderLoginCubit extends Cubit<ProviderLoginState> {
           message: errorMessage,
           data: null,
         );
-        emit(ProviderLoginFailed(errMessage: errorMessage));
+        emit(ProviderLoginFailed(error: errorMessage));
       },
-      (signInModel) async {
-        providerLoginModel = signInModel;
-        AuthToken.token = providerLoginModel?.data?.token ?? '';
-
-        await CacheHelper.saveData(key: 'token', value: AuthToken.token);
-        emit(ProviderLoginSuccess(
-            message: signInModel.message ?? 'Login successful'));
+      (r) async {
+        providerLoginModel = r;
+        di<CacheHelper>().put(CachingKey.token, r.data!.token);
+        emit(ProviderLoginSuccess(message: r.message ?? 'Login successful'));
       },
     );
   }

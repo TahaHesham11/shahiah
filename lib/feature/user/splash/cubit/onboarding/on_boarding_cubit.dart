@@ -1,13 +1,13 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../../core/helpers/di/di.dart';
-import '../../../auth/login/login_imports.dart';
-import '../../../../../core/consts/app_colors.dart';
-import '../../../../../core/helpers/local/enum_init.dart';
-import '../../../../../core/helpers/local/cache_helper.dart';
-import '../../../../../core/helpers/navigator/named_navigator_impl.dart';
 
+import '../../../../../core/consts/app_colors.dart';
+import '../../../../../core/helpers/di/di.dart';
+import '../../../../../core/helpers/local/cache_helper.dart';
+import '../../../../../core/helpers/local/enum_init.dart';
+import '../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../auth/login/login_imports.dart';
 
 part 'on_boarding_state.dart';
 
@@ -44,6 +44,16 @@ class OnBoardingCubit extends Cubit<OnBoardingState> {
     progress = currentIndex / (onBoardingModel.length - 1);
     emit(OnBoardingChange());
   }
+
+  ///
+  // final boardController = PageController();
+  // IntroItem? onBoardingModel;
+  // bool isLast = false;
+  // void onPageChanged(int index) {
+  //   isLast = (index == 2); // لأن 3 - 1 = 2 (آخر صفحة رقمها 2 إذا بدأ العد من 0)
+  //   // log('isLast updated: $isLast'); // تحقق من التغيير في الكونسول
+  //   emit(ChangeIsLastState());
+  // }
 }
 
 class IntroItem {

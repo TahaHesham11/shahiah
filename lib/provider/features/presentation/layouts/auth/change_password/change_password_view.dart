@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/core/app_images.dart';
-import 'package:shahiah/core/core_nav.dart';
-import 'package:shahiah/features/presentation/layouts/auth/change_password/cubit/change_passord_cubit.dart';
-import 'package:shahiah/features/presentation/widgets/my_button.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
-import 'package:shahiah/features/presentation/widgets/text_form_field.dart';
-import 'package:shahiah/features/presentation/widgets/title_text.dart';
-import 'package:shahiah/features/presentation/widgets/validate.dart';
-import 'package:shahiah/translation/all_translation.dart';
+import '../../../../../../core/consts/app_colors.dart';
+import '../../../../../core/app_images.dart';
+import 'cubit/change_passord_cubit.dart';
+import '../../../widgets/my_button.dart';
+import '../../../widgets/my_text.dart';
+import '../../../widgets/text_form_field.dart';
+import '../../../widgets/title_text.dart';
+import '../../../widgets/validate.dart';
 
-import '../../../../../core/show_toast.dart';
+import '../../../../../../common/alert_message.dart';
+import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../../../core/helpers/translation/all_translation.dart';
 
 class ChangePasswordView extends StatelessWidget {
   const ChangePasswordView({super.key});
@@ -23,7 +23,7 @@ class ChangePasswordView extends StatelessWidget {
       create: (context) => ChangePasswordCubit(),
       child: Scaffold(
         body: Builder(builder: (context) {
-          final cubit = ChangePasswordCubit.get(context);
+          final cubit = ChangePasswordCubit.of(context);
           return SingleChildScrollView(
             child: Padding(
               padding: EdgeInsets.all(25.0.r),
@@ -127,10 +127,10 @@ class ChangePasswordView extends StatelessWidget {
                     BlocConsumer<ChangePasswordCubit, ChangePasswordState>(
                       listener: (context, state) {
                         if (state is ChangePasswordFailed) {
-                          showErrorToast(context, errorMessage: state.errMessage);
+                          showErrorToast(context, errorMessage: state.error);
                         }
                         if (state is ChangePasswordSuccess) {
-                          final cubit = ChangePasswordCubit.get(context);
+                          final cubit = ChangePasswordCubit.of(context);
                           showSuccessToast(context, successMessage: cubit.changePasswordProviderModel!.message);
                         }
                       },
@@ -150,12 +150,12 @@ class ChangePasswordView extends StatelessWidget {
                     ),
                     MyButton(
                       onPressed: () {
-                        CoreNav.pop();
+                        NamedNavigatorImpl.pop();
                       },
                       text: 'Cancel'.tr.tr,
-                      background: AppColor.myWhite,
-                      textColor: AppColor.myColor,
-                      border: Border.all(color: AppColor.myColor),
+                      background: AppColors.kWhite,
+                      textColor: AppColors.kPrimary,
+                      border: Border.all(color: AppColors.kPrimary),
                     )
                   ],
                 ),

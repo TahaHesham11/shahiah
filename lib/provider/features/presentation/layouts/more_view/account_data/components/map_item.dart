@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:shahiah/features/presentation/layouts/more_view/account_data/cubit/account_data_cubit.dart';
+import '../cubit/account_data_cubit.dart';
 
 class MapItemProvider extends StatelessWidget {
   final AccountDataCubit? cubit;

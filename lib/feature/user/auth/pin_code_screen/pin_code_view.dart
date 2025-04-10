@@ -1,22 +1,22 @@
 import 'dart:async';
 import 'dart:developer';
-import 'otp_field.dart';
-import 'pin_code_cubit.dart';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import '../../layout/layout_screen.dart';
-import '../../../../common/app_text.dart';
-import '../../../../core/helpers/di/di.dart';
-import '../../../../common/alert_message.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/consts/app_colors.dart';
-import '../../../../core/helpers/extensions.dart';
-import '../../../../common/btn/custom_button.dart';
-import '../reset_password/reset_password_view.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../common/alert_message.dart';
+import '../../../../common/app_text.dart';
+import '../../../../common/btn/custom_button.dart';
+import '../../../../core/consts/app_colors.dart';
+import '../../../../core/helpers/di/di.dart';
+import '../../../../core/helpers/extensions.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
-
-
+import '../../layout/layout_screen.dart';
+import '../reset_password/reset_password_view.dart';
+import 'otp_field.dart';
+import 'pin_code_cubit.dart';
 
 class PinCodeView extends StatefulWidget {
   final String phoneNumber;
@@ -71,10 +71,10 @@ class _PinCodeViewState extends State<PinCodeView> {
           listener: (context, state) {
             if (state is ErrorPinCodeState) {
               codeController.clear();
-              showErrorToast(state.message);
+              showErrorToastNormal(state.message);
             }
             if (state is SuccessPinCodeState) {
-              showSuccessToast('تم التحقق من الحساب بنجاح');
+              showSuccessToastNormal('تم التحقق من الحساب بنجاح');
               Future.delayed(const Duration(milliseconds: 350), () {
                 if (widget.isForgetPassword == true) {
                   NamedNavigatorImpl.push(const ResetPasswordView(), clean: true);
@@ -132,7 +132,7 @@ class _PinCodeViewState extends State<PinCodeView> {
                     buttonText: 'تحقق',
                     onBtnTap: () {
                       if (codeController.text.length < 6) {
-                        showErrorToast('الرجاء إدخال الرمز الصحيح');
+                        showErrorToastNormal('الرجاء إدخال الرمز الصحيح');
                         return;
                       }
                       cubit.verifyOtp(widget.phoneNumber, codeController.text);

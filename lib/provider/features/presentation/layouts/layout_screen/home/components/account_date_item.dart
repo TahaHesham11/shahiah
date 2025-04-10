@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
+
+import '../../../../widgets/my_text.dart';
 
 class AccountDateItem extends StatelessWidget {
   final String image;
@@ -16,8 +17,7 @@ class AccountDateItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(
-          horizontal: 8.w, vertical: 8.h), // تقليل المساحة الداخلية
+      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h), // تقليل المساحة الداخلية
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8.r),
       ),

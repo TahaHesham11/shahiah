@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/core/app_images.dart';
-import 'package:shahiah/core/core_nav.dart';
-import 'package:shahiah/features/data/models/provider/meals/get_all_meals_provider_model.dart';
-import 'package:shahiah/features/presentation/layouts/layout_screen/product_management/cubit/product_management_cubit.dart';
-import 'package:shahiah/features/presentation/layouts/more_view/edit_product/view/edit_product_view.dart';
-import 'package:shahiah/features/presentation/widgets/my_button.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
-import 'package:shahiah/translation/all_translation.dart';
+import '../../../../../../../core/consts/app_colors.dart';
+import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../../../core/app_images.dart';
+import '../../../../widgets/my_text.dart';
+
+import '../../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../../data/models/provider/meals/get_all_meals_provider_model.dart';
+import '../../../../widgets/my_button.dart';
+import '../../../more_view/edit_product/view/edit_product_view.dart';
+import '../cubit/product_management_cubit.dart';
 
 class ProductItem extends StatelessWidget {
   final MealsData mealsData;
@@ -41,13 +42,11 @@ class ProductItem extends StatelessWidget {
                   children: [
                     CircleAvatar(
                       radius: 18.r,
-                      backgroundColor: AppColor.myWhite,
+                      backgroundColor: AppColors.kWhite,
                       child: IconButton(
                         onPressed: () async {
                           await cubit.showOneMeal(id: mealsData.id!);
-                          CoreNav.push(EditProductView(
-                            id: mealsData.id!,
-                          ));
+                          NamedNavigatorImpl.push(EditProductView(id: mealsData.id!));
                         },
                         icon: Image.asset(AppAssets.editProduct),
                       ),
@@ -57,20 +56,22 @@ class ProductItem extends StatelessWidget {
                     ),
                     CircleAvatar(
                       radius: 18.r,
-                      backgroundColor: AppColor.myWhite,
+                      backgroundColor: AppColors.kWhite,
                       child: IconButton(
                         onPressed: () {
                           showDialog(
                             context: context,
                             builder: (context) => AlertDialog(
                               title: Center(
-                                  child: MyText(
-                                      fontSize: 20.sp,
-                                      fontWeight: FontWeight.bold,
-                                      color: AppColor.myBlack,
-                                      text: 'Delete the product'.tr)),
+                                child: MyText(
+                                  fontSize: 20.sp,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.kBlack,
+                                  text: 'Delete the product'.tr,
+                                ),
+                              ),
                               content: MyText(
-                                  color: AppColor.myBlack,
+                                  color: AppColors.kBlack,
                                   textAlign: TextAlign.center,
                                   text: 'Are you sure you want to delete this product?'.tr),
                               actions: [
@@ -82,9 +83,9 @@ class ProductItem extends StatelessWidget {
                                         Navigator.pop(context);
                                       },
                                       text: 'Cancel'.tr,
-                                      textColor: AppColor.myColor,
-                                      background: AppColor.myWhite,
-                                      border: Border.all(color: AppColor.myColor),
+                                      textColor: AppColors.kPrimary,
+                                      background: AppColors.kWhite,
+                                      border: Border.all(color: AppColors.kPrimary),
                                       width: 100.w,
                                     ),
                                     MyButton(
@@ -124,7 +125,7 @@ class ProductItem extends StatelessWidget {
                     const Spacer(),
                     MyText(
                       text: '${mealsData.price}',
-                      color: AppColor.myColor,
+                      color: AppColors.kPrimary,
                     ),
                   ],
                 ),

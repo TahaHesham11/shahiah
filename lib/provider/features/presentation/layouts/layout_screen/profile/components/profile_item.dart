@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
-import 'package:shahiah/translation/all_translation.dart';
+import '../../../../../../../core/consts/app_colors.dart';
+
+import '../../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../widgets/my_text.dart';
 
 class ProfileItem extends StatelessWidget {
   final String text;
@@ -17,7 +18,7 @@ class ProfileItem extends StatelessWidget {
         ListTile(
           leading: MyText(
             text: text.tr,
-            color: AppColor.myGrey,
+            color: AppColors.textColor,
             fontSize: 16.sp,
           ),
           onTap: () {},
@@ -31,7 +32,7 @@ class ProfileItem extends StatelessWidget {
         Container(
           height: 1.h,
           width: double.infinity,
-          color: AppColor.pinColor,
+          color: AppColors.pinColor,
         )
       ],
     );

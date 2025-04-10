@@ -1,25 +1,46 @@
+// import 'dart:developer';
+// import 'dart:ui' as ui;
+//
+// import 'package:flutter/material.dart';
+// import 'package:flutter_bloc/flutter_bloc.dart';
+// import 'package:flutter_screenutil/flutter_screenutil.dart';
+// import '../../../../../../../core/consts/app_colors.dart';
+// import '../../../../../../../core/consts/app_colors.dart';
+// import '../../../../../../../core/helpers/translation/main_app_bloc.dart';
+// import '../../../../../data/models/provider/global/get_regions_provider_model.dart';
+// import '../cubit/register_cubit.dart';
+// import 'final_register_view.dart';
+// import '../../../../widgets/my_button.dart';
+// import '../../../../widgets/my_text.dart';
+// import '../../../../widgets/text_form_field.dart';
+// import '../../../../widgets/title_text.dart';
+// import '../../../../widgets/validate.dart';
+//
+// import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
+// import '../../../../../../../core/helpers/translation/all_translation.dart';
+// import '../../../../../../../core/models/user_response/login_response.dart';
+// import '../../../../../../core/app_images.dart';
+// import '../../../../widgets/custom_drop_down.dart';
+
 import 'dart:developer';
-import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/core/app_images.dart';
-import 'package:shahiah/core/core_nav.dart';
-import 'package:shahiah/features/data/models/provider/global/get_regions_provider_model.dart';
-import 'package:shahiah/features/presentation/layouts/auth/register/cubit/register_cubit.dart';
-import 'package:shahiah/features/presentation/layouts/auth/register/view/final_register_view.dart';
-import 'package:shahiah/features/presentation/widgets/my_button.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
-import 'package:shahiah/features/presentation/widgets/text_form_field.dart';
-import 'package:shahiah/features/presentation/widgets/title_text.dart';
-import 'package:shahiah/features/presentation/widgets/validate.dart';
-import 'package:shahiah/translation/all_translation.dart';
 
-import '../../../../../data/models/provider/global/get_city_provider_model.dart';
-import '../../../../../data/models/provider/global/get_district_provider_model.dart';
+import '../../../../../../../core/consts/app_colors.dart';
+import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../../../../core/models/user_response/login_response.dart';
+import '../../../../../../core/app_images.dart';
 import '../../../../widgets/custom_drop_down.dart';
+import '../../../../widgets/my_button.dart';
+import '../../../../widgets/my_text.dart';
+import '../../../../widgets/text_form_field.dart';
+import '../../../../widgets/title_text.dart';
+import '../../../../widgets/validate.dart';
+import '../cubit/register_cubit.dart';
+import 'final_register_view.dart';
 
 class RegisterView extends StatelessWidget {
   RegisterView({super.key});
@@ -28,7 +49,7 @@ class RegisterView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(body: Builder(
       builder: (BuildContext context) {
-        final cubit = RegisterCubit.get(context);
+        final cubit = RegisterCubit.of(context);
         return Form(
           key: _registerFormKey,
           child: Column(
@@ -39,21 +60,14 @@ class RegisterView extends StatelessWidget {
                   child: Container(
                     height: 712.h,
                     width: 343.w,
-                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(10.r), color: AppColor.myWhite),
+                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(10.r), color: AppColors.kWhite),
                     child: Padding(
                       padding: EdgeInsets.all(15.0.r),
                       child: SingleChildScrollView(
                         child: Column(
                           children: [
-                            Image.asset(
-                              AppAssets.logo,
-                              width: 116.w,
-                              height: 116.h,
-                            ),
-                            TitleText(
-                              title: 'Register a new account'.tr,
-                              textAlign: TextAlign.center,
-                            ),
+                            Image.asset(AppAssets.logo, width: 116.w, height: 116.h),
+                            TitleText(title: 'Register a new account'.tr, textAlign: TextAlign.center),
                             MyText(
                               text: 'Welcome, please register your data to continue'.tr,
                               textAlign: TextAlign.center,
@@ -68,7 +82,7 @@ class RegisterView extends StatelessWidget {
                               ),
                             ),
                             Directionality(
-                              textDirection: ui.TextDirection.ltr,
+                              textDirection: TextDirection.ltr,
                               child: CustomFormField(
                                 controller: cubit.fullName,
                                 keyboardType: TextInputType.name,
@@ -143,7 +157,7 @@ class RegisterView extends StatelessWidget {
                               bloc: cubit,
                               builder: (BuildContext context, state) {
                                 return DropDown<RegionData>(
-                                  border: Border.all(color: AppColor.myBlack),
+                                  border: Border.all(color: AppColors.kBlack),
                                   list: cubit.regions,
                                   headerBuilder: (p0, p1, p2) => MyText(text: p1.name!),
                                   listItemBuilder: (p0, p1, p2, p3) => MyText(text: p1.name!),
@@ -179,7 +193,7 @@ class RegisterView extends StatelessWidget {
                               bloc: cubit,
                               builder: (BuildContext context, state) {
                                 return DropDown<CityData>(
-                                  border: Border.all(color: AppColor.myBlack),
+                                  border: Border.all(color: AppColors.kBlack),
                                   list: cubit.filteredCities,
                                   headerBuilder: (p0, p1, p2) => MyText(text: p1.name!),
                                   listItemBuilder: (p0, p1, p2, p3) => MyText(text: p1.name!),
@@ -215,7 +229,7 @@ class RegisterView extends StatelessWidget {
                               bloc: cubit,
                               builder: (BuildContext context, state) {
                                 return DropDown<DistrictData>(
-                                  border: Border.all(color: AppColor.myBlack),
+                                  border: Border.all(color: AppColors.kBlack),
                                   list: cubit.filteredDistricts,
                                   headerBuilder: (p0, p1, p2) => MyText(text: p1.name!),
                                   listItemBuilder: (p0, p1, p2, p3) => MyText(text: p1.name!),
@@ -293,10 +307,8 @@ class RegisterView extends StatelessWidget {
                             MyButton(
                               onPressed: () {
                                 if (_registerFormKey.currentState!.validate()) {
-                                  CoreNav.push(FinalRegisterView(
-                                    cubit: cubit,
-                                    phone: cubit.phoneNumber.text,
-                                  ));
+                                  NamedNavigatorImpl.push(
+                                      FinalRegisterView(cubit: cubit, phone: cubit.phoneNumber.text));
                                 }
                               },
                               text: 'Follow up'.tr,

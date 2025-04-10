@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/core/core_nav.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
+import '../../../../core/consts/app_colors.dart';
+import '../../../../core/helpers/navigator/named_navigator_impl.dart';
+
+import 'my_text.dart';
 
 class CustomAppBar extends StatelessWidget {
   final String text;
@@ -14,25 +15,25 @@ class CustomAppBar extends StatelessWidget {
     return Container(
       height: 123.h,
       width: double.infinity,
-      decoration: BoxDecoration(color: AppColor.myColor),
+      decoration: const BoxDecoration(color: AppColors.kPrimary),
       child: Row(
         children: [
           isBack
               ? const SizedBox()
               : IconButton(
                   onPressed: () {
-                    CoreNav.pop();
+                    NamedNavigatorImpl.pop();
                   },
-                  icon: Icon(
+                  icon: const Icon(
                     Icons.arrow_back,
-                    color: AppColor.myWhite,
+                    color: AppColors.kWhite,
                   ),
                 ),
           Expanded(
             child: Center(
               child: MyText(
                 text: text,
-                color: AppColor.myWhite,
+                color: AppColors.kWhite,
                 fontSize: 18,
               ),
             ),

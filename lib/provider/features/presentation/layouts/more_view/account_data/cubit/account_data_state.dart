@@ -31,9 +31,9 @@ final class ImagePickedLoadingState extends AccountDataState {}
 final class ProfileGetUserLoading extends AccountDataState {}
 
 final class ProfileGetUserFailed extends AccountDataState {
-  final String errMessage;
+  final String error;
 
-  ProfileGetUserFailed({required this.errMessage});
+  ProfileGetUserFailed(this.error);
 }
 
 final class ProfileGetUserSuccess extends AccountDataState {}
@@ -41,9 +41,9 @@ final class ProfileGetUserSuccess extends AccountDataState {}
 final class ProfileUpdateUserLoading extends AccountDataState {}
 
 final class ProfileUpdateUserFailed extends AccountDataState {
-  final String errMessage;
+  final String error;
 
-  ProfileUpdateUserFailed({required this.errMessage});
+  ProfileUpdateUserFailed(this.error);
 }
 
 final class ProfileUpdateUserSuccess extends AccountDataState {}

@@ -1,4 +1,4 @@
-import 'package:shahiah/translation/all_translation.dart';
+import '../../../../core/helpers/translation/all_translation.dart';
 
 String? Function(String?)? validate({
   String? text,

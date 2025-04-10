@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/features/presentation/layouts/more_view/contact_us/cubit/contact_us_cubit.dart';
-import 'package:shahiah/features/presentation/widgets/custom_app_bar.dart';
-import 'package:shahiah/features/presentation/widgets/custom_drop_down.dart';
-import 'package:shahiah/features/presentation/widgets/my_button.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
-import 'package:shahiah/features/presentation/widgets/text_form_field.dart';
-import 'package:shahiah/translation/all_translation.dart';
+import '../../../../../../core/consts/app_colors.dart';
+import 'cubit/contact_us_cubit.dart';
+import '../../../widgets/custom_app_bar.dart';
+import '../../../widgets/custom_drop_down.dart';
+import '../../../widgets/my_button.dart';
+import '../../../widgets/my_text.dart';
+import '../../../widgets/text_form_field.dart';
 
-import '../../../../../core/show_toast.dart';
+import '../../../../../../common/alert_message.dart';
+import '../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../widgets/validate.dart';
 
 class ContactUsView extends StatelessWidget {
@@ -22,7 +22,7 @@ class ContactUsView extends StatelessWidget {
       create: (context) => ContactUsCubit(),
       child: Scaffold(
         body: Builder(builder: (context) {
-          final cubit = ContactUsCubit.get(context);
+          final cubit = ContactUsCubit.of(context);
           return SingleChildScrollView(
             child: Column(
               children: [
@@ -38,12 +38,12 @@ class ContactUsView extends StatelessWidget {
                           child: MyText(
                             text: 'Message type'.tr,
                             fontSize: 12.sp,
-                            color: AppColor.myColor,
+                            color: AppColors.kPrimary,
                             margin: EdgeInsetsDirectional.only(bottom: 10.r),
                           ),
                         ),
                         DropDown(
-                          border: Border.all(color: AppColor.myBlack, width: 1.w),
+                          border: Border.all(color: AppColors.kBlack, width: 1.w),
                           list: const ['complaint', 'inquiry', 'other'],
                           hintText: 'Message type',
                           onChanged: (value) {
@@ -67,7 +67,7 @@ class ContactUsView extends StatelessWidget {
                           child: MyText(
                             text: 'Message title'.tr,
                             fontSize: 12.sp,
-                            color: AppColor.myColor,
+                            color: AppColors.kPrimary,
                             margin: EdgeInsetsDirectional.only(top: 15.r, bottom: 10.r),
                           ),
                         ),
@@ -82,7 +82,7 @@ class ContactUsView extends StatelessWidget {
                           child: MyText(
                             text: 'Message tex'.tr,
                             fontSize: 12.sp,
-                            color: AppColor.myColor,
+                            color: AppColors.kPrimary,
                             margin: EdgeInsetsDirectional.only(top: 15.r, bottom: 10.r),
                           ),
                         ),
@@ -95,10 +95,10 @@ class ContactUsView extends StatelessWidget {
                         BlocConsumer<ContactUsCubit, ContactUsState>(
                           listener: (context, state) {
                             if (state is SendContactUsFailed) {
-                              showErrorToast(context, errorMessage: state.errMessage);
+                              showErrorToast(context, errorMessage: state.error);
                             }
                             if (state is SendContactUsSuccess) {
-                              final cubit = ContactUsCubit.get(context);
+                              final cubit = ContactUsCubit.of(context);
                               showSuccessToast(context, successMessage: cubit.sendContactUseProviderModel!.message);
                             }
                           },

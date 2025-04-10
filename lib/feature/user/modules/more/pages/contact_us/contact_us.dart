@@ -22,10 +22,10 @@ class ContactUsScreen extends StatelessWidget {
             final cubit = ContactUsCubit.of(context);
             if (state is SuccessContactUsState) {
               cubit.clear();
-              showSuccessToast(state.message);
+              showSuccessToastNormal(state.message);
               NamedNavigatorImpl.pop();
             }
-            if (state is ErrorContactUsState) showErrorToast(state.message);
+            if (state is ErrorContactUsState) showErrorToastNormal(state.message);
           },
           builder: (context, state) {
             final cubit = ContactUsCubit.of(context);
@@ -73,7 +73,7 @@ class ContactUsScreen extends StatelessWidget {
                             ),
                             onPressed: () {
                               if (cubit.selectedMessageType.id == 0) {
-                                showErrorToast('please select message type'.tr);
+                                showErrorToastNormal('please select message type'.tr);
                                 return;
                               }
                               if (cubit.formKey.currentState!.validate()) {

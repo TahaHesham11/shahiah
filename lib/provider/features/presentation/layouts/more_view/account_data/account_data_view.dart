@@ -3,21 +3,21 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/core/app_images.dart';
-import 'package:shahiah/core/core_nav.dart';
-import 'package:shahiah/core/show_toast.dart';
-import 'package:shahiah/features/presentation/layouts/auth/change_password/change_password_view.dart';
-import 'package:shahiah/features/presentation/layouts/more_view/account_data/components/map_item.dart';
-import 'package:shahiah/features/presentation/layouts/more_view/account_data/cubit/account_data_cubit.dart';
-import 'package:shahiah/features/presentation/widgets/my_button.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
-import 'package:shahiah/features/presentation/widgets/text_form_field.dart';
-import 'package:shahiah/features/presentation/widgets/validate.dart';
-import 'package:shahiah/translation/all_translation.dart';
+import '../../../../../../core/consts/app_colors.dart';
+import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 
-import '../../../../../core/my_loader.dart';
+import '../../../../../../common/alert_message.dart';
+import '../../../../../../common/loader/app_loader.dart';
+import '../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../../core/app_images.dart';
+import '../../../widgets/my_button.dart';
+import '../../../widgets/my_text.dart';
+import '../../../widgets/text_form_field.dart';
+import '../../../widgets/validate.dart';
+import '../../auth/change_password/change_password_view.dart';
 import 'components/address_item.dart';
+import 'components/map_item.dart';
+import 'cubit/account_data_cubit.dart';
 
 class AccountDataView extends StatelessWidget {
   const AccountDataView({super.key});
@@ -27,17 +27,17 @@ class AccountDataView extends StatelessWidget {
     return BlocConsumer<AccountDataCubit, AccountDataState>(
       listener: (context, state) {
         if (state is ProfileUpdateUserFailed) {
-          showErrorToast(context, errorMessage: state.errMessage);
+          showErrorToast(context, errorMessage: state.error);
         }
         if (state is ProfileUpdateUserSuccess) {
-          final cubit = AccountDataCubit.get(context);
+          final cubit = AccountDataCubit.of(context);
           showSuccessToast(context, successMessage: cubit.updateProviderModel!.message);
 
-          CoreNav.pop();
+          NamedNavigatorImpl.pop();
         }
       },
       builder: (context, state) {
-        final cubit = AccountDataCubit.get(context);
+        final cubit = AccountDataCubit.of(context);
         return Scaffold(
           body: SingleChildScrollView(
             child: cubit.getProfileProviderModel != null
@@ -46,23 +46,23 @@ class AccountDataView extends StatelessWidget {
                       Container(
                         height: 123.h,
                         width: double.infinity,
-                        decoration: BoxDecoration(color: AppColor.myColor),
+                        decoration: const BoxDecoration(color: AppColors.kPrimary),
                         child: Row(
                           children: [
                             IconButton(
                               onPressed: () {
-                                CoreNav.pop();
+                                NamedNavigatorImpl.pop();
                               },
-                              icon: Icon(
+                              icon: const Icon(
                                 Icons.arrow_back,
-                                color: AppColor.myWhite,
+                                color: AppColors.kWhite,
                               ),
                             ),
                             Expanded(
                               child: Center(
                                 child: MyText(
                                   text: 'Basic account data'.tr,
-                                  color: AppColor.myWhite,
+                                  color: AppColors.kWhite,
                                   fontSize: 18,
                                 ),
                               ),
@@ -90,14 +90,14 @@ class AccountDataView extends StatelessWidget {
                         width: 343.w,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(10.r),
-                          color: AppColor.pinColor,
+                          color: AppColors.pinColor,
                         ),
                         child: Column(
                           children: [
                             MyText(
                               text: 'Basic account data'.tr,
                               fontSize: 16.sp,
-                              color: AppColor.myBlack,
+                              color: AppColors.kBlack,
                               fontWeight: FontWeight.w400,
                             ),
                             Align(
@@ -105,7 +105,7 @@ class AccountDataView extends StatelessWidget {
                               child: MyText(
                                 text: 'Full name'.tr,
                                 fontSize: 12.sp,
-                                color: AppColor.myColor,
+                                color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.only(bottom: 5.r),
                               ),
                             ),
@@ -120,7 +120,7 @@ class AccountDataView extends StatelessWidget {
                               child: MyText(
                                 text: 'Phone number'.tr,
                                 fontSize: 12,
-                                color: AppColor.myColor,
+                                color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
                             ),
@@ -135,7 +135,7 @@ class AccountDataView extends StatelessWidget {
                               child: MyText(
                                 text: 'Name'.tr,
                                 fontSize: 12.sp,
-                                color: AppColor.myColor,
+                                color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
                             ),
@@ -150,7 +150,7 @@ class AccountDataView extends StatelessWidget {
                               child: MyText(
                                 text: 'Registration date'.tr,
                                 fontSize: 12,
-                                color: AppColor.myColor,
+                                color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
                             ),
@@ -165,7 +165,7 @@ class AccountDataView extends StatelessWidget {
                               child: MyText(
                                 text: 'Email Address'.tr,
                                 fontSize: 12,
-                                color: AppColor.myColor,
+                                color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
                             ),
@@ -188,14 +188,14 @@ class AccountDataView extends StatelessWidget {
                         width: 343.w,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(10.r),
-                          color: AppColor.pinColor,
+                          color: AppColors.pinColor,
                         ),
                         child: Column(
                           children: [
                             MyText(
                               text: 'Basic account data'.tr,
                               fontSize: 16.sp,
-                              color: AppColor.myBlack,
+                              color: AppColors.kBlack,
                               fontWeight: FontWeight.w400,
                             ),
                             Align(
@@ -203,7 +203,7 @@ class AccountDataView extends StatelessWidget {
                               child: MyText(
                                 text: 'Family name'.tr,
                                 fontSize: 12.sp,
-                                color: AppColor.myColor,
+                                color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
                             ),
@@ -218,7 +218,7 @@ class AccountDataView extends StatelessWidget {
                               child: MyText(
                                 text: 'Family image'.tr,
                                 fontSize: 12.sp,
-                                color: AppColor.myColor,
+                                color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
                             ),
@@ -240,7 +240,7 @@ class AccountDataView extends StatelessWidget {
                               child: MyText(
                                 text: 'Additional photos'.tr,
                                 fontSize: 12.sp,
-                                color: AppColor.myColor,
+                                color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
                             ),
@@ -258,7 +258,7 @@ class AccountDataView extends StatelessWidget {
                                       if (cubit.gallery.isNotEmpty) {
                                         cubit.replaceGalleryImage(index);
                                       } else {
-                                        log("❌ لا يوجد صور لاستبدالها!");
+                                        log('❌ لا يوجد صور لاستبدالها!');
                                       }
                                     },
                                     child: cubit.gallery.isNotEmpty
@@ -283,7 +283,7 @@ class AccountDataView extends StatelessWidget {
                               child: MyText(
                                 text: 'Categories'.tr,
                                 fontSize: 12.sp,
-                                color: AppColor.myColor,
+                                color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
                             ),
@@ -305,13 +305,13 @@ class AccountDataView extends StatelessWidget {
                                       width: 100.w,
                                       decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(30.r),
-                                        color: isSelected ? Colors.green : AppColor.myColor,
+                                        color: isSelected ? Colors.green : AppColors.kPrimary,
                                       ),
                                       child: Center(
                                         child: MyText(
                                           textAlign: TextAlign.center,
                                           fontSize: 12.sp,
-                                          color: AppColor.myWhite,
+                                          color: AppColors.kWhite,
                                           text: cubit.getProfileProviderModel!.data!.family!.categories![index].name!,
                                         ),
                                       ),
@@ -325,7 +325,7 @@ class AccountDataView extends StatelessWidget {
                               child: MyText(
                                 text: 'Professional license photo'.tr,
                                 fontSize: 12.sp,
-                                color: AppColor.myColor,
+                                color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
                             ),
@@ -352,7 +352,7 @@ class AccountDataView extends StatelessWidget {
                               child: MyText(
                                 text: 'About the family'.tr,
                                 fontSize: 12.sp,
-                                color: AppColor.myColor,
+                                color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
                             ),
@@ -381,7 +381,7 @@ class AccountDataView extends StatelessWidget {
                       MyButton(
                         margin: EdgeInsetsDirectional.symmetric(vertical: 20.r),
                         onPressed: () {
-                          CoreNav.push(const ChangePasswordView());
+                          NamedNavigatorImpl.push(const ChangePasswordView());
                         },
                         text: 'Update password'.tr,
                       )

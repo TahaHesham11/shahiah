@@ -46,7 +46,7 @@ class StaticPagesScreen extends StatelessWidget {
                         SvgPicture.asset(AppImages.whoWeAreSvg, width: 265, height: 257),
                         46.sbH,
                       ],
-                      HtmlWidget(cubit.data?.contentHtml ?? ''),
+                      Html(data: cubit.data?.contentHtml ?? ''),
                     ],
                   ),
                 ),

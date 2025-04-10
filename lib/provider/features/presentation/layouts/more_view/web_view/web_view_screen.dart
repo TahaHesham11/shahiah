@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shahiah/features/presentation/layouts/more_view/web_view/web_view_screen.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
 import '../payment/cubit/payment_cubit.dart';
-
-export 'package:webview_flutter/webview_flutter.dart';
 
 class WebViewScreen extends StatelessWidget {
   final PaymentCubit paymentCubit;

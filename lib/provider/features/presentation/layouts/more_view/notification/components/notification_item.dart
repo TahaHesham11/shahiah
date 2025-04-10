@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/features/data/models/provider/notification/get_all_notification_provider_model.dart';
-import 'package:shahiah/features/presentation/layouts/more_view/notification/cubit/notification_cubit.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
+import '../../../../../../../core/consts/app_colors.dart';
+
+import '../../../../../data/models/provider/notification/get_all_notification_provider_model.dart';
+import '../../../../widgets/my_text.dart';
+import '../cubit/notification_cubit.dart';
 
 class NotificationItem extends StatelessWidget {
   final Notifications notificationData;
@@ -26,7 +27,7 @@ class NotificationItem extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: 10.r,
-              backgroundColor: AppColor.myColor,
+              backgroundColor: AppColors.kPrimary,
             ),
             SizedBox(
               width: 10.w,
@@ -43,9 +44,9 @@ class NotificationItem extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: notificationData.isRead == false
                       ? Colors.blue.withOpacity(0.3)
-                      : AppColor.myGrey.withOpacity(0.3),
+                      : AppColors.textColor.withOpacity(0.3),
                   borderRadius: BorderRadius.circular(15.r),
-                  border: Border.all(color: AppColor.myBlack),
+                  border: Border.all(color: AppColors.kBlack),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,10 +55,10 @@ class NotificationItem extends StatelessWidget {
                       children: [
                         CircleAvatar(
                           radius: 20.r,
-                          backgroundColor: AppColor.myColor,
-                          child: Icon(
+                          backgroundColor: AppColors.kPrimary,
+                          child: const Icon(
                             Icons.done,
-                            color: AppColor.myWhite,
+                            color: AppColors.kWhite,
                           ),
                         ),
                         SizedBox(
@@ -71,14 +72,14 @@ class NotificationItem extends StatelessWidget {
                             children: [
                               MyText(
                                 text: notificationData.title!,
-                                color: AppColor.myBlack,
+                                color: AppColors.kBlack,
                                 fontWeight: FontWeight.bold,
                               ),
                               MyText(
                                 text: notificationData.body!,
                                 fontSize: 12.sp,
                                 maxLine: 2,
-                                color: AppColor.myGrey,
+                                color: AppColors.textColor,
                               ),
                             ],
                           ),
@@ -89,7 +90,7 @@ class NotificationItem extends StatelessWidget {
                     MyText(
                       text: notificationCubit.formatDateTime(notificationData.createdAt),
                       fontSize: 11.sp,
-                      color: AppColor.myGrey,
+                      color: AppColors.textColor,
                     ),
                     const Spacer(),
                   ],

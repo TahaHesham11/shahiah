@@ -18,5 +18,14 @@ class NamedNavigatorImpl {
     }
   }
 
+  ///
+  static Future<dynamic> pushReplacement(Widget page) {
+    return navigatorState.currentState!.pushAndRemoveUntil(
+      MaterialPageRoute(builder: (context) => page),
+      (Route<dynamic> route) => false,
+    );
+  }
+
+  ///
   static MaterialPageRoute<Object?> _materialRoute(Widget screen) => MaterialPageRoute(builder: (context) => screen);
 }

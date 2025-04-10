@@ -13,13 +13,13 @@ final class ChangeConfirmPassword extends ChangePasswordState {}
 final class ChangePasswordLoading extends ChangePasswordState {}
 
 final class ChangePasswordSuccess extends ChangePasswordState {
-  final String? errMessage;
+  final String? error;
 
-  ChangePasswordSuccess({this.errMessage});
+  ChangePasswordSuccess({this.error});
 }
 
 final class ChangePasswordFailed extends ChangePasswordState {
-  final String? errMessage;
+  final String? error;
 
-  ChangePasswordFailed({this.errMessage});
+  ChangePasswordFailed({this.error});
 }

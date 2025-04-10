@@ -7,9 +7,9 @@ final class QuestionInitial extends QuestionState {}
 final class GetQuestionUserLoading extends QuestionState {}
 
 final class GetQuestionUserFailed extends QuestionState {
-  final String errMessage;
+  final String error;
 
-  GetQuestionUserFailed({required this.errMessage});
+  GetQuestionUserFailed(this.error);
 }
 
 final class GetQuestionUserSuccess extends QuestionState {}

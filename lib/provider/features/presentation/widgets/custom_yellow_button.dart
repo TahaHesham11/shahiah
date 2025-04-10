@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
-import 'package:shahiah/translation/all_translation.dart';
+import '../../../../core/consts/app_colors.dart';
+
+import '../../../../core/helpers/translation/all_translation.dart';
+import 'my_text.dart';
 
 class CustomYellowButton extends StatelessWidget {
   final String text;
@@ -16,17 +17,17 @@ class CustomYellowButton extends StatelessWidget {
       child: Container(
         width: 207.w,
         height: 46.h,
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(8.r), color: AppColor.myYellow),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(8.r), color: AppColors.kSecondary),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
+            const Icon(
               Icons.add,
-              color: AppColor.myWhite,
+              color: AppColors.kWhite,
             ),
             MyText(
               text: text.tr,
-              color: AppColor.myWhite,
+              color: AppColors.kWhite,
             )
           ],
         ),

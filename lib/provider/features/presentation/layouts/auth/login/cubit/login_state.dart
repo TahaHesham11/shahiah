@@ -15,7 +15,7 @@ class ProviderLoginSuccess extends ProviderLoginState {
 }
 
 class ProviderLoginFailed extends ProviderLoginState {
-  final String? errMessage;
+  final String? error;
 
-  ProviderLoginFailed({this.errMessage});
+  ProviderLoginFailed({this.error});
 }

@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/core/app_images.dart';
-import 'package:shahiah/features/presentation/layouts/auth/login/login_view.dart';
-import 'package:shahiah/features/presentation/layouts/auth/reset_password/cubit/reset_password_cubit.dart';
-import 'package:shahiah/features/presentation/widgets/my_button.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
-import 'package:shahiah/features/presentation/widgets/text_form_field.dart';
-import 'package:shahiah/features/presentation/widgets/title_text.dart';
-import 'package:shahiah/features/presentation/widgets/validate.dart';
-import 'package:shahiah/translation/all_translation.dart';
+import '../../../../../../core/consts/app_colors.dart';
+import '../login/login_view.dart';
+import 'cubit/reset_password_cubit.dart';
+import '../../../widgets/my_button.dart';
+import '../../../widgets/my_text.dart';
+import '../../../widgets/text_form_field.dart';
+import '../../../widgets/title_text.dart';
+import '../../../widgets/validate.dart';
 
-import '../../../../../core/core_nav.dart';
-import '../../../../../core/show_toast.dart';
+import '../../../../../../common/alert_message.dart';
+import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../../core/app_images.dart';
 
 class ResetPasswordView extends StatelessWidget {
   const ResetPasswordView({super.key});
@@ -24,7 +24,7 @@ class ResetPasswordView extends StatelessWidget {
       create: (context) => ResetPasswordCubit(),
       child: Scaffold(body: Builder(
         builder: (BuildContext context) {
-          final cubit = ResetPasswordCubit.get(context);
+          final cubit = ResetPasswordCubit.of(context);
           return Column(
             children: [
               Expanded(
@@ -33,7 +33,7 @@ class ResetPasswordView extends StatelessWidget {
                   child: Container(
                     height: 712.h,
                     width: 343.w,
-                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(10.r), color: AppColor.myWhite),
+                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(10.r), color: AppColors.kWhite),
                     child: Padding(
                       padding: EdgeInsets.all(15.0.r),
                       child: SingleChildScrollView(
@@ -48,7 +48,7 @@ class ResetPasswordView extends StatelessWidget {
                               ),
                               TitleText(
                                 title: 'Reset password'.tr,
-                                color: AppColor.myColor,
+                                color: AppColors.kPrimary,
                               ),
                               Align(
                                 alignment: AlignmentDirectional.topStart,
@@ -111,14 +111,14 @@ class ResetPasswordView extends StatelessWidget {
                               BlocConsumer<ResetPasswordCubit, ResetPasswordState>(
                                 listener: (context, state) {
                                   if (state is ResetPasswordError) {
-                                    showErrorToast(context, errorMessage: state.errMessage);
+                                    showErrorToast(context, errorMessage: state.error);
                                   }
                                   if (state is ResetPasswordSuccess) {
-                                    final cubit = ResetPasswordCubit.get(context);
+                                    final cubit = ResetPasswordCubit.of(context);
                                     showSuccessToast(context,
                                         successMessage: cubit.resetPasswordModelProvider!.message);
 
-                                    CoreNav.pushReplacement(const ProviderLoginView());
+                                    NamedNavigatorImpl.pushReplacement(const ProviderLoginView());
                                   }
                                 },
                                 builder: (context, state) {

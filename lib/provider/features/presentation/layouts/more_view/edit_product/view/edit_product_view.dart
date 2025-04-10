@@ -4,19 +4,19 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/core/core_nav.dart';
-import 'package:shahiah/core/show_toast.dart';
-import 'package:shahiah/features/presentation/widgets/custom_app_bar.dart';
-import 'package:shahiah/features/presentation/widgets/custom_drop_down.dart';
-import 'package:shahiah/features/presentation/widgets/my_button.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
-import 'package:shahiah/features/presentation/widgets/text_form_field.dart';
-import 'package:shahiah/features/presentation/widgets/validate.dart';
-import 'package:shahiah/translation/all_translation.dart';
+import '../../../../../../../core/consts/app_colors.dart';
+import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 
-import '../../../../../../core/my_loader.dart';
+import '../../../../../../../common/alert_message.dart';
+import '../../../../../../../common/loader/app_loader.dart';
+import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../data/models/provider/meals/get_category_provider_model.dart';
+import '../../../../widgets/custom_app_bar.dart';
+import '../../../../widgets/custom_drop_down.dart';
+import '../../../../widgets/my_button.dart';
+import '../../../../widgets/my_text.dart';
+import '../../../../widgets/text_form_field.dart';
+import '../../../../widgets/validate.dart';
 import '../../../layout_screen/product_management/cubit/product_management_cubit.dart';
 
 class EditProductView extends StatelessWidget {
@@ -31,7 +31,7 @@ class EditProductView extends StatelessWidget {
     return Scaffold(
       body: SingleChildScrollView(
         child: Builder(builder: (context) {
-          final cubit = ProductManagementCubit.get(context);
+          final cubit = ProductManagementCubit.of(context);
           return Form(
             key: _editProductFormKey,
             child: Column(
@@ -43,10 +43,10 @@ class EditProductView extends StatelessWidget {
                       showErrorToast(context, errorMessage: state.error);
                     }
                     if (state is UpdateMealsSuccessState) {
-                      final cubit = ProductManagementCubit.get(context);
+                      final cubit = ProductManagementCubit.of(context);
                       showSuccessToast(context, successMessage: cubit.addMealsProviderModel!.message);
 
-                      CoreNav.pop();
+                      NamedNavigatorImpl.pop();
                     }
                   },
                   builder: (context, state) {
@@ -60,14 +60,14 @@ class EditProductView extends StatelessWidget {
                                   child: MyText(
                                     text: 'Classification'.tr,
                                     fontSize: 12.sp,
-                                    color: AppColor.myColor,
+                                    color: AppColors.kPrimary,
                                     margin: EdgeInsetsDirectional.only(bottom: 10.r),
                                   ),
                                 ),
                                 SizedBox(
                                   height: 80.h,
                                   child: DropDown<CategoryData>(
-                                    border: Border.all(color: AppColor.myBlack),
+                                    border: Border.all(color: AppColors.kBlack),
                                     list: cubit.getCategoryProviderModel!.data,
                                     headerBuilder: (p0, p1, p2) => MyText(text: p1.name!),
                                     listItemBuilder: (p0, p1, p2, p3) => MyText(text: p1.name!),
@@ -83,7 +83,7 @@ class EditProductView extends StatelessWidget {
                                   child: MyText(
                                     text: 'Name product'.tr,
                                     fontSize: 12.sp,
-                                    color: AppColor.myColor,
+                                    color: AppColors.kPrimary,
                                     margin: EdgeInsetsDirectional.only(bottom: 10.r),
                                   ),
                                 ),
@@ -98,7 +98,7 @@ class EditProductView extends StatelessWidget {
                                   child: MyText(
                                     text: 'Product image'.tr,
                                     fontSize: 12.sp,
-                                    color: AppColor.myColor,
+                                    color: AppColors.kPrimary,
                                     margin: EdgeInsetsDirectional.only(top: 20.r, bottom: 10.r),
                                   ),
                                 ),
@@ -151,7 +151,7 @@ class EditProductView extends StatelessWidget {
                                   child: MyText(
                                     text: 'Product price'.tr,
                                     fontSize: 12,
-                                    color: AppColor.myColor,
+                                    color: AppColors.kPrimary,
                                     margin: EdgeInsetsDirectional.only(top: 20.r, bottom: 10.r),
                                   ),
                                 ),
@@ -166,7 +166,7 @@ class EditProductView extends StatelessWidget {
                                   child: MyText(
                                     text: 'Product Description'.tr,
                                     fontSize: 12.sp,
-                                    color: AppColor.myColor,
+                                    color: AppColors.kPrimary,
                                     margin: EdgeInsetsDirectional.only(top: 20.r, bottom: 10.r),
                                   ),
                                 ),
@@ -191,12 +191,12 @@ class EditProductView extends StatelessWidget {
                                   },
                                 ),
                                 MyButton(
-                                  background: AppColor.myWhite,
+                                  background: AppColors.kWhite,
                                   onPressed: () {
-                                    CoreNav.pop();
+                                    NamedNavigatorImpl.pop();
                                   },
-                                  textColor: AppColor.myColor,
-                                  border: Border.all(color: AppColor.myColor),
+                                  textColor: AppColors.kPrimary,
+                                  border: Border.all(color: AppColors.kPrimary),
                                   text: 'Cancel'.tr,
                                 ),
                               ],

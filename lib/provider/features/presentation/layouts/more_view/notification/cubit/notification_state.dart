@@ -15,9 +15,9 @@ final class ReadAllNotificationLoading extends NotificationState {}
 final class ReadAllNotificationSuccess extends NotificationState {}
 
 final class ReadAllNotificationFailed extends NotificationState {
-  final String? errMessage;
+  final String? error;
 
-  ReadAllNotificationFailed({this.errMessage});
+  ReadAllNotificationFailed({this.error});
 }
 
 final class ReadOneNotificationLoading extends NotificationState {}
@@ -25,7 +25,7 @@ final class ReadOneNotificationLoading extends NotificationState {}
 final class ReadOneNotificationSuccess extends NotificationState {}
 
 final class ReadOneNotificationFailed extends NotificationState {
-  final String? errMessage;
+  final String? error;
 
-  ReadOneNotificationFailed({this.errMessage});
+  ReadOneNotificationFailed({this.error});
 }

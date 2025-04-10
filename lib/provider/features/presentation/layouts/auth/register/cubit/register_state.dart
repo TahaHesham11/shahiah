@@ -43,9 +43,9 @@ class ProviderRegisterLoading extends RegisterState {}
 class ProviderRegisterSuccess extends RegisterState {}
 
 class ProviderRegisterFailed extends RegisterState {
-  final String? errMessage;
+  final String? error;
 
-  ProviderRegisterFailed({this.errMessage});
+  ProviderRegisterFailed({this.error});
 }
 
 class GetRegionLoadingState extends RegisterState {}

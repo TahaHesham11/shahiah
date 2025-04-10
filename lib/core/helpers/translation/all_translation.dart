@@ -3,6 +3,7 @@ import 'dart:developer';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 import '../local/user_preferences/user_preferences_helper.dart';
 import 'main_app_bloc.dart';
@@ -80,6 +81,19 @@ GlobalTranslations allTranslations = GlobalTranslations();
 
 extension Translatoin on String {
   String get tr => allTranslations.text(this);
+}
+
+extension AppLocal on BuildContext {
+  // String get lang => allTranslations.currentLanguage;
+  Locale get locale => allTranslations.locale!;
+  String get languageCode => allTranslations.locale!.languageCode;
+
+  // delegates
+  List<LocalizationsDelegate<dynamic>> get localizationsDelegates => [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ];
 }
 
 Future<void> changeLanguage(lang) async {

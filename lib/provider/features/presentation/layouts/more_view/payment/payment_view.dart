@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/core/core_nav.dart';
-import 'package:shahiah/features/presentation/layouts/more_view/payment/cubit/payment_cubit.dart';
-import 'package:shahiah/features/presentation/layouts/more_view/web_view/web_view_screen.dart';
-import 'package:shahiah/features/presentation/widgets/custom_app_bar.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
-import 'package:shahiah/features/presentation/widgets/text_form_field.dart';
-import 'package:shahiah/translation/all_translation.dart';
+import '../../../../../../core/consts/app_colors.dart';
+import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import 'cubit/payment_cubit.dart';
+import '../web_view/web_view_screen.dart';
+import '../../../widgets/custom_app_bar.dart';
+import '../../../widgets/my_text.dart';
+import '../../../widgets/text_form_field.dart';
 
+import '../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../widgets/my_button.dart';
 import '../../../widgets/validate.dart';
 
@@ -25,7 +25,7 @@ class PaymentView extends StatelessWidget {
           // TODO: implement listener
         },
         builder: (context, state) {
-          final cubit = PaymentCubit.get(context);
+          final cubit = PaymentCubit.of(context);
           return Scaffold(
             body: SingleChildScrollView(
               child: Form(
@@ -57,7 +57,7 @@ class PaymentView extends StatelessWidget {
                           Align(
                               alignment: AlignmentDirectional.topStart,
                               child: MyText(
-                                  color: AppColor.myColor,
+                                  color: AppColors.kPrimary,
                                   margin: EdgeInsetsDirectional.symmetric(vertical: 15.r),
                                   text: 'selling price'.tr)),
                           CustomFormField(
@@ -69,7 +69,7 @@ class PaymentView extends StatelessWidget {
                           Align(
                               alignment: AlignmentDirectional.topStart,
                               child: MyText(
-                                  color: AppColor.myColor,
+                                  color: AppColors.kPrimary,
                                   margin: EdgeInsetsDirectional.symmetric(vertical: 15.r),
                                   text: 'View due fees'.tr)),
                           // CustomFormField(
@@ -85,7 +85,7 @@ class PaymentView extends StatelessWidget {
 
                                 if (cubit.amountProviderModel!.data!.amountDue! >= 10) {
                                   cubit.sendAmount();
-                                  CoreNav.push(WebViewScreen(
+                                  NamedNavigatorImpl.push(WebViewScreen(
                                     paymentCubit: cubit,
                                   ));
                                 } else {
@@ -108,7 +108,7 @@ class PaymentView extends StatelessWidget {
                             child: MyText(
                               margin: EdgeInsetsDirectional.symmetric(vertical: 15.r),
                               text: 'payment method'.tr,
-                              color: AppColor.myGrey,
+                              color: AppColors.textColor,
                               fontSize: 20.sp,
                             ),
                           ),
@@ -123,7 +123,7 @@ class PaymentView extends StatelessWidget {
                           //     margin: EdgeInsetsDirectional.only(
                           //         top: 20.r, bottom: 10.r),
                           //     text: 'Electronic payment'.tr,
-                          //     color: AppColor.myColor,
+                          //     color: AppColors.myColor,
                           //   ),
                           // ),
                           // Container(
@@ -132,7 +132,7 @@ class PaymentView extends StatelessWidget {
                           //   width: 348.w,
                           //   height: 125.h,
                           //   decoration: BoxDecoration(
-                          //       color: AppColor.pinColor,
+                          //       color: AppColors.pinColor,
                           //       borderRadius: BorderRadius.circular(10.r)),
                           //   child: Column(
                           //     crossAxisAlignment: CrossAxisAlignment.start,
@@ -182,7 +182,7 @@ class PaymentView extends StatelessWidget {
                           //   width: 348.w,
                           //   height: 125.h,
                           //   decoration: BoxDecoration(
-                          //       color: AppColor.pinColor,
+                          //       color: AppColors.pinColor,
                           //       borderRadius: BorderRadius.circular(10.r)),
                           //   child: Row(
                           //     children: [

@@ -1,18 +1,18 @@
-import 'onboarding/intro_view.dart';
-import '../layout/layout_screen.dart';
 import 'package:flutter/material.dart';
-import 'cubit/splash/splash_cubit.dart';
-import '../../../core/helpers/di/di.dart';
-import '../auth/login/login_imports.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import '../../../core/consts/app_colors.dart';
-import '../../../core/helpers/extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../core/helpers/local/enum_init.dart';
-import '../../../core/helpers/local/cache_helper.dart';
-import '../../../core/helpers/navigator/named_navigator_impl.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../core/consts/app_colors.dart';
+import '../../../core/helpers/di/di.dart';
+import '../../../core/helpers/extensions.dart';
+import '../../../core/helpers/local/cache_helper.dart';
+import '../../../core/helpers/local/enum_init.dart';
+import '../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../auth/login/login_imports.dart';
+import '../layout/layout_screen.dart';
+import 'cubit/splash/splash_cubit.dart';
+import 'onboarding/onboarding_view.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
@@ -25,7 +25,7 @@ class SplashScreen extends StatelessWidget {
           bool isOnBoarding = di<CacheHelper>().getBool(CachingKey.isOnBoarding);
           if (state is UnAuthenticatedState) {
             if (isOnBoarding == false) {
-              NamedNavigatorImpl.push(const IntroView(), clean: true);
+              NamedNavigatorImpl.push(const OnBoardingScreen(), clean: true);
             } else {
               NamedNavigatorImpl.push(const LoginScreen(), clean: true);
             }

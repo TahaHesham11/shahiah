@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
+import '../../../../core/consts/app_colors.dart';
 
 class ClickButton extends StatelessWidget {
   final Widget child;
@@ -10,13 +10,7 @@ class ClickButton extends StatelessWidget {
   final void Function() onTap;
   final OutlinedBorder? shape;
   const ClickButton(
-      {super.key,
-      required this.child,
-      this.splashColor,
-      this.radius,
-      this.padding,
-      required this.onTap,
-      this.shape});
+      {super.key, required this.child, this.splashColor, this.radius, this.padding, required this.onTap, this.shape});
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +18,7 @@ class ClickButton extends StatelessWidget {
         onPressed: onTap,
         style: TextButton.styleFrom(
             padding: padding ?? EdgeInsets.zero,
-            foregroundColor: splashColor ?? AppColor.myGrey,
+            foregroundColor: splashColor ?? AppColors.textColor,
             shape: shape ??
                 RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(radius ?? 10.r),

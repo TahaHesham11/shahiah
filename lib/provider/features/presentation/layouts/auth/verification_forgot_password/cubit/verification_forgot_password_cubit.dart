@@ -1,24 +1,19 @@
 import 'package:circular_countdown_timer/circular_countdown_timer.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shahiah/features/data/models/provider/auth/verify_reset_password_model_provider.dart';
+import '../../../../../data/models/provider/auth/verify_reset_password_model_provider.dart';
 
-import '../../../../../../core/auth_token.dart';
-import '../../../../../data/date_source/local/cache_helper.dart';
-import '../../../../../data/date_source/remote/api/dio_consumer.dart';
-import '../../../../../data/repositories/provider_repository.dart';
+import '../../../../../../../core/helpers/di/di.dart';
+import '../../../../../../../core/helpers/local/cache_helper.dart';
+import '../../../../../../../core/helpers/local/enum_init.dart';
+import '../../../../../../../core/helpers/network/repository/repository_imports.dart';
 
 part 'verification_forgot_password_state.dart';
 
-class VerificationForgotPasswordCubit
-    extends Cubit<VerificationForgotPasswordState> {
-  VerificationForgotPasswordCubit()
-      : super(VerificationForgotPasswordInitial());
-  UserRepository userRepository = UserRepository(api: DioConsumer(dio: Dio()));
+class VerificationForgotPasswordCubit extends Cubit<VerificationForgotPasswordState> {
+  VerificationForgotPasswordCubit() : super(VerificationForgotPasswordInitial());
 
-  static VerificationForgotPasswordCubit get(context) =>
-      BlocProvider.of(context);
+  static VerificationForgotPasswordCubit of(context) => BlocProvider.of(context);
 
   final verificationFormKey = GlobalKey<FormState>();
 
@@ -40,7 +35,7 @@ class VerificationForgotPasswordCubit
 
   Future<void> resendOtp(String phone) async {
     emit(SendOtpLoading());
-    final response = await userRepository.providerRequestNewCode(phone: phone);
+    final response = await di<UserRepository>().providerRequestNewCode(phone: phone);
     response.fold(
       (errorMessage) => emit(SendOtpFailed(message: errorMessage)),
       (otpModel) {
@@ -54,14 +49,13 @@ class VerificationForgotPasswordCubit
   VerifyResetPasswordModelProvider? verifyResetPasswordModelProvider;
   Future<void> verifyOtp(String phone) async {
     emit(VerifyOtpLoading());
-    final response = await userRepository.providerVerifyResetPassword(
-        phone: phone, otp: verificationOtp.text);
+    final response = await di<UserRepository>().providerVerifyResetPassword(phone: phone, otp: verificationOtp.text);
     response.fold(
-      (errorMessage) => emit(VerifyOtpFailed(errMessage: errorMessage)),
+      (errorMessage) => emit(VerifyOtpFailed(error: errorMessage)),
       (model) {
         verifyResetPasswordModelProvider = model;
-        AuthToken.token = model.data!.token;
-        CacheHelper.saveData(key: 'token', value: AuthToken.token);
+
+        di<CacheHelper>().put(CachingKey.token, model.data!.token);
         emit(VerifyOtpSuccess(message: model.message!));
       },
     );

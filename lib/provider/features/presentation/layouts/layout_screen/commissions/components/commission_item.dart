@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/core/app_images.dart';
-import 'package:shahiah/features/data/models/provider/commission/all_commission_model.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
-import 'package:shahiah/translation/all_translation.dart';
+import '../../../../../../../core/consts/app_colors.dart';
+import '../../../../../../core/app_images.dart';
+import '../../../../widgets/my_text.dart';
+
+import '../../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../../data/models/provider/commission/all_commission_model.dart';
 
 class CommissionItem extends StatelessWidget {
   final Commission commission;
@@ -18,7 +19,7 @@ class CommissionItem extends StatelessWidget {
       padding: EdgeInsetsDirectional.all(10.r),
       margin: EdgeInsetsDirectional.all(15.r),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColor.myGrey),
+        border: Border.all(color: AppColors.textColor),
         borderRadius: BorderRadius.circular(8.r),
       ),
       child: Column(
@@ -28,12 +29,12 @@ class CommissionItem extends StatelessWidget {
             children: [
               MyText(
                 text: 'Amount sold'.tr,
-                color: AppColor.myBlack,
+                color: AppColors.kBlack,
               ),
               const Spacer(),
               MyText(
                 text: commission.amountSold!,
-                color: AppColor.myBlack,
+                color: AppColors.kBlack,
               ),
             ],
           ),
@@ -41,12 +42,12 @@ class CommissionItem extends StatelessWidget {
             children: [
               MyText(
                 text: 'Amount due'.tr,
-                color: AppColor.myBlack,
+                color: AppColors.kBlack,
               ),
               const Spacer(),
               MyText(
                 text: commission.amountDue!,
-                color: AppColor.myBlack,
+                color: AppColors.kBlack,
               ),
             ],
           ),
@@ -54,19 +55,19 @@ class CommissionItem extends StatelessWidget {
             children: [
               MyText(
                 text: 'Amount paid'.tr,
-                color: AppColor.myColor,
+                color: AppColors.kPrimary,
               ),
               const Spacer(),
               MyText(
                 text: commission.amountPaid!,
-                color: AppColor.myColor,
+                color: AppColors.kPrimary,
               ),
             ],
           ),
           Container(
             height: 1,
             width: double.infinity,
-            color: AppColor.myGrey,
+            color: AppColors.textColor,
             margin: EdgeInsetsDirectional.symmetric(vertical: 20.r),
           ),
           Row(
@@ -74,13 +75,13 @@ class CommissionItem extends StatelessWidget {
               Image.asset(AppAssets.cardBank),
               MyText(
                 text: 'payment method'.tr,
-                color: AppColor.myYellow,
+                color: AppColors.kSecondary,
                 margin: EdgeInsetsDirectional.only(start: 10.r),
               ),
               const Spacer(),
               MyText(
                 text: commission.paymentMethod!,
-                color: AppColor.myBlack,
+                color: AppColors.kBlack,
               ),
             ],
           ),
@@ -89,13 +90,13 @@ class CommissionItem extends StatelessWidget {
               Image.asset(AppAssets.calendar),
               MyText(
                 text: 'Created at'.tr,
-                color: AppColor.myYellow,
+                color: AppColors.kSecondary,
                 margin: EdgeInsetsDirectional.only(start: 10.r),
               ),
               const Spacer(),
               MyText(
                 text: commission.createdAt!,
-                color: AppColor.myBlack,
+                color: AppColors.kBlack,
               ),
             ],
           ),

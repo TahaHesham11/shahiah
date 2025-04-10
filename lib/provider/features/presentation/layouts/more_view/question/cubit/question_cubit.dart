@@ -1,16 +1,15 @@
-import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shahiah/features/data/date_source/remote/api/dio_consumer.dart';
-import 'package:shahiah/features/data/models/provider/global/question_provider_model.dart';
-import 'package:shahiah/features/data/repositories/provider_repository.dart';
+
+import '../../../../../../../core/helpers/di/di.dart';
+import '../../../../../../../core/helpers/network/repository/repository_imports.dart';
+import '../../../../../data/models/provider/global/question_provider_model.dart';
 
 part 'question_state.dart';
 
 class QuestionCubit extends Cubit<QuestionState> {
   QuestionCubit() : super(QuestionInitial());
-  UserRepository userRepository = UserRepository(api: DioConsumer(dio: Dio()));
 
-  static QuestionCubit get(context) => BlocProvider.of(context);
+  static QuestionCubit of(context) => BlocProvider.of(context);
   int? expandedIndex;
 
   void changeButton(int index) {
@@ -26,9 +25,9 @@ class QuestionCubit extends Cubit<QuestionState> {
   Future<void> getQuestion() async {
     emit(GetQuestionUserLoading());
 
-    final response = await userRepository.getQuestion();
+    final response = await di<UserRepository>().getQuestion();
     response.fold(
-      (errorMessage) => emit(GetQuestionUserFailed(errMessage: errorMessage)),
+      (errorMessage) => emit(GetQuestionUserFailed(errorMessage)),
       (signInModel) async {
         questionProviderModel = signInModel;
 

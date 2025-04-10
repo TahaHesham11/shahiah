@@ -19,7 +19,7 @@ extension on Repository {
         case DioExceptionType.connectionError:
           if (e.error is SocketException) {
             NamedNavigatorImpl.push(const LoginScreen(), clean: true);
-            return showErrorToast('تعذر الإتصال بالخادم، أعد المحاولة لاحقًا');
+            return showErrorToastNormal('تعذر الإتصال بالخادم، أعد المحاولة لاحقًا');
           }
           return e.message ?? e.error.toString();
         default:

@@ -1,29 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
+import '../../../../core/consts/app_colors.dart';
 
-import '../../data/date_source/local/cache_helper.dart';
+import '../../../../core/helpers/translation/all_translation.dart';
 
 class CustomFloating extends StatelessWidget {
   final void Function()? onPressed;
   final double? width;
   final double? height;
   final bool next;
-  const CustomFloating(
-      {super.key,
-      required this.onPressed,
-      this.width,
-      this.height,
-      this.next = false});
+  const CustomFloating({super.key, required this.onPressed, this.width, this.height, this.next = false});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onPressed,
       child: Align(
-        alignment: CacheHelper.getData(key: 'lang') == 'en'
-            ? AlignmentDirectional.topStart
-            : AlignmentDirectional.topEnd,
+        alignment: context.languageCode == 'en' ? AlignmentDirectional.topStart : AlignmentDirectional.topEnd,
         child: Stack(
           alignment: AlignmentDirectional.center,
           children: [
@@ -46,9 +39,8 @@ class CustomFloating extends StatelessWidget {
               child: Container(
                 width: 50.w,
                 height: 50.h,
-                decoration: BoxDecoration(
-                    shape: BoxShape.circle, color: AppColor.myColor),
-                child: CacheHelper.getData(key: 'lang') == 'ar'
+                decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.kPrimary),
+                child: context.languageCode == 'ar'
                     ? Icon(
                         Icons.arrow_forward_ios_sharp,
                         color: Colors.white,

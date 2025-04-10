@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/translation/all_translation.dart';
+import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 
-import '../../../../../core/app_color.dart';
-import '../../../../../core/core_nav.dart';
-import '../../../../../core/my_loader.dart';
+import '../../../../../../common/loader/app_loader.dart';
+import '../../../../../../core/consts/app_colors.dart';
+import '../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../widgets/my_text.dart';
 import '../chat/cubit/chat_cubit.dart';
 import 'components/chat_iser_item.dart';
@@ -23,7 +23,7 @@ class _ChatDetailsViewState extends State<ChatDetailsView> {
   final controller = TextEditingController();
   @override
   void initState() {
-    ChatCubit.get(context).initializePusher();
+    ChatCubit.of(context).initializePusher();
     super.initState();
   }
 
@@ -32,7 +32,7 @@ class _ChatDetailsViewState extends State<ChatDetailsView> {
     return BlocConsumer<ChatCubit, ChatState>(
       listener: (context, state) {},
       builder: (context, state) {
-        final cubit = ChatCubit.get(context);
+        final cubit = ChatCubit.of(context);
         return Scaffold(
           floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
           bottomSheet: Container(
@@ -40,7 +40,7 @@ class _ChatDetailsViewState extends State<ChatDetailsView> {
             margin: EdgeInsetsDirectional.only(bottom: 10.r, start: 10.r, end: 10.r),
             decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(40.r),
-                boxShadow: [BoxShadow(color: AppColor.myGrey, blurRadius: 10.r)],
+                boxShadow: [BoxShadow(color: AppColors.textColor, blurRadius: 10.r)],
                 color: Colors.white,
                 border: Border.all(color: Colors.white)),
             height: 70.h,
@@ -59,7 +59,7 @@ class _ChatDetailsViewState extends State<ChatDetailsView> {
                     decoration: InputDecoration(
                       hintText: 'New Message'.tr,
                       hintStyle: TextStyle(
-                        color: AppColor.myGrey,
+                        color: AppColors.textColor,
                         fontSize: 15.sp,
                         fontWeight: FontWeight.w400,
                       ),
@@ -69,7 +69,7 @@ class _ChatDetailsViewState extends State<ChatDetailsView> {
                 ),
                 CircleAvatar(
                     radius: 25.r,
-                    backgroundColor: AppColor.myColor,
+                    backgroundColor: AppColors.kPrimary,
                     child: IconButton(
                       icon: const Icon(Icons.send),
                       color: Colors.white,
@@ -86,21 +86,21 @@ class _ChatDetailsViewState extends State<ChatDetailsView> {
                 Container(
                   height: 123.h,
                   width: double.infinity,
-                  decoration: BoxDecoration(color: AppColor.myColor),
+                  decoration: const BoxDecoration(color: AppColors.kPrimary),
                   child: Row(
                     children: [
                       IconButton(
                         onPressed: () {
-                          CoreNav.pop();
+                          NamedNavigatorImpl.pop();
                         },
-                        icon: Icon(
+                        icon: const Icon(
                           Icons.arrow_back,
-                          color: AppColor.myWhite,
+                          color: AppColors.kWhite,
                         ),
                       ),
-                      MyText(
+                      const MyText(
                         text: 'family name',
-                        color: AppColor.myWhite,
+                        color: AppColors.kWhite,
                         fontSize: 18,
                       ),
                     ],

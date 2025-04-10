@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shahiah/features/presentation/layouts/more_view/chat/cubit/chat_cubit.dart';
-import 'package:shahiah/features/presentation/widgets/custom_app_bar.dart';
-import 'package:shahiah/translation/all_translation.dart';
 
-import '../../../../../core/my_loader.dart';
+import '../../../../../../common/loader/app_loader.dart';
+import '../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../widgets/custom_app_bar.dart';
 import 'components/chat_item.dart';
+import 'cubit/chat_cubit.dart';
 
 class ChatView extends StatelessWidget {
   const ChatView({super.key});
@@ -18,7 +18,7 @@ class ChatView extends StatelessWidget {
           CustomAppBar(text: 'chats'.tr),
           BlocBuilder<ChatCubit, ChatState>(
             builder: (context, state) {
-              final cubit = ChatCubit.get(context);
+              final cubit = ChatCubit.of(context);
               return cubit.getAllChatsProviderModel != null
                   ? Expanded(
                       child: ListView.builder(

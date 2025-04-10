@@ -1,27 +1,26 @@
-import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
-import 'package:shahiah/features/data/models/provider/notification/get_all_notification_provider_model.dart';
-import 'package:shahiah/features/data/models/provider/notification/read_all_notfifcation_provider_model.dart';
+import '../../../../../data/models/provider/notification/get_all_notification_provider_model.dart';
 
-import '../../../../../data/date_source/remote/api/dio_consumer.dart';
-import '../../../../../data/repositories/provider_repository.dart';
+import '../../../../../../../core/helpers/di/di.dart';
+import '../../../../../../../core/helpers/network/repository/repository_imports.dart';
+import '../../../../../data/models/provider/notification/read_all_notfifcation_provider_model.dart';
 
 part 'notification_state.dart';
 
 class NotificationCubit extends Cubit<NotificationState> {
   NotificationCubit() : super(NotificationInitial());
-  UserRepository userRepository = UserRepository(api: DioConsumer(dio: Dio()));
-  static NotificationCubit get(context) => BlocProvider.of(context);
+
+  static NotificationCubit of(context) => BlocProvider.of(context);
 
   String formatDateTime(String? dateTime) {
-    if (dateTime == null || dateTime.isEmpty) return "N/A";
+    if (dateTime == null || dateTime.isEmpty) return 'N/A';
 
     try {
       DateTime parsedDate = DateTime.parse(dateTime);
       return DateFormat('dd MMM yyyy, hh:mm a').format(parsedDate);
     } catch (e) {
-      return "Invalid date";
+      return 'Invalid date';
     }
   }
 
@@ -29,7 +28,7 @@ class NotificationCubit extends Cubit<NotificationState> {
   Future<void> getAllNotifications() async {
     emit(GetAllNotificationLoading());
 
-    final response = await userRepository.getAllNotification();
+    final response = await di<UserRepository>().getAllNotification();
     response.fold(
       (errorMessage) => emit(GetAllNotificationFailed()),
       (signInModel) async {
@@ -44,7 +43,7 @@ class NotificationCubit extends Cubit<NotificationState> {
   Future<void> readAllNotifications() async {
     emit(ReadAllNotificationLoading());
 
-    final response = await userRepository.readAllNotification();
+    final response = await di<UserRepository>().readAllNotification();
     response.fold(
       (errorMessage) => emit(ReadAllNotificationFailed()),
       (signInModel) async {
@@ -58,7 +57,7 @@ class NotificationCubit extends Cubit<NotificationState> {
   Future<void> readOneNotifications({required String id}) async {
     emit(ReadOneNotificationLoading());
 
-    final response = await userRepository.readOneNotification(id: id);
+    final response = await di<UserRepository>().readOneNotification(id: id);
     response.fold(
       (errorMessage) => emit(ReadOneNotificationFailed()),
       (signInModel) async {

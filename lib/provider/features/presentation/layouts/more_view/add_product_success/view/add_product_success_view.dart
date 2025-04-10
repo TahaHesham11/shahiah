@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_images.dart';
-import 'package:shahiah/core/core_nav.dart';
-import 'package:shahiah/features/presentation/layouts/layout_core/layout_view.dart';
-import 'package:shahiah/features/presentation/widgets/my_button.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
-import 'package:shahiah/translation/all_translation.dart';
+import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../../../core/app_images.dart';
+import '../../../../widgets/my_text.dart';
+
+import '../../../../../../../core/helpers/di/di.dart';
+import '../../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../../../../feature/user/layout/cubit/layout_cubit.dart';
+import '../../../../../../../feature/user/layout/layout_screen.dart';
+import '../../../../widgets/my_button.dart';
 
 class AddProductSuccessView extends StatelessWidget {
   const AddProductSuccessView({super.key});
@@ -30,7 +33,8 @@ class AddProductSuccessView extends StatelessWidget {
             ),
             MyButton(
               onPressed: () {
-                CoreNav.push(const LayoutView(current: 0));
+                di<LayoutCubit>().updatePageIndex(0);
+                NamedNavigatorImpl.push(const LayoutScreen());
               },
               text: 'Confirm'.tr,
             )

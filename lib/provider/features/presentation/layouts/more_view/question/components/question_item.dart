@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/features/data/models/provider/global/question_provider_model.dart';
-import 'package:shahiah/features/presentation/layouts/more_view/question/cubit/question_cubit.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
+import '../../../../../../../core/consts/app_colors.dart';
+import '../../../../../data/models/provider/global/question_provider_model.dart';
+import '../cubit/question_cubit.dart';
+import '../../../../widgets/my_text.dart';
 
 class QuestionItem extends StatelessWidget {
   final QuestionCubit cubit;
@@ -28,12 +28,10 @@ class QuestionItem extends StatelessWidget {
           onTap: () {
             cubit.changeButton(index); // Pass the index to the cubit
           },
-          trailing: cubit.expandedIndex == index
-              ? const Icon(Icons.minimize)
-              : const Icon(Icons.add),
+          trailing: cubit.expandedIndex == index ? const Icon(Icons.minimize) : const Icon(Icons.add),
           title: MyText(
             text: questionData.question!,
-            color: AppColor.myColor,
+            color: AppColors.kPrimary,
             fontSize: 16.sp,
           ),
         ),
@@ -41,8 +39,7 @@ class QuestionItem extends StatelessWidget {
           bloc: cubit,
           builder: (context, state) {
             return Visibility(
-              visible: cubit.expandedIndex ==
-                  index, // Check if the current index is expanded
+              visible: cubit.expandedIndex == index, // Check if the current index is expanded
               child: Container(
                 height: 100,
                 color: Colors.grey[200],

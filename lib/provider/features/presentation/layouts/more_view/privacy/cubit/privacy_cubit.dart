@@ -4,7 +4,7 @@ part 'privacy_state.dart';
 
 class PrivacyCubit extends Cubit<PrivacyState> {
   PrivacyCubit() : super(PrivacyInitial());
-  static PrivacyCubit get(context) => BlocProvider.of(context);
+  static PrivacyCubit of(context) => BlocProvider.of(context);
 
   late bool isCheck = false;
 

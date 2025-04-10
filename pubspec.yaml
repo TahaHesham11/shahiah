@@ -42,7 +42,7 @@ dependencies:
   skeletonizer: ^1.4.3
   logger: ^2.5.0
   fluttertoast: ^8.2.12
-  flutter_widget_from_html: ^0.16.0
+#  flutter_widget_from_html: ^0.16.0
   carousel_slider: ^5.0.0
   flutter_easy_faq: ^1.0.1
   pusher_channels_flutter: ^2.5.0
@@ -58,6 +58,9 @@ dependencies:
   animated_custom_dropdown: ^3.0.0
   toastification: ^2.3.0
   image: ^4.0.17
+  flutter_html: ^3.0.0-alpha.6
+#  webview_flutter: ^4.10.0
+  webview_flutter: ^2.0.3
 
 dev_dependencies:
   flutter_test:

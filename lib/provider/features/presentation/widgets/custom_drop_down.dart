@@ -1,7 +1,7 @@
 import 'package:animated_custom_dropdown/custom_dropdown.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
+import '../../../../core/consts/app_colors.dart';
 
 import 'my_text.dart';
 
@@ -94,7 +94,7 @@ class DropDown<T> extends StatelessWidget {
               closedFillColor: Colors.transparent,
               closedBorderRadius: BorderRadius.circular(20.r), // تطبيق borderRadius هنا
               closedBorder: border, // تطبيق border هنا
-              hintStyle: TextStyle(fontSize: 10.sp, color: AppColor.myColor),
+              hintStyle: TextStyle(fontSize: 10.sp, color: AppColors.kPrimary),
               expandedSuffixIcon: Icon(
                 Icons.keyboard_arrow_up,
                 size: 25.r,

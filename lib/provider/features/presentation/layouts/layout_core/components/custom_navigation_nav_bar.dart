@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/core/app_images.dart';
-import 'package:shahiah/core/core_nav.dart';
-import 'package:shahiah/features/presentation/layouts/more_view/chat/chat_view.dart';
+import '../../../../../../core/consts/app_colors.dart';
+import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../../core/app_images.dart';
+
+import '../../more_view/chat/chat_view.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
   final int current;
@@ -23,7 +24,7 @@ class CustomBottomNavBar extends StatelessWidget {
           child: Container(
             height: 70.h,
             decoration: BoxDecoration(
-              color: AppColor.myColor.withOpacity(0.1),
+              color: AppColors.kPrimary.withOpacity(0.1),
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(25.r),
                 topRight: Radius.circular(25.r),
@@ -52,7 +53,7 @@ class CustomBottomNavBar extends StatelessWidget {
                             AppAssets.home,
                             width: 30.w,
                             height: 30.h,
-                            color: AppColor.myColor,
+                            color: AppColors.kPrimary,
                           )
                         : Image.asset(
                             AppAssets.home,
@@ -66,14 +67,14 @@ class CustomBottomNavBar extends StatelessWidget {
                             AppAssets.productManagement,
                             width: 30.w,
                             height: 30.h,
-                            color: AppColor.myColor,
+                            color: AppColors.kPrimary,
                           )
                         : Image.asset(
                             AppAssets.productManagement,
                             width: 30.w,
                             height: 30.h,
                           ),
-                    ""),
+                    ''),
                 const BottomNavigationBarItem(icon: SizedBox.shrink(), label: ''), // العنصر الفارغ
 
                 _customBottomNavItem(
@@ -82,28 +83,28 @@ class CustomBottomNavBar extends StatelessWidget {
                             AppAssets.commission,
                             width: 30.w,
                             height: 30.h,
-                            color: AppColor.myColor,
+                            color: AppColors.kPrimary,
                           )
                         : Image.asset(
                             AppAssets.commission,
                             width: 30.w,
                             height: 30.h,
                           ),
-                    ""),
+                    ''),
                 _customBottomNavItem(
                     current == 4
                         ? Image.asset(
                             AppAssets.more,
                             width: 30.w,
                             height: 30.h,
-                            color: AppColor.myColor,
+                            color: AppColors.kPrimary,
                           )
                         : Image.asset(
                             AppAssets.more,
                             width: 30.w,
                             height: 30.h,
                           ),
-                    ""),
+                    ''),
               ],
             ),
           ),
@@ -113,7 +114,7 @@ class CustomBottomNavBar extends StatelessWidget {
           top: -32.h, // يحدد مكان الزر داخل الفتحة
           child: FloatingActionButton(
             onPressed: () {
-              CoreNav.push(const ChatView());
+              NamedNavigatorImpl.push(const ChatView());
             },
             backgroundColor: Colors.white,
             shape: const CircleBorder(),

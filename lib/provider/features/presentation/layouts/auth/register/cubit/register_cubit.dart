@@ -2,32 +2,28 @@ import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image/image.dart' as img;
 import 'package:image_picker/image_picker.dart';
-import 'package:shahiah/core/core_nav.dart';
-import 'package:shahiah/features/data/date_source/remote/api/dio_consumer.dart';
-import 'package:shahiah/features/data/models/provider/auth/register_provider_model.dart';
-import 'package:shahiah/features/data/models/provider/global/category_provider_model.dart';
-import 'package:shahiah/features/data/models/provider/global/get_city_provider_model.dart';
-import 'package:shahiah/features/data/models/provider/global/get_district_provider_model.dart';
-import 'package:shahiah/features/data/repositories/provider_repository.dart';
-import 'package:shahiah/features/presentation/layouts/auth/verification/verification_view.dart';
-import 'package:shahiah/translation/all_translation.dart';
 
-import '../../../../../data/models/provider/global/get_regions_provider_model.dart';
+import '../../../../../../../core/helpers/di/di.dart';
+import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../../../../core/helpers/network/repository/repository_imports.dart';
+import '../../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../../../../core/models/user_response/login_response.dart';
+import '../../../../../data/models/provider/auth/register_provider_model.dart';
+import '../../../../../data/models/provider/global/category_provider_model.dart';
+import '../../verification/verification_view.dart';
 
 part 'register_state.dart';
 
 class RegisterCubit extends Cubit<RegisterState> {
   RegisterCubit() : super(RegisterInitial());
-  UserRepository userRepository = UserRepository(api: DioConsumer(dio: Dio()));
 
-  static RegisterCubit get(context) => BlocProvider.of(context);
+  static RegisterCubit of(context) => BlocProvider.of(context);
   String? validatePhoneNumber(String? value) {
     if (value == null || value.isEmpty) {
       return 'Please enter your mobile number'.tr;
@@ -85,7 +81,7 @@ class RegisterCubit extends Cubit<RegisterState> {
   Future<void> register(context) async {
     emit(ProviderRegisterLoading());
 
-    final response = await userRepository.register(
+    final response = await di<UserRepository>().register(
       fullName: fullName.text,
       email: emailAddress.text,
       phone: phoneNumber.text,
@@ -105,12 +101,12 @@ class RegisterCubit extends Cubit<RegisterState> {
     );
 
     response.fold(
-      (errorMessage) => emit(ProviderRegisterFailed(errMessage: errorMessage)),
+      (errorMessage) => emit(ProviderRegisterFailed(error: errorMessage)),
       (signInModel) async {
         registerProviderModel = signInModel;
         emit(ProviderRegisterSuccess());
 
-        CoreNav.push(VerificationView(
+        NamedNavigatorImpl.push(VerificationView(
           phone: phoneNumber.text,
         ));
       },
@@ -132,7 +128,7 @@ class RegisterCubit extends Cubit<RegisterState> {
   Future<void> getCategories() async {
     emit(GetCategoriesLoadingState());
 
-    final response = await userRepository.getCategories();
+    final response = await di<UserRepository>().getCategories();
     response.fold(
       (errorMessage) => emit(GetCategoriesErrorState()),
       (signInModel) async {
@@ -335,7 +331,7 @@ class RegisterCubit extends Cubit<RegisterState> {
   Future<void> getRegion() async {
     emit(GetRegionLoadingState());
 
-    final response = await userRepository.getRegion();
+    final response = await di<UserRepository>().getRegion();
     response.fold(
       (errorMessage) => emit(GetRegionErrorState()),
       (signInModel) async {
@@ -348,7 +344,7 @@ class RegisterCubit extends Cubit<RegisterState> {
   Future<void> getCity() async {
     emit(GetCityLoadingState());
 
-    final response = await userRepository.getCity();
+    final response = await di<UserRepository>().getCity();
     response.fold(
       (errorMessage) => emit(GetCityErrorState()),
       (signInModel) async {
@@ -361,7 +357,7 @@ class RegisterCubit extends Cubit<RegisterState> {
   Future<void> getDistrict() async {
     emit(GetDistrictLoadingState());
 
-    final response = await userRepository.getDistrict();
+    final response = await di<UserRepository>().getDistrict();
     response.fold(
       (errorMessage) => emit(GetDistrictErrorState()),
       (signInModel) async {

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/features/presentation/widgets/custom_app_bar.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
-import 'package:shahiah/translation/all_translation.dart';
+import '../../../../../../core/consts/app_colors.dart';
+import '../../../widgets/custom_app_bar.dart';
+import '../../../widgets/my_text.dart';
 
+import '../../../../../../core/helpers/translation/all_translation.dart';
 import 'cubit/privacy_cubit.dart';
 
 class PrivacyView extends StatelessWidget {
@@ -17,7 +17,7 @@ class PrivacyView extends StatelessWidget {
       create: (context) => PrivacyCubit(),
       child: Scaffold(
         body: Builder(builder: (context) {
-          final cubit = PrivacyCubit.get(context);
+          final cubit = PrivacyCubit.of(context);
           return Column(
             children: [
               CustomAppBar(text: 'Privacy policy'.tr),
@@ -30,7 +30,7 @@ class PrivacyView extends StatelessWidget {
                       child: MyText(
                         margin: EdgeInsetsDirectional.only(top: 30.r, bottom: 15.r),
                         text: 'Privacy policy'.tr,
-                        color: AppColor.myGrey,
+                        color: AppColors.textColor,
                         fontSize: 24.sp,
                         fontWeight: FontWeight.w400,
                       ),
@@ -39,7 +39,7 @@ class PrivacyView extends StatelessWidget {
                       text:
                           'بوابة وحرمان بريطانيا و عرض. سكان واُسدل في قام, تم كما ونتج الفرنسيؤؤؤؤة الأوروبية, أم ببعض بأضرار اليابانية قبل. عدم لعدم التنازلي إذ. هذه بـ مايو اكتوبر استدعى. الشطر الساحل ثم فصل, فصل هييو احداث للصين بالسيطرة بوابة يوحرمان بيؤؤيؤريطانيا و عرض. سكان واُسدل في قام, تميييييي كما ونتج الفرنسية الأوروبية, دم لعدم التناؤؤؤزلي إذ. هذه بـ مايو اكتوبر استدعى. الشطر الساحل ثم فصل, فصل هو احداث للصين بالسيطرة. الساحل ثم فصل, فصل هو احداث للصين بالسيطرة.'
                               .tr,
-                      color: AppColor.myGrey,
+                      color: AppColors.textColor,
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w400,
                       textAlign: TextAlign.center,
@@ -53,7 +53,7 @@ class PrivacyView extends StatelessWidget {
                     bloc: cubit,
                     builder: (context, state) {
                       return Checkbox(
-                          activeColor: AppColor.myGrey,
+                          activeColor: AppColors.textColor,
                           value: cubit.isCheck,
                           onChanged: (value) {
                             cubit.changeCheck();

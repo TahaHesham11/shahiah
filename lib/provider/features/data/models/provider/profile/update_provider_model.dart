@@ -1,4 +1,4 @@
-import 'package:shahiah/features/data/models/provider/auth/login_model_provider.dart';
+import '../auth/change_password_provider_model.dart';
 
 class UpdateProviderModel {
   bool? success;

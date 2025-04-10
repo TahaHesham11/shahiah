@@ -1,25 +1,22 @@
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:shahiah/features/data/models/provider/commission/commiosn_bank_model.dart';
-import 'package:shahiah/translation/all_translation.dart';
 
-import '../../../../../data/date_source/remote/api/dio_consumer.dart';
+import '../../../../../../../core/helpers/di/di.dart';
+import '../../../../../../../core/helpers/network/repository/repository_imports.dart';
+import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../data/models/provider/commission/all_commission_model.dart';
-import '../../../../../data/repositories/provider_repository.dart';
+import '../../../../../data/models/provider/commission/commiosn_bank_model.dart';
 
 part 'commission_state.dart';
 
 class CommissionCubit extends Cubit<CommissionState> {
-  UserRepository userRepository = UserRepository(api: DioConsumer(dio: Dio()));
-
   CommissionCubit() : super(CommissionInitial());
 
-  static CommissionCubit get(context) => BlocProvider.of(context);
+  static CommissionCubit of(context) => BlocProvider.of(context);
 
   final price = TextEditingController();
   final viewDueFees = TextEditingController();
@@ -61,7 +58,7 @@ class CommissionCubit extends Cubit<CommissionState> {
   Future<void> getCommission() async {
     emit(CommissionLoading());
 
-    final response = await userRepository.getAllCommission();
+    final response = await di<UserRepository>().getAllCommission();
     response.fold(
       (errorMessage) => emit(CommissionFailed()),
       (signInModel) async {
@@ -85,12 +82,12 @@ class CommissionCubit extends Cubit<CommissionState> {
   Future<void> sendCommissionBank() async {
     emit(CommissionBankLoading());
 
-    final response = await userRepository.sendCommissionBank(
-      name: name,
-      email: email,
-      phone: phone,
-      amountSold: price,
-      amountDue: viewDueFees,
+    final response = await di<UserRepository>().sendCommissionBank(
+      name: name.text,
+      email: email.text,
+      phone: phone.text,
+      amountSold: price.text,
+      amountDue: viewDueFees.text,
       imageFile: image,
     );
 

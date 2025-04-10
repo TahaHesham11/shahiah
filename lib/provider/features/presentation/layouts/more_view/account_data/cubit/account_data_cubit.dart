@@ -2,25 +2,23 @@ import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:shahiah/features/data/models/provider/profile/get_profile_model.dart';
-import 'package:shahiah/features/data/models/provider/profile/update_provider_model.dart';
+import '../../../../../data/models/provider/profile/get_profile_model.dart';
+import '../../../../../data/models/provider/profile/update_provider_model.dart';
 
-import '../../../../../data/date_source/remote/api/dio_consumer.dart';
-import '../../../../../data/repositories/provider_repository.dart';
+import '../../../../../../../core/helpers/di/di.dart';
+import '../../../../../../../core/helpers/network/repository/repository_imports.dart';
 
 part 'account_data_state.dart';
 
 class AccountDataCubit extends Cubit<AccountDataState> {
   AccountDataCubit() : super(AccountDataInitial());
-  UserRepository userRepository = UserRepository(api: DioConsumer(dio: Dio()));
 
-  static AccountDataCubit get(context) => BlocProvider.of(context);
+  static AccountDataCubit of(context) => BlocProvider.of(context);
 
   final accountDataFormKey = GlobalKey<FormState>();
 
@@ -53,9 +51,9 @@ class AccountDataCubit extends Cubit<AccountDataState> {
 
   Future<void> getUserProfile() async {
     emit(ProfileGetUserLoading());
-    final response = await userRepository.getUserProfile();
+    final response = await di<UserRepository>().getUserProfile();
     response.fold(
-      (errorMessage) => emit(ProfileGetUserFailed(errMessage: errorMessage)),
+      (l) => emit(ProfileGetUserFailed(l.toString())),
       (model) {
         getProfileProviderModel = model;
         fullName.text = getProfileProviderModel!.data!.fullName!;
@@ -186,7 +184,7 @@ class AccountDataCubit extends Cubit<AccountDataState> {
         gallery[index] = File(pickedFile.path);
         emit(GalleryUpdated()); // تحديث حالة Cubit بعد التعديل
       } else {
-        log("❌ خطأ: القائمة فارغة أو المؤشر غير صالح!");
+        log('❌ خطأ: القائمة فارغة أو المؤشر غير صالح!');
       }
     }
   }
@@ -253,7 +251,7 @@ class AccountDataCubit extends Cubit<AccountDataState> {
   Future<void> updateUserProfile() async {
     emit(ProfileUpdateUserLoading());
 
-    final response = await userRepository.updateProfile(
+    final response = await di<UserRepository>().updateProfile(
       fullName: fullName.text.isEmpty ? getProfileProviderModel!.data!.fullName! : fullName.text,
       email: emailAddress.text.isEmpty ? getProfileProviderModel!.data!.email! : emailAddress.text,
       phone: phoneNumber.text.isEmpty ? getProfileProviderModel!.data!.phone! : phoneNumber.text,
@@ -272,7 +270,7 @@ class AccountDataCubit extends Cubit<AccountDataState> {
           selectCategory ?? getProfileProviderModel?.data?.family?.categories?.map((cat) => cat.id!).toList() ?? [],
     );
     response.fold(
-      (errorMessage) => emit(ProfileUpdateUserFailed(errMessage: errorMessage)),
+      (errorMessage) => emit(ProfileUpdateUserFailed(errorMessage)),
       (model) {
         emit(ProfileUpdateUserSuccess());
       },

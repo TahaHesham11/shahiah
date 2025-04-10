@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:shahiah/translation/all_translation.dart';
 
+import '../../../../../core/helpers/translation/all_translation.dart';
 import 'error_model.dart';
 
 class ServerException implements Exception {
@@ -24,7 +24,7 @@ void handleDioExceptions(DioException e) {
     case DioExceptionType.connectionError:
       throw ServerException(errModel: ErrorModel(message: 'No internet connection'.tr));
     case DioExceptionType.unknown:
-      throw ServerException(errModel: ErrorModel(message: "Something went wrong, please try again".tr));
+      throw ServerException(errModel: ErrorModel(message: 'Something went wrong, please try again'.tr));
     case DioExceptionType.badResponse:
       switch (e.response?.statusCode) {
         case 400: // Bad request
@@ -47,7 +47,7 @@ void handleDioExceptions(DioException e) {
         case 504: // Server exception
           throw ServerException(errModel: ErrorModel.fromJson(e.response!.data));
         default:
-          throw ServerException(errModel: ErrorModel(message: "Something went wrong, please try again".tr));
+          throw ServerException(errModel: ErrorModel(message: 'Something went wrong, please try again'.tr));
       }
   }
 }

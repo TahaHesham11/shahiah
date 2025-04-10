@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/features/presentation/layouts/more_view/notification/components/notification_item.dart';
-import 'package:shahiah/features/presentation/layouts/more_view/notification/cubit/notification_cubit.dart';
+import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 
-import '../../../../../core/app_color.dart';
-import '../../../../../core/core_nav.dart';
-import '../../../../../core/my_loader.dart';
-import '../../../../../core/show_toast.dart';
+import '../../../../../../common/alert_message.dart';
+import '../../../../../../common/loader/app_loader.dart';
+import '../../../../../../core/consts/app_colors.dart';
 import '../../../widgets/my_text.dart';
+import 'components/notification_item.dart';
+import 'cubit/notification_cubit.dart';
 
 class NotificationView extends StatelessWidget {
   const NotificationView({super.key});
@@ -24,23 +24,23 @@ class NotificationView extends StatelessWidget {
               Container(
                 height: 123.h,
                 width: double.infinity,
-                decoration: BoxDecoration(color: AppColor.myColor),
+                decoration: const BoxDecoration(color: AppColors.kPrimary),
                 child: Row(
                   children: [
                     IconButton(
                       onPressed: () {
-                        CoreNav.pop();
+                        NamedNavigatorImpl.pop();
                       },
-                      icon: Icon(
+                      icon: const Icon(
                         Icons.arrow_back,
-                        color: AppColor.myWhite,
+                        color: AppColors.kWhite,
                       ),
                     ),
-                    Expanded(
+                    const Expanded(
                       child: Center(
                         child: MyText(
                           text: 'Notifications',
-                          color: AppColor.myWhite,
+                          color: AppColors.kWhite,
                           fontSize: 18,
                         ),
                       ),
@@ -48,32 +48,29 @@ class NotificationView extends StatelessWidget {
                     BlocConsumer<NotificationCubit, NotificationState>(
                       listener: (context, state) {
                         if (state is ReadAllNotificationFailed) {
-                          showErrorToast(context,
-                              errorMessage: state.errMessage);
+                          showErrorToast(context, errorMessage: state.error);
                         }
                         if (state is ReadAllNotificationSuccess) {
-                          final cubit = NotificationCubit.get(context);
-                          showSuccessToast(context,
-                              successMessage: cubit
-                                  .readAllNotificationProviderModel!.message);
+                          final cubit = NotificationCubit.of(context);
+                          showSuccessToast(context, successMessage: cubit.readAllNotificationProviderModel!.message);
                         }
                       },
                       builder: (context, state) {
-                        final cubit = NotificationCubit.get(context);
+                        final cubit = NotificationCubit.of(context);
                         return PopupMenuButton<String>(
                           onSelected: (value) {
-                            if (value == "read_all") {
+                            if (value == 'read_all') {
                               cubit.readAllNotifications();
                             }
                           },
-                          icon: Icon(
+                          icon: const Icon(
                             Icons.more_vert_outlined,
-                            color: AppColor.myWhite,
+                            color: AppColors.kWhite,
                           ),
                           itemBuilder: (context) => [
                             const PopupMenuItem(
-                              value: "read_all",
-                              child: Text("قراءة الكل"),
+                              value: 'read_all',
+                              child: Text('قراءة الكل'),
                             ),
                           ],
                         );
@@ -87,34 +84,26 @@ class NotificationView extends StatelessWidget {
                 child: BlocConsumer<NotificationCubit, NotificationState>(
                   listener: (context, state) {
                     if (state is ReadOneNotificationFailed) {
-                      showErrorToast(context, errorMessage: state.errMessage);
+                      showErrorToast(context, errorMessage: state.error);
                     }
                     if (state is ReadOneNotificationSuccess) {
-                      final cubit = NotificationCubit.get(context);
-                      showSuccessToast(context,
-                          successMessage:
-                              cubit.readAllNotificationProviderModel!.message);
+                      final cubit = NotificationCubit.of(context);
+                      showSuccessToast(context, successMessage: cubit.readAllNotificationProviderModel!.message);
                     }
                   },
                   builder: (context, state) {
-                    final cubit = NotificationCubit.get(context);
+                    final cubit = NotificationCubit.of(context);
                     return cubit.getAllNotificationProviderModel != null
                         ? Column(
                             children: [
                               ListView.builder(
                                 shrinkWrap: true,
                                 physics: const NeverScrollableScrollPhysics(),
-                                itemCount: cubit
-                                    .getAllNotificationProviderModel!
-                                    .data!
-                                    .notifications!
-                                    .length,
+                                itemCount: cubit.getAllNotificationProviderModel!.data!.notifications!.length,
                                 itemBuilder: (context, index) {
                                   return NotificationItem(
-                                    notificationData: cubit
-                                        .getAllNotificationProviderModel!
-                                        .data!
-                                        .notifications![index],
+                                    notificationData:
+                                        cubit.getAllNotificationProviderModel!.data!.notifications![index],
                                     notificationCubit: cubit,
                                   );
                                 },

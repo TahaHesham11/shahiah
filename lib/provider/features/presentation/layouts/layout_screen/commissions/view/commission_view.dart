@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/core_nav.dart';
-import 'package:shahiah/core/my_loader.dart';
-import 'package:shahiah/features/presentation/layouts/layout_screen/commissions/components/commission_item.dart';
-import 'package:shahiah/features/presentation/layouts/more_view/send_commission/cubit/commission_cubit.dart';
-import 'package:shahiah/features/presentation/layouts/more_view/send_commission/send_commission_view.dart';
-import 'package:shahiah/features/presentation/widgets/custom_app_bar.dart';
-import 'package:shahiah/features/presentation/widgets/custom_yellow_button.dart';
-import 'package:shahiah/translation/all_translation.dart';
+
+import '../../../../../../../common/loader/app_loader.dart';
+import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../widgets/custom_app_bar.dart';
+import '../../../../widgets/custom_yellow_button.dart';
+import '../../../more_view/send_commission/cubit/commission_cubit.dart';
+import '../../../more_view/send_commission/send_commission_view.dart';
+import '../components/commission_item.dart';
 
 class CommissionView extends StatelessWidget {
   const CommissionView({super.key});
@@ -17,7 +18,7 @@ class CommissionView extends StatelessWidget {
   Widget build(BuildContext context) {
     return RefreshIndicator(
       onRefresh: () {
-        return CommissionCubit.get(context).getCommission();
+        return CommissionCubit.of(context).getCommission();
       },
       child: Scaffold(
           backgroundColor: Colors.white,
@@ -33,13 +34,13 @@ class CommissionView extends StatelessWidget {
                   child: CustomYellowButton(
                     text: 'Add commission'.tr,
                     onTap: () {
-                      CoreNav.push(const SendCommissionView());
+                      NamedNavigatorImpl.push(const SendCommissionView());
                     },
                   ),
                 ),
                 BlocBuilder<CommissionCubit, CommissionState>(
                   builder: (context, state) {
-                    final cubit = CommissionCubit.get(context);
+                    final cubit = CommissionCubit.of(context);
 
                     if (state is CommissionLoading) {
                       return const AppLoader();

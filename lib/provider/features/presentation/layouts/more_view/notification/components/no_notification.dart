@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:shahiah/core/app_images.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
-import 'package:shahiah/translation/all_translation.dart';
+
+import '../../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../../../core/app_images.dart';
+import '../../../../widgets/my_text.dart';
 
 class NoNotification extends StatelessWidget {
   const NoNotification({super.key});

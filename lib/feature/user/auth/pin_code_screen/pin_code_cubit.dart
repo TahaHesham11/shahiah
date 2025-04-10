@@ -1,14 +1,14 @@
 import 'dart:developer';
-import '../../../../core/helpers/di/di.dart';
-import '../../../../common/alert_message.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/helpers/local/enum_init.dart';
+
+import '../../../../common/alert_message.dart';
+import '../../../../core/helpers/di/di.dart';
 import '../../../../core/helpers/local/cache_helper.dart';
-import '../../../../core/models/user_response/login_response.dart';
-import '../../../../core/helpers/network/repository/repository_imports.dart';
+import '../../../../core/helpers/local/enum_init.dart';
 import '../../../../core/helpers/local/user_preferences/user_preferences_helper.dart';
-
-
+import '../../../../core/helpers/network/repository/repository_imports.dart';
+import '../../../../core/models/user_response/login_response.dart';
 
 part 'pin_code_state.dart';
 
@@ -42,7 +42,7 @@ class PinCodeCubit extends Cubit<PinCodeState> {
     f.fold(
       (l) => emit(ErrorResendCodeState(message: l.toString())),
       (r) {
-        showSuccessToast(r.message);
+        showSuccessToastNormal(r.message);
         emit(SuccessResendCodeState());
       },
     );
@@ -54,7 +54,7 @@ class PinCodeCubit extends Cubit<PinCodeState> {
     f.fold(
       (l) => emit(ErrorResendCodeState(message: l.toString())),
       (r) {
-        showSuccessToast(r.message);
+        showSuccessToastNormal(r.message);
         LoginResponse response = r;
         di<CacheHelper>().put(CachingKey.isLogged, true);
         di<CacheHelper>().put(CachingKey.token, response.data!.token);

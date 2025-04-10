@@ -3,21 +3,21 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/core/app_images.dart';
-import 'package:shahiah/core/core_nav.dart';
-import 'package:shahiah/core/show_toast.dart';
-import 'package:shahiah/features/presentation/layouts/auth/register/components/map_item_provider.dart';
-import 'package:shahiah/features/presentation/layouts/auth/register/cubit/register_cubit.dart';
-import 'package:shahiah/features/presentation/layouts/auth/verification/verification_view.dart';
-import 'package:shahiah/features/presentation/widgets/my_button.dart';
-import 'package:shahiah/features/presentation/widgets/my_text.dart';
-import 'package:shahiah/features/presentation/widgets/text_form_field.dart';
-import 'package:shahiah/features/presentation/widgets/title_text.dart';
-import 'package:shahiah/features/presentation/widgets/validate.dart';
-import 'package:shahiah/translation/all_translation.dart';
+import '../../../../../../../core/consts/app_colors.dart';
+import '../components/map_item_provider.dart';
+import '../cubit/register_cubit.dart';
+import '../../verification/verification_view.dart';
+import '../../../../widgets/my_button.dart';
+import '../../../../widgets/my_text.dart';
+import '../../../../widgets/text_form_field.dart';
+import '../../../../widgets/title_text.dart';
+import '../../../../widgets/validate.dart';
 
-import '../../../../../../core/my_loader.dart';
+import '../../../../../../../common/alert_message.dart';
+import '../../../../../../../common/loader/app_loader.dart';
+import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../../../core/app_images.dart';
 
 class FinalRegisterView extends StatelessWidget {
   final RegisterCubit cubit;
@@ -33,13 +33,11 @@ class FinalRegisterView extends StatelessWidget {
         body: BlocConsumer<RegisterCubit, RegisterState>(
       listener: (context, state) {
         if (state is ProviderRegisterFailed) {
-          showErrorToast(context, errorMessage: state.errMessage);
+          showErrorToast(context, errorMessage: state.error);
         }
         if (state is ProviderRegisterSuccess) {
           showSuccessToast(context, successMessage: cubit.registerProviderModel!.message);
-          CoreNav.push(VerificationView(
-            phone: phone,
-          ));
+          NamedNavigatorImpl.push(VerificationView(phone: phone));
         }
       },
       builder: (context, state) {
@@ -51,7 +49,7 @@ class FinalRegisterView extends StatelessWidget {
                 child: Container(
                   height: 712.h,
                   width: 343.w,
-                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(10.r), color: AppColor.myWhite),
+                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(10.r), color: AppColors.kWhite),
                   child: Padding(
                     padding: EdgeInsets.all(15.0.r),
                     child: SingleChildScrollView(
@@ -161,12 +159,12 @@ class FinalRegisterView extends StatelessWidget {
                                                   right: 7.r,
                                                   child: CircleAvatar(
                                                     radius: 15.r,
-                                                    backgroundColor: AppColor.myColor,
+                                                    backgroundColor: AppColors.kPrimary,
                                                     child: IconButton(
                                                       onPressed: () {
                                                         cubit.removeGallery(index);
                                                       },
-                                                      icon: Icon(Icons.close, size: 15.sp, color: AppColor.myWhite),
+                                                      icon: Icon(Icons.close, size: 15.sp, color: AppColors.kWhite),
                                                       padding: EdgeInsets.zero,
                                                       constraints: const BoxConstraints(),
                                                     ),
@@ -231,13 +229,13 @@ class FinalRegisterView extends StatelessWidget {
                                                 height: 50.h,
                                                 decoration: BoxDecoration(
                                                   borderRadius: BorderRadius.circular(10.r),
-                                                  color: isSelected ? Colors.green : AppColor.myColor,
+                                                  color: isSelected ? Colors.green : AppColors.kPrimary,
                                                 ),
                                                 child: Center(
                                                   child: MyText(
                                                     text: cubit.categoryProviderModel!.data![index].name!,
                                                     fontSize: 12.sp,
-                                                    color: AppColor.myWhite,
+                                                    color: AppColors.kWhite,
                                                     alignment: Alignment.center,
                                                   ),
                                                 ),
@@ -277,7 +275,7 @@ class FinalRegisterView extends StatelessWidget {
                                       )),
                                   Expanded(
                                     child:
-                                        MyText(color: AppColor.myBlack, text: 'Determine the location on the map'.tr),
+                                        MyText(color: AppColors.kBlack, text: 'Determine the location on the map'.tr),
                                   )
                                 ],
                               ),
@@ -289,8 +287,8 @@ class FinalRegisterView extends StatelessWidget {
                                   builder: (context, state) {
                                     return Checkbox(
                                         value: cubit.checkBox,
-                                        checkColor: AppColor.myGrey,
-                                        activeColor: AppColor.pinColor,
+                                        checkColor: AppColors.textColor,
+                                        activeColor: AppColors.pinColor,
                                         onChanged: (value) {
                                           cubit.changeCheckBox();
                                         });
@@ -298,7 +296,7 @@ class FinalRegisterView extends StatelessWidget {
                                 ),
                                 Expanded(
                                   child: MyText(
-                                      color: AppColor.myBlack,
+                                      color: AppColors.kBlack,
                                       text: 'I agree to the Privacy Policy and Terms of Use'.tr),
                                 )
                               ],

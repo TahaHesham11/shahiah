@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shahiah/features/presentation/layouts/layout_core/components/rectangle_rps_custom_painter.dart';
+
+import 'rectangle_rps_custom_painter.dart';
 
 class CustomBottomNavigationBarItemIcon extends StatelessWidget {
   final Widget childIcon;
   final bool isActive;
   final double? padding;
-  const CustomBottomNavigationBarItemIcon(
-      {super.key,
-      required this.childIcon,
-      this.isActive = false,
-      this.padding});
+  const CustomBottomNavigationBarItemIcon({super.key, required this.childIcon, this.isActive = false, this.padding});
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +29,7 @@ class CustomBottomNavigationBarItemIcon extends StatelessWidget {
         ),
         CircleAvatar(
             // backgroundColor:
-            //     isActive ? AppColor.myColor : AppColor.myGrey.withOpacity(0.5),
+            //     isActive ? AppColors.kPrimary : AppColors.myGrey.withOpacity(0.5),
             child: childIcon),
       ],
     );

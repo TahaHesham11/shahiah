@@ -3,8 +3,9 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
-import 'package:shahiah/core/app_color.dart';
-import 'package:shahiah/translation/all_translation.dart';
+import '../../../../../../../core/consts/app_colors.dart';
+
+import '../../../../../../../core/helpers/translation/all_translation.dart';
 
 class PinCode extends StatelessWidget {
   final TextEditingController? controller;
@@ -47,9 +48,9 @@ class PinCode extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10.r),
                 fieldHeight: 50.h,
                 fieldWidth: 50.w,
-                activeColor: AppColor.pinColor,
-                selectedColor: AppColor.pinColor,
-                inactiveColor: AppColor.pinColor,
+                activeColor: AppColors.pinColor,
+                selectedColor: AppColors.pinColor,
+                inactiveColor: AppColors.pinColor,
                 activeFillColor: Colors.transparent,
                 fieldOuterPadding: EdgeInsetsDirectional.only(end: 10.r),
                 selectedFillColor: Colors.transparent,

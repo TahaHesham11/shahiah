@@ -1,10 +1,6 @@
-import 'dart:convert';
 import 'dart:developer';
 
-import 'package:http/http.dart' as http;
 import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
-
-import '../../../../../data/date_source/local/cache_helper.dart';
 
 class PusherConfig {
   late PusherChannelsFlutter _pusher;
@@ -27,25 +23,25 @@ class PusherConfig {
         onDecryptionFailure: onDecryptionFailure,
         onMemberAdded: onMemberAdded,
         onMemberRemoved: onMemberRemoved,
-        authEndpoint: "https://api.shahiah.com/broadcasting/auth",
-        onAuthorizer: onAuthorizer,
+        authEndpoint: 'https://api.shahiah.com/broadcasting/auth',
+        // onAuthorizer: onAuthorizer,
       );
 
-      channelName ??= 'private-chat.${CacheHelper.getData(key: 'chat_id')}';
-      log(CacheHelper.getData(key: 'chat_id'));
+      channelName ??= 'private-chat.{CacheHelper.getData(key: chat_id)}';
+      // log(CacheHelper.getData(key: 'chat_id'));
       log('----------*******//////////');
-      log("TTTTTTTTTTOOOOOOOOOOKKKKKKKKKKKKKKEEEEEEEEEENNNNNNNN: ${CacheHelper.getData(key: 'token')}");
+      // log("TTTTTTTTTTOOOOOOOOOOKKKKKKKKKKKKKKEEEEEEEEEENNNNNNNN: ${CacheHelper.getData(key: 'token')}");
 
       try {
         await _pusher.subscribe(
           onEvent: (event) {
-            log("📩 Got channel event: $event");
+            log('📩 Got channel event: $event');
           },
           channelName: channelName,
         );
         log('✅ Successfully subscribed to: $channelName');
       } catch (e) {
-        log("❌ Subscription Error: ${e.toString()}");
+        log('❌ Subscription Error: ${e.toString()}');
       }
 
       await _pusher.connect();
@@ -78,19 +74,19 @@ class PusherConfig {
   }
 
   void onSubscriptionError(String message, dynamic e) {
-    log("onSubscriptionError: $message Exception: $e");
+    log('onSubscriptionError: $message Exception: $e');
   }
 
   void onDecryptionFailure(String event, String reason) {
-    log("onDecryptionFailure: $event reason: $reason");
+    log('onDecryptionFailure: $event reason: $reason');
   }
 
   void onMemberAdded(String channelName, PusherMember member) {
-    log("onMemberAdded: $channelName member: $member");
+    log('onMemberAdded: $channelName member: $member');
   }
 
   void onMemberRemoved(String channelName, PusherMember member) {
-    log("onMemberRemoved: $channelName member: $member");
+    log('onMemberRemoved: $channelName member: $member');
   }
 
   // dynamic onAuthorizer(String channelName, String socketId, dynamic options) async {
@@ -131,28 +127,28 @@ class PusherConfig {
   //   }
   // }
 
-  dynamic onAuthorizer(String channelName, String socketId, dynamic options) async {
-    try {
-      var response = await http.post(
-        Uri.parse("https://api.shahiah.com/broadcasting/auth"),
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-          'Authorization': 'Bearer ${CacheHelper.getData(key: 'token')}',
-        },
-        body: 'socket_id=$socketId&channel_name=$channelName',
-      );
-
-      if (response.statusCode == 200) {
-        var json = jsonDecode(response.body);
-        log("Parsed JSON: $json");
-        return json; // يجب أن يحتوي على `auth` و `shared_secret`
-      } else {
-        log("HTTP Error: ${response.statusCode} - ${response.body}");
-        return {};
-      }
-    } catch (e) {
-      log("Exception in onAuthorizer: $e");
-      return {};
-    }
-  }
+  // dynamic onAuthorizer(String channelName, String socketId, dynamic options) async {
+  //   try {
+  //     var response = await http.post(
+  //       Uri.parse('https://api.shahiah.com/broadcasting/auth'),
+  //       headers: {
+  //         'Content-Type': 'application/x-www-form-urlencoded',
+  //         'Authorization': 'Bearer ${CacheHelper.getData(key: 'token')}',
+  //       },
+  //       body: 'socket_id=$socketId&channel_name=$channelName',
+  //     );
+  //
+  //     if (response.statusCode == 200) {
+  //       var json = jsonDecode(response.body);
+  //       log("Parsed JSON: $json");
+  //       return json; // يجب أن يحتوي على `auth` و `shared_secret`
+  //     } else {
+  //       log("HTTP Error: ${response.statusCode} - ${response.body}");
+  //       return {};
+  //     }
+  //   } catch (e) {
+  //     log("Exception in onAuthorizer: $e");
+  //     return {};
+  //   }
+  // }
 }
