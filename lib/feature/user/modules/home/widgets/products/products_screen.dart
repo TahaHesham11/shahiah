@@ -1,22 +1,22 @@
 import 'dart:developer';
-import 'products_card.dart';
-import '../../cubit/home_cubit.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+
 import '../../../../../../common/app_text.dart';
-import '../family/family_details/family_details.dart';
-import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../common/custom_drop_list.dart';
-import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../common/loader/app_loader.dart';
-import '../../../../splash/cubit/splash/splash_cubit.dart';
-import '../../../../../../core/models/home/products_model.dart';
-import '../../../../../../core/helpers/validator/order_validators.dart';
-import '../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../../../core/consts/app_colors.dart';
+import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
-
-
+import '../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../../../core/helpers/validator/order_validators.dart';
+import '../../../../../../core/models/home/products_model.dart';
+import '../../../../splash/cubit/splash/splash_cubit.dart';
+import '../../cubit/home_cubit.dart';
+import '../family/family_details/family_details.dart';
+import 'products_card.dart';
 
 class ProductScreen extends StatefulWidget {
   final ProductsResponse? model;

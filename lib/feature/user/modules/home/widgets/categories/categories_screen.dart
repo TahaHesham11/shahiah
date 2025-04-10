@@ -1,10 +1,10 @@
-import 'categories_card.dart';
 import 'package:flutter/material.dart';
+
 import '../../../../../../common/app_text.dart';
 import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../core/helpers/extensions.dart';
 import '../../../../../../core/models/home/categories_model.dart';
-
+import 'categories_card.dart';
 
 class CategoriesScreen extends StatelessWidget {
   final CategoriesResponse? model;

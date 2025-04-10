@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../../../core/consts/app_colors.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
+import '../../../../core/consts/app_colors.dart';
 
 class OTPField extends StatelessWidget {
   final Function onTextChange;

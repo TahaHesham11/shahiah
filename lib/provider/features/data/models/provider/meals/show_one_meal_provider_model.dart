@@ -32,15 +32,7 @@ class Data {
   String? price;
   String? createdAt;
 
-  Data(
-      {this.id,
-      this.name,
-      this.image,
-      this.category,
-      this.categoryId,
-      this.description,
-      this.price,
-      this.createdAt});
+  Data({this.id, this.name, this.image, this.category, this.categoryId, this.description, this.price, this.createdAt});
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];

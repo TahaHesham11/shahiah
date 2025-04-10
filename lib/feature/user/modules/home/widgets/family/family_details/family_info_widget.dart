@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
-import '../../../cubit/home_cubit.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../../../../../../common/app_text.dart';
+import '../../../../../../../core/consts/app_colors.dart';
+import '../../../../../../../core/helpers/di/di.dart';
+import '../../../../../../../core/helpers/extensions.dart';
+import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../../../../core/models/home/families_details_model.dart';
 import '../../../../chat/cubit/chat_cubit.dart';
 import '../../../../chat/view/chat_screen.dart';
-import '../../../../../../../common/app_text.dart';
-import '../../../../../../../core/helpers/di/di.dart';
-import '../../../../../../../core/consts/app_colors.dart';
-import '../../../../../../../core/helpers/extensions.dart';
-import '../../../../../../../core/models/home/families_details_model.dart';
-import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
-
+import '../../../cubit/home_cubit.dart';
 
 class FamilyInfoWidget extends StatelessWidget {
   final FamiliesDetailsData? model;

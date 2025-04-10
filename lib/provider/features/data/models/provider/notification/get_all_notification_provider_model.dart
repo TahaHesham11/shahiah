@@ -8,9 +8,7 @@ class GetAllNotificationProviderModel {
   GetAllNotificationProviderModel.fromJson(Map<String, dynamic> json) {
     success = json['success'];
     message = json['message'];
-    data = json['data'] != null
-        ? NotificationData.fromJson(json['data'])
-        : null;
+    data = json['data'] != null ? NotificationData.fromJson(json['data']) : null;
   }
 }
 

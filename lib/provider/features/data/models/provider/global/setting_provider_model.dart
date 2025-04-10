@@ -48,8 +48,7 @@ class Data {
     if (json['value'] is String) {
       value = json['value'] as String?;
     } else if (json['value'] is List) {
-      value =
-          (json['value'] as List).join(', '); // تحويل القائمة إلى سلسلة نصية
+      value = (json['value'] as List).join(', '); // تحويل القائمة إلى سلسلة نصية
     } else {
       value = null; // أو أي قيمة افتراضية أخرى
     }

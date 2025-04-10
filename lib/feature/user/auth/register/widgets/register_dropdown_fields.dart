@@ -1,13 +1,13 @@
 import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+
 import '../../../../../common/custom_drop_list.dart';
 import '../../../../../core/helpers/extensions.dart';
-import '../../../splash/cubit/splash/splash_cubit.dart';
 import '../../../../../core/helpers/translation/all_translation.dart';
-
-
+import '../../../splash/cubit/splash/splash_cubit.dart';
 
 class RegisterDropdownFields extends StatelessWidget {
   const RegisterDropdownFields({super.key});

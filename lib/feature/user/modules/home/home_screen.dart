@@ -1,15 +1,15 @@
-import 'cubit/home_cubit.dart';
-import 'widgets/home_slider.dart';
-import 'widgets/home_app_bar.dart';
 import 'package:flutter/material.dart';
-import 'widgets/family/family_section.dart';
-import 'widgets/products/products_sec.dart';
-import '../../../../core/helpers/di/di.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'widgets/categories/categories_sec.dart';
-import '../../../../core/helpers/extensions.dart';
-import '../../../../common/loader/app_loader.dart';
 
+import '../../../../common/loader/app_loader.dart';
+import '../../../../core/helpers/di/di.dart';
+import '../../../../core/helpers/extensions.dart';
+import 'cubit/home_cubit.dart';
+import 'widgets/categories/categories_sec.dart';
+import 'widgets/family/family_section.dart';
+import 'widgets/home_app_bar.dart';
+import 'widgets/home_slider.dart';
+import 'widgets/products/products_sec.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});

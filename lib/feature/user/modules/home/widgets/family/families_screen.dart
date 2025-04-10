@@ -1,12 +1,12 @@
-import 'family_card.dart';
-import '../../cubit/home_cubit.dart';
 import 'package:flutter/material.dart';
+
 import '../../../../../../common/app_text.dart';
 import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../core/helpers/extensions.dart';
-import '../../../../../../core/models/home/families_model.dart';
 import '../../../../../../core/helpers/translation/all_translation.dart';
-
+import '../../../../../../core/models/home/families_model.dart';
+import '../../cubit/home_cubit.dart';
+import 'family_card.dart';
 
 class FamiliesScreen extends StatelessWidget {
   final FamiliesResponse? model;

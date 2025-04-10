@@ -1,12 +1,12 @@
-import '../cubit/chat_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../../common/app_text.dart';
 import '../../../../../core/consts/app_colors.dart';
 import '../../../../../core/helpers/extensions.dart';
-import '../../../../../core/models/chat/message.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/helpers/local/user_preferences/user_preferences_helper.dart';
-
+import '../../../../../core/models/chat/message.dart';
+import '../cubit/chat_cubit.dart';
 
 class ChatUserItem extends StatelessWidget {
   final Message model;

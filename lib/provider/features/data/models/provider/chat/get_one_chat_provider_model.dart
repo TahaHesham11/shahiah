@@ -29,12 +29,7 @@ class Data {
   int? unreadMessagesCount;
   Messages? lastMessage;
 
-  Data(
-      {this.id,
-      this.userId,
-      this.messages,
-      this.unreadMessagesCount,
-      this.lastMessage});
+  Data({this.id, this.userId, this.messages, this.unreadMessagesCount, this.lastMessage});
 
   Data.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -46,9 +41,7 @@ class Data {
       });
     }
     unreadMessagesCount = json['unread_messages_count'];
-    lastMessage = json['last_message'] != null
-        ? Messages.fromJson(json['last_message'])
-        : null;
+    lastMessage = json['last_message'] != null ? Messages.fromJson(json['last_message']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -74,13 +67,7 @@ class Messages {
   int? isReadByUser;
   String? createdAt;
 
-  Messages(
-      {this.sender,
-      this.senderId,
-      this.message,
-      this.isReadByFamily,
-      this.isReadByUser,
-      this.createdAt});
+  Messages({this.sender, this.senderId, this.message, this.isReadByFamily, this.isReadByUser, this.createdAt});
 
   Messages.fromJson(Map<String, dynamic> json) {
     sender = json['sender'];

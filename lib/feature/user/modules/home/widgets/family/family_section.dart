@@ -1,13 +1,13 @@
-import 'family_card.dart';
-import 'families_screen.dart';
-import '../../cubit/home_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-import '../../../../../../core/helpers/extensions.dart';
-import '../../../../../../core/helpers/translation/all_translation.dart';
-import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 
+import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../../../core/helpers/translation/all_translation.dart';
+import '../../cubit/home_cubit.dart';
+import 'families_screen.dart';
+import 'family_card.dart';
 
 class FamilySection extends StatelessWidget {
   const FamilySection({super.key});

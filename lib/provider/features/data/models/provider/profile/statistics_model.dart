@@ -29,12 +29,7 @@ class Data {
   int? chatCount;
   int? views;
 
-  Data(
-      {this.totalMeals,
-      this.categories,
-      this.imagesCount,
-      this.chatCount,
-      this.views});
+  Data({this.totalMeals, this.categories, this.imagesCount, this.chatCount, this.views});
 
   Data.fromJson(Map<String, dynamic> json) {
     totalMeals = json['total_meals'];

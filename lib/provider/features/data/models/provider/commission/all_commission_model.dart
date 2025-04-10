@@ -22,9 +22,7 @@ class CommissionData {
 
   factory CommissionData.fromJson(Map<String, dynamic> json) {
     return CommissionData(
-      data: json['data'] != null
-          ? (json['data'] as List).map((v) => Commission.fromJson(v)).toList()
-          : null,
+      data: json['data'] != null ? (json['data'] as List).map((v) => Commission.fromJson(v)).toList() : null,
       meta: json['meta'] != null ? Meta.fromJson(json['meta']) : null,
     );
   }

@@ -1,14 +1,13 @@
-import '../di/di.dart';
 import 'dart:developer';
-import 'fcm_model.dart';
-import 'local_notifications.dart';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+
 import '../../../feature/user/layout/cubit/layout_cubit.dart';
+import '../di/di.dart';
+import 'fcm_model.dart';
+import 'local_notifications.dart';
 // import 'dart:developer';
-
-
-
 
 abstract class AppFirebaseMessaging {
   static Future<void> setForegroundNotificationPresentationOptions() async {

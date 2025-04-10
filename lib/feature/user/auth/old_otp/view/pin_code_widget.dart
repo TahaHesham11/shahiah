@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:pin_code_fields/pin_code_fields.dart';
+
 import '../../../../../core/consts/app_colors.dart';
 import '../../../../../core/helpers/extensions.dart';
-import 'package:pin_code_fields/pin_code_fields.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/helpers/translation/all_translation.dart';
-
 
 class PinCodeWidget extends StatelessWidget {
   const PinCodeWidget({super.key});

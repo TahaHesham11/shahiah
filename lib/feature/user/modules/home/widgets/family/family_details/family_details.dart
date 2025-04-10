@@ -1,16 +1,16 @@
-import 'categories_tabs.dart';
-import 'family_info_widget.dart';
-import 'families_details_slider.dart';
 import 'package:flutter/material.dart';
-import '../../../cubit/home_cubit.dart';
-import '../../../../more/more_imports.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../../../../../common/app_text.dart';
-import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../common/btn/custom_button.dart';
 import '../../../../../../../common/loader/app_loader.dart';
+import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
-
+import '../../../../more/more_imports.dart';
+import '../../../cubit/home_cubit.dart';
+import 'categories_tabs.dart';
+import 'families_details_slider.dart';
+import 'family_info_widget.dart';
 
 class FamilyDetailsScreen extends StatelessWidget {
   const FamilyDetailsScreen({super.key});

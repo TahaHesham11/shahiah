@@ -1,17 +1,17 @@
-import '../cubit/chat_cubit.dart';
+import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
+import 'package:flutter/foundation.dart' as foundation;
 import 'package:flutter/material.dart';
-import '../widgets/chat_user_item.dart';
-import '../../../../../common/app_text.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../../common/app_text.dart';
+import '../../../../../common/loader/app_loader.dart';
 import '../../../../../core/consts/app_colors.dart';
 import '../../../../../core/helpers/extensions.dart';
-import '../../../../../common/loader/app_loader.dart';
-import 'package:flutter/foundation.dart' as foundation;
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
-import '../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../core/helpers/navigator/named_navigator_impl.dart';
-
+import '../../../../../core/helpers/translation/all_translation.dart';
+import '../cubit/chat_cubit.dart';
+import '../widgets/chat_user_item.dart';
 
 class ChatDetailsView extends StatefulWidget {
   final int chatId;

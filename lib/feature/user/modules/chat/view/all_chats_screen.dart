@@ -1,16 +1,16 @@
-import 'chat_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../../common/app_text.dart';
+import '../../../../../common/loader/app_loader.dart';
+import '../../../../../core/consts/app_colors.dart';
+import '../../../../../core/helpers/di/di.dart';
+import '../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../../core/helpers/translation/all_translation.dart';
 import '../cubit/chat_cubit.dart';
 import '../widgets/chat_item.dart';
-import 'package:flutter/material.dart';
-import '../../../../../common/app_text.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../../core/helpers/di/di.dart';
-import '../../../../../core/consts/app_colors.dart';
-import '../../../../../common/loader/app_loader.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../core/helpers/translation/all_translation.dart';
-import '../../../../../core/helpers/navigator/named_navigator_impl.dart';
-
+import 'chat_screen.dart';
 
 class AllChatScreen extends StatelessWidget {
   const AllChatScreen({super.key});

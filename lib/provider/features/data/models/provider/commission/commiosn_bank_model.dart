@@ -49,9 +49,7 @@ class Data {
     amountPaid = json['amount_paid'];
     paymentMethod = json['payment_method'];
     createdAt = json['created_at'];
-    transferData = json['transfer_data'] != null
-        ? TransferData.fromJson(json['transfer_data'])
-        : null;
+    transferData = json['transfer_data'] != null ? TransferData.fromJson(json['transfer_data']) : null;
     image = json['image'];
   }
 

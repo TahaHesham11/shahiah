@@ -1,12 +1,12 @@
-import '../cubit/chat_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../../common/app_text.dart';
+import '../../../../../common/cached_network_image.dart';
 import '../../../../../core/consts/app_colors.dart';
 import '../../../../../core/helpers/extensions.dart';
-import '../../../../../common/cached_network_image.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/models/chat/get_all_message_response.dart';
-
+import '../cubit/chat_cubit.dart';
 
 class AllChatCard extends StatelessWidget {
   final GetAllMessage? chatData;
