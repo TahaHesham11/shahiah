@@ -1,0 +1,58 @@
+import 'package:get_it/get_it.dart';
+import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../notification/local_notifications.dart';
+
+GetIt di = GetIt.I;
+
+Future init() async {
+  final sp = await SharedPreferences.getInstance();
+  di.registerLazySingleton<SharedPreferences>(() => sp);
+  // di.registerLazySingleton<NetworkCubit>(() => NetworkCubit());
+  // di.registerLazySingleton<DioHelper>(
+  //   () => DioImpl(onRequest: di<NetworkCubit>().onRequestCallback, onError: di<NetworkCubit>().onErrorCallback),
+  // );
+  di.registerLazySingleton<LocalNotificationService>(() => LocalNotificationService());
+  //
+  // di.registerLazySingleton<Repository>(() => RepoImpl(di<DioHelper>()));
+  // di.registerLazySingleton<CacheHelper>(() => CacheImpl(di<SharedPreferences>()));
+  // di.registerFactory<SplashCubit>(() => SplashCubit(di<Repository>()));
+  // di.registerFactory<OnBoardingCubit>(() => OnBoardingCubit());
+  // di.registerFactory<LayoutCubit>(() => LayoutCubit());
+  // di.registerFactory<LoginCubit>(() => LoginCubit(di<Repository>()));
+  // di.registerFactory<ForgetPasswordCubit>(() => ForgetPasswordCubit(di<Repository>()));
+  // di.registerFactory<ResetPasswordCubit>(() => ResetPasswordCubit(di<Repository>()));
+  // di.registerFactory<SignUpCubit>(() => SignUpCubit(di<Repository>()));
+  // di.registerFactory<PinCodeCubit>(() => PinCodeCubit(di<Repository>()));
+  //
+  // di.registerFactory<HomeCubit>(() => HomeCubit(di<Repository>()));
+  // di.registerFactory<FavoritesCubit>(() => FavoritesCubit(di<Repository>()));
+  // di.registerFactory<ProfileCubit>(() => ProfileCubit(di<Repository>()));
+  //
+  // di.registerFactory<StaticPagesCubit>(() => StaticPagesCubit(di<Repository>()));
+  // di.registerFactory<FaqsCubit>(() => FaqsCubit(di<Repository>()));
+  // di.registerFactory<ContactUsCubit>(() => ContactUsCubit(di<Repository>()));
+  // di.registerFactory<ChatCubit>(() => ChatCubit(di<Repository>()));
+
+  // pusher=================
+  // PusherChannelsFlutter pusher = PusherChannelsFlutter.getInstance();
+  // pusher.init(
+  //   apiKey: PusherConfig.apiKey,
+  //   cluster: PusherConfig.cluster,
+  //   onError: (message, code, error) => PrintLog.e(message.toString()),
+  //   onSubscriptionSucceeded: (v, d) => PrintLog.i('$v\n$d'),
+  // );
+  // di.registerLazySingleton<PusherChannelsFlutter>(() => pusher);
+  // await pusher.connect();
+}
+
+void injectFCMToken(String? fcmToken) {
+  if (di.isRegistered(instance: fcmToken, instanceName: 'fcmToken')) {
+    di.unregister(instanceName: 'fcmToken');
+  }
+  di.registerLazySingleton<String>(() => fcmToken ?? '', instanceName: 'fcmToken');
+}
+
+String get fcmToken => di<String>(instanceName: 'fcmToken');
+final pusherClient = di<PusherChannelsFlutter>();

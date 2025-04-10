@@ -33,6 +33,17 @@
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
     <string>This app requires access to the microphone to record audio.</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>${PRODUCT_NAME} requires access to your location when the app is open.</string>
+    <key>NSLocationAlwaysUsageDescription</key>
+    <string>${PRODUCT_NAME} requires access to your location when the app is open.</string>
+    <key>NSLocationTemporaryUsageDescriptionDictionary</key>
+    <dict>
+        <key>AIzaSyBxH7vErEgziLtY4eQ0UUMpDD6mqYPibwo</key>
+        <string>${PRODUCT_NAME} requires access to your location when the app is open.</string>
+    </dict>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>${PRODUCT_NAME} requires access to your location when the app is open.</string>
     <key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UIBackgroundModes</key>
