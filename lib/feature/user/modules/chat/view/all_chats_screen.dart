@@ -1,0 +1,67 @@
+import 'chat_screen.dart';
+import '../cubit/chat_cubit.dart';
+import '../widgets/chat_item.dart';
+import 'package:flutter/material.dart';
+import '../../../../../common/app_text.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../../core/helpers/di/di.dart';
+import '../../../../../core/consts/app_colors.dart';
+import '../../../../../common/loader/app_loader.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../../core/helpers/navigator/named_navigator_impl.dart';
+
+
+class AllChatScreen extends StatelessWidget {
+  const AllChatScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: AppColors.kPrimary,
+        title: const AppText('المحادثات', color: AppColors.kWhite, weight: FontWeight.w400, size: 18),
+      ),
+      body: BlocProvider(
+        create: (context) => di<ChatCubit>()..getAllChats(),
+        child: BlocBuilder<ChatCubit, ChatStates>(
+          builder: (context, state) {
+            final cubit = ChatCubit.of(context);
+            if (state is GetAllChatsLoadingState) return const Center(child: AppLoader());
+            if (cubit.allMessageResponse != null) {
+              return ListView.builder(
+                physics: const BouncingScrollPhysics(),
+                itemCount: cubit.allMessageResponse?.data?.length,
+                itemBuilder: (context, index) {
+                  return GestureDetector(
+                    onTap: () async {
+                      NamedNavigatorImpl.push(
+                        BlocProvider.value(
+                          value: cubit,
+                          child: ChatDetailsView(
+                            chatId: cubit.allMessageResponse!.data![index].id!,
+                            familyId: cubit.allMessageResponse!.data![index].familyId!.toString(),
+                            userName: cubit.allMessageResponse!.data![index].family!,
+                            onBack: () async => await cubit.getAllChats(),
+                          ),
+                        ),
+                      );
+                    },
+                    child: AllChatCard(chatData: cubit.allMessageResponse?.data?[index], cubit: cubit),
+                  );
+                },
+              );
+            } else {
+              return Center(
+                child: Text(
+                  'no_chats'.tr,
+                  style: TextStyle(fontSize: 16.sp, color: Colors.black),
+                ),
+              );
+            }
+          },
+        ),
+      ),
+    );
+  }
+}
