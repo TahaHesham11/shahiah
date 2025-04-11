@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../../../core/consts/app_colors.dart';
 
+import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
-import '../../../../../../core/app_images.dart';
+import '../../../../../../../feature/user/auth/login/login_imports.dart';
 import '../../../../widgets/custom_text_button.dart';
 import '../../../../widgets/my_text.dart';
-import '../../login/login_view.dart';
 
 class RegistrationSuccessfully extends StatelessWidget {
   const RegistrationSuccessfully({super.key});
@@ -20,7 +19,7 @@ class RegistrationSuccessfully extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(AppAssets.successRegister),
+            Image.asset(AppImages.successRegister),
             MyText(
               text:
                   'Registration has been successful and the account will be reviewed by the administration to activate the account for the possibility of subscribing and adding meals.',
@@ -40,7 +39,7 @@ class RegistrationSuccessfully extends StatelessWidget {
                   color: AppColors.kPrimary,
                   text: 'Back to register'.tr,
                   onPressed: () {
-                    NamedNavigatorImpl.pushReplacement(const ProviderLoginView());
+                    NamedNavigatorImpl.pushReplacement(const LoginScreen());
                   },
                 ),
               ],

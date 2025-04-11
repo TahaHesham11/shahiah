@@ -1,19 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../../../common/alert_message.dart';
 import '../../../../../../core/consts/app_colors.dart';
-import '../login/login_view.dart';
-import 'cubit/reset_password_cubit.dart';
+import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../../../feature/user/auth/login/login_imports.dart';
 import '../../../widgets/my_button.dart';
 import '../../../widgets/my_text.dart';
 import '../../../widgets/text_form_field.dart';
 import '../../../widgets/title_text.dart';
 import '../../../widgets/validate.dart';
-
-import '../../../../../../common/alert_message.dart';
-import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
-import '../../../../../../core/helpers/translation/all_translation.dart';
-import '../../../../../core/app_images.dart';
+import 'cubit/reset_password_cubit.dart';
 
 class ResetPasswordView extends StatelessWidget {
   const ResetPasswordView({super.key});
@@ -42,7 +41,7 @@ class ResetPasswordView extends StatelessWidget {
                           child: Column(
                             children: [
                               Image.asset(
-                                AppAssets.logo,
+                                AppImages.logo,
                                 width: 116.w,
                                 height: 116.h,
                               ),
@@ -68,14 +67,13 @@ class ResetPasswordView extends StatelessWidget {
                                     validate: validate(text: 'password'.tr),
                                     hintText: '**********',
                                     suffixIcon: IconButton(
-                                        onPressed: () {
-                                          cubit.chanePassword();
-                                        },
-                                        icon: Image.asset(
-                                          AppAssets.eye,
-                                          width: 20.w,
-                                          height: 20.h,
-                                        )),
+                                      onPressed: () => cubit.chanePassword(),
+                                      icon: Image.asset(
+                                        AppImages.eye,
+                                        width: 20.w,
+                                        height: 20.h,
+                                      ),
+                                    ),
                                   );
                                 },
                               ),
@@ -97,11 +95,9 @@ class ResetPasswordView extends StatelessWidget {
                                     validate: validate(text: 'confirm password'.tr),
                                     obscureText: cubit.confirmIsPassword,
                                     suffixIcon: IconButton(
-                                        onPressed: () {
-                                          cubit.confirmChanePassword();
-                                        },
+                                        onPressed: () => cubit.confirmChanePassword(),
                                         icon: Image.asset(
-                                          AppAssets.eye,
+                                          AppImages.eye,
                                           width: 20.w,
                                           height: 20.h,
                                         )),
@@ -114,11 +110,8 @@ class ResetPasswordView extends StatelessWidget {
                                     showErrorToast(context, errorMessage: state.error);
                                   }
                                   if (state is ResetPasswordSuccess) {
-                                    final cubit = ResetPasswordCubit.of(context);
-                                    showSuccessToast(context,
-                                        successMessage: cubit.resetPasswordModelProvider!.message);
-
-                                    NamedNavigatorImpl.pushReplacement(const ProviderLoginView());
+                                    showSuccessToast(context, successMessage: state.message);
+                                    NamedNavigatorImpl.pushReplacement(const LoginScreen());
                                   }
                                 },
                                 builder: (context, state) {

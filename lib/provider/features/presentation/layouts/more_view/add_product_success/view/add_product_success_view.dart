@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
-import '../../../../../../core/app_images.dart';
-import '../../../../widgets/my_text.dart';
 
+import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/di/di.dart';
+import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../../../feature/user/layout/cubit/layout_cubit.dart';
 import '../../../../../../../feature/user/layout/layout_screen.dart';
 import '../../../../widgets/my_button.dart';
+import '../../../../widgets/my_text.dart';
 
 class AddProductSuccessView extends StatelessWidget {
   const AddProductSuccessView({super.key});
@@ -21,7 +21,7 @@ class AddProductSuccessView extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(AppAssets.addSuccess),
+            Image.asset(AppImages.addSuccess),
             MyText(
               text:
                   '“I pledge and swear to God that I will pay the platform fees, which are 5% of the sale value, through the Shahiya platform.”'

@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../../../core/consts/app_colors.dart';
 
+import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../widgets/my_text.dart';
 
 class ProfileItem extends StatelessWidget {
-  final String text;
-  final void Function()? onTap;
+  final String label;
+  final void Function()? onItemTap;
 
-  const ProfileItem({super.key, required this.text, required this.onTap});
+  const ProfileItem({super.key, required this.label, required this.onItemTap});
 
   @override
   Widget build(BuildContext context) {
@@ -17,13 +17,13 @@ class ProfileItem extends StatelessWidget {
       children: [
         ListTile(
           leading: MyText(
-            text: text.tr,
+            text: label.tr,
             color: AppColors.textColor,
             fontSize: 16.sp,
           ),
           onTap: () {},
           trailing: IconButton(
-              onPressed: onTap,
+              onPressed: onItemTap,
               icon: Icon(
                 Icons.arrow_forward_ios_sharp,
                 size: 20.sp,

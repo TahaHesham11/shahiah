@@ -3,10 +3,10 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 
 import '../../../../../../common/alert_message.dart';
 import '../../../../../../core/consts/app_colors.dart';
+import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../widgets/custom_app_bar.dart';
 import '../../../widgets/my_button.dart';
@@ -135,7 +135,7 @@ class SendCommissionView extends StatelessWidget {
                         //       Row(
                         //         children: [
                         //           Image.asset(
-                        //             AppAssets.profileImage,
+                        //             AppImages.profileImage,
                         //             width: 50.w,
                         //             height: 50.h,
                         //           ),

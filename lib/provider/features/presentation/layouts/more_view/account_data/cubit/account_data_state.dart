@@ -1,30 +1,30 @@
 part of 'account_data_cubit.dart';
 
-sealed class AccountDataState {}
+class AccountDataState {}
 
-final class AccountDataInitial extends AccountDataState {}
+class AccountDataInitial extends AccountDataState {}
 
-final class GetLocation extends AccountDataState {}
+class GetLocation extends AccountDataState {}
 
-final class MarkersUpdated extends AccountDataState {}
+class MarkersUpdated extends AccountDataState {}
 
-final class SelectCategoryState extends AccountDataState {}
+class SelectCategoryState extends AccountDataState {}
 
-final class BusinessImagePickedErrorState extends AccountDataState {}
+class BusinessImagePickedErrorState extends AccountDataState {}
 
-final class GalleryUpdatedState extends AccountDataState {}
+class GalleryUpdatedState extends AccountDataState {}
 
-final class BusinessImagePickedSuccessState extends AccountDataState {}
+class BusinessImagePickedSuccessState extends AccountDataState {}
 
-final class BusinessImagePickedLoadingState extends AccountDataState {}
+class BusinessImagePickedLoadingState extends AccountDataState {}
 
-final class GalleryUpdated extends AccountDataState {}
+class GalleryUpdated extends AccountDataState {}
 
-final class ChooseCategoryState extends AccountDataState {}
+class ChooseCategoryState extends AccountDataState {}
 
-final class ImagePickedErrorState extends AccountDataState {}
+class ImagePickedErrorState extends AccountDataState {}
 
-final class ImagePickedSuccessState extends AccountDataState {}
+class ImagePickedSuccessState extends AccountDataState {}
 
 final class ImagePickedLoadingState extends AccountDataState {}
 

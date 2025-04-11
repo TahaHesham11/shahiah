@@ -1,25 +1,25 @@
-part of 'chat_cubit.dart';
-
-sealed class ChatState {}
-
-final class ChatInitial extends ChatState {}
-
-final class GetAllChatLoading extends ChatState {}
-
-final class GetAllChatSuccess extends ChatState {}
-
-final class GetAllChatError extends ChatState {}
-
-final class GetOneChatLoading extends ChatState {}
-
-final class GetOneChatSuccess extends ChatState {}
-
-final class GetOneChatError extends ChatState {}
-
-final class SendChatLoading extends ChatState {}
-
-final class SendChatSuccess extends ChatState {}
-
-final class SendChatError extends ChatState {}
-
-final class UseMessage extends ChatState {}
+// part of 'chat_cubit.dart';
+//
+// class ChatState {}
+//
+// class ChatInitial extends ChatState {}
+//
+// class GetAllChatLoading extends ChatState {}
+//
+// class GetAllChatSuccess extends ChatState {}
+//
+// class GetAllChatError extends ChatState {}
+//
+// class GetOneChatLoading extends ChatState {}
+//
+// class GetOneChatSuccess extends ChatState {}
+//
+// class GetOneChatError extends ChatState {}
+//
+// class SendChatLoading extends ChatState {}
+//
+// class SendChatSuccess extends ChatState {}
+//
+// class SendChatError extends ChatState {}
+//
+// class UseMessage extends ChatState {}

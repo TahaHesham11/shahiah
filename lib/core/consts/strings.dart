@@ -1,6 +1,12 @@
+import '../helpers/di/di.dart';
+import '../helpers/local/cache_helper.dart';
+import '../helpers/local/enum_init.dart';
+
 class AppStrings {
-  static const String baseUrl = 'https://api.shahiah.com';
+  static String baseUrl = 'https://api.shahiah.com/';
+  static String userType = di<CacheHelper>().get(CachingKey.userData) ?? 'user';
   static const String font = 'DiodrumArabic';
+
   static const String unauthenticatedMessage =
       'You are logged in on another device. For security, only one active session is allowed at a time.';
   static const String placeHolderImg =

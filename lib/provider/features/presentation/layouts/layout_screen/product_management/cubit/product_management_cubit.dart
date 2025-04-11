@@ -8,9 +8,9 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../../../../../core/helpers/di/di.dart';
 import '../../../../../../../core/helpers/network/repository/repository_imports.dart';
+import '../../../../../../../core/models/home/products_model.dart';
 import '../../../../../data/models/provider/meals/add_meals_provider_model.dart';
 import '../../../../../data/models/provider/meals/delete_one_meals_provider_model.dart';
-import '../../../../../data/models/provider/meals/get_all_meals_provider_model.dart';
 import '../../../../../data/models/provider/meals/get_category_provider_model.dart';
 import '../../../../../data/models/provider/meals/show_one_meal_provider_model.dart';
 
@@ -26,15 +26,15 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
 
   List<String> list = ['محمر, مندي ,مشويات'];
 
-  GetAllMealsProviderModel? getAllMealsProviderModel;
+  ProductsResponse? getAllMealsProviderModel;
   Future<void> getAllMeals({String? name, int? categoryId}) async {
     emit(GetAllMealsLoading());
 
-    final response = await di<UserRepository>().getAllMeals(name: name, categoryId: categoryId);
+    final response = await di<Repository>().getHomeProducts(name: name, categoryId: categoryId);
     response.fold(
       (errorMessage) => emit(GetAllMealsFailed(errorMessage)),
-      (signInModel) async {
-        getAllMealsProviderModel = signInModel;
+      (r) async {
+        getAllMealsProviderModel = r;
 
         emit(GetAllMealsSuccess());
       },
@@ -45,7 +45,7 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
   Future<void> deleteOneMeals({required int id}) async {
     emit(DeleteOneMealsLoading());
 
-    final response = await di<UserRepository>().deleteOneMeals(id: id);
+    final response = await di<UserRepository>().deleteOneMeals(id);
     response.fold(
       (errorMessage) => emit(DeleteOneMealsFailed(errorMessage)),
       (signInModel) async {
@@ -147,7 +147,7 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
   Future<void> showOneMeal({required int id}) async {
     emit(ShowOneMealsLoadingState());
 
-    final response = await di<UserRepository>().showOneMeals(id: id);
+    final response = await di<UserRepository>().showOneMeals(id);
     response.fold(
       (errorMessage) => emit(ShowOneMealsFailedState(errorMessage)),
       (signInModel) async {
@@ -201,10 +201,7 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
     });
 
     try {
-      final response = await di<UserRepository>().updateMeals(
-        id: id,
-        formData: formData,
-      );
+      final response = await di<UserRepository>().updateMeals(id, formData);
 
       response.fold(
         (errorMessage) {

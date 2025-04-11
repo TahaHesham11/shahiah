@@ -1,30 +1,30 @@
 part of 'notification_cubit.dart';
 
-sealed class NotificationState {}
+class NotificationState {}
 
-final class NotificationInitial extends NotificationState {}
+class NotificationInitial extends NotificationState {}
 
-final class GetAllNotificationLoading extends NotificationState {}
+class GetAllNotificationLoading extends NotificationState {}
 
-final class GetAllNotificationSuccess extends NotificationState {}
+class GetAllNotificationSuccess extends NotificationState {}
 
-final class GetAllNotificationFailed extends NotificationState {}
+class GetAllNotificationFailed extends NotificationState {}
 
-final class ReadAllNotificationLoading extends NotificationState {}
+class ReadAllNotificationLoading extends NotificationState {}
 
-final class ReadAllNotificationSuccess extends NotificationState {}
+class ReadAllNotificationSuccess extends NotificationState {}
 
-final class ReadAllNotificationFailed extends NotificationState {
+class ReadAllNotificationFailed extends NotificationState {
   final String? error;
 
   ReadAllNotificationFailed({this.error});
 }
 
-final class ReadOneNotificationLoading extends NotificationState {}
+class ReadOneNotificationLoading extends NotificationState {}
 
-final class ReadOneNotificationSuccess extends NotificationState {}
+class ReadOneNotificationSuccess extends NotificationState {}
 
-final class ReadOneNotificationFailed extends NotificationState {
+class ReadOneNotificationFailed extends NotificationState {
   final String? error;
 
   ReadOneNotificationFailed({this.error});

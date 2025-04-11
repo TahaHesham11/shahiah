@@ -1,20 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
-import '../../../../../../core/app_images.dart';
-import '../../../../widgets/my_text.dart';
-
 import '../../../../../../../core/helpers/translation/all_translation.dart';
-import '../../../../../data/models/provider/meals/get_all_meals_provider_model.dart';
+import '../../../../../../../core/models/home/products_model.dart';
 import '../../../../widgets/my_button.dart';
+import '../../../../widgets/my_text.dart';
 import '../../../more_view/edit_product/view/edit_product_view.dart';
 import '../cubit/product_management_cubit.dart';
 
 class ProductItem extends StatelessWidget {
-  final MealsData mealsData;
+  final ProductsData? mealsData;
   final ProductManagementCubit cubit;
-  const ProductItem({super.key, required this.mealsData, required this.cubit});
+  const ProductItem({super.key, this.mealsData, required this.cubit});
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +29,7 @@ class ProductItem extends StatelessWidget {
               ClipRRect(
                 borderRadius: BorderRadius.only(topRight: Radius.circular(10.r), topLeft: Radius.circular(10.r)),
                 child: Image.network(
-                  mealsData.image!,
+                  mealsData?.image ?? '',
                   height: 221.h,
                   width: 350.w,
                   fit: BoxFit.cover,
@@ -45,10 +44,10 @@ class ProductItem extends StatelessWidget {
                       backgroundColor: AppColors.kWhite,
                       child: IconButton(
                         onPressed: () async {
-                          await cubit.showOneMeal(id: mealsData.id!);
-                          NamedNavigatorImpl.push(EditProductView(id: mealsData.id!));
+                          await cubit.showOneMeal(id: mealsData!.id!);
+                          NamedNavigatorImpl.push(EditProductView(id: mealsData!.id!));
                         },
-                        icon: Image.asset(AppAssets.editProduct),
+                        icon: Image.asset(AppImages.editProduct),
                       ),
                     ),
                     SizedBox(
@@ -90,7 +89,7 @@ class ProductItem extends StatelessWidget {
                                     ),
                                     MyButton(
                                       onPressed: () {
-                                        cubit.deleteOneMeals(id: mealsData.id!);
+                                        cubit.deleteOneMeals(id: mealsData!.id!);
                                         Navigator.pop(context);
                                       },
                                       text: 'Delete'.tr,
@@ -102,7 +101,7 @@ class ProductItem extends StatelessWidget {
                             ),
                           );
                         },
-                        icon: Image.asset(AppAssets.delete),
+                        icon: Image.asset(AppImages.delete),
                       ),
                     )
                   ],
@@ -118,21 +117,15 @@ class ProductItem extends StatelessWidget {
                 Row(
                   children: [
                     MyText(
-                      text: mealsData.name!,
+                      text: mealsData?.name ?? '',
                       fontSize: 15.sp,
                       margin: EdgeInsetsDirectional.only(bottom: 10.r),
                     ),
                     const Spacer(),
-                    MyText(
-                      text: '${mealsData.price}',
-                      color: AppColors.kPrimary,
-                    ),
+                    MyText(text: mealsData?.price ?? '', color: AppColors.kPrimary),
                   ],
                 ),
-                MyText(
-                  text: mealsData.description!,
-                  fontSize: 14.sp,
-                ),
+                MyText(text: mealsData?.description ?? '', fontSize: 14.sp),
               ],
             ),
           )

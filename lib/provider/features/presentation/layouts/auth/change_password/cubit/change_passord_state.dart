@@ -1,24 +1,24 @@
 part of 'change_passord_cubit.dart';
 
-sealed class ChangePasswordState {}
+class ChangePasswordState {}
 
-final class ChangePasswordInitial extends ChangePasswordState {}
+class ChangePasswordInitial extends ChangePasswordState {}
 
-final class ChangePassword extends ChangePasswordState {}
+class ChangePassword extends ChangePasswordState {}
 
-final class ChangeCurrentPassword extends ChangePasswordState {}
+class ChangeCurrentPassword extends ChangePasswordState {}
 
-final class ChangeConfirmPassword extends ChangePasswordState {}
+class ChangeConfirmPassword extends ChangePasswordState {}
 
-final class ChangePasswordLoading extends ChangePasswordState {}
+class ChangePasswordLoading extends ChangePasswordState {}
 
-final class ChangePasswordSuccess extends ChangePasswordState {
+class ChangePasswordSuccess extends ChangePasswordState {
   final String? error;
 
   ChangePasswordSuccess({this.error});
 }
 
-final class ChangePasswordFailed extends ChangePasswordState {
+class ChangePasswordFailed extends ChangePasswordState {
   final String? error;
 
   ChangePasswordFailed({this.error});

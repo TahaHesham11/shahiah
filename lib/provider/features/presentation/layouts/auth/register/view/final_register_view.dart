@@ -3,24 +3,23 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../../../../common/alert_message.dart';
+import '../../../../../../../common/loader/app_loader.dart';
 import '../../../../../../../core/consts/app_colors.dart';
-import '../components/map_item_provider.dart';
-import '../cubit/register_cubit.dart';
-import '../../verification/verification_view.dart';
+import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../widgets/my_button.dart';
 import '../../../../widgets/my_text.dart';
 import '../../../../widgets/text_form_field.dart';
 import '../../../../widgets/title_text.dart';
 import '../../../../widgets/validate.dart';
-
-import '../../../../../../../common/alert_message.dart';
-import '../../../../../../../common/loader/app_loader.dart';
-import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
-import '../../../../../../../core/helpers/translation/all_translation.dart';
-import '../../../../../../core/app_images.dart';
+import '../../verification/verification_view.dart';
+import '../components/map_item_provider.dart';
+import '../cubit/register_cubit.dart';
 
 class FinalRegisterView extends StatelessWidget {
-  final RegisterCubit cubit;
+  final FamilyRegisterCubit cubit;
   final String phone;
 
   FinalRegisterView({super.key, required this.cubit, required this.phone});
@@ -30,7 +29,7 @@ class FinalRegisterView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        body: BlocConsumer<RegisterCubit, RegisterState>(
+        body: BlocConsumer<FamilyRegisterCubit, FamilyRegisterState>(
       listener: (context, state) {
         if (state is ProviderRegisterFailed) {
           showErrorToast(context, errorMessage: state.error);
@@ -58,7 +57,7 @@ class FinalRegisterView extends StatelessWidget {
                         child: Column(
                           children: [
                             Image.asset(
-                              AppAssets.logo,
+                              AppImages.logo,
                               width: 116.w,
                               height: 116.h,
                             ),

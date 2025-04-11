@@ -1,8 +1,8 @@
 part of 'product_management_cubit.dart';
 
-sealed class ProductManagementState {}
+class ProductManagementState {}
 
-final class ProductManagementInitial extends ProductManagementState {}
+class ProductManagementInitial extends ProductManagementState {}
 
 final class CategorySelectedState extends ProductManagementState {}
 

@@ -1,11 +1,11 @@
 part of 'payment_cubit.dart';
 
-sealed class PaymentState {}
+class PaymentState {}
 
-final class PaymentInitial extends PaymentState {}
+class PaymentInitial extends PaymentState {}
 
-final class SendAmountLoading extends PaymentState {}
+class SendAmountLoading extends PaymentState {}
 
-final class SendAmountSuccess extends PaymentState {}
+class SendAmountSuccess extends PaymentState {}
 
-final class SendAmountFailed extends PaymentState {}
+class SendAmountFailed extends PaymentState {}

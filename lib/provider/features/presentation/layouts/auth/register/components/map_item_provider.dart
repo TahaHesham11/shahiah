@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import '../cubit/register_cubit.dart';
 
 import '../../../../../../../core/helpers/translation/all_translation.dart';
+import '../cubit/register_cubit.dart';
 
 class RegisterMapItemProvider extends StatelessWidget {
-  final RegisterCubit? cubit;
+  final FamilyRegisterCubit? cubit;
 
   const RegisterMapItemProvider({super.key, this.cubit});
 
@@ -16,7 +16,7 @@ class RegisterMapItemProvider extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          BlocBuilder<RegisterCubit, RegisterState>(
+          BlocBuilder<FamilyRegisterCubit, FamilyRegisterState>(
             builder: (context, state) {
               return GoogleMap(
                 initialCameraPosition: CameraPosition(

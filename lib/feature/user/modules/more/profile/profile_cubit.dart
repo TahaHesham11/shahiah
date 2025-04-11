@@ -180,32 +180,9 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   ///
 
-  late bool isSwitch = false;
+  bool isSwitch = false;
   void changeSwitch() {
     isSwitch = !isSwitch;
     emit(ChangeSwitch());
-  }
-
-  GetSettingProviderModel? getSettingProviderModel;
-  Future<void> getSetting() async {
-    emit(GetSettingLoading());
-
-    final response = await di<UserRepository>().getSetting();
-    response.fold(
-      (l) => emit(GetSettingFailed(l)),
-      (r) async {
-        getSettingProviderModel = r;
-        log('----------///////////////');
-        log(getSettingProviderModel!.data![32].value.toString());
-
-        emit(GetSettingSuccess());
-      },
-    );
-  }
-
-  late bool isCheck = false;
-  void changeCheck() {
-    isCheck = !isCheck;
-    emit(ChangeCheckState());
   }
 }

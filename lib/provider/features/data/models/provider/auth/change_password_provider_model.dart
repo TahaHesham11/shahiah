@@ -1,3 +1,7 @@
+import '../../../../../../core/models/cities/city_model.dart';
+import '../../../../../../core/models/entity/gallery.dart';
+import '../../../../../../core/models/entity/location_data.dart';
+
 class ChangePasswordProviderModel {
   bool? success;
   String? message;
@@ -113,9 +117,9 @@ class Family {
   String? createdAt;
   String? updatedAt;
   String? image;
-  List<Gallery>? gallery;
+  List<GalleryModel>? gallery;
   String? license;
-  City? city;
+  CityModel? city;
   List<Categories>? categories;
   Region? region;
 
@@ -158,13 +162,13 @@ class Family {
     updatedAt = json['updated_at'];
     image = json['image'];
     if (json['gallery'] != null) {
-      gallery = <Gallery>[];
+      gallery = <GalleryModel>[];
       json['gallery'].forEach((v) {
-        gallery!.add(Gallery.fromJson(v));
+        gallery!.add(GalleryModel.fromJson(v));
       });
     }
     license = json['license'];
-    city = json['city'] != null ? City.fromJson(json['city']) : null;
+    city = json['city'] != null ? CityModel.fromJson(json['city']) : null;
     if (json['categories'] != null) {
       categories = <Categories>[];
       json['categories'].forEach((v) {
@@ -206,75 +210,6 @@ class Family {
     if (region != null) {
       data['region'] = region!.toJson();
     }
-    return data;
-  }
-}
-
-class Location {
-  double? latitude;
-  double? longitude;
-
-  Location({this.latitude, this.longitude});
-
-  Location.fromJson(Map<String, dynamic> json) {
-    latitude = json['latitude'];
-    longitude = json['longitude'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['latitude'] = latitude;
-    data['longitude'] = longitude;
-    return data;
-  }
-}
-
-class Gallery {
-  int? id;
-  String? url;
-  String? thumbnail;
-
-  Gallery({this.id, this.url, this.thumbnail});
-
-  Gallery.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    url = json['url'];
-    thumbnail = json['thumbnail'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['url'] = url;
-    data['thumbnail'] = thumbnail;
-    return data;
-  }
-}
-
-class City {
-  int? id;
-  String? name;
-  int? regionId;
-  String? createdAt;
-  String? updatedAt;
-
-  City({this.id, this.name, this.regionId, this.createdAt, this.updatedAt});
-
-  City.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    name = json['name'];
-    regionId = json['region_id'];
-    createdAt = json['created_at'];
-    updatedAt = json['updated_at'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['name'] = name;
-    data['region_id'] = regionId;
-    data['created_at'] = createdAt;
-    data['updated_at'] = updatedAt;
     return data;
   }
 }

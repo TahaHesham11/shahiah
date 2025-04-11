@@ -223,7 +223,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                                     onPressed: _visibility,
                                     alignment: Alignment.center,
                                     icon: customImageIconSVG(
-                                      img: _isHidden ? 'hide' : 'show',
+                                      img: _isHidden ? AppImages.hide : AppImages.show,
                                       height: 18,
                                       width: 18,
                                       color: AppColors.kPrimary,
@@ -266,9 +266,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
   }
 }
 
-Widget customImageIconSVG({required String? img, Color? color, double? height, double? width}) {
+Widget customImageIconSVG({required String img, Color? color, double? height, double? width}) {
   return Images(
-    image: 'assets/svgs/$img.svg',
+    image: img,
     color: color,
     height: height,
     width: width,

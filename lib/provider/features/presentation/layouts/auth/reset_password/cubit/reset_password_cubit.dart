@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../../data/models/provider/auth/reset_password_provider_model.dart';
 
 import '../../../../../../../core/helpers/di/di.dart';
 import '../../../../../../../core/helpers/network/repository/repository_imports.dart';
@@ -29,20 +28,14 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
     emit(ChangeConfirmPassword());
   }
 
-  ResetPasswordModelProvider? resetPasswordModelProvider;
-
   Future<void> resetPassword() async {
     emit(ResetPasswordLoading());
 
-    final response = await di<UserRepository>()
-        .providerResetPassword(password: password.text, confirmPassword: confirmPassword.text);
+    final response =
+        await di<Repository>().resetPassword(password: password.text, confirmPassword: confirmPassword.text);
     response.fold(
-      (errorMessage) => emit(ResetPasswordError()),
-      (signInModel) async {
-        resetPasswordModelProvider = signInModel;
-
-        emit(ResetPasswordSuccess());
-      },
+      (l) => emit(ResetPasswordError(l.toString())),
+      (r) => emit(ResetPasswordSuccess(r.message.toString())),
     );
   }
 }

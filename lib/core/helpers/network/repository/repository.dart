@@ -63,8 +63,13 @@ abstract class Repository {
 
   Future<Either<dynamic, CategoriesResponse>> getHomeCategories();
 
-  Future<Either<dynamic, ProductsResponse>> getHomeProducts(
-      {String? category, String? name, String? region, String? city});
+  Future<Either<dynamic, ProductsResponse>> getHomeProducts({
+    String? category,
+    String? name,
+    String? region,
+    String? city,
+    int? categoryId,
+  });
 
   Future<Either<dynamic, FamiliesDetailsResponse>> getFamilyDetails(String id);
 
@@ -85,4 +90,104 @@ abstract class Repository {
   Future<Either<dynamic, GetAllMessageResponse>> getAllChats();
 
   Future<Either<dynamic, ShowChatResponse>> showShat(String id);
+}
+
+abstract class UserRepository {
+  Future<Either<dynamic, VerifyResetPasswordModelProvider>> providerVerifyResetPassword(
+      {required String phone, required String otp});
+
+  Future<Either<dynamic, ProviderVerifyAccountModel>> providerVerifyAccount(
+      {required String phone, required String otp});
+
+  Future<Either<dynamic, RequestNewCodeModelProvider>> providerRequestNewCode({required String phone});
+
+  Future<Either<dynamic, ChangePasswordProviderModel>> providerChangePassword({
+    required final String currentPassword,
+    required final String password,
+    required final String confirmPassword,
+  });
+
+  Future<Either<dynamic, RegisterProviderModel>> register({
+    required String fullName,
+    required String email,
+    required String phone,
+    required String password,
+    required String passwordConfirmation,
+    required String name,
+    required String description,
+    required int regionId,
+    required int cityId,
+    required int districtId,
+    required File? image,
+    required File? license,
+    required List<File> gallery,
+    required double latitude,
+    required double longitude,
+    required List<int> categories,
+  });
+
+  Future<Either<dynamic, GetProfileProviderModel>> getUserProfile();
+
+  Future<Either<dynamic, UpdateProviderModel>> updateProfile({
+    required String fullName,
+    required String email,
+    required String phone,
+    required String name,
+    required String description,
+    required int regionId,
+    required int cityId,
+    required File? image,
+    required File? license,
+    required List<File> gallery,
+    required double latitude,
+    required double longitude,
+    required List<int>? categories,
+  });
+
+  Future<Either<dynamic, ShowOneMealsProviderModel>> showOneMeals(int id);
+
+  Future<Either<dynamic, CategoryProviderModel>> getCategories();
+
+  Future<Either<dynamic, GetRegionsProviderModel>> getRegion();
+
+  Future<Either<dynamic, GetCityProviderModel>> getCity();
+
+  Future<Either<dynamic, GetDistrictProviderModel>> getDistrict();
+
+  Future<Either<dynamic, AddMealsProviderModel>> updateMeals(int id, FormData formData);
+
+  Future<Either<dynamic, AddMealsProviderModel>> addMeals({
+    required int categoryId,
+    required String name,
+    required int price,
+    required String description,
+    required File? imageFile,
+  });
+
+  Future<Either<dynamic, DeleteOneMealsProviderModel>> deleteOneMeals(int id);
+
+  Future<Either<dynamic, GetCategoryProviderModel>> getCategory();
+
+  Future<Either<dynamic, StatisticsProviderModel>> getStatistics();
+
+  Future<Either<dynamic, SendFamilyToggleProviderModel>> sendFamilyToggle();
+
+  Future<Either<dynamic, GetAllNotificationProviderModel>> getAllNotification();
+
+  Future<Either<dynamic, ReadAllNotificationProviderModel>> readAllNotification();
+
+  Future<Either<dynamic, ReadAllNotificationProviderModel>> readOneNotification(String id);
+
+  Future<Either<dynamic, CommissionBankModel>> sendCommissionBank({
+    required String name,
+    required String email,
+    required String phone,
+    required String amountSold,
+    required String amountDue,
+    required File? imageFile,
+  });
+
+  Future<Either<dynamic, AmountProviderModel>> sendAmount(String amountSold);
+
+  Future<Either<dynamic, CommissionAllModel>> getAllCommission();
 }

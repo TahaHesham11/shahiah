@@ -1,20 +1,20 @@
 // part of 'add_product_cubit.dart';
 //
-// sealed class AddProductState {}
+// class AddProductState {}
 //
-// final class AddProductInitial extends AddProductState {}
+// class AddProductInitial extends AddProductState {}
 //
-// // final class ImagePickedLoadingState extends AddProductState {}
+// // class ImagePickedLoadingState extends AddProductState {}
 // //
-// // final class ImagePickedSuccessState extends AddProductState {}
+// // class ImagePickedSuccessState extends AddProductState {}
 // //
-// // final class ImagePickedErrorState extends AddProductState {}
+// // class ImagePickedErrorState extends AddProductState {}
 // //
-// // final class AddMealsLoadingState extends AddProductState {}
+// // class AddMealsLoadingState extends AddProductState {}
 // //
-// // final class AddMealsSuccessState extends AddProductState {}
+// // class AddMealsSuccessState extends AddProductState {}
 // //
-// // final class AddMealsFailedState extends AddProductState {
+// // class AddMealsFailedState extends AddProductState {
 // //   final String error;
 // //   AddMealsFailedState(this.error);
 // // }

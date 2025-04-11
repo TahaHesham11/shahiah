@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
-import 'cubit/payment_cubit.dart';
-import '../web_view/web_view_screen.dart';
+import '../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../widgets/custom_app_bar.dart';
+import '../../../widgets/my_button.dart';
 import '../../../widgets/my_text.dart';
 import '../../../widgets/text_form_field.dart';
-
-import '../../../../../../core/helpers/translation/all_translation.dart';
-import '../../../widgets/my_button.dart';
 import '../../../widgets/validate.dart';
+import '../web_view/web_view_screen.dart';
+import 'cubit/payment_cubit.dart';
 
 class PaymentView extends StatelessWidget {
   const PaymentView({super.key});
@@ -140,7 +140,7 @@ class PaymentView extends StatelessWidget {
                           //       Row(
                           //         children: [
                           //           Image.asset(
-                          //             AppAssets.profileImage,
+                          //             AppImages.profileImage,
                           //             width: 50.w,
                           //             height: 50.h,
                           //           ),
@@ -219,7 +219,7 @@ class PaymentView extends StatelessWidget {
                           //       ),
                           //       Spacer(),
                           //       Image.asset(
-                          //         AppAssets.profileImage,
+                          //         AppImages.profileImage,
                           //         width: 50.w,
                           //         height: 50.h,
                           //       )

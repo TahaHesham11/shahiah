@@ -1,27 +1,27 @@
 part of 'commission_cubit.dart';
 
-sealed class CommissionState {}
+class CommissionState {}
 
-final class CommissionLoading extends CommissionState {}
+class CommissionLoading extends CommissionState {}
 
-final class CommissionSuccess extends CommissionState {}
+class CommissionSuccess extends CommissionState {}
 
-final class CommissionFailed extends CommissionState {}
+class CommissionFailed extends CommissionState {}
 
-final class CommissionInitial extends CommissionState {}
+class CommissionInitial extends CommissionState {}
 
-final class CommissionBankLoading extends CommissionState {}
+class CommissionBankLoading extends CommissionState {}
 
-final class CommissionBankSuccess extends CommissionState {}
+class CommissionBankSuccess extends CommissionState {}
 
-final class CommissionBankFailed extends CommissionState {}
+class CommissionBankFailed extends CommissionState {}
 
-final class BusinessImagePickedLoadingState extends CommissionState {}
+class BusinessImagePickedLoadingState extends CommissionState {}
 
-final class BusinessImagePickedErrorState extends CommissionState {
+class BusinessImagePickedErrorState extends CommissionState {
   final String? error;
 
   BusinessImagePickedErrorState({this.error});
 }
 
-final class BusinessImagePickedSuccessState extends CommissionState {}
+class BusinessImagePickedSuccessState extends CommissionState {}

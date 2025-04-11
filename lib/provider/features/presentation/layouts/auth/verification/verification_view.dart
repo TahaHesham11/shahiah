@@ -7,7 +7,6 @@ import '../../../../../../common/alert_message.dart';
 import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../core/helpers/translation/all_translation.dart';
-import '../../../../../core/app_images.dart';
 import '../../../widgets/custom_text_button.dart';
 import '../../../widgets/my_button.dart';
 import '../../../widgets/my_text.dart';
@@ -60,7 +59,7 @@ class VerificationView extends StatelessWidget {
                                   Padding(
                                     padding: EdgeInsets.symmetric(vertical: 20.0.r),
                                     child: Image.asset(
-                                      AppAssets.iconVerification,
+                                      AppImages.iconVerification,
                                       width: 56.w,
                                       height: 56.h,
                                     ),

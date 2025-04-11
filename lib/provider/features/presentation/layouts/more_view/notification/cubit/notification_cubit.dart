@@ -1,9 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
-import '../../../../../data/models/provider/notification/get_all_notification_provider_model.dart';
 
 import '../../../../../../../core/helpers/di/di.dart';
 import '../../../../../../../core/helpers/network/repository/repository_imports.dart';
+import '../../../../../data/models/provider/notification/get_all_notification_provider_model.dart';
 import '../../../../../data/models/provider/notification/read_all_notfifcation_provider_model.dart';
 
 part 'notification_state.dart';
@@ -57,7 +57,7 @@ class NotificationCubit extends Cubit<NotificationState> {
   Future<void> readOneNotifications({required String id}) async {
     emit(ReadOneNotificationLoading());
 
-    final response = await di<UserRepository>().readOneNotification(id: id);
+    final response = await di<UserRepository>().readOneNotification(id);
     response.fold(
       (errorMessage) => emit(ReadOneNotificationFailed()),
       (signInModel) async {

@@ -16,15 +16,10 @@ class LayoutScreen extends StatelessWidget {
         builder: (context, state) {
           final cubit = LayoutCubit.of(context);
           return Scaffold(
-            body: cubit.screensList[cubit.currentIndex],
-            bottomNavigationBar: CustomBtnBar(index: cubit.currentIndex, onTap: (i) => cubit.updatePageIndex(i)),
-            // body: cubit.bodyScreens[cubit.bottomNavIndex], // ✅ عرض الشاشة الحالية مباشرة
-            // bottomNavigationBar: CustomBottomNavBar(
-            //   current: cubit.bottomNavIndex,
-            //   onTap: (index) {
-            //     cubit.changePage(index); // ✅ تغيير الفهرس فقط
-            //   },
-            // ),
+            body: cubit.isUser == true
+                ? cubit.screensList[cubit.currentIndex]
+                : cubit.providerScreensList[cubit.currentIndex],
+            bottomNavigationBar: CustomNavBar(index: cubit.currentIndex, onTap: (i) => cubit.updatePageIndex(i)),
           );
         },
       ),

@@ -6,11 +6,11 @@ import '../../../common/app_text.dart';
 import '../../../core/consts/app_colors.dart';
 import '../../../core/helpers/extensions.dart';
 
-class CustomBtnBar extends StatelessWidget {
+class CustomNavBar extends StatelessWidget {
   final int index;
   final Function(int index) onTap;
 
-  const CustomBtnBar({super.key, required this.index, required this.onTap});
+  const CustomNavBar({super.key, required this.index, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

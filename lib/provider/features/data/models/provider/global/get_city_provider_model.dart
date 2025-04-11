@@ -1,4 +1,4 @@
-import '../../../../../../core/models/user_response/login_response.dart';
+import '../../../../../../core/models/entity/location_data.dart';
 
 class GetCityProviderModel {
   bool? success;

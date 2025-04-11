@@ -3,13 +3,12 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../../core/consts/app_colors.dart';
-import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 
 import '../../../../../../common/alert_message.dart';
 import '../../../../../../common/loader/app_loader.dart';
+import '../../../../../../core/consts/app_colors.dart';
+import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../core/helpers/translation/all_translation.dart';
-import '../../../../../core/app_images.dart';
 import '../../../widgets/my_button.dart';
 import '../../../widgets/my_text.dart';
 import '../../../widgets/text_form_field.dart';
@@ -74,7 +73,7 @@ class AccountDataView extends StatelessWidget {
                                   cubit.updateUserProfile();
                                 },
                                 child: Image.asset(
-                                  AppAssets.edit,
+                                  AppImages.edit,
                                   width: 24.w,
                                   height: 24.h,
                                 ),

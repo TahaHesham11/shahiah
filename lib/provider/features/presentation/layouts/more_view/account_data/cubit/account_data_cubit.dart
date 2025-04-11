@@ -7,14 +7,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
-import '../../../../../data/models/provider/profile/get_profile_model.dart';
-import '../../../../../data/models/provider/profile/update_provider_model.dart';
 
 import '../../../../../../../core/helpers/di/di.dart';
 import '../../../../../../../core/helpers/network/repository/repository_imports.dart';
+import '../../../../../data/models/provider/profile/get_profile_model.dart';
+import '../../../../../data/models/provider/profile/update_provider_model.dart';
 
 part 'account_data_state.dart';
 
+/// todo: merge with ProfileCubit
 class AccountDataCubit extends Cubit<AccountDataState> {
   AccountDataCubit() : super(AccountDataInitial());
 

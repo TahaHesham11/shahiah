@@ -16,6 +16,9 @@ class AppImages {
   static const String fav = 'assets/svgs/fav.svg';
   static const String chatIcon = 'assets/svgs/chatIcon.svg';
 
+  static const commission = 'assets/images/commission.svg';
+  static const productManagement = 'assets/images/productManagement.svg';
+
   static const String twitter = 'assets/svgs/twitter.svg';
   static const String instagram = 'assets/svgs/instagram.svg';
   static const String facebook = 'assets/svgs/facebook.svg';
@@ -39,4 +42,24 @@ class AppImages {
   static const String collapsedIcon = 'assets/svgs/collapsedIcon.svg';
   static const String category = 'assets/svgs/category.svg';
   static const String sendIcon = 'assets/svgs/sendIcon.svg';
+
+  /// ========  Family Images ========
+  static const eye = 'assets/images/eye-closed.png';
+  static const iconVerification = 'assets/images/Featured.png';
+  static const editName = 'assets/images/icon_edit-name.png';
+  static const number = 'assets/images/number.png';
+  static const status = 'assets/images/status.png';
+  static const date = 'assets/images/date.png';
+  static const editProduct = 'assets/images/edit-product.png';
+  static const delete = 'assets/images/delete.png';
+  static const addSuccess = 'assets/images/add_success.png';
+  static const edit = 'assets/images/edit.png';
+  static const successRegister = 'assets/images/succes_register.png';
+  static const aboutUs = 'assets/images/about_us.png';
+  static const noNotification = 'assets/images/no_notification.png';
+  static const cardBank = 'assets/images/bank_card.png';
+  static const calendar = 'assets/images/calendar.png';
+
+  ///  need to delete
+  static const imageFamily = 'assets/images/image_family.png';
 }

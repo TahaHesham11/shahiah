@@ -65,7 +65,7 @@ class MoreScreen extends StatelessWidget {
                     onItemTap: () async {
                       final box = context.findRenderObject() as RenderBox?;
                       await Share.shareUri(
-                        Uri.parse(AppStrings.baseUrl),
+                        Uri.parse(AppStrings.baseUrl + AppStrings.userType),
                         sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
                       );
                     },

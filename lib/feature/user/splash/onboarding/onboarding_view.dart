@@ -80,7 +80,6 @@ class OnboardingPage extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        CircularBackButton(progress: cubit.progress, onPressed: () => cubit.nextPage()),
                         Row(
                           children: List.generate(
                             onBoardingModel.length,
@@ -96,6 +95,10 @@ class OnboardingPage extends StatelessWidget {
                               );
                             },
                           ),
+                        ),
+                        RotatedBox(
+                          quarterTurns: 2,
+                          child: CircularBackButton(progress: cubit.progress, onPressed: () => cubit.nextPage()),
                         ),
                       ],
                     ),

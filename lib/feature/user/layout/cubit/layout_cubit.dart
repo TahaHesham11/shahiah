@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/helpers/di/di.dart';
+import '../../../../core/helpers/local/cache_helper.dart';
+import '../../../../core/helpers/local/enum_init.dart';
 import '../../../../provider/features/presentation/layouts/layout_screen/commissions/view/commission_view.dart';
 import '../../../../provider/features/presentation/layouts/layout_screen/home/view/home_view.dart';
 import '../../../../provider/features/presentation/layouts/layout_screen/product_management/view/product_management_view.dart';
 import '../../../../provider/features/presentation/layouts/layout_screen/profile/view/profile_view.dart';
+import '../../auth/login/login_imports.dart';
 import '../../modules/chat/view/all_chats_screen.dart';
 import '../../modules/favorite/favorite_screen.dart';
 import '../../modules/home/home_screen.dart';
@@ -16,6 +20,11 @@ class LayoutCubit extends Cubit<LayoutState> {
   LayoutCubit() : super(LayoutInitial());
 
   static LayoutCubit of(context) => BlocProvider.of(context);
+
+  bool get isUser {
+    var userType = di<CacheHelper>().get(CachingKey.userType);
+    return userType == UserType.user.name ? true : false;
+  }
 
   List<Widget> screensList = [
     const HomeScreen(),
@@ -32,19 +41,11 @@ class LayoutCubit extends Cubit<LayoutState> {
     emit(UpdatePageIndexState());
   }
 
-  int bottomNavIndex = 0;
   List<Widget> providerScreensList = [
     const HomeView(),
-    ProductManagementView(),
-    const SizedBox(),
+    const ProductManagementView(),
+    const AllChatScreen(),
     const CommissionView(),
     const ProfileView(),
   ];
-
-  // void changePage(int index) {
-  //   if (bottomNavIndex != index) {
-  //     bottomNavIndex = index;
-  //     emit(UpdatePageIndexState());
-  //   }
-  // }
 }

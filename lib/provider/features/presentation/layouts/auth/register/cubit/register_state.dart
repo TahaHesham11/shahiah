@@ -1,67 +1,67 @@
 part of 'register_cubit.dart';
 
-class RegisterState {}
+class FamilyRegisterState {}
 
-class RegisterInitial extends RegisterState {}
+class RegisterInitial extends FamilyRegisterState {}
 
-class SelectCategoryState extends RegisterState {}
+class SelectCategoryState extends FamilyRegisterState {}
 
-class ImagePickedLoadingState extends RegisterState {}
+class ImagePickedLoadingState extends FamilyRegisterState {}
 
-class ImagePickedSuccessState extends RegisterState {}
+class ImagePickedSuccessState extends FamilyRegisterState {}
 
-class ImagePickedErrorState extends RegisterState {}
+class ImagePickedErrorState extends FamilyRegisterState {}
 
-class GetCategoriesLoadingState extends RegisterState {}
+class GetCategoriesLoadingState extends FamilyRegisterState {}
 
-class GetCategoriesSuccessState extends RegisterState {}
+class GetCategoriesSuccessState extends FamilyRegisterState {}
 
-class GetCategoriesErrorState extends RegisterState {}
+class GetCategoriesErrorState extends FamilyRegisterState {}
 
-class BusinessImagePickedLoadingState extends RegisterState {}
+class BusinessImagePickedLoadingState extends FamilyRegisterState {}
 
-class BusinessImagePickedSuccessState extends RegisterState {}
+class BusinessImagePickedSuccessState extends FamilyRegisterState {}
 
-class MarkersUpdated extends RegisterState {}
+class MarkersUpdated extends FamilyRegisterState {}
 
-class RemoveGalleryState extends RegisterState {}
+class RemoveGalleryState extends FamilyRegisterState {}
 
-class GetLocation extends RegisterState {}
+class GetLocation extends FamilyRegisterState {}
 
-class BusinessImagePickedErrorState extends RegisterState {}
+class BusinessImagePickedErrorState extends FamilyRegisterState {}
 
-class GalleryUpdatedState extends RegisterState {}
+class GalleryUpdatedState extends FamilyRegisterState {}
 
-class ChangePassword extends RegisterState {}
+class ChangePassword extends FamilyRegisterState {}
 
-class ChangeConfirmPassword extends RegisterState {}
+class ChangeConfirmPassword extends FamilyRegisterState {}
 
-class ChangeCheckBox extends RegisterState {}
+class ChangeCheckBox extends FamilyRegisterState {}
 
-class ProviderRegisterLoading extends RegisterState {}
+class ProviderRegisterLoading extends FamilyRegisterState {}
 
-class ProviderRegisterSuccess extends RegisterState {}
+class ProviderRegisterSuccess extends FamilyRegisterState {}
 
-class ProviderRegisterFailed extends RegisterState {
+class ProviderRegisterFailed extends FamilyRegisterState {
   final String? error;
 
   ProviderRegisterFailed({this.error});
 }
 
-class GetRegionLoadingState extends RegisterState {}
+class GetRegionLoadingState extends FamilyRegisterState {}
 
-class GetRegionSuccessState extends RegisterState {}
+class GetRegionSuccessState extends FamilyRegisterState {}
 
-class GetRegionErrorState extends RegisterState {}
+class GetRegionErrorState extends FamilyRegisterState {}
 
-class GetCityLoadingState extends RegisterState {}
+class GetCityLoadingState extends FamilyRegisterState {}
 
-class GetCitySuccessState extends RegisterState {}
+class GetCitySuccessState extends FamilyRegisterState {}
 
-class GetCityErrorState extends RegisterState {}
+class GetCityErrorState extends FamilyRegisterState {}
 
-class GetDistrictLoadingState extends RegisterState {}
+class GetDistrictLoadingState extends FamilyRegisterState {}
 
-class GetDistrictSuccessState extends RegisterState {}
+class GetDistrictSuccessState extends FamilyRegisterState {}
 
-class GetDistrictErrorState extends RegisterState {}
+class GetDistrictErrorState extends FamilyRegisterState {}

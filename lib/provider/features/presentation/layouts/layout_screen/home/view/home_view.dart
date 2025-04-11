@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import 'package:flutter_svg/svg.dart';
 
 import '../../../../../../../common/alert_message.dart';
 import '../../../../../../../common/loader/app_loader.dart';
 import '../../../../../../../core/consts/app_colors.dart';
+import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
-import '../../../../../../core/app_images.dart';
 import '../../../../widgets/my_text.dart';
 import '../../../../widgets/title_text.dart';
 import '../../../more_view/account_data/cubit/account_data_cubit.dart';
@@ -60,7 +60,7 @@ class _HomeViewState extends State<HomeView> {
                         child: Row(
                           children: [
                             Image.asset(
-                              AppAssets.logo,
+                              AppImages.logo,
                               width: 40.w,
                               height: 40.h,
                             ),
@@ -72,14 +72,11 @@ class _HomeViewState extends State<HomeView> {
                               radius: 20.r,
                               backgroundColor: AppColors.pinColor,
                               child: IconButton(
-                                  onPressed: () {
-                                    NamedNavigatorImpl.push(const NotificationView());
-                                  },
-                                  icon: Image.asset(
-                                    AppAssets.notification,
-                                    width: 20.w,
-                                    height: 20.h,
-                                  )),
+                                onPressed: () {
+                                  NamedNavigatorImpl.push(const NotificationView());
+                                },
+                                icon: SvgPicture.asset(AppImages.notification, width: 20.w, height: 20.h),
+                              ),
                             )
                           ],
                         ),
@@ -157,7 +154,7 @@ class _HomeViewState extends State<HomeView> {
                                 children: [
                                   // Expanded(
                                   //   child: AccountDateItem(
-                                  //       image: AppAssets.number,
+                                  //       image: AppImages.number,
                                   //       title: 'Identification number'.tr,
                                   //       text: AccountDataCubit.of(context)
                                   //           .getProfileProviderModel!
@@ -166,7 +163,7 @@ class _HomeViewState extends State<HomeView> {
                                   // ),
                                   Expanded(
                                     child: AccountDateItem(
-                                        image: AppAssets.editName,
+                                        image: AppImages.editName,
                                         title: 'Family name'.tr,
                                         text:
                                             AccountDataCubit.of(context).getProfileProviderModel!.data!.family!.name!),
@@ -177,7 +174,7 @@ class _HomeViewState extends State<HomeView> {
                                 children: [
                                   Expanded(
                                     child: AccountDateItem(
-                                        image: AppAssets.status,
+                                        image: AppImages.status,
                                         title: 'Account status'.tr,
                                         text: AccountDataCubit.of(context)
                                             .getProfileProviderModel!
@@ -187,7 +184,7 @@ class _HomeViewState extends State<HomeView> {
                                   ),
                                   Expanded(
                                     child: AccountDateItem(
-                                        image: AppAssets.date,
+                                        image: AppImages.date,
                                         title: 'Creation date'.tr,
                                         text: AccountDataCubit.of(context)
                                             .getProfileProviderModel!

@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../../../core/consts/app_colors.dart';
-import '../../../../../../core/app_images.dart';
-import '../../../../widgets/my_text.dart';
 
+import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../data/models/provider/commission/all_commission_model.dart';
+import '../../../../widgets/my_text.dart';
 
 class CommissionItem extends StatelessWidget {
   final Commission commission;
@@ -72,7 +71,7 @@ class CommissionItem extends StatelessWidget {
           ),
           Row(
             children: [
-              Image.asset(AppAssets.cardBank),
+              Image.asset(AppImages.cardBank),
               MyText(
                 text: 'payment method'.tr,
                 color: AppColors.kSecondary,
@@ -87,7 +86,7 @@ class CommissionItem extends StatelessWidget {
           ),
           Row(
             children: [
-              Image.asset(AppAssets.calendar),
+              Image.asset(AppImages.calendar),
               MyText(
                 text: 'Created at'.tr,
                 color: AppColors.kSecondary,

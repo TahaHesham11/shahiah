@@ -2,19 +2,18 @@ import 'package:circular_countdown_timer/circular_countdown_timer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../../../common/alert_message.dart';
 import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../widgets/custom_text_button.dart';
+import '../../../widgets/my_button.dart';
+import '../../../widgets/my_text.dart';
+import '../../../widgets/title_text.dart';
 import '../reset_password/reset_password_view.dart';
 import '../verification/components/code_pin.dart';
 import 'cubit/verification_forgot_password_cubit.dart';
-import '../../../widgets/custom_text_button.dart';
-import '../../../widgets/my_button.dart';
-
-import '../../../../../../common/alert_message.dart';
-import '../../../../../../core/helpers/translation/all_translation.dart';
-import '../../../../../core/app_images.dart';
-import '../../../widgets/my_text.dart';
-import '../../../widgets/title_text.dart';
 
 class VerificationForgotPasswordView extends StatelessWidget {
   final String phone;
@@ -52,7 +51,7 @@ class VerificationForgotPasswordView extends StatelessWidget {
                     Padding(
                       padding: EdgeInsets.symmetric(vertical: 20.0.r),
                       child: Image.asset(
-                        AppAssets.iconVerification,
+                        AppImages.iconVerification,
                         width: 56.w,
                         height: 56.h,
                       ),

@@ -13,17 +13,17 @@ import '../../../../../../../core/helpers/di/di.dart';
 import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../../core/helpers/network/repository/repository_imports.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
-import '../../../../../../../core/models/user_response/login_response.dart';
+import '../../../../../../../core/models/entity/location_data.dart';
 import '../../../../../data/models/provider/auth/register_provider_model.dart';
 import '../../../../../data/models/provider/global/category_provider_model.dart';
 import '../../verification/verification_view.dart';
 
 part 'register_state.dart';
 
-class RegisterCubit extends Cubit<RegisterState> {
-  RegisterCubit() : super(RegisterInitial());
+class FamilyRegisterCubit extends Cubit<FamilyRegisterState> {
+  FamilyRegisterCubit() : super(RegisterInitial());
 
-  static RegisterCubit of(context) => BlocProvider.of(context);
+  static FamilyRegisterCubit of(context) => BlocProvider.of(context);
   String? validatePhoneNumber(String? value) {
     if (value == null || value.isEmpty) {
       return 'Please enter your mobile number'.tr;
