@@ -1,17 +1,17 @@
-import 'profile_view_header.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:flutter/material.dart';
-import '../../../more/more_imports.dart';
-import '../../../../common/app_text.dart';
-import 'package:share_plus/share_plus.dart';
-import '../../../../core/consts/strings.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/consts/app_colors.dart';
-import '../../../../core/helpers/extensions.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
-import '../../../../core/helpers/navigator/named_navigator_impl.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:share_plus/share_plus.dart';
 
+import '../../../../common/app_text.dart';
+import '../../../../core/consts/app_colors.dart';
+import '../../../../core/consts/strings.dart';
+import '../../../../core/helpers/extensions.dart';
+import '../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../core/helpers/translation/all_translation.dart';
+import '../../more/more_imports.dart';
+import 'profile_view_header.dart';
 
 class ProfileView extends StatefulWidget {
   const ProfileView({super.key});

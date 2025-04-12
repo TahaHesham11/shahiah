@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import '../../../common/app_text.dart';
-import '../../../common/my_button.dart';
-import 'cubit/change_passord_cubit.dart';
-import '../../../common/alert_message.dart';
-import '../../../core/consts/app_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../common/custom_text_field.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../core/helpers/translation/all_translation.dart';
-import '../../../core/helpers/navigator/named_navigator_impl.dart';
 
+import '../../../common/alert_message.dart';
+import '../../../common/app_text.dart';
+import '../../../common/custom_text_field.dart';
+import '../../../common/my_button.dart';
+import '../../../core/consts/app_colors.dart';
+import '../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../core/helpers/translation/all_translation.dart';
+import 'cubit/change_passord_cubit.dart';
 
 class ChangePasswordView extends StatelessWidget {
   const ChangePasswordView({super.key});

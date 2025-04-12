@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+
 import '../../../../../common/app_text.dart';
+import '../../../../../common/cached_network_image.dart';
 import '../../../../../core/consts/app_colors.dart';
 import '../../../../../core/helpers/extensions.dart';
-import '../../../../../common/cached_network_image.dart';
 import '../../../../../core/models/home/products_model.dart';
-
 
 class ProductCard extends StatelessWidget {
   final ProductsData? model;

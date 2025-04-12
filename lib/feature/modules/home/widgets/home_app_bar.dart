@@ -1,13 +1,13 @@
-import '../cubit/home_cubit.dart';
 import 'package:flutter/material.dart';
-import '../../../../common/app_text.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../../../common/app_text.dart';
 import '../../../../core/consts/app_colors.dart';
 import '../../../../core/helpers/extensions.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
 import '../../../../core/helpers/local/user_preferences/user_preferences_helper.dart';
-
+import '../../../../core/helpers/translation/all_translation.dart';
+import '../cubit/home_cubit.dart';
 
 class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   const HomeAppBar({super.key});

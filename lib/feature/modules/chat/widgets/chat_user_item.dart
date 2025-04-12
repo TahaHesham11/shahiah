@@ -1,16 +1,16 @@
-import '../cubit/chat_cubit.dart';
 import 'package:flutter/material.dart';
-import '../../../common/app_text.dart';
-import '../../../core/helpers/di/di.dart';
-import '../../auth/login/login_imports.dart';
-import '../../../core/consts/app_colors.dart';
-import '../../../core/helpers/extensions.dart';
-import '../../../core/models/chat/message.dart';
-import '../../../core/helpers/local/enum_init.dart';
-import '../../../core/helpers/local/cache_helper.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../core/helpers/local/user_preferences/user_preferences_helper.dart';
 
+import '../../../../common/app_text.dart';
+import '../../../../core/consts/app_colors.dart';
+import '../../../../core/helpers/di/di.dart';
+import '../../../../core/helpers/extensions.dart';
+import '../../../../core/helpers/local/cache_helper.dart';
+import '../../../../core/helpers/local/enum_init.dart';
+import '../../../../core/helpers/local/user_preferences/user_preferences_helper.dart';
+import '../../../../core/models/chat/message.dart';
+import '../../../auth/login/login_imports.dart';
+import '../cubit/chat_cubit.dart';
 
 class ChatUserItem extends StatelessWidget {
   final Message model;

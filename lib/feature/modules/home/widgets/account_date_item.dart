@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../../../common/app_text.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../common/app_text.dart';
 
 class AccountDateItem extends StatelessWidget {
   final String image;

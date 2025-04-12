@@ -1,17 +1,17 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../common/custom_drop_list.dart';
 import '../../../../core/consts/enums.dart';
 import '../../../../core/helpers/di/di.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../common/custom_drop_list.dart';
-import '../../../../core/helpers/local/enum_init.dart';
 import '../../../../core/helpers/local/cache_helper.dart';
-import '../../../../core/helpers/permission_handler.dart';
-import '../../../../core/models/cities/cities_model.dart';
-import '../../../../core/models/cities/regions_model.dart';
-import '../../../../core/models/cities/countries_model.dart';
-import '../../../../core/models/pages/settings_response.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
+import '../../../../core/helpers/local/enum_init.dart';
 import '../../../../core/helpers/network/repository/repository_imports.dart';
-
+import '../../../../core/helpers/permission_handler.dart';
+import '../../../../core/helpers/translation/all_translation.dart';
+import '../../../../core/models/cities/cities_model.dart';
+import '../../../../core/models/cities/countries_model.dart';
+import '../../../../core/models/cities/regions_model.dart';
+import '../../../../core/models/pages/settings_response.dart';
 
 part 'splash_state.dart';
 

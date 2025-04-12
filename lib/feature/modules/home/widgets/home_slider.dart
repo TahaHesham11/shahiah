@@ -1,11 +1,11 @@
-import '../cubit/home_cubit.dart';
-import 'package:flutter/material.dart';
-import '../../../../common/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/helpers/extensions.dart';
 import 'package:carousel_slider/carousel_slider.dart';
-import '../../../../common/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../common/cached_network_image.dart';
+import '../../../../common/services.dart';
+import '../../../../core/helpers/extensions.dart';
+import '../cubit/home_cubit.dart';
 
 class HomeBanners extends StatelessWidget {
   const HomeBanners({super.key});

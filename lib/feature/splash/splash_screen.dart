@@ -1,18 +1,18 @@
-import '../layout/layout_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../core/consts/app_colors.dart';
 import '../../core/helpers/di/di.dart';
+import '../../core/helpers/extensions.dart';
+import '../../core/helpers/local/cache_helper.dart';
+import '../../core/helpers/local/enum_init.dart';
+import '../../core/helpers/navigator/named_navigator_impl.dart';
+import '../auth/login/login_imports.dart';
+import '../layout/layout_screen.dart';
 import 'cubit/splash/splash_cubit.dart';
 import 'onboarding/onboarding_view.dart';
-import '../auth/login/login_imports.dart';
-import '../../core/consts/app_colors.dart';
-import '../../core/helpers/extensions.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../core/helpers/local/enum_init.dart';
-import '../../core/helpers/local/cache_helper.dart';
-import '../../core/helpers/navigator/named_navigator_impl.dart';
-import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
-
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});

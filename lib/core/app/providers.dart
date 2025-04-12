@@ -1,12 +1,11 @@
-import '../consts/strings.dart';
 import 'package:flutter/cupertino.dart';
+
 import '../../common/alert_message.dart';
+import '../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../core/helpers/network/cubit/state.dart';
 import '../../feature/auth/login/login_imports.dart';
-import '../../core/helpers/navigator/named_navigator_impl.dart';
+import '../consts/strings.dart';
 // ignore_for_file: type_literal_in_constant_pattern
-
-
 
 void networkCubitListener(BuildContext context, NetworkStates state) {
   switch (state.runtimeType) {

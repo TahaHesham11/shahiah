@@ -1,22 +1,22 @@
-import 'dart:io';
 import 'dart:async';
 import 'dart:developer';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
-import 'package:image/image.dart' as img;
-import 'package:geolocator/geolocator.dart';
-import '../../../../core/helpers/di/di.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:image_picker/image_picker.dart';
-import '../../verification/verification_view.dart';
-import '../../../../core/models/entity/location_data.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
+import 'package:image/image.dart' as img;
+import 'package:image_picker/image_picker.dart';
+
+import '../../../../core/helpers/di/di.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
-import '../../../../core/models/provider/category_provider_model.dart';
-import '../../../../core/models/provider/auth/register_provider_model.dart';
 import '../../../../core/helpers/network/repository/repository_imports.dart';
-
-
+import '../../../../core/helpers/translation/all_translation.dart';
+import '../../../../core/models/entity/location_data.dart';
+import '../../../../core/models/provider/auth/register_provider_model.dart';
+import '../../../../core/models/provider/category_provider_model.dart';
+import '../../verification/verification_view.dart';
 
 part 'register_state.dart';
 

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../../../../core/helpers/di/di.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/helpers/network/repository/repository_imports.dart';
 
+import '../../../../core/helpers/di/di.dart';
+import '../../../../core/helpers/network/repository/repository_imports.dart';
 
 part 'reset_password_state.dart';
 

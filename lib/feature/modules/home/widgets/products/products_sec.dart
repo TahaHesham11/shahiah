@@ -1,14 +1,14 @@
-import 'products_card.dart';
-import 'products_screen.dart';
-import '../../cubit/home_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-import '../../../../../core/helpers/extensions.dart';
-import '../family/family_details/family_details.dart';
-import '../../../../../core/helpers/translation/all_translation.dart';
-import '../../../../../core/helpers/navigator/named_navigator_impl.dart';
 
+import '../../../../../core/helpers/extensions.dart';
+import '../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../../core/helpers/translation/all_translation.dart';
+import '../../cubit/home_cubit.dart';
+import '../family/family_details/family_details.dart';
+import 'products_card.dart';
+import 'products_screen.dart';
 
 class ProductSection extends StatelessWidget {
   const ProductSection({super.key});

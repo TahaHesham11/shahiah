@@ -1,13 +1,13 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
-import '../../../../core/helpers/di/di.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../auth/login/login_imports.dart';
-import '../../../../core/consts/app_colors.dart';
-import '../../../../core/helpers/local/enum_init.dart';
-import '../../../../core/helpers/local/cache_helper.dart';
-import '../../../../core/helpers/navigator/named_navigator_impl.dart';
 
+import '../../../../core/consts/app_colors.dart';
+import '../../../../core/helpers/di/di.dart';
+import '../../../../core/helpers/local/cache_helper.dart';
+import '../../../../core/helpers/local/enum_init.dart';
+import '../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../auth/login/login_imports.dart';
 
 part 'on_boarding_state.dart';
 

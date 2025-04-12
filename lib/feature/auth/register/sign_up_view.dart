@@ -1,22 +1,22 @@
-import 'cubit/sign_up_cubit.dart';
-import '../login/login_imports.dart';
 import 'package:flutter/material.dart';
-import '../../../common/app_text.dart';
-import 'widgets/register_drop_down.dart';
-import '../../../core/helpers/di/di.dart';
-import '../../../common/alert_message.dart';
-import '../../../core/consts/app_colors.dart';
-import '../../../core/helpers/extensions.dart';
-import '../pin_code_screen/pin_code_view.dart';
-import 'widgets/register_dropdown_fields.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../common/alert_message.dart';
+import '../../../common/app_text.dart';
 import '../../../common/btn/custom_button.dart';
 import '../../../common/custom_text_field.dart';
-import '../../splash/cubit/splash/splash_cubit.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../core/helpers/translation/all_translation.dart';
+import '../../../core/consts/app_colors.dart';
+import '../../../core/helpers/di/di.dart';
+import '../../../core/helpers/extensions.dart';
 import '../../../core/helpers/navigator/named_navigator_impl.dart';
-
+import '../../../core/helpers/translation/all_translation.dart';
+import '../../splash/cubit/splash/splash_cubit.dart';
+import '../login/login_imports.dart';
+import '../pin_code_screen/pin_code_view.dart';
+import 'cubit/sign_up_cubit.dart';
+import 'widgets/register_drop_down.dart';
+import 'widgets/register_dropdown_fields.dart';
 
 class SignUpView extends StatelessWidget {
   const SignUpView({super.key});

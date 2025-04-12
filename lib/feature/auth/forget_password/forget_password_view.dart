@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../common/app_text.dart';
-import '../../../core/consts/app_colors.dart';
-import '../../../core/helpers/extensions.dart';
-import '../pin_code_screen/pin_code_view.dart';
 import '../../../common/btn/custom_button.dart';
 import '../../../common/custom_text_field.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../core/helpers/translation/all_translation.dart';
+import '../../../core/consts/app_colors.dart';
+import '../../../core/helpers/extensions.dart';
 import '../../../core/helpers/navigator/named_navigator_impl.dart';
-
+import '../../../core/helpers/translation/all_translation.dart';
+import '../pin_code_screen/pin_code_view.dart';
 
 class ForgetPasswordView extends StatefulWidget {
   const ForgetPasswordView({super.key});

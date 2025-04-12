@@ -1,21 +1,21 @@
 import 'dart:developer';
+
 import 'package:flutter/material.dart';
-import '../../../../common/app_text.dart';
-import '../../../../common/my_button.dart';
-import '../../../../common/alert_message.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../cubit/product_management_cubit.dart';
-import '../../../../core/consts/app_colors.dart';
-import '../../../../common/custom_drop_down.dart';
-import '../../../../core/helpers/extensions.dart';
-import '../../../../common/custom_text_field.dart';
-import '../components/add_product_success_view.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
+
+import '../../../../common/alert_message.dart';
+import '../../../../common/app_text.dart';
+import '../../../../common/custom_drop_down.dart';
+import '../../../../common/custom_text_field.dart';
+import '../../../../common/my_button.dart';
+import '../../../../core/consts/app_colors.dart';
+import '../../../../core/helpers/extensions.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../core/helpers/translation/all_translation.dart';
 import '../../../../core/models/provider/meals/get_category_provider_model.dart';
-
-
+import '../components/add_product_success_view.dart';
+import '../cubit/product_management_cubit.dart';
 
 class AddProductView extends StatelessWidget {
   AddProductView({super.key});

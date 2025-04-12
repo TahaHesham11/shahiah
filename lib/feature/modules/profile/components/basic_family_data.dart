@@ -1,13 +1,13 @@
-import 'address_item.dart';
 import 'package:flutter/material.dart';
-import '../../../more/more_imports.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../../../common/app_text.dart';
-import '../../../../../../core/consts/app_colors.dart';
-import '../../../../../../common/custom_text_field.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../../core/helpers/translation/all_translation.dart';
 
+import '../../../../../../common/app_text.dart';
+import '../../../../../../common/custom_text_field.dart';
+import '../../../../../../core/consts/app_colors.dart';
+import '../../../../../../core/helpers/translation/all_translation.dart';
+import '../../more/more_imports.dart';
+import 'address_item.dart';
 
 class BasicFamilyData extends StatelessWidget {
   const BasicFamilyData({super.key});

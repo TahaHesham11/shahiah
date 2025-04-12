@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import '../../../../../common/app_text.dart';
-import '../../../../../core/helpers/extensions.dart';
-import '../../../../../common/cached_network_image.dart';
-import '../../../../../core/models/home/categories_model.dart';
 
+import '../../../../../common/app_text.dart';
+import '../../../../../common/cached_network_image.dart';
+import '../../../../../core/helpers/extensions.dart';
+import '../../../../../core/models/home/categories_model.dart';
 
 class CategoryCard extends StatelessWidget {
   final CategoriesData? model;

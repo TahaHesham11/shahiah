@@ -8,7 +8,6 @@ import '../../../../../core/helpers/extensions.dart';
 import '../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../core/helpers/navigator/named_navigator_impl.dart';
 
-
 class FamilySection extends StatelessWidget {
   const FamilySection({super.key});
 

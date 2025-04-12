@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
-import '../../../../../../core/helpers/extensions.dart';
-import '../../../../../../common/cached_network_image.dart';
-import '../../../../../../core/models/home/families_details_model.dart';
+import 'package:flutter/material.dart';
 
+import '../../../../../../common/cached_network_image.dart';
+import '../../../../../../core/helpers/extensions.dart';
+import '../../../../../../core/models/home/families_details_model.dart';
 
 class FamiliesDetailsSlider extends StatelessWidget {
   final FamiliesDetailsData? model;

@@ -1,18 +1,18 @@
 import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
-import '../cubit/commission_cubit.dart';
-import '../../../../common/app_text.dart';
-import '../../../../common/my_button.dart';
-import '../../../payment/payment_view.dart';
-import '../../../../common/alert_message.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/consts/app_colors.dart';
-import '../../../../common/custom_text_field.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
+
+import '../../../../common/alert_message.dart';
+import '../../../../common/app_text.dart';
+import '../../../../common/custom_text_field.dart';
+import '../../../../common/my_button.dart';
+import '../../../../core/consts/app_colors.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
-
-
+import '../../../../core/helpers/translation/all_translation.dart';
+import '../../../payment/payment_view.dart';
+import '../cubit/commission_cubit.dart';
 
 class SendCommissionView extends StatelessWidget {
   const SendCommissionView({super.key});

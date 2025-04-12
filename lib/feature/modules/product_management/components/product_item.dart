@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import '../view/edit_product_view.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../common/app_text.dart';
 import '../../../../common/my_button.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import '../cubit/product_management_cubit.dart';
 import '../../../../core/consts/app_colors.dart';
-import '../../../../core/models/home/products_model.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
-
+import '../../../../core/helpers/translation/all_translation.dart';
+import '../../../../core/models/home/products_model.dart';
+import '../cubit/product_management_cubit.dart';
+import '../view/edit_product_view.dart';
 
 class ProductItem extends StatelessWidget {
   final ProductsData? mealsData;

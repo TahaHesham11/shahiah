@@ -1,13 +1,13 @@
-import 'circular_back_button.dart';
 import 'package:flutter/material.dart';
-import '../../../common/app_text.dart';
-import '../../../core/helpers/di/di.dart';
-import '../../../core/consts/app_colors.dart';
-import '../../../core/helpers/extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../cubit/onboarding/on_boarding_cubit.dart';
-import '../../../core/helpers/translation/all_translation.dart';
 
+import '../../../common/app_text.dart';
+import '../../../core/consts/app_colors.dart';
+import '../../../core/helpers/di/di.dart';
+import '../../../core/helpers/extensions.dart';
+import '../../../core/helpers/translation/all_translation.dart';
+import '../cubit/onboarding/on_boarding_cubit.dart';
+import 'circular_back_button.dart';
 
 class OnBoardingScreen extends StatelessWidget {
   const OnBoardingScreen({super.key});

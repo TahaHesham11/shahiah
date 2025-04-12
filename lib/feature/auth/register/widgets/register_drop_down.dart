@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../../../core/consts/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/consts/app_colors.dart';
 
 class RegisterDropDown extends StatelessWidget {
   const RegisterDropDown({

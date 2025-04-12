@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import '../../../more/more_imports.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../../../common/app_text.dart';
-import '../../../../../../core/consts/app_colors.dart';
-import '../../../../../../common/custom_drop_down.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../../core/helpers/translation/all_translation.dart';
 
+import '../../../../../../common/app_text.dart';
+import '../../../../../../common/custom_drop_down.dart';
+import '../../../../../../core/consts/app_colors.dart';
+import '../../../../../../core/helpers/translation/all_translation.dart';
+import '../../more/more_imports.dart';
 
 class AddressItem extends StatelessWidget {
   const AddressItem({super.key});

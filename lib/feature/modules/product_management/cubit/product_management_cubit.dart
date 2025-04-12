@@ -1,18 +1,18 @@
-import 'dart:io';
 import 'dart:developer';
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import '../../../../core/helpers/di/di.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import '../../../../core/models/home/products_model.dart';
+
+import '../../../../core/helpers/di/di.dart';
 import '../../../../core/helpers/network/repository/repository_imports.dart';
+import '../../../../core/models/home/products_model.dart';
 import '../../../../core/models/provider/meals/add_meals_provider_model.dart';
+import '../../../../core/models/provider/meals/delete_one_meals_provider_model.dart';
 import '../../../../core/models/provider/meals/get_category_provider_model.dart';
 import '../../../../core/models/provider/meals/show_one_meal_provider_model.dart';
-import '../../../../core/models/provider/meals/delete_one_meals_provider_model.dart';
-
-
 
 part 'product_management_state.dart';
 

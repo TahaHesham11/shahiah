@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../common/app_text.dart';
 import '../../../../core/consts/app_colors.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/helpers/translation/all_translation.dart';
 import '../../../../core/models/provider/commission/all_commission_model.dart';
-
 
 class CommissionItem extends StatelessWidget {
   final Commission? commission;

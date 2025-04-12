@@ -1,9 +1,9 @@
-import 'cubit/layout_cubit.dart';
-import 'bottom_navigation_bar.dart';
 import 'package:flutter/material.dart';
-import '../../core/helpers/di/di.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../core/helpers/di/di.dart';
+import 'bottom_navigation_bar.dart';
+import 'cubit/layout_cubit.dart';
 
 class LayoutScreen extends StatelessWidget {
   const LayoutScreen({super.key});

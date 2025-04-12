@@ -1,22 +1,22 @@
 import 'dart:async';
 import 'dart:developer';
-import 'otp_field.dart';
-import 'pin_code_cubit.dart';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import '../../../common/app_text.dart';
-import '../../layout/layout_screen.dart';
-import '../../../core/helpers/di/di.dart';
-import '../../../common/alert_message.dart';
-import '../../../core/consts/app_colors.dart';
-import '../../../core/helpers/extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../common/btn/custom_button.dart';
-import '../reset_password/reset_password_view.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../common/alert_message.dart';
+import '../../../common/app_text.dart';
+import '../../../common/btn/custom_button.dart';
+import '../../../core/consts/app_colors.dart';
+import '../../../core/helpers/di/di.dart';
+import '../../../core/helpers/extensions.dart';
 import '../../../core/helpers/navigator/named_navigator_impl.dart';
-
-
+import '../../layout/layout_screen.dart';
+import '../reset_password/reset_password_view.dart';
+import 'otp_field.dart';
+import 'pin_code_cubit.dart';
 
 class PinCodeView extends StatefulWidget {
   final String phoneNumber;

@@ -1,12 +1,12 @@
-import '../../cubit/home_cubit.dart';
-import 'package:flutter/material.dart';
-import 'family_details/family_details.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../../core/helpers/extensions.dart';
-import '../../../../../core/models/home/families_model.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import '../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../core/helpers/extensions.dart';
+import '../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../../core/models/home/families_model.dart';
+import '../../cubit/home_cubit.dart';
+import 'family_details/family_details.dart';
 
 class FamilyCard extends StatelessWidget {
   final FamiliesData? model;

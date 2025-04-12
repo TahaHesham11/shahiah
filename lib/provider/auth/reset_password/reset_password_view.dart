@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-import '../../../common/app_text.dart';
-import '../../../common/my_button.dart';
-import 'cubit/reset_password_cubit.dart';
-import '../../../common/title_text.dart';
-import '../../../common/alert_message.dart';
-import '../../../core/consts/app_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../common/custom_text_field.dart';
-import '../../../feature/auth/login/login_imports.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../core/helpers/translation/all_translation.dart';
-import '../../../core/helpers/navigator/named_navigator_impl.dart';
 
+import '../../../common/alert_message.dart';
+import '../../../common/app_text.dart';
+import '../../../common/custom_text_field.dart';
+import '../../../common/my_button.dart';
+import '../../../common/title_text.dart';
+import '../../../core/consts/app_colors.dart';
+import '../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../core/helpers/translation/all_translation.dart';
+import '../../../feature/auth/login/login_imports.dart';
+import 'cubit/reset_password_cubit.dart';
 
 class ResetPasswordView extends StatelessWidget {
   const ResetPasswordView({super.key});

@@ -1,11 +1,11 @@
-import 'account_data_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../common/app_text.dart';
 import '../../../../core/consts/app_colors.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/models/user_response/provider_data.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
-
+import '../../../../core/models/user_response/provider_data.dart';
+import 'account_data_view.dart';
 
 class ProfileViewHeader extends StatelessWidget {
   final ProviderData? model;

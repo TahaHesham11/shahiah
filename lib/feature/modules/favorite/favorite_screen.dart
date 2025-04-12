@@ -1,20 +1,20 @@
-import '../common/app_text.dart';
-import 'cubit/favorite_cubit.dart';
-import '../core/helpers/di/di.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:flutter/material.dart';
-import '../core/consts/app_colors.dart';
-import '../core/helpers/extensions.dart';
-import '../common/btn/custom_button.dart';
-import '../common/loader/app_loader.dart';
-import '../common/cached_network_image.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../core/models/favorites_response.dart';
-import '../user/modules/home/cubit/home_cubit.dart';
-import '../core/helpers/navigator/named_navigator_impl.dart';
-import '../user/modules/home/widgets/family/family_details/family_details.dart';
-import '../user/modules/home/widgets/family/family_details/categories_tabs.dart';
+import 'package:flutter_svg/svg.dart';
 
+import '../../../common/app_text.dart';
+import '../../../common/btn/custom_button.dart';
+import '../../../common/cached_network_image.dart';
+import '../../../common/loader/app_loader.dart';
+import '../../../core/consts/app_colors.dart';
+import '../../../core/helpers/di/di.dart';
+import '../../../core/helpers/extensions.dart';
+import '../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../core/models/favorites_response.dart';
+import '../home/cubit/home_cubit.dart';
+import '../home/widgets/family/family_details/categories_tabs.dart';
+import '../home/widgets/family/family_details/family_details.dart';
+import 'cubit/favorite_cubit.dart';
 
 class FavoritesScreen extends StatelessWidget {
   const FavoritesScreen({super.key});

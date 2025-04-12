@@ -1,17 +1,17 @@
-import 'send_commission_view.dart';
 import 'package:flutter/material.dart';
-import '../cubit/commission_cubit.dart';
-import '../../../../common/app_text.dart';
-import '../components/commission_item.dart';
-import '../../../../core/helpers/di/di.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/consts/app_colors.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../common/app_text.dart';
 import '../../../../common/btn/custom_button.dart';
 import '../../../../common/loader/app_loader.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
+import '../../../../core/consts/app_colors.dart';
+import '../../../../core/helpers/di/di.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
-
+import '../../../../core/helpers/translation/all_translation.dart';
+import '../components/commission_item.dart';
+import '../cubit/commission_cubit.dart';
+import 'send_commission_view.dart';
 
 class CommissionScreen extends StatelessWidget {
   const CommissionScreen({super.key});
