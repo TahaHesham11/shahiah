@@ -7,15 +7,12 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   static ProfileCubit of(context) => BlocProvider.of(context);
 
-  UserData? _profileData;
-  UserData? get profileData => _profileData ?? UserPreferencesHelper().getUserPreference()?.user;
   final formKey = GlobalKey<FormState>();
   TextEditingController nameController = TextEditingController();
   TextEditingController phoneController = TextEditingController();
   TextEditingController emailController = TextEditingController();
-  DropListModel? regionModel;
+  // DropListModel? regionModel;
   bool isEdit = false;
-
   void isEditSwitch() {
     isEdit = !isEdit;
     emit(ProfileEditSwitchState());
@@ -23,19 +20,35 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   Future<void> getProfile() async {
     if (di<CacheHelper>().get(CachingKey.userType) == UserType.user.name) {
-      await getUserProfile();
+      await _getUserProfile();
     } else {
-      await getProviderProfile();
+      await _getProviderProfile();
     }
   }
 
-  Future<void> getUserProfile() async {
+  UserData? _profileData;
+  UserData? get profileData => _profileData ?? UserPreferencesHelper().getUserPreference()?.user;
+  Future<void> _getUserProfile() async {
     emit(LoadingProfileState());
     final f = await repo.getUserProfile();
     f.fold(
       (l) => emit(ErrorProfileState(l.toString())),
       (r) {
         _profileData = r;
+        emit(SuccessProfileState());
+      },
+    );
+  }
+
+  ProviderData? _providerData;
+  ProviderData? get providerData => _providerData ?? UserPreferencesHelper().getUserPreference()?.provider;
+  Future<void> _getProviderProfile() async {
+    emit(LoadingProfileState());
+    final response = await repo.getProviderProfile();
+    response.fold(
+      (l) => emit(ErrorProfileState(l.toString())),
+      (r) {
+        _providerData = r;
         emit(SuccessProfileState());
       },
     );
@@ -212,36 +225,13 @@ class ProfileCubit extends Cubit<ProfileState> {
   late List idCategory = [];
 
   void chooseIdCategory(int index) {
-    int categoryId = getProfileProviderModel!.family!.categories![index].id!;
+    int categoryId = providerData!.family!.categories![index].id!;
     if (idCategory.contains(categoryId)) {
       idCategory.remove(categoryId);
     } else {
       idCategory.add(categoryId);
     }
     emit(ChooseCategoryState());
-  }
-
-  ProviderData? getProfileProviderModel;
-  Future<void> getProviderProfile() async {
-    emit(LoadingProfileState());
-    final response = await di<Repository>().getProviderProfile();
-    response.fold(
-      (l) => emit(ErrorProfileState(l.toString())),
-      (r) {
-        getProfileProviderModel = r;
-        fullName.text = getProfileProviderModel!.fullName!;
-        phoneNumber.text = getProfileProviderModel!.phone!;
-        emailAddress.text = getProfileProviderModel!.email!;
-        cityController.text = getProfileProviderModel!.family!.city!.name!;
-        regionController.text = getProfileProviderModel!.family!.region!.name!;
-        districtController.text = getProfileProviderModel!.family!.region!.name!;
-        familyName.text = getProfileProviderModel!.family!.name!;
-        date.text = getProfileProviderModel!.createdAt!;
-        describe.text = getProfileProviderModel!.family!.description!;
-        name.text = getProfileProviderModel!.family!.name!;
-        emit(SuccessProfileState());
-      },
-    );
   }
 
   Future<void> getMyCurrentLocation() async {
@@ -425,35 +415,32 @@ class ProfileCubit extends Cubit<ProfileState> {
     emit(ProfileUpdateUserLoading());
 
     final response = await di<UserRepository>().updateProviderProfile(
-      fullName: fullName.text.isEmpty ? getProfileProviderModel!.fullName! : fullName.text,
-      email: emailAddress.text.isEmpty ? getProfileProviderModel!.email! : emailAddress.text,
-      phone: phoneNumber.text.isEmpty ? getProfileProviderModel!.phone! : phoneNumber.text,
-      name: name.text.isEmpty ? getProfileProviderModel!.family!.name! : name.text,
-      description: describe.text.isEmpty ? getProfileProviderModel!.family!.description! : describe.text,
+      fullName: fullName.text.isEmpty ? providerData!.fullName! : fullName.text,
+      email: emailAddress.text.isEmpty ? providerData!.email! : emailAddress.text,
+      phone: phoneNumber.text.isEmpty ? providerData!.phone! : phoneNumber.text,
+      name: name.text.isEmpty ? providerData!.family!.name! : name.text,
+      description: describe.text.isEmpty ? providerData!.family!.description! : describe.text,
       regionId: 1,
       cityId: 23696,
       image: image,
       license: businessLicense,
       gallery: gallery,
-      latitude: currentLatitude == null ? getProfileProviderModel!.family!.location!.latitude! : currentLatitude ?? 0.0,
-      longitude:
-          currentLatitude == null ? getProfileProviderModel!.family!.location!.latitude! : currentLatitude ?? 0.0,
-      categories: selectCategory ?? getProfileProviderModel?.family?.categories?.map((cat) => cat.id!).toList() ?? [],
+      latitude: currentLatitude == null ? providerData!.family!.location!.latitude! : currentLatitude ?? 0.0,
+      longitude: currentLatitude == null ? providerData!.family!.location!.latitude! : currentLatitude ?? 0.0,
+      categories: selectCategory ?? providerData?.family?.categories?.map((cat) => cat.id!).toList() ?? [],
     );
     response.fold(
-      (errorMessage) => emit(ProfileUpdateUserFailed(errorMessage)),
-      (model) {
-        emit(ProfileUpdateUserSuccess());
-      },
+      (l) => emit(ProfileUpdateUserFailed(l.toString())),
+      (r) => emit(ProfileUpdateUserSuccess(r.message!)),
     );
   }
 
   List<int>? selectCategory = [];
   void selectCategories(int index) {
-    final categoryId = getProfileProviderModel!.family!.categories![index].id!;
+    final categoryId = providerData!.family!.categories![index].id!;
 
     // Initialize selectCategory if null
-    selectCategory ??= getProfileProviderModel!.family!.categories!.map((cat) => cat.id!).toList();
+    selectCategory ??= providerData!.family!.categories!.map((cat) => cat.id!).toList();
 
     if (selectCategory!.contains(categoryId)) {
       // إذا كانت الفئة محددة بالفعل، قم بإزالتها

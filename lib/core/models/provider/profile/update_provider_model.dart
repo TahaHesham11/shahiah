@@ -1,4 +1,4 @@
-import '../auth/change_password_provider_model.dart';
+import '../../cities/categories_model.dart';
 
 class UpdateProviderModel {
   bool? success;

@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../../common/app_text.dart';
 import '../../../../../../../common/btn/custom_button.dart';
+import '../../../../../../../common/custom_drop_down.dart';
 import '../../../../../../../common/loader/app_loader.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/di/di.dart';
@@ -13,7 +14,6 @@ import '../../../../../../../core/helpers/extensions.dart';
 import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../../../core/models/provider/meals/get_category_provider_model.dart';
-import '../../../../widgets/custom_drop_down.dart';
 import '../../../more_view/add_product/view/add_product_view.dart';
 import '../components/product_item.dart';
 import '../cubit/product_management_cubit.dart';

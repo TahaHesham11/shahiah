@@ -29,7 +29,7 @@ class VerificationCubit extends Cubit<VerificationState> {
 
   void onTimerComplete() {
     isTimerFinished = true;
-    emit(TimerCompletedState()); // تأكد من وجود هذا الـ state في bloc
+    emit(TimerCompletedState());
   }
 
   Future<void> resendOtp(String phone) async {
@@ -39,7 +39,7 @@ class VerificationCubit extends Cubit<VerificationState> {
       (errorMessage) => emit(SendOtpFailed(message: errorMessage)),
       (otpModel) {
         countDownController.start();
-        emit(SendOtpSuccess(message: otpModel.message!));
+        emit(SendOtpSuccess(message: otpModel.message));
       },
     );
   }

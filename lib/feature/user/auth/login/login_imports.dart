@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../common/alert_message.dart';
 import '../../../../common/app_text.dart';
 import '../../../../common/btn/custom_btn.dart';
+import '../../../../common/custom_text_button.dart';
 import '../../../../common/custom_text_field.dart';
 import '../../../../core/consts/app_colors.dart';
 import '../../../../core/consts/logger.dart';
@@ -18,9 +19,7 @@ import '../../../../core/helpers/local/user_preferences/user_preferences_helper.
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../core/helpers/network/repository/repository_imports.dart';
 import '../../../../core/helpers/translation/all_translation.dart';
-import '../../../../core/helpers/validator/order_validators.dart';
 import '../../../../provider/features/presentation/layouts/auth/register/view/register_view.dart';
-import '../../../../provider/features/presentation/widgets/custom_text_button.dart';
 import '../../layout/layout_screen.dart';
 import '../forget_password/forget_password_view.dart';
 import '../register/sign_up_view.dart';

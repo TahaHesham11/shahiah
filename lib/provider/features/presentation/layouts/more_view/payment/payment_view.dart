@@ -4,12 +4,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../common/app_text.dart';
 import '../../../../../../common/custom_text_field.dart';
+import '../../../../../../common/my_button.dart';
 import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../core/helpers/di/di.dart';
 import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../core/helpers/translation/all_translation.dart';
-import '../../../widgets/my_button.dart';
-import '../../../widgets/validate.dart';
 import '../web_view/web_view_screen.dart';
 import 'cubit/payment_cubit.dart';
 

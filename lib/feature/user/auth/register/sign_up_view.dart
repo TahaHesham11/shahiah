@@ -11,7 +11,6 @@ import '../../../../core/helpers/di/di.dart';
 import '../../../../core/helpers/extensions.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../core/helpers/translation/all_translation.dart';
-import '../../../../core/helpers/validator/order_validators.dart';
 import '../../splash/cubit/splash/splash_cubit.dart';
 import '../login/login_imports.dart';
 import '../pin_code_screen/pin_code_view.dart';

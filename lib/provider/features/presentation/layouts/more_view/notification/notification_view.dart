@@ -32,7 +32,7 @@ class NotificationView extends StatelessWidget {
                 onPressed: () => NamedNavigatorImpl.pop(),
                 icon: const Icon(Icons.arrow_back_ios, color: AppColors.kWhite),
               ),
-              title: const AppText('Notifications', color: AppColors.kWhite, size: 18),
+              title: const AppText('الاشعارات', color: AppColors.kWhite, size: 18),
               actions: [
                 PopupMenuButton<String>(
                   onSelected: (value) {

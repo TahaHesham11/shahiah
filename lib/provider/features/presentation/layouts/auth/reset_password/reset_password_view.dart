@@ -5,13 +5,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../../common/alert_message.dart';
 import '../../../../../../common/app_text.dart';
 import '../../../../../../common/custom_text_field.dart';
+import '../../../../../../common/my_button.dart';
+import '../../../../../../common/title_text.dart';
 import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../../feature/user/auth/login/login_imports.dart';
-import '../../../widgets/my_button.dart';
-import '../../../widgets/title_text.dart';
-import '../../../widgets/validate.dart';
 import 'cubit/reset_password_cubit.dart';
 
 class ResetPasswordView extends StatelessWidget {

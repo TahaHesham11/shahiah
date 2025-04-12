@@ -25,12 +25,12 @@ class VerificationForgotPasswordCubit extends Cubit<VerificationForgotPasswordSt
   void startTimer() {
     isTimerFinished = false;
     countDownController.start();
-    emit(TimerRunningState()); // تأكد من وجود هذا الـ state في bloc
+    emit(TimerRunningState());
   }
 
   void onTimerComplete() {
     isTimerFinished = true;
-    emit(TimerCompletedState()); // تأكد من وجود هذا الـ state في bloc
+    emit(TimerCompletedState());
   }
 
   Future<void> resendOtp(String phone) async {
@@ -41,7 +41,7 @@ class VerificationForgotPasswordCubit extends Cubit<VerificationForgotPasswordSt
       (otpModel) {
         // countDownController.start();
         startTimer();
-        emit(SendOtpSuccess(message: otpModel.message!));
+        emit(SendOtpSuccess(message: otpModel.message));
       },
     );
   }

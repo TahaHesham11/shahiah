@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import '../core/consts/app_colors.dart';
 import 'images.dart';
 
+export 'package:shahia/core/helpers/validator/app_validators.dart';
+
 class CustomTextField extends StatefulWidget {
   final bool isEdit, isReadOnly, isVisibleText, addBorder;
   final String? label, fontFamily, suffixSvg, prefixSvg, hint, headLabel;

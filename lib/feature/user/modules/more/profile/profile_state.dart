@@ -164,4 +164,8 @@ class ProfileUpdateUserFailed extends ProfileState {
   ProfileUpdateUserFailed(this.error);
 }
 
-class ProfileUpdateUserSuccess extends ProfileState {}
+class ProfileUpdateUserSuccess extends ProfileState {
+  final String msg;
+
+  ProfileUpdateUserSuccess(this.msg);
+}

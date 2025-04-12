@@ -479,27 +479,27 @@ class UserRepositoryImpl extends UserRepository {
   }
 
   @override
-  Future<Either<dynamic, RequestNewCodeModelProvider>> providerRequestNewCode({
+  Future<Either<dynamic, GeneralResponse>> providerRequestNewCode({
     required String phone,
   }) async {
-    return responseHandling<RequestNewCodeModelProvider>(
+    return responseHandling<GeneralResponse>(
       onSuccess: () async {
         final f = await dioHelper.post(
           EndPoints.requestNewCode,
           data: {'phone': phone},
         );
-        return RequestNewCodeModelProvider.fromJson(f.data);
+        return GeneralResponse.fromJson(f.data);
       },
     );
   }
 
   @override
-  Future<Either<dynamic, ChangePasswordProviderModel>> providerChangePassword({
+  Future<Either<dynamic, GeneralResponse>> providerChangePassword({
     required final String currentPassword,
     required final String password,
     required final String confirmPassword,
   }) async {
-    return responseHandling<ChangePasswordProviderModel>(
+    return responseHandling<GeneralResponse>(
       onSuccess: () async {
         final f = await dioHelper.post(
           EndPoints.changePassword,
@@ -509,7 +509,7 @@ class UserRepositoryImpl extends UserRepository {
             'password_confirmation': confirmPassword,
           },
         );
-        return ChangePasswordProviderModel.fromJson(f.data);
+        return GeneralResponse.fromJson(f.data);
       },
     );
   }

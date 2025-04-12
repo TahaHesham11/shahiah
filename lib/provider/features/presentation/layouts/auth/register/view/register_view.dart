@@ -28,15 +28,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../../common/app_text.dart';
+import '../../../../../../../common/custom_drop_down.dart';
 import '../../../../../../../common/custom_text_field.dart';
+import '../../../../../../../common/my_button.dart';
+import '../../../../../../../common/title_text.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../../../core/models/entity/location_data.dart';
-import '../../../../widgets/custom_drop_down.dart';
-import '../../../../widgets/my_button.dart';
-import '../../../../widgets/title_text.dart';
-import '../../../../widgets/validate.dart';
 import '../cubit/register_cubit.dart';
 import 'final_register_view.dart';
 

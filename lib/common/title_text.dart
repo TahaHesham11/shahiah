@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/consts/app_colors.dart';
+
+import '../core/consts/app_colors.dart';
 
 class TitleText extends StatelessWidget {
   final String title;

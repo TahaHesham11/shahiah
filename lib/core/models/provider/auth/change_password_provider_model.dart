@@ -1,314 +1,254 @@
-import '../../../../../../core/models/cities/city_model.dart';
-import '../../../../../../core/models/entity/children.dart';
-import '../../../../../../core/models/entity/gallery.dart';
-import '../../../../../../core/models/entity/location_data.dart';
-import '../../../../../../core/models/entity/pivot.dart';
-
-class ChangePasswordProviderModel {
-  bool? success;
-  String? message;
-  Data? data;
-
-  ChangePasswordProviderModel({this.success, this.message, this.data});
-
-  ChangePasswordProviderModel.fromJson(Map<String, dynamic> json) {
-    success = json['success'];
-    message = json['message'];
-    data = json['data'] != null ? Data.fromJson(json['data']) : null;
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['success'] = success;
-    data['message'] = message;
-    if (this.data != null) {
-      data['data'] = this.data!.toJson();
-    }
-    return data;
-  }
-}
-
-class Data {
-  int? id;
-  int? familyId;
-  String? fullName;
-  String? email;
-  String? phone;
-  String? emailVerifiedAt;
-  bool? isActive;
-  String? phoneVerifiedAt;
-  Null code;
-  Null codeExpiresAt;
-  int? codeUsageCount;
-  Null rememberToken;
-  String? createdAt;
-  String? updatedAt;
-  Family? family;
-
-  Data(
-      {this.id,
-      this.familyId,
-      this.fullName,
-      this.email,
-      this.phone,
-      this.emailVerifiedAt,
-      this.isActive,
-      this.phoneVerifiedAt,
-      this.code,
-      this.codeExpiresAt,
-      this.codeUsageCount,
-      this.rememberToken,
-      this.createdAt,
-      this.updatedAt,
-      this.family});
-
-  Data.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    familyId = json['family_id'];
-    fullName = json['full_name'];
-    email = json['email'];
-    phone = json['phone'];
-    emailVerifiedAt = json['email_verified_at'];
-    isActive = json['is_active'];
-    phoneVerifiedAt = json['phone_verified_at'];
-    code = json['code'];
-    codeExpiresAt = json['code_expires_at'];
-    codeUsageCount = json['code_usage_count'];
-    rememberToken = json['remember_token'];
-    createdAt = json['created_at'];
-    updatedAt = json['updated_at'];
-    family = json['family'] != null ? Family.fromJson(json['family']) : null;
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['family_id'] = familyId;
-    data['full_name'] = fullName;
-    data['email'] = email;
-    data['phone'] = phone;
-    data['email_verified_at'] = emailVerifiedAt;
-    data['is_active'] = isActive;
-    data['phone_verified_at'] = phoneVerifiedAt;
-    data['code'] = code;
-    data['code_expires_at'] = codeExpiresAt;
-    data['code_usage_count'] = codeUsageCount;
-    data['remember_token'] = rememberToken;
-    data['created_at'] = createdAt;
-    data['updated_at'] = updatedAt;
-    if (family != null) {
-      data['family'] = family!.toJson();
-    }
-    return data;
-  }
-}
-
-class Family {
-  int? id;
-  String? name;
-  String? description;
-  int? regionId;
-  int? cityId;
-  int? districtId;
-  Location? location;
-  String? status;
-  Null oldStatus;
-  bool? isAvailable;
-  int? views;
-  Null rememberToken;
-  DateTime? createdAt;
-  DateTime? updatedAt;
-  String? image;
-  List<GalleryModel>? gallery;
-  String? license;
-  CityModel? city;
-  List<Categories>? categories;
-  Region? region;
-
-  Family(
-      {this.id,
-      this.name,
-      this.description,
-      this.regionId,
-      this.cityId,
-      this.districtId,
-      this.location,
-      this.status,
-      this.oldStatus,
-      this.isAvailable,
-      this.views,
-      this.rememberToken,
-      this.createdAt,
-      this.updatedAt,
-      this.image,
-      this.gallery,
-      this.license,
-      this.city,
-      this.categories,
-      this.region});
-
-  Family.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    name = json['name'];
-    description = json['description'];
-    regionId = json['region_id'];
-    cityId = json['city_id'];
-    districtId = json['district_id'];
-    location = json['location'] != null ? Location.fromJson(json['location']) : null;
-    status = json['status'];
-    oldStatus = json['old_status'];
-    isAvailable = json['is_available'];
-    views = json['views'];
-    rememberToken = json['remember_token'];
-    createdAt = json['created_at'] != null ? DateTime.parse(json['created_at']) : null;
-    updatedAt = json['updated_at'] != null ? DateTime.parse(json['updated_at']) : null;
-    image = json['image'];
-    if (json['gallery'] != null) {
-      gallery = <GalleryModel>[];
-      json['gallery'].forEach((v) {
-        gallery!.add(GalleryModel.fromJson(v));
-      });
-    }
-    license = json['license'];
-    city = json['city'] != null ? CityModel.fromJson(json['city']) : null;
-    if (json['categories'] != null) {
-      categories = <Categories>[];
-      json['categories'].forEach((v) {
-        categories!.add(Categories.fromJson(v));
-      });
-    }
-    region = json['region'] != null ? Region.fromJson(json['region']) : null;
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['name'] = name;
-    data['description'] = description;
-    data['region_id'] = regionId;
-    data['city_id'] = cityId;
-    data['district_id'] = districtId;
-    if (location != null) {
-      data['location'] = location!.toJson();
-    }
-    data['status'] = status;
-    data['old_status'] = oldStatus;
-    data['is_available'] = isAvailable;
-    data['views'] = views;
-    data['remember_token'] = rememberToken;
-    data['created_at'] = createdAt?.toIso8601String();
-    data['updated_at'] = updatedAt?.toIso8601String();
-    data['image'] = image;
-    if (gallery != null) {
-      data['gallery'] = gallery!.map((v) => v.toJson()).toList();
-    }
-    data['license'] = license;
-    if (city != null) {
-      data['city'] = city!.toJson();
-    }
-    if (categories != null) {
-      data['categories'] = categories!.map((v) => v.toJson()).toList();
-    }
-    if (region != null) {
-      data['region'] = region!.toJson();
-    }
-    return data;
-  }
-}
-
-class Categories {
-  int? id;
-  String? name;
-  String? description;
-  bool? isActive;
-  int? parentId;
-  Null deletedAt;
-  String? createdAt;
-  String? updatedAt;
-  String? image;
-  PivotModel? pivot;
-  List<ChildrenModel>? children;
-
-  Categories(
-      {this.id,
-      this.name,
-      this.description,
-      this.isActive,
-      this.parentId,
-      this.deletedAt,
-      this.createdAt,
-      this.updatedAt,
-      this.image,
-      this.pivot,
-      this.children});
-
-  Categories.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    name = json['name'];
-    description = json['description'];
-    isActive = json['is_active'];
-    parentId = json['parent_id'];
-    deletedAt = json['deleted_at'];
-    createdAt = json['created_at'];
-    updatedAt = json['updated_at'];
-    image = json['image'];
-    pivot = json['pivot'] != null ? PivotModel.fromJson(json['pivot']) : null;
-    if (json['children'] != null) {
-      children = <ChildrenModel>[];
-      json['children'].forEach((v) {
-        children!.add(ChildrenModel.fromJson(v));
-      });
-    }
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['name'] = name;
-    data['description'] = description;
-    data['is_active'] = isActive;
-    data['parent_id'] = parentId;
-    data['deleted_at'] = deletedAt;
-    data['created_at'] = createdAt;
-    data['updated_at'] = updatedAt;
-    data['image'] = image;
-    if (pivot != null) {
-      data['pivot'] = pivot!.toJson();
-    }
-    if (children != null) {
-      data['children'] = children!.map((v) => v.toJson()).toList();
-    }
-    return data;
-  }
-}
-
-class Region {
-  int? id;
-  String? name;
-  int? countryId;
-  String? createdAt;
-  String? updatedAt;
-  String? image;
-
-  Region({this.id, this.name, this.countryId, this.createdAt, this.updatedAt, this.image});
-
-  Region.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    name = json['name'];
-    countryId = json['country_id'];
-    createdAt = json['created_at'];
-    updatedAt = json['updated_at'];
-    image = json['image'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['name'] = name;
-    data['country_id'] = countryId;
-    data['created_at'] = createdAt;
-    data['updated_at'] = updatedAt;
-    data['image'] = image;
-    return data;
-  }
-}
+// import '../../../../../../core/models/cities/city_model.dart';
+// import '../../../../../../core/models/entity/children.dart';
+// import '../../../../../../core/models/entity/gallery.dart';
+// import '../../../../../../core/models/entity/location_data.dart';
+// import '../../../../../../core/models/entity/pivot.dart';
+//
+// class ChangePasswordProviderModel {
+//   bool? success;
+//   String? message;
+//   Data? data;
+//
+//   ChangePasswordProviderModel({this.success, this.message, this.data});
+//
+//   ChangePasswordProviderModel.fromJson(Map<String, dynamic> json) {
+//     success = json['success'];
+//     message = json['message'];
+//     data = json['data'] != null ? Data.fromJson(json['data']) : null;
+//   }
+//
+//   Map<String, dynamic> toJson() {
+//     final Map<String, dynamic> data = <String, dynamic>{};
+//     data['success'] = success;
+//     data['message'] = message;
+//     if (this.data != null) {
+//       data['data'] = this.data!.toJson();
+//     }
+//     return data;
+//   }
+// }
+//
+// class Data {
+//   int? id;
+//   int? familyId;
+//   String? fullName;
+//   String? email;
+//   String? phone;
+//   String? emailVerifiedAt;
+//   bool? isActive;
+//   String? phoneVerifiedAt;
+//   Null code;
+//   Null codeExpiresAt;
+//   int? codeUsageCount;
+//   Null rememberToken;
+//   String? createdAt;
+//   String? updatedAt;
+//   Family? family;
+//
+//   Data(
+//       {this.id,
+//       this.familyId,
+//       this.fullName,
+//       this.email,
+//       this.phone,
+//       this.emailVerifiedAt,
+//       this.isActive,
+//       this.phoneVerifiedAt,
+//       this.code,
+//       this.codeExpiresAt,
+//       this.codeUsageCount,
+//       this.rememberToken,
+//       this.createdAt,
+//       this.updatedAt,
+//       this.family});
+//
+//   Data.fromJson(Map<String, dynamic> json) {
+//     id = json['id'];
+//     familyId = json['family_id'];
+//     fullName = json['full_name'];
+//     email = json['email'];
+//     phone = json['phone'];
+//     emailVerifiedAt = json['email_verified_at'];
+//     isActive = json['is_active'];
+//     phoneVerifiedAt = json['phone_verified_at'];
+//     code = json['code'];
+//     codeExpiresAt = json['code_expires_at'];
+//     codeUsageCount = json['code_usage_count'];
+//     rememberToken = json['remember_token'];
+//     createdAt = json['created_at'];
+//     updatedAt = json['updated_at'];
+//     family = json['family'] != null ? Family.fromJson(json['family']) : null;
+//   }
+//
+//   Map<String, dynamic> toJson() {
+//     final Map<String, dynamic> data = <String, dynamic>{};
+//     data['id'] = id;
+//     data['family_id'] = familyId;
+//     data['full_name'] = fullName;
+//     data['email'] = email;
+//     data['phone'] = phone;
+//     data['email_verified_at'] = emailVerifiedAt;
+//     data['is_active'] = isActive;
+//     data['phone_verified_at'] = phoneVerifiedAt;
+//     data['code'] = code;
+//     data['code_expires_at'] = codeExpiresAt;
+//     data['code_usage_count'] = codeUsageCount;
+//     data['remember_token'] = rememberToken;
+//     data['created_at'] = createdAt;
+//     data['updated_at'] = updatedAt;
+//     if (family != null) {
+//       data['family'] = family!.toJson();
+//     }
+//     return data;
+//   }
+// }
+//
+// class Family {
+//   int? id;
+//   String? name;
+//   String? description;
+//   int? regionId;
+//   int? cityId;
+//   int? districtId;
+//   Location? location;
+//   String? status;
+//   Null oldStatus;
+//   bool? isAvailable;
+//   int? views;
+//   Null rememberToken;
+//   String? createdAt;
+//   String? updatedAt;
+//   String? image;
+//   List<GalleryModel>? gallery;
+//   String? license;
+//   CityModel? city;
+//   List<Categories>? categories;
+//   CityModel? district;
+//   CityModel? region;
+//
+//   Family({
+//     this.id,
+//     this.name,
+//     this.description,
+//     this.regionId,
+//     this.cityId,
+//     this.districtId,
+//     this.location,
+//     this.status,
+//     this.oldStatus,
+//     this.isAvailable,
+//     this.views,
+//     this.rememberToken,
+//     this.createdAt,
+//     this.updatedAt,
+//     this.image,
+//     this.gallery,
+//     this.license,
+//     this.city,
+//     this.categories,
+//     this.district,
+//     this.region,
+//   });
+//
+//   Family.fromJson(Map<String, dynamic> json) {
+//     id = json['id'];
+//     name = json['name'];
+//     description = json['description'];
+//     regionId = json['region_id'];
+//     cityId = json['city_id'];
+//     districtId = json['district_id'];
+//     location = json['location'] != null ? Location.fromJson(json['location']) : null;
+//     status = json['status'];
+//     oldStatus = json['old_status'];
+//     isAvailable = json['is_available'];
+//     views = json['views'];
+//     rememberToken = json['remember_token'];
+//     createdAt = json['created_at'];
+//     updatedAt = json['updated_at'];
+//     image = json['image'];
+//     if (json['gallery'] != null) {
+//       gallery = <GalleryModel>[];
+//       json['gallery'].forEach((v) {
+//         gallery!.add(GalleryModel.fromJson(v));
+//       });
+//     }
+//     license = json['license'];
+//     district = json['district'] == null ? null : CityModel.fromJson(json['district']);
+//     city = json['city'] != null ? CityModel.fromJson(json['city']) : null;
+//     if (json['categories'] != null) {
+//       categories = <Categories>[];
+//       json['categories'].forEach((v) {
+//         categories!.add(Categories.fromJson(v));
+//       });
+//     }
+//     region = json['region'] != null ? CityModel.fromJson(json['region']) : null;
+//   }
+//
+//   Map<String, dynamic> toJson() {
+//     final Map<String, dynamic> data = <String, dynamic>{};
+//     data['id'] = id;
+//     data['name'] = name;
+//     data['description'] = description;
+//     data['region_id'] = regionId;
+//     data['city_id'] = cityId;
+//     data['district_id'] = districtId;
+//     if (location != null) {
+//       data['location'] = location!.toJson();
+//     }
+//     data['status'] = status;
+//     data['old_status'] = oldStatus;
+//     data['is_available'] = isAvailable;
+//     data['views'] = views;
+//     data['remember_token'] = rememberToken;
+//     data['created_at'] = createdAt;
+//     data['updated_at'] = updatedAt;
+//     data['district'] = district?.toJson();
+//     data['image'] = image;
+//     if (gallery != null) {
+//       data['gallery'] = gallery!.map((v) => v.toJson()).toList();
+//     }
+//     data['license'] = license;
+//     if (city != null) {
+//       data['city'] = city!.toJson();
+//     }
+//     if (categories != null) {
+//       data['categories'] = categories!.map((v) => v.toJson()).toList();
+//     }
+//
+//     if (region != null) {
+//       data['region'] = region!.toJson();
+//     }
+//     return data;
+//   }
+// }
+//
+// class Region {
+//   int? id;
+//   String? name;
+//   int? countryId;
+//   String? createdAt;
+//   String? updatedAt;
+//   String? image;
+//
+//   Region({this.id, this.name, this.countryId, this.createdAt, this.updatedAt, this.image});
+//
+//   Region.fromJson(Map<String, dynamic> json) {
+//     id = json['id'];
+//     name = json['name'];
+//     countryId = json['country_id'];
+//     createdAt = json['created_at'];
+//     updatedAt = json['updated_at'];
+//     image = json['image'];
+//   }
+//
+//   Map<String, dynamic> toJson() {
+//     final Map<String, dynamic> data = <String, dynamic>{};
+//     data['id'] = id;
+//     data['name'] = name;
+//     data['country_id'] = countryId;
+//     data['created_at'] = createdAt;
+//     data['updated_at'] = updatedAt;
+//     data['image'] = image;
+//     return data;
+//   }
+// }

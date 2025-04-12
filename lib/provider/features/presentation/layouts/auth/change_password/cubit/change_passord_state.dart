@@ -13,9 +13,9 @@ class ChangeConfirmPassword extends ChangePasswordState {}
 class ChangePasswordLoading extends ChangePasswordState {}
 
 class ChangePasswordSuccess extends ChangePasswordState {
-  final String? error;
+  final String? message;
 
-  ChangePasswordSuccess({this.error});
+  ChangePasswordSuccess(this.message);
 }
 
 class ChangePasswordFailed extends ChangePasswordState {

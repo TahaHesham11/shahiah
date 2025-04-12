@@ -1,6 +1,19 @@
 import '../translation/all_translation.dart';
 import 'validators.dart';
 
+String? Function(String?)? validate({String? text, String? title}) {
+  return (value) {
+    if (value!.isEmpty) {
+      if (text != null) {
+        return '${'please_enter_your'.tr} $text';
+      } else if (title != null) {
+        return title;
+      }
+    }
+    return null;
+  };
+}
+
 abstract class AppValidators {
   static final defaultValidator = validators([
     IsRequired('This field is required'.tr),

@@ -6,15 +6,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../../common/alert_message.dart';
 import '../../../../../../../common/app_text.dart';
+import '../../../../../../../common/custom_drop_down.dart';
 import '../../../../../../../common/custom_text_field.dart';
+import '../../../../../../../common/my_button.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/extensions.dart';
 import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../../../core/models/provider/meals/get_category_provider_model.dart';
-import '../../../../widgets/custom_drop_down.dart';
-import '../../../../widgets/my_button.dart';
-import '../../../../widgets/validate.dart';
 import '../../../layout_screen/product_management/cubit/product_management_cubit.dart';
 import '../../add_product_success/view/add_product_success_view.dart';
 

@@ -6,6 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import '../../../../../../../common/alert_message.dart';
 import '../../../../../../../common/app_text.dart';
 import '../../../../../../../common/loader/app_loader.dart';
+import '../../../../../../../common/title_text.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/di/di.dart';
 import '../../../../../../../core/helpers/extensions.dart';
@@ -13,13 +14,24 @@ import '../../../../../../../core/helpers/local/user_preferences/user_preference
 import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../../../feature/user/modules/home/cubit/home_cubit.dart';
-import '../../../../widgets/title_text.dart';
+import '../../../../../../../feature/user/modules/more/more_imports.dart';
 import '../../../more_view/notification/notification_view.dart';
 import '../components/account_date_item.dart';
 import '../components/account_statistics_item.dart';
 
-class ProviderHomeScreen extends StatelessWidget {
+class ProviderHomeScreen extends StatefulWidget {
   const ProviderHomeScreen({super.key});
+
+  @override
+  State<ProviderHomeScreen> createState() => _ProviderHomeScreenState();
+}
+
+class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
+  @override
+  void initState() {
+    di<ProfileCubit>().getProfile();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -157,13 +169,9 @@ class ProviderHomeScreen extends StatelessWidget {
                             child: AccountDateItem(
                               image: AppImages.date,
                               title: 'Creation date'.tr,
-                              text: UserPreferencesHelper()
-                                      .getUserPreference()
-                                      ?.provider
-                                      ?.family
-                                      ?.createdAt
-                                      ?.toDateFormat() ??
-                                  '',
+                              text: DateTime.parse(
+                                      '${UserPreferencesHelper().getUserPreference()?.provider?.family?.createdAt}')
+                                  .toDateFormat(),
                             ),
                           ),
                         ],
@@ -184,13 +192,13 @@ class ProviderHomeScreen extends StatelessWidget {
                       Expanded(
                         child: AccountStatisticsItem(
                           text: 'Added image'.tr,
-                          title: '${cubit.statisticsProviderModel!.data!.imagesCount}',
+                          title: '${cubit.statisticsProviderModel?.data?.imagesCount}',
                         ),
                       ),
                       10.sbH,
                       Expanded(
                         child: AccountStatisticsItem(
-                            title: '${cubit.statisticsProviderModel!.data!.categories}',
+                            title: '${cubit.statisticsProviderModel?.data?.categories}',
                             text: 'Added classification'.tr),
                       ),
                     ],
@@ -202,14 +210,14 @@ class ProviderHomeScreen extends StatelessWidget {
                       Expanded(
                         child: AccountStatisticsItem(
                           text: 'Added product'.tr,
-                          title: '${cubit.statisticsProviderModel!.data!.totalMeals}',
+                          title: '${cubit.statisticsProviderModel?.data?.totalMeals}',
                         ),
                       ),
                       10.sbW,
                       Expanded(
                         child: AccountStatisticsItem(
                           text: 'Views'.tr,
-                          title: '${cubit.statisticsProviderModel!.data!.views}',
+                          title: '${cubit.statisticsProviderModel?.data?.views}',
                         ),
                       ),
                     ],
@@ -224,7 +232,7 @@ class ProviderHomeScreen extends StatelessWidget {
                       children: [
                         AppText('Chats'.tr, size: 16, color: AppColors.textColor),
                         AppText(
-                          '${cubit.statisticsProviderModel!.data!.chatCount!}',
+                          '${cubit.statisticsProviderModel?.data?.chatCount}',
                           size: 16,
                           color: AppColors.textColor,
                           margin: EdgeInsetsDirectional.only(start: 10.r),

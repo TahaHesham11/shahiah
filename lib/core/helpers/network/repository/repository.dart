@@ -101,9 +101,9 @@ abstract class UserRepository {
   Future<Either<dynamic, ProviderVerifyAccountModel>> providerVerifyAccount(
       {required String phone, required String otp});
 
-  Future<Either<dynamic, RequestNewCodeModelProvider>> providerRequestNewCode({required String phone});
+  Future<Either<dynamic, GeneralResponse>> providerRequestNewCode({required String phone});
 
-  Future<Either<dynamic, ChangePasswordProviderModel>> providerChangePassword({
+  Future<Either<dynamic, GeneralResponse>> providerChangePassword({
     required final String currentPassword,
     required final String password,
     required final String confirmPassword,

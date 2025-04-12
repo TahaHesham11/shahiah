@@ -5,12 +5,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../common/alert_message.dart';
 import '../../../../../../common/app_text.dart';
+import '../../../../../../common/custom_text_button.dart';
+import '../../../../../../common/my_button.dart';
+import '../../../../../../common/title_text.dart';
 import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../core/helpers/translation/all_translation.dart';
-import '../../../widgets/custom_text_button.dart';
-import '../../../widgets/my_button.dart';
-import '../../../widgets/title_text.dart';
 import '../registration_successfully/view/registration_successfully_view.dart';
 import 'components/code_pin.dart';
 import 'cubit/verification_cubit.dart';

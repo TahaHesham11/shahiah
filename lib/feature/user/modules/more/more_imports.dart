@@ -36,7 +36,6 @@ import '../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../core/helpers/network/repository/repository_imports.dart';
 import '../../../../core/helpers/translation/all_translation.dart';
 import '../../../../core/helpers/translation/main_app_bloc.dart';
-import '../../../../core/helpers/validator/order_validators.dart';
 import '../../../../core/models/cities/cities_model.dart';
 import '../../../../core/models/cities/regions_model.dart';
 import '../../../../core/models/pages/content_response.dart';

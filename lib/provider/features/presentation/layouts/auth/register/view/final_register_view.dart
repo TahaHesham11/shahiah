@@ -8,12 +8,11 @@ import '../../../../../../../common/alert_message.dart';
 import '../../../../../../../common/app_text.dart';
 import '../../../../../../../common/custom_text_field.dart';
 import '../../../../../../../common/loader/app_loader.dart';
+import '../../../../../../../common/my_button.dart';
+import '../../../../../../../common/title_text.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
-import '../../../../widgets/my_button.dart';
-import '../../../../widgets/title_text.dart';
-import '../../../../widgets/validate.dart';
 import '../../verification/verification_view.dart';
 import '../components/map_item_provider.dart';
 import '../cubit/register_cubit.dart';
@@ -77,7 +76,7 @@ class FinalRegisterView extends StatelessWidget {
                               controller: cubit.name,
                               type: TextInputType.name,
                               hint: 'Family name'.tr,
-                              validation: validate(text: 'family name'.tr),
+                              validation: AppValidators.name,
                             ),
                             Align(
                               alignment: AlignmentDirectional.topStart,

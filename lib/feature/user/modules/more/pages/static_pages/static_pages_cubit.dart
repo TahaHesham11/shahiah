@@ -1,9 +1,9 @@
 part of '../../more_imports.dart';
 
 class StaticPagesCubit extends Cubit<StaticPagesState> {
-  final Repository repository;
+  final Repository repo;
 
-  StaticPagesCubit(this.repository) : super(InitialAboutUsState());
+  StaticPagesCubit(this.repo) : super(InitialAboutUsState());
 
   static StaticPagesCubit of(context) => BlocProvider.of(context);
 
@@ -11,7 +11,7 @@ class StaticPagesCubit extends Cubit<StaticPagesState> {
 
   void getStaticPages(int value) async {
     emit(LoadingAboutUsState());
-    final f = await repository.getStaticPages(value);
+    final f = await repo.getStaticPages(value);
     f.fold(
       (l) => emit(ErrorAboutUsState(l.toString())),
       (r) {

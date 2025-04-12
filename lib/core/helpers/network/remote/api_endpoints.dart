@@ -36,6 +36,7 @@ class EndPoints {
   static String get contactUs => 'https://api.shahiah.com/api/contact-us';
   static String get faqs => 'https://api.shahiah.com/api/faqs';
   static String get settings => 'https://api.shahiah.com/api/settings';
+  // static String get pages => '$_userType/pages';
 
   /// chat
   static String get chats => '$_userType/chat';

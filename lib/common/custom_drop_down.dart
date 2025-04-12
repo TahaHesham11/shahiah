@@ -2,8 +2,8 @@ import 'package:animated_custom_dropdown/custom_dropdown.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../common/app_text.dart';
-import '../../../../core/consts/app_colors.dart';
+import '../core/consts/app_colors.dart';
+import 'app_text.dart';
 
 class DropDown<T> extends StatelessWidget {
   final List<T>? list;

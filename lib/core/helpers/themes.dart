@@ -107,7 +107,7 @@ abstract class AppTextStyles {
 ThemeData get appTheme {
   return Themes.lightTheme().themeData.copyWith(
         appBarTheme: Themes.lightTheme().themeData.appBarTheme.copyWith(
-              iconTheme: const IconThemeData(color: AppColors.kBlack),
+              iconTheme: const IconThemeData(color: AppColors.kWhite),
               titleTextStyle: const TextStyle(
                 color: AppColors.kBlack,
                 fontSize: 16,

@@ -11,7 +11,6 @@ import '../../../../core/helpers/di/di.dart';
 import '../../../../core/helpers/extensions.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../core/helpers/translation/all_translation.dart';
-import '../../../../core/helpers/validator/order_validators.dart';
 import '../../layout/layout_screen.dart';
 import 'reset_password_cubit.dart';
 

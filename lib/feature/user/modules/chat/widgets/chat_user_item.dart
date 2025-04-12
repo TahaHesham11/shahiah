@@ -3,9 +3,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../common/app_text.dart';
 import '../../../../../core/consts/app_colors.dart';
+import '../../../../../core/helpers/di/di.dart';
 import '../../../../../core/helpers/extensions.dart';
+import '../../../../../core/helpers/local/cache_helper.dart';
+import '../../../../../core/helpers/local/enum_init.dart';
 import '../../../../../core/helpers/local/user_preferences/user_preferences_helper.dart';
 import '../../../../../core/models/chat/message.dart';
+import '../../../auth/login/login_imports.dart';
 import '../cubit/chat_cubit.dart';
 
 class ChatUserItem extends StatelessWidget {
@@ -14,7 +18,12 @@ class ChatUserItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final currentUserId = UserPreferencesHelper().getUserPreference()?.user?.id.toString();
+    String? currentUserId;
+    if (di<CacheHelper>().get(CachingKey.userType) == UserType.provider.name) {
+      currentUserId = UserPreferencesHelper().getUserPreference()?.provider?.id.toString();
+    } else {
+      currentUserId = UserPreferencesHelper().getUserPreference()?.user?.id.toString();
+    }
     final isSenderMe = model.senderId.toString() != currentUserId;
     final messageText = model.message ?? '';
     final messageTime = ChatCubit.of(context).formatSmartDateTime(model.createdAt.toString());

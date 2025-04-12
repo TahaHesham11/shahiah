@@ -2,7 +2,6 @@ import '../cities/city_model.dart';
 import '../entity/category_data_model.dart';
 import '../entity/gallery.dart';
 import '../entity/location_data.dart';
-import '../provider/auth/change_password_provider_model.dart';
 
 class ProviderData {
   final int? id;
@@ -19,7 +18,7 @@ class ProviderData {
   final dynamic rememberToken;
   final String? createdAt;
   final String? updatedAt;
-  final Family? family;
+  final FamilyData? family;
 
   ProviderData({
     this.id,
@@ -54,7 +53,7 @@ class ProviderData {
         rememberToken: json['remember_token'],
         createdAt: json['created_at'],
         updatedAt: json['updated_at'],
-        family: json['family'] == null ? null : Family.fromJson(json['family']),
+        family: json['family'] == null ? null : FamilyData.fromJson(json['family']),
       );
 
   Map<String, dynamic> toJson() => {
@@ -96,7 +95,8 @@ class FamilyData {
   final String? license;
   final CityModel? city;
   final List<CategoryDataModel>? categories;
-  final Region? region;
+  final CityModel? region;
+  final CityModel? district;
 
   FamilyData({
     this.id,
@@ -110,6 +110,7 @@ class FamilyData {
     this.oldStatus,
     this.isAvailable,
     this.views,
+    this.district,
     this.rememberToken,
     this.createdAt,
     this.updatedAt,
@@ -145,7 +146,8 @@ class FamilyData {
         categories: json['categories'] == null
             ? []
             : List<CategoryDataModel>.from(json['categories']!.map((x) => CategoryDataModel.fromJson(x))),
-        region: json['region'] == null ? null : Region.fromJson(json['region']),
+        region: json['region'] == null ? null : CityModel.fromJson(json['region']),
+        district: json['district'] == null ? null : CityModel.fromJson(json['district']),
       );
 
   Map<String, dynamic> toJson() => {
@@ -169,118 +171,6 @@ class FamilyData {
         'city': city?.toJson(),
         'categories': categories == null ? [] : List<dynamic>.from(categories!.map((x) => x.toJson())),
         'region': region?.toJson(),
+        'district': district?.toJson(),
       };
 }
-
-//
-// class City {
-//   final int? id;
-//   final String? name;
-//   final int? regionId;
-//   final String? createdAt;
-//   final String? updatedAt;
-//
-//   City({
-//     this.id,
-//     this.name,
-//     this.regionId,
-//     this.createdAt,
-//     this.updatedAt,
-//   });
-//
-//   factory City.fromJson(Map<String, dynamic> json) => City(
-//         id: json['id'],
-//         name: json['name'],
-//         regionId: json['region_id'],
-//         createdAt: json['created_at'],
-//         updatedAt: json['updated_at'],
-//       );
-//
-//   Map<String, dynamic> toJson() => {
-//         'id': id,
-//         'name': name,
-//         'region_id': regionId,
-//         'created_at': createdAt,
-//         'updated_at': updatedAt,
-//       };
-// }
-//
-// class Gallery {
-//   final int? id;
-//   final String? url;
-//   final String? thumbnail;
-//
-//   Gallery({
-//     this.id,
-//     this.url,
-//     this.thumbnail,
-//   });
-//
-//   factory Gallery.fromJson(Map<String, dynamic> json) => Gallery(
-//         id: json['id'],
-//         url: json['url'],
-//         thumbnail: json['thumbnail'],
-//       );
-//
-//   Map<String, dynamic> toJson() => {
-//         'id': id,
-//         'url': url,
-//         'thumbnail': thumbnail,
-//       };
-// }
-//
-// class Location {
-//   final double? latitude;
-//   final double? longitude;
-//
-//   Location({
-//     this.latitude,
-//     this.longitude,
-//   });
-//
-//   factory Location.fromJson(Map<String, dynamic> json) => Location(
-//         latitude: json['latitude']?.toDouble(),
-//         longitude: json['longitude']?.toDouble(),
-//       );
-//
-//   Map<String, dynamic> toJson() => {
-//         'latitude': latitude,
-//         'longitude': longitude,
-//       };
-// }
-//
-// class Region {
-//   final int? id;
-//   final String? name;
-//   final int? countryId;
-//   final String? createdAt;
-//   final String? updatedAt;
-//   final String? image;
-//
-//   Region({
-//     this.id,
-//     this.name,
-//     this.countryId,
-//     this.createdAt,
-//     this.updatedAt,
-//     this.image,
-//   });
-//
-//   factory Region.fromJson(Map<String, dynamic> json) => Region(
-//         id: json['id'],
-//         name: json['name'],
-//         countryId: json['country_id'],
-//         createdAt: json['created_at'],
-//         updatedAt: json['updated_at'],
-//         image: json['image'],
-//       );
-//
-//   Map<String, dynamic> toJson() => {
-//         'id': id,
-//         'name': name,
-//         'country_id': countryId,
-//         'created_at': createdAt,
-//         'updated_at': updatedAt,
-//         'image': image,
-//       };
-// }

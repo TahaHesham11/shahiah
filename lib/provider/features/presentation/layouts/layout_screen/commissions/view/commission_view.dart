@@ -41,7 +41,12 @@ class CommissionScreen extends StatelessWidget {
                           color: AppColors.kSecondary,
                           radius: 8,
                           buttonText: 'Add commission'.tr,
-                          onBtnTap: () => NamedNavigatorImpl.push(const SendCommissionView()),
+                          onBtnTap: () => NamedNavigatorImpl.push(
+                            BlocProvider.value(
+                              value: cubit,
+                              child: const SendCommissionView(),
+                            ),
+                          ),
                         ),
                       ),
                       BlocBuilder<CommissionCubit, CommissionState>(

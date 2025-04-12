@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../../common/app_text.dart';
+import '../../../../../../../common/my_button.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../../../core/models/home/products_model.dart';
-import '../../../../widgets/my_button.dart';
 import '../../../more_view/edit_product/view/edit_product_view.dart';
 import '../cubit/product_management_cubit.dart';
 
@@ -45,7 +46,10 @@ class ProductItem extends StatelessWidget {
                       child: IconButton(
                         onPressed: () async {
                           await cubit.showOneMeal(id: mealsData!.id!);
-                          NamedNavigatorImpl.push(EditProductView(id: mealsData!.id!));
+                          NamedNavigatorImpl.push(BlocProvider.value(
+                            value: cubit,
+                            child: EditProductView(id: mealsData!.id!),
+                          ));
                         },
                         icon: Image.asset(AppImages.editProduct),
                       ),
