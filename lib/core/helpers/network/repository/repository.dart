@@ -92,9 +92,7 @@ abstract class Repository {
   Future<Either<dynamic, GetAllMessageResponse>> getAllChats();
 
   Future<Either<dynamic, ShowChatResponse>> showShat(String id);
-}
 
-abstract class UserRepository {
   Future<Either<dynamic, VerifyResetPasswordModelProvider>> providerVerifyResetPassword(
       {required String phone, required String otp});
 
@@ -109,7 +107,7 @@ abstract class UserRepository {
     required final String confirmPassword,
   });
 
-  Future<Either<dynamic, RegisterProviderModel>> register({
+  Future<Either<dynamic, RegisterProviderModel>> registerProvider({
     required String fullName,
     required String email,
     required String phone,

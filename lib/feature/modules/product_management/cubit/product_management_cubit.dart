@@ -49,7 +49,7 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
   Future<void> deleteOneMeals({required int id}) async {
     emit(DeleteOneMealsLoading());
 
-    final response = await di<UserRepository>().deleteOneMeals(id);
+    final response = await di<Repository>().deleteOneMeals(id);
     response.fold(
       (errorMessage) => emit(DeleteOneMealsFailed(errorMessage)),
       (signInModel) async {
@@ -65,7 +65,7 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
   Future<void> getCategory() async {
     emit(GetCategoryLoading());
 
-    final response = await di<UserRepository>().getCategory();
+    final response = await di<Repository>().getCategory();
     response.fold(
       (errorMessage) => emit(GetCategoryFailed(errorMessage)),
       (signInModel) async {
@@ -100,7 +100,7 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
   Future<void> addMeals() async {
     emit(AddMealsLoadingState());
 
-    final response = await di<UserRepository>().addMeals(
+    final response = await di<Repository>().addMeals(
       categoryId: categoryId!,
       name: nameProductController.text,
       price: int.tryParse(productPriceController.text) ?? 0,
@@ -151,7 +151,7 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
   Future<void> showOneMeal({required int id}) async {
     emit(ShowOneMealsLoadingState());
 
-    final response = await di<UserRepository>().showOneMeals(id);
+    final response = await di<Repository>().showOneMeals(id);
     response.fold(
       (errorMessage) => emit(ShowOneMealsFailedState(errorMessage)),
       (signInModel) async {
@@ -205,7 +205,7 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
     });
 
     try {
-      final response = await di<UserRepository>().updateMeals(id, formData);
+      final response = await di<Repository>().updateMeals(id, formData);
 
       response.fold(
         (errorMessage) {

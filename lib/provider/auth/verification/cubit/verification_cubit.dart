@@ -34,7 +34,7 @@ class VerificationCubit extends Cubit<VerificationState> {
 
   Future<void> resendOtp(String phone) async {
     emit(SendOtpLoading());
-    final response = await di<UserRepository>().providerRequestNewCode(phone: phone);
+    final response = await di<Repository>().providerRequestNewCode(phone: phone);
     response.fold(
       (errorMessage) => emit(SendOtpFailed(message: errorMessage)),
       (otpModel) {
@@ -47,7 +47,7 @@ class VerificationCubit extends Cubit<VerificationState> {
   ProviderVerifyAccountModel? providerVerifyAccountModel;
   Future<void> verifyAccount(String phone) async {
     emit(VerifyAccountLoading());
-    final response = await di<UserRepository>().providerVerifyAccount(phone: phone, otp: verificationOtp.text);
+    final response = await di<Repository>().providerVerifyAccount(phone: phone, otp: verificationOtp.text);
     response.fold(
       (errorMessage) => emit(VerifyAccountFailed(
         message: errorMessage,

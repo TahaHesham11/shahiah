@@ -17,7 +17,7 @@ class PaymentCubit extends Cubit<PaymentState> {
   Future<void> sendAmount() async {
     emit(SendAmountLoading());
 
-    final response = await di<UserRepository>().sendAmount(price.text);
+    final response = await di<Repository>().sendAmount(price.text);
 
     response.fold(
       (errorMessage) => emit(SendAmountFailed()),

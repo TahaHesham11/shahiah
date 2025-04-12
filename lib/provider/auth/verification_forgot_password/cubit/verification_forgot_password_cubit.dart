@@ -35,7 +35,7 @@ class VerificationForgotPasswordCubit extends Cubit<VerificationForgotPasswordSt
 
   Future<void> resendOtp(String phone) async {
     emit(SendOtpLoading());
-    final response = await di<UserRepository>().providerRequestNewCode(phone: phone);
+    final response = await di<Repository>().providerRequestNewCode(phone: phone);
     response.fold(
       (errorMessage) => emit(SendOtpFailed(message: errorMessage)),
       (otpModel) {
@@ -49,7 +49,7 @@ class VerificationForgotPasswordCubit extends Cubit<VerificationForgotPasswordSt
   VerifyResetPasswordModelProvider? verifyResetPasswordModelProvider;
   Future<void> verifyOtp(String phone) async {
     emit(VerifyOtpLoading());
-    final response = await di<UserRepository>().providerVerifyResetPassword(phone: phone, otp: verificationOtp.text);
+    final response = await di<Repository>().providerVerifyResetPassword(phone: phone, otp: verificationOtp.text);
     response.fold(
       (errorMessage) => emit(VerifyOtpFailed(error: errorMessage)),
       (model) {

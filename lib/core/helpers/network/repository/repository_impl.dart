@@ -444,11 +444,6 @@ class RepoImpl extends Repository {
       },
     );
   }
-}
-
-class UserRepositoryImpl extends UserRepository {
-  final DioHelper dioHelper;
-  UserRepositoryImpl(this.dioHelper);
 
   @override
   Future<Either<dynamic, VerifyResetPasswordModelProvider>> providerVerifyResetPassword(
@@ -515,7 +510,7 @@ class UserRepositoryImpl extends UserRepository {
   }
 
   @override
-  Future<Either<dynamic, RegisterProviderModel>> register({
+  Future<Either<dynamic, RegisterProviderModel>> registerProvider({
     required String fullName,
     required String email,
     required String phone,

@@ -383,7 +383,7 @@ class ProfileCubit extends Cubit<ProfileState> {
   Future<void> updateUserProfile() async {
     emit(ProfileUpdateUserLoading());
 
-    final response = await di<UserRepository>().updateProviderProfile(
+    final response = await di<Repository>().updateProviderProfile(
       fullName: fullName.text,
       email: emailAddress.text,
       phone: phoneNumber.text,

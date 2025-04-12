@@ -139,7 +139,7 @@ class HomeCubit extends Cubit<HomeState> {
     isAvailable = UserPreferencesHelper().getUserPreference()?.provider?.family?.isAvailable ?? false;
     emit(GetStatisticsLoadingState());
 
-    final response = await di<UserRepository>().getStatistics();
+    final response = await di<Repository>().getStatistics();
     response.fold(
       (l) => emit(GetStatisticsErrorState(l.toString())),
       (r) async {
@@ -152,7 +152,7 @@ class HomeCubit extends Cubit<HomeState> {
   Future<void> toggleFamily() async {
     emit(SendToggleFamilyLoadingState());
 
-    final response = await di<UserRepository>().sendFamilyToggle();
+    final response = await di<Repository>().sendFamilyToggle();
     response.fold(
       (l) => emit(SendToggleFamilyErrorState(l.toString())),
       (r) {

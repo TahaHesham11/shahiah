@@ -37,8 +37,7 @@ Future init() async {
   di.registerLazySingleton<LocalNotificationService>(() => LocalNotificationService());
 
   di.registerLazySingleton<Repository>(() => RepoImpl(di<DioHelper>()));
-  // UserRepository
-  di.registerLazySingleton<UserRepository>(() => UserRepositoryImpl(di<DioHelper>()));
+  // Repository
 
   di.registerLazySingleton<CacheHelper>(() => CacheImpl(di<SharedPreferences>()));
   di.registerFactory<SplashCubit>(() => SplashCubit(di<Repository>()));

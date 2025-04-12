@@ -25,7 +25,7 @@
 //     if (!phoneNumber.startsWith('966')) {
 //       phoneNumber = '966$phoneNumber';
 //     }
-//     final response = await di<UserRepository>().providerResetPasswordCode(
+//     final response = await di<Repository>().providerResetPasswordCode(
 //       phone: phoneNumber,
 //     );
 //     response.fold(

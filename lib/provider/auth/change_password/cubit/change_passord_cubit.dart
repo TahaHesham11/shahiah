@@ -18,7 +18,7 @@ class ChangePasswordCubit extends Cubit<ChangePasswordState> {
 
   Future<void> changePasswordProvider() async {
     emit(ChangePasswordLoading());
-    final response = await di<UserRepository>().providerChangePassword(
+    final response = await di<Repository>().providerChangePassword(
         password: passwordController.text,
         currentPassword: currentPasswordController.text,
         confirmPassword: confirmPassword.text);

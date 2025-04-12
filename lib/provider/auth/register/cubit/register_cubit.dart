@@ -81,7 +81,7 @@ class FamilyRegisterCubit extends Cubit<FamilyRegisterState> {
   Future<void> register(context) async {
     emit(ProviderRegisterLoading());
 
-    final response = await di<UserRepository>().register(
+    final response = await di<Repository>().registerProvider(
       fullName: fullName.text,
       email: emailAddress.text,
       phone: phoneNumber.text,
@@ -128,7 +128,7 @@ class FamilyRegisterCubit extends Cubit<FamilyRegisterState> {
   Future<void> getCategories() async {
     emit(GetCategoriesLoadingState());
 
-    final response = await di<UserRepository>().getCategories();
+    final response = await di<Repository>().getCategories();
     response.fold(
       (l) => emit(GetCategoriesErrorState()),
       (r) async {
@@ -331,7 +331,7 @@ class FamilyRegisterCubit extends Cubit<FamilyRegisterState> {
   Future<void> getRegion() async {
     emit(GetRegionLoadingState());
 
-    final response = await di<UserRepository>().getRegion();
+    final response = await di<Repository>().getRegion();
     response.fold(
       (l) => emit(GetRegionErrorState()),
       (r) async {
@@ -344,7 +344,7 @@ class FamilyRegisterCubit extends Cubit<FamilyRegisterState> {
   Future<void> getCity() async {
     emit(GetCityLoadingState());
 
-    final response = await di<UserRepository>().getCity();
+    final response = await di<Repository>().getCity();
     response.fold(
       (l) => emit(GetCityErrorState()),
       (r) async {
@@ -357,7 +357,7 @@ class FamilyRegisterCubit extends Cubit<FamilyRegisterState> {
   Future<void> getDistrict() async {
     emit(GetDistrictLoadingState());
 
-    final response = await di<UserRepository>().getDistrict();
+    final response = await di<Repository>().getDistrict();
     response.fold(
       (l) => emit(GetDistrictErrorState()),
       (r) async {

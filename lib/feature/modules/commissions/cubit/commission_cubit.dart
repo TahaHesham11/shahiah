@@ -58,7 +58,7 @@ class CommissionCubit extends Cubit<CommissionState> {
   Future<void> getCommission() async {
     emit(CommissionLoading());
 
-    final response = await di<UserRepository>().getAllCommission();
+    final response = await di<Repository>().getAllCommission();
     response.fold(
       (errorMessage) => emit(CommissionFailed()),
       (signInModel) async {
@@ -82,7 +82,7 @@ class CommissionCubit extends Cubit<CommissionState> {
   Future<void> sendCommissionBank() async {
     emit(CommissionBankLoading());
 
-    final response = await di<UserRepository>().sendCommissionBank(
+    final response = await di<Repository>().sendCommissionBank(
       name: name.text,
       email: email.text,
       phone: phone.text,

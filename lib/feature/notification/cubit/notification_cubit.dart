@@ -17,7 +17,7 @@ class NotificationCubit extends Cubit<NotificationState> {
 
   Future<void> getAllNotifications() async {
     emit(GetAllNotificationLoading());
-    final response = await di<UserRepository>().getAllNotification();
+    final response = await di<Repository>().getAllNotification();
     response.fold(
       (l) => emit(GetAllNotificationFailed(l.toString())),
       (r) async {
@@ -31,9 +31,9 @@ class NotificationCubit extends Cubit<NotificationState> {
     emit(ReadNotificationLoading());
     final Either<dynamic, GeneralResponse> response;
     if (id == null) {
-      response = await di<UserRepository>().readAllNotification();
+      response = await di<Repository>().readAllNotification();
     } else {
-      response = await di<UserRepository>().readOneNotification(id);
+      response = await di<Repository>().readOneNotification(id);
     }
 
     response.fold(
