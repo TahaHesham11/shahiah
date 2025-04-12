@@ -6,12 +6,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../../common/alert_message.dart';
 import '../../../../../../../common/app_text.dart';
+import '../../../../../../../common/custom_text_field.dart';
 import '../../../../../../../common/loader/app_loader.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../widgets/my_button.dart';
-import '../../../../widgets/text_form_field.dart';
 import '../../../../widgets/title_text.dart';
 import '../../../../widgets/validate.dart';
 import '../../verification/verification_view.dart';
@@ -73,11 +73,11 @@ class FinalRegisterView extends StatelessWidget {
                                 margin: EdgeInsetsDirectional.only(bottom: 10.r, top: 25.r),
                               ),
                             ),
-                            CustomFormField(
+                            CustomTextField(
                               controller: cubit.name,
-                              keyboardType: TextInputType.name,
-                              hintText: 'Family name'.tr,
-                              validate: validate(text: 'family name'.tr),
+                              type: TextInputType.name,
+                              hint: 'Family name'.tr,
+                              validation: validate(text: 'family name'.tr),
                             ),
                             Align(
                               alignment: AlignmentDirectional.topStart,
@@ -89,13 +89,13 @@ class FinalRegisterView extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            CustomFormField(
+                            CustomTextField(
                               controller: cubit.imageController,
-                              keyboardType: TextInputType.phone,
-                              readOnly: true,
-                              hintText: 'Download'.tr,
-                              validate: validate(text: 'family logo'.tr),
-                              suffixIcon: IconButton(
+                              type: TextInputType.phone,
+                              isPassword: true,
+                              hint: 'Download'.tr,
+                              validation: validate(text: 'family logo'.tr),
+                              suffixWidget: IconButton(
                                   onPressed: () => cubit.imagePicker(cubit.imageController),
                                   icon: const Icon(Icons.file_upload_outlined)),
                             ),
@@ -109,17 +109,17 @@ class FinalRegisterView extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            CustomFormField(
-                              readOnly: true,
-                              keyboardType: TextInputType.phone,
-                              hintText: 'Download'.tr,
-                              validate: (value) {
+                            CustomTextField(
+                              isPassword: true,
+                              type: TextInputType.phone,
+                              hint: 'Download'.tr,
+                              validation: (value) {
                                 if (cubit.gallery.isEmpty) {
                                   return 'Please add photos'.tr;
                                 }
                                 return null;
                               },
-                              suffixIcon: IconButton(
+                              suffixWidget: IconButton(
                                   onPressed: () {
                                     cubit.selectGalleryImages(); // اختيار الصور
                                   },
@@ -187,13 +187,13 @@ class FinalRegisterView extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            CustomFormField(
+                            CustomTextField(
                               controller: cubit.businessLicenseController,
-                              keyboardType: TextInputType.phone,
-                              readOnly: true,
-                              hintText: 'Download'.tr,
-                              validate: validate(text: 'self-employment license'.tr),
-                              suffixIcon: IconButton(
+                              type: TextInputType.phone,
+                              isPassword: true,
+                              hint: 'Download'.tr,
+                              validation: validate(text: 'self-employment license'.tr),
+                              suffixWidget: IconButton(
                                   onPressed: () {
                                     cubit.getBusinessLicense(cubit.businessLicenseController);
                                   },

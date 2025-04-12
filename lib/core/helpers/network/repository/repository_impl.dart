@@ -432,7 +432,12 @@ class RepoImpl extends Repository {
       onSuccess: () async {
         final f = await dioHelper.post(
           EndPoints.sendChat,
-          queryParams: {'family': familyId},
+          queryParams: {
+            if (di<CacheHelper>().get(CachingKey.userType) == UserType.provider.name)
+              'user': familyId
+            else
+              'family': familyId,
+          },
           data: {'message': message},
         );
         return SendMessageResponse.fromJson(f.data);

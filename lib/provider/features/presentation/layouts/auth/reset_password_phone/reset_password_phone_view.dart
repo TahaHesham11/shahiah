@@ -7,7 +7,7 @@
 // import '../../../../../../core/helpers/translation/all_translation.dart';
 // import '../../../widgets/my_button.dart';
 // import '../../../widgets/my_text.dart';
-// import '../../../widgets/text_form_field.dart';
+//
 // import '../../../widgets/validate.dart';
 // import 'cubit/reset_password_phone_cubit.dart';
 //
@@ -58,12 +58,12 @@
 //                       SizedBox(
 //                         height: 50.h,
 //                       ),
-//                       CustomFormField(
+//                       CustomTextField(
 //                         controller: cubit.phoneNumberController,
 //                         keyboardType: TextInputType.phone,
 //                         hintText: '966',
 //                         validate: validate(text: 'mobile number'.tr),
-//                         suffixIcon: IconButton(
+//                         suffixWidget: IconButton(
 //                             onPressed: () {},
 //                             icon: Image.asset(
 //                               AppImages.phone,

@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../../common/alert_message.dart';
 import '../../../../../../../common/app_text.dart';
+import '../../../../../../../common/custom_text_field.dart';
 import '../../../../../../../common/loader/app_loader.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
@@ -15,7 +16,6 @@ import '../../../../../data/models/provider/meals/get_category_provider_model.da
 import '../../../../widgets/custom_app_bar.dart';
 import '../../../../widgets/custom_drop_down.dart';
 import '../../../../widgets/my_button.dart';
-import '../../../../widgets/text_form_field.dart';
 import '../../../../widgets/validate.dart';
 import '../../../layout_screen/product_management/cubit/product_management_cubit.dart';
 
@@ -87,11 +87,11 @@ class EditProductView extends StatelessWidget {
                                     margin: EdgeInsetsDirectional.only(bottom: 10.r),
                                   ),
                                 ),
-                                CustomFormField(
+                                CustomTextField(
                                   controller: cubit.nameProductController,
-                                  keyboardType: TextInputType.name,
-                                  hintText: 'mix',
-                                  validate: validate(text: 'name product'.tr),
+                                  type: TextInputType.name,
+                                  hint: 'mix',
+                                  validation: validate(text: 'name product'.tr),
                                 ),
                                 Align(
                                   alignment: AlignmentDirectional.topStart,
@@ -102,24 +102,24 @@ class EditProductView extends StatelessWidget {
                                     margin: EdgeInsetsDirectional.only(top: 20.r, bottom: 10.r),
                                   ),
                                 ),
-                                CustomFormField(
+                                CustomTextField(
                                   controller: cubit.imageController,
-                                  keyboardType: TextInputType.name,
-                                  readOnly: true,
-                                  hintText: cubit.mealsImage != null
+                                  type: TextInputType.name,
+                                  isPassword: true,
+                                  hint: cubit.mealsImage != null
                                       ? cubit.mealsImage is File
                                           ? (cubit.mealsImage as File).path.split('/').last
                                           : 'Image from URL'
                                       : cubit.addMealsProviderModel?.data?.image != null
                                           ? 'Previous image will be kept'
                                           : 'No image selected',
-                                  validate: (value) {
+                                  validation: (value) {
                                     if (value == null || value.isEmpty) {
                                       return 'Product image is required'.tr;
                                     }
                                     return null;
                                   },
-                                  suffixIcon: Row(
+                                  suffixWidget: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       if (cubit.addMealsProviderModel?.data?.image != null)
@@ -155,11 +155,11 @@ class EditProductView extends StatelessWidget {
                                     margin: EdgeInsetsDirectional.only(top: 20.r, bottom: 10.r),
                                   ),
                                 ),
-                                CustomFormField(
+                                CustomTextField(
                                   controller: cubit.productPriceController,
-                                  keyboardType: TextInputType.number,
-                                  hintText: '120',
-                                  validate: validate(text: 'product price'.tr),
+                                  type: TextInputType.number,
+                                  hint: '120',
+                                  validation: validate(text: 'product price'.tr),
                                 ),
                                 Align(
                                   alignment: AlignmentDirectional.topStart,
@@ -170,11 +170,11 @@ class EditProductView extends StatelessWidget {
                                     margin: EdgeInsetsDirectional.only(top: 20.r, bottom: 10.r),
                                   ),
                                 ),
-                                CustomFormField(
+                                CustomTextField(
                                   controller: cubit.productDescriptionsController,
-                                  keyboardType: TextInputType.text,
-                                  hintText: 'Product description'.tr,
-                                  validate: validate(text: 'product description'.tr),
+                                  type: TextInputType.text,
+                                  hint: 'Product description'.tr,
+                                  validation: validate(text: 'product description'.tr),
                                 ),
                                 BlocBuilder(
                                   bloc: cubit,

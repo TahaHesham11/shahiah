@@ -124,6 +124,7 @@ class ChatCubit extends Cubit<ChatStates> {
     final date = DateTime.parse(inputDate);
     final now = DateTime.now();
     final difference = now.difference(date);
+    // return date.toDateFormat();
 
     if (difference.inDays == 0) {
       return DateFormat('h:mm a').format(date);

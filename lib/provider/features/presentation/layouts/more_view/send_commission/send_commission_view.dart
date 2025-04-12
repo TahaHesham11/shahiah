@@ -6,12 +6,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../common/alert_message.dart';
 import '../../../../../../common/app_text.dart';
+import '../../../../../../common/custom_text_field.dart';
 import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../widgets/custom_app_bar.dart';
 import '../../../widgets/my_button.dart';
-import '../../../widgets/text_form_field.dart';
 import '../../../widgets/validate.dart';
 import '../payment/payment_view.dart';
 import 'cubit/commission_cubit.dart';
@@ -62,11 +62,11 @@ class SendCommissionView extends StatelessWidget {
                                 'selling price'.tr)),
                         Directionality(
                           textDirection: ui.TextDirection.rtl,
-                          child: CustomFormField(
+                          child: CustomTextField(
                             controller: cubit.price,
-                            hintText: 'Enter the selling price'.tr,
-                            keyboardType: TextInputType.number,
-                            validate: validate(title: 'Enter the selling price'.tr),
+                            hint: 'Enter the selling price'.tr,
+                            type: TextInputType.number,
+                            validation: validate(title: 'Enter the selling price'.tr),
                           ),
                         ),
                         Align(
@@ -75,11 +75,11 @@ class SendCommissionView extends StatelessWidget {
                                 color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.symmetric(vertical: 15.r),
                                 'View due fees'.tr)),
-                        CustomFormField(
+                        CustomTextField(
                           controller: cubit.viewDueFees,
-                          hintText: '120'.tr,
-                          keyboardType: TextInputType.number,
-                          validate: validate(title: 'View due fees'.tr),
+                          hint: '120'.tr,
+                          type: TextInputType.number,
+                          validation: validate(title: 'View due fees'.tr),
                         ),
                         AppText(
                             margin: EdgeInsetsDirectional.symmetric(vertical: 10.r),
@@ -184,11 +184,11 @@ class SendCommissionView extends StatelessWidget {
                             margin: EdgeInsetsDirectional.only(top: 15.r, bottom: 10.r),
                           ),
                         ),
-                        CustomFormField(
+                        CustomTextField(
                           controller: cubit.name,
-                          hintText: 'Enter user name'.tr,
-                          keyboardType: TextInputType.name,
-                          validate: validate(title: 'Enter user name'.tr),
+                          hint: 'Enter user name'.tr,
+                          type: TextInputType.name,
+                          validation: validate(title: 'Enter user name'.tr),
                         ),
                         Align(
                           alignment: AlignmentDirectional.topStart,
@@ -198,11 +198,11 @@ class SendCommissionView extends StatelessWidget {
                             margin: EdgeInsetsDirectional.only(top: 15.r, bottom: 10.r),
                           ),
                         ),
-                        CustomFormField(
+                        CustomTextField(
                           controller: cubit.email,
-                          keyboardType: TextInputType.emailAddress,
-                          hintText: 'user@gmail',
-                          validate: cubit.validateEmail,
+                          type: TextInputType.emailAddress,
+                          hint: 'user@gmail',
+                          validation: cubit.validateEmail,
                         ),
                         Align(
                           alignment: AlignmentDirectional.topStart,
@@ -212,11 +212,11 @@ class SendCommissionView extends StatelessWidget {
                             margin: EdgeInsetsDirectional.only(top: 15.r, bottom: 10.r),
                           ),
                         ),
-                        CustomFormField(
+                        CustomTextField(
                             controller: cubit.phone,
-                            keyboardType: TextInputType.number,
-                            hintText: '+966',
-                            validate: cubit.validatePhoneNumber),
+                            type: TextInputType.number,
+                            hint: '+966',
+                            validation: cubit.validatePhoneNumber),
                         Align(
                           alignment: AlignmentDirectional.topStart,
                           child: AppText(
@@ -225,12 +225,12 @@ class SendCommissionView extends StatelessWidget {
                             margin: EdgeInsetsDirectional.only(top: 15.r, bottom: 10.r),
                           ),
                         ),
-                        CustomFormField(
+                        CustomTextField(
                           controller: cubit.imageBank,
-                          hintText: 'Upload the file'.tr,
-                          keyboardType: TextInputType.number,
-                          readOnly: true,
-                          suffixIcon: IconButton(
+                          hint: 'Upload the file'.tr,
+                          type: TextInputType.number,
+                          isPassword: true,
+                          suffixWidget: IconButton(
                               onPressed: () {
                                 cubit.getImage(imageBank: cubit.imageBank);
                               },

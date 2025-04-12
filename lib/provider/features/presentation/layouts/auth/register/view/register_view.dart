@@ -28,13 +28,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../../common/app_text.dart';
+import '../../../../../../../common/custom_text_field.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../../../core/models/entity/location_data.dart';
 import '../../../../widgets/custom_drop_down.dart';
 import '../../../../widgets/my_button.dart';
-import '../../../../widgets/text_form_field.dart';
 import '../../../../widgets/title_text.dart';
 import '../../../../widgets/validate.dart';
 import '../cubit/register_cubit.dart';
@@ -88,11 +88,11 @@ class FamilyRegisterView extends StatelessWidget {
                                 ),
                                 Directionality(
                                   textDirection: TextDirection.ltr,
-                                  child: CustomFormField(
+                                  child: CustomTextField(
                                     controller: cubit.fullName,
-                                    keyboardType: TextInputType.name,
-                                    hintText: 'full name'.tr,
-                                    validate: (value) {
+                                    type: TextInputType.name,
+                                    hint: 'full name'.tr,
+                                    validation: (value) {
                                       if (value == null || value.trim().isEmpty) {
                                         return 'full name'.tr;
                                       } else if (value.trim().length < 5) {
@@ -112,11 +112,11 @@ class FamilyRegisterView extends StatelessWidget {
                                     ),
                                   ),
                                 ),
-                                CustomFormField(
+                                CustomTextField(
                                   controller: cubit.phoneNumber,
-                                  keyboardType: TextInputType.phone,
-                                  hintText: '+966',
-                                  validate: cubit.validatePhoneNumber,
+                                  type: TextInputType.phone,
+                                  hint: '+966',
+                                  validation: cubit.validatePhoneNumber,
                                 ),
                                 Align(
                                   alignment: AlignmentDirectional.topStart,
@@ -128,11 +128,11 @@ class FamilyRegisterView extends StatelessWidget {
                                     ),
                                   ),
                                 ),
-                                CustomFormField(
+                                CustomTextField(
                                   controller: cubit.emailAddress,
-                                  keyboardType: TextInputType.emailAddress,
-                                  hintText: 'user@gmail',
-                                  validate: cubit.validateEmail,
+                                  type: TextInputType.emailAddress,
+                                  hint: 'user@gmail',
+                                  validation: cubit.validateEmail,
                                 ),
                                 Align(
                                   alignment: AlignmentDirectional.topStart,
@@ -142,11 +142,11 @@ class FamilyRegisterView extends StatelessWidget {
                                     margin: EdgeInsetsDirectional.only(bottom: 10.r, top: 10.r),
                                   ),
                                 ),
-                                CustomFormField(
+                                CustomTextField(
                                   controller: cubit.description,
-                                  keyboardType: TextInputType.text,
-                                  hintText: 'description'.tr,
-                                  validate: validate(text: 'description'.tr),
+                                  type: TextInputType.text,
+                                  hint: 'description'.tr,
+                                  validation: validate(text: 'description'.tr),
                                 ),
                                 Align(
                                   alignment: AlignmentDirectional.topStart,
@@ -266,13 +266,13 @@ class FamilyRegisterView extends StatelessWidget {
                                 BlocBuilder(
                                   bloc: cubit,
                                   builder: (context, state) {
-                                    return CustomFormField(
+                                    return CustomTextField(
                                       controller: cubit.password,
-                                      keyboardType: TextInputType.visiblePassword,
-                                      obscureText: cubit.isPassword,
-                                      validate: validate(text: 'password'.tr),
-                                      hintText: '**********',
-                                      suffixIcon: IconButton(
+                                      type: TextInputType.visiblePassword,
+                                      isPassword: cubit.isPassword,
+                                      validation: validate(text: 'password'.tr),
+                                      hint: '**********',
+                                      suffixWidget: IconButton(
                                           onPressed: () {
                                             cubit.chanePassword();
                                           },
@@ -293,13 +293,13 @@ class FamilyRegisterView extends StatelessWidget {
                                 BlocBuilder(
                                   bloc: cubit,
                                   builder: (context, state) {
-                                    return CustomFormField(
+                                    return CustomTextField(
                                       controller: cubit.confirmPassword,
-                                      keyboardType: TextInputType.visiblePassword,
-                                      hintText: '**********',
-                                      validate: validate(text: 'confirm password'.tr),
-                                      obscureText: cubit.confirmIsPassword,
-                                      suffixIcon: IconButton(
+                                      type: TextInputType.visiblePassword,
+                                      hint: '**********',
+                                      validation: validate(text: 'confirm password'.tr),
+                                      isPassword: cubit.confirmIsPassword,
+                                      suffixWidget: IconButton(
                                           onPressed: () {
                                             cubit.confirmChanePassword();
                                           },

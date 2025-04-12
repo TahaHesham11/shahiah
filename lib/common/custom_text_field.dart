@@ -201,10 +201,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 ),
                 suffixIcon: widget.suffixWidget ??
                     (widget.suffixIcon != null
-                        ? Icon(
-                            widget.suffixIcon,
-                            size: 18,
-                          )
+                        ? Icon(widget.suffixIcon, size: 18)
                         : widget.suffixSvg != null
                             ? Padding(
                                 padding: const EdgeInsets.symmetric(horizontal: 24),

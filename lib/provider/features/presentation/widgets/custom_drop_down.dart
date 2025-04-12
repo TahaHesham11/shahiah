@@ -95,16 +95,8 @@ class DropDown<T> extends StatelessWidget {
               closedBorderRadius: BorderRadius.circular(20.r), // تطبيق borderRadius هنا
               closedBorder: border, // تطبيق border هنا
               hintStyle: TextStyle(fontSize: 10.sp, color: AppColors.kPrimary),
-              expandedSuffixIcon: Icon(
-                Icons.keyboard_arrow_up,
-                size: 25.r,
-                color: iconColor ?? Colors.black,
-              ),
-              closedSuffixIcon: Icon(
-                Icons.keyboard_arrow_down_rounded,
-                size: 25.r,
-                color: iconColor ?? Colors.black,
-              ),
+              expandedSuffixIcon: Icon(Icons.keyboard_arrow_up, size: 25.r, color: iconColor ?? Colors.black),
+              closedSuffixIcon: Icon(Icons.keyboard_arrow_down_rounded, size: 25.r, color: iconColor ?? Colors.black),
             ),
             onChanged: onChanged,
           ),

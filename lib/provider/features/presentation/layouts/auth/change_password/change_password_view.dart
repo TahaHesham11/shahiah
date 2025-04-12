@@ -4,11 +4,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../common/alert_message.dart';
 import '../../../../../../common/app_text.dart';
+import '../../../../../../common/custom_text_field.dart';
 import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../widgets/my_button.dart';
-import '../../../widgets/text_form_field.dart';
 import '../../../widgets/title_text.dart';
 import '../../../widgets/validate.dart';
 import 'cubit/change_passord_cubit.dart';
@@ -47,13 +47,13 @@ class ChangePasswordView extends StatelessWidget {
                     BlocBuilder(
                       bloc: cubit,
                       builder: (context, state) {
-                        return CustomFormField(
+                        return CustomTextField(
                           controller: cubit.currentPasswordController,
-                          keyboardType: TextInputType.visiblePassword,
-                          hintText: '**********',
-                          validate: validate(text: 'current password'.tr),
-                          obscureText: cubit.currentPassword,
-                          suffixIcon: IconButton(
+                          type: TextInputType.visiblePassword,
+                          hint: '**********',
+                          validation: validate(text: 'current password'.tr),
+                          isPassword: cubit.currentPassword,
+                          suffixWidget: IconButton(
                               onPressed: () {
                                 cubit.chaneCurrentPassword();
                               },
@@ -76,21 +76,16 @@ class ChangePasswordView extends StatelessWidget {
                     BlocBuilder(
                       bloc: cubit,
                       builder: (context, state) {
-                        return CustomFormField(
+                        return CustomTextField(
                           controller: cubit.passwordController,
-                          keyboardType: TextInputType.visiblePassword,
-                          hintText: '**********',
-                          validate: validate(text: 'password'.tr),
-                          obscureText: cubit.password,
-                          suffixIcon: IconButton(
-                              onPressed: () {
-                                cubit.chanePassword();
-                              },
-                              icon: Image.asset(
-                                AppImages.eye,
-                                width: 20.w,
-                                height: 20.h,
-                              )),
+                          type: TextInputType.visiblePassword,
+                          hint: '**********',
+                          validation: validate(text: 'password'.tr),
+                          isPassword: cubit.password,
+                          suffixWidget: IconButton(
+                            onPressed: () => cubit.chanePassword(),
+                            icon: Image.asset(AppImages.eye, width: 20.w, height: 20.h),
+                          ),
                         );
                       },
                     ),
@@ -105,16 +100,14 @@ class ChangePasswordView extends StatelessWidget {
                     BlocBuilder(
                       bloc: cubit,
                       builder: (context, state) {
-                        return CustomFormField(
+                        return CustomTextField(
                           controller: cubit.confirmPassword,
-                          keyboardType: TextInputType.visiblePassword,
-                          hintText: '**********',
-                          validate: validate(text: 'confirm password'.tr),
-                          obscureText: cubit.confirmIsPassword,
-                          suffixIcon: IconButton(
-                              onPressed: () {
-                                cubit.confirmChanePassword();
-                              },
+                          type: TextInputType.visiblePassword,
+                          hint: '**********',
+                          validation: validate(text: 'confirm password'.tr),
+                          isPassword: cubit.confirmIsPassword,
+                          suffixWidget: IconButton(
+                              onPressed: () => cubit.confirmChanePassword(),
                               icon: Image.asset(
                                 AppImages.eye,
                                 width: 20.w,

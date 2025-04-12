@@ -6,13 +6,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../common/alert_message.dart';
 import '../../../../../../common/app_text.dart';
+import '../../../../../../common/custom_text_field.dart';
 import '../../../../../../common/loader/app_loader.dart';
 import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../../feature/user/modules/more/more_imports.dart';
 import '../../../widgets/my_button.dart';
-import '../../../widgets/text_form_field.dart';
 import '../../../widgets/validate.dart';
 import '../../auth/change_password/change_password_view.dart';
 import 'components/address_item.dart';
@@ -108,11 +108,11 @@ class AccountDataView extends StatelessWidget {
                                 margin: EdgeInsetsDirectional.only(bottom: 5.r),
                               ),
                             ),
-                            CustomFormField(
+                            CustomTextField(
                               controller: cubit.fullName,
-                              keyboardType: TextInputType.name,
-                              hintText: 'Full name'.tr,
-                              validate: validate(text: 'full name'.tr),
+                              type: TextInputType.name,
+                              hint: 'Full name'.tr,
+                              validation: validate(text: 'full name'.tr),
                             ),
                             Align(
                               alignment: AlignmentDirectional.topStart,
@@ -123,11 +123,11 @@ class AccountDataView extends StatelessWidget {
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
                             ),
-                            CustomFormField(
+                            CustomTextField(
                               controller: cubit.phoneNumber,
-                              keyboardType: TextInputType.name,
-                              hintText: '01223522011',
-                              validate: validate(text: 'phone number'.tr),
+                              type: TextInputType.name,
+                              hint: '01223522011',
+                              validation: validate(text: 'phone number'.tr),
                             ),
                             Align(
                               alignment: AlignmentDirectional.topStart,
@@ -138,11 +138,11 @@ class AccountDataView extends StatelessWidget {
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
                             ),
-                            CustomFormField(
+                            CustomTextField(
                               controller: cubit.name,
-                              keyboardType: TextInputType.name,
-                              hintText: 'name'.tr,
-                              validate: validate(text: 'name'.tr),
+                              type: TextInputType.name,
+                              hint: 'name'.tr,
+                              validation: validate(text: 'name'.tr),
                             ),
                             Align(
                               alignment: AlignmentDirectional.topStart,
@@ -153,11 +153,11 @@ class AccountDataView extends StatelessWidget {
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
                             ),
-                            CustomFormField(
+                            CustomTextField(
                               controller: cubit.date,
-                              keyboardType: TextInputType.datetime,
-                              hintText: '11/12/2025',
-                              validate: validate(text: 'date'.tr),
+                              type: TextInputType.datetime,
+                              hint: '11/12/2025',
+                              validation: validate(text: 'date'.tr),
                             ),
                             Align(
                               alignment: AlignmentDirectional.topStart,
@@ -168,11 +168,11 @@ class AccountDataView extends StatelessWidget {
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
                             ),
-                            CustomFormField(
+                            CustomTextField(
                               controller: cubit.emailAddress,
-                              keyboardType: TextInputType.emailAddress,
-                              hintText: 'User@gmail.com',
-                              validate: validate(text: 'email Address'.tr),
+                              type: TextInputType.emailAddress,
+                              hint: 'User@gmail.com',
+                              validation: validate(text: 'email Address'.tr),
                             ),
                             AddressItem(cubit: cubit),
                           ],
@@ -206,11 +206,11 @@ class AccountDataView extends StatelessWidget {
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
                             ),
-                            CustomFormField(
+                            CustomTextField(
                               controller: cubit.familyName,
-                              keyboardType: TextInputType.name,
-                              hintText: 'family name'.tr,
-                              validate: validate(text: 'family name'.tr),
+                              type: TextInputType.name,
+                              hint: 'family name'.tr,
+                              validation: validate(text: 'family name'.tr),
                             ),
                             Align(
                               alignment: AlignmentDirectional.topStart,
@@ -353,11 +353,11 @@ class AccountDataView extends StatelessWidget {
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
                             ),
-                            CustomFormField(
+                            CustomTextField(
                               controller: cubit.describe,
-                              keyboardType: TextInputType.name,
-                              hintText: 'about the famil'.tr,
-                              validate: validate(text: 'about the famil'.tr),
+                              type: TextInputType.name,
+                              hint: 'about the famil'.tr,
+                              validation: validate(text: 'about the famil'.tr),
                             ),
                           ],
                         ),

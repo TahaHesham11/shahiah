@@ -4,12 +4,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../common/alert_message.dart';
 import '../../../../../../common/app_text.dart';
+import '../../../../../../common/custom_text_field.dart';
 import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../../feature/user/auth/login/login_imports.dart';
 import '../../../widgets/my_button.dart';
-import '../../../widgets/text_form_field.dart';
 import '../../../widgets/title_text.dart';
 import '../../../widgets/validate.dart';
 import 'cubit/reset_password_cubit.dart';
@@ -60,13 +60,13 @@ class ResetPasswordView extends StatelessWidget {
                               BlocBuilder(
                                 bloc: cubit,
                                 builder: (context, state) {
-                                  return CustomFormField(
+                                  return CustomTextField(
                                     controller: cubit.password,
-                                    keyboardType: TextInputType.visiblePassword,
-                                    obscureText: cubit.isPassword,
-                                    validate: validate(text: 'password'.tr),
-                                    hintText: '**********',
-                                    suffixIcon: IconButton(
+                                    type: TextInputType.visiblePassword,
+                                    isPassword: cubit.isPassword,
+                                    validation: validate(text: 'password'.tr),
+                                    hint: '**********',
+                                    suffixWidget: IconButton(
                                       onPressed: () => cubit.chanePassword(),
                                       icon: Image.asset(
                                         AppImages.eye,
@@ -88,13 +88,13 @@ class ResetPasswordView extends StatelessWidget {
                               BlocBuilder(
                                 bloc: cubit,
                                 builder: (context, state) {
-                                  return CustomFormField(
+                                  return CustomTextField(
                                     controller: cubit.confirmPassword,
-                                    keyboardType: TextInputType.visiblePassword,
-                                    hintText: '**********',
-                                    validate: validate(text: 'confirm password'.tr),
-                                    obscureText: cubit.confirmIsPassword,
-                                    suffixIcon: IconButton(
+                                    type: TextInputType.visiblePassword,
+                                    hint: '**********',
+                                    validation: validate(text: 'confirm password'.tr),
+                                    isPassword: cubit.confirmIsPassword,
+                                    suffixWidget: IconButton(
                                         onPressed: () => cubit.confirmChanePassword(),
                                         icon: Image.asset(
                                           AppImages.eye,

@@ -3,12 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../common/app_text.dart';
+import '../../../../../../common/custom_text_field.dart';
 import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../widgets/custom_app_bar.dart';
 import '../../../widgets/my_button.dart';
-import '../../../widgets/text_form_field.dart';
 import '../../../widgets/validate.dart';
 import '../web_view/web_view_screen.dart';
 import 'cubit/payment_cubit.dart';
@@ -59,11 +59,11 @@ class PaymentView extends StatelessWidget {
                                   color: AppColors.kPrimary,
                                   margin: EdgeInsetsDirectional.symmetric(vertical: 15.r),
                                   'selling price'.tr)),
-                          CustomFormField(
+                          CustomTextField(
                             controller: cubit.price,
-                            hintText: 'Enter the selling price'.tr,
-                            keyboardType: TextInputType.number,
-                            validate: validate(text: 'Enter the selling price'.tr),
+                            hint: 'Enter the selling price'.tr,
+                            type: TextInputType.number,
+                            validation: validate(text: 'Enter the selling price'.tr),
                           ),
                           Align(
                               alignment: AlignmentDirectional.topStart,
@@ -71,7 +71,7 @@ class PaymentView extends StatelessWidget {
                                   color: AppColors.kPrimary,
                                   margin: EdgeInsetsDirectional.symmetric(vertical: 15.r),
                                   'View due fees'.tr)),
-                          // CustomFormField(
+                          // CustomTextField(
                           //   controller: cubit.viewDueFees,
                           //   hintText: '120'.tr,
                           //   keyboardType: TextInputType.number,
