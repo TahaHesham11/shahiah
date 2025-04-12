@@ -59,7 +59,4 @@ class AppImages {
   static const noNotification = 'assets/images/no_notification.png';
   static const cardBank = 'assets/images/bank_card.png';
   static const calendar = 'assets/images/calendar.png';
-
-  ///  need to delete
-  static const imageFamily = 'assets/images/image_family.png';
 }
