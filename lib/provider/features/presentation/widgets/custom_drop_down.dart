@@ -1,9 +1,9 @@
 import 'package:animated_custom_dropdown/custom_dropdown.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/consts/app_colors.dart';
 
-import 'my_text.dart';
+import '../../../../common/app_text.dart';
+import '../../../../core/consts/app_colors.dart';
 
 class DropDown<T> extends StatelessWidget {
   final List<T>? list;
@@ -81,11 +81,11 @@ class DropDown<T> extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Expanded(
-                  child: MyText(
-                    text: hint,
-                    fontSize: 12.sp,
+                  child: AppText(
+                    hint,
+                    size: 12.sp,
                     color: colorText ?? Colors.black,
-                    maxLine: 1,
+                    maxLines: 1,
                   ),
                 ),
               ],

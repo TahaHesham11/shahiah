@@ -55,18 +55,12 @@ class _MyAppState extends State<MyApp> {
         //     ..getCity(),
         // ),
         // BlocProvider(create: (context) => di<ProfileCubit>()..getSetting()),
-        // BlocProvider(create: (context) => CommissionCubit()..getCommission()),
         // BlocProvider(
         //   create: (context) => ProfileCubit()
         //     ..getMyCurrentLocation()
         //     ..getUserProfile(),
         // ),
-        // BlocProvider(create: (context) => HomeCubit()..getStatistics()),
-        // BlocProvider(
-        //   create: (context) => ProductManagementCubit()
-        //     ..getAllMeals()
-        //     ..getCategory(),
-        // ),
+
         // BlocProvider(create: (context) => AddProductCubit()),
       ],
       child: BlocListener<NetworkCubit, NetworkStates>(

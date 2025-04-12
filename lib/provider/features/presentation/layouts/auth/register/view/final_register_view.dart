@@ -5,12 +5,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../../common/alert_message.dart';
+import '../../../../../../../common/app_text.dart';
 import '../../../../../../../common/loader/app_loader.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../widgets/my_button.dart';
-import '../../../../widgets/my_text.dart';
 import '../../../../widgets/text_form_field.dart';
 import '../../../../widgets/title_text.dart';
 import '../../../../widgets/validate.dart';
@@ -67,9 +67,9 @@ class FinalRegisterView extends StatelessWidget {
                             ),
                             Align(
                               alignment: AlignmentDirectional.topStart,
-                              child: MyText(
-                                text: 'Family name'.tr,
-                                fontSize: 14.sp,
+                              child: AppText(
+                                'Family name'.tr,
+                                size: 14.sp,
                                 margin: EdgeInsetsDirectional.only(bottom: 10.r, top: 25.r),
                               ),
                             ),
@@ -81,9 +81,9 @@ class FinalRegisterView extends StatelessWidget {
                             ),
                             Align(
                               alignment: AlignmentDirectional.topStart,
-                              child: MyText(
-                                text: 'Family logo'.tr,
-                                fontSize: 14.sp,
+                              child: AppText(
+                                'Family logo'.tr,
+                                size: 14.sp,
                                 margin: EdgeInsetsDirectional.symmetric(
                                   vertical: 10.r,
                                 ),
@@ -101,9 +101,9 @@ class FinalRegisterView extends StatelessWidget {
                             ),
                             Align(
                               alignment: AlignmentDirectional.topStart,
-                              child: MyText(
-                                text: 'Additional photos'.tr,
-                                fontSize: 14.sp,
+                              child: AppText(
+                                'Additional photos'.tr,
+                                size: 14.sp,
                                 margin: EdgeInsetsDirectional.symmetric(
                                   vertical: 10.r,
                                 ),
@@ -179,9 +179,9 @@ class FinalRegisterView extends StatelessWidget {
                                 : const SizedBox(),
                             Align(
                               alignment: AlignmentDirectional.topStart,
-                              child: MyText(
-                                text: 'Self-employment license'.tr,
-                                fontSize: 14.sp,
+                              child: AppText(
+                                'Self-employment license'.tr,
+                                size: 14.sp,
                                 margin: EdgeInsetsDirectional.symmetric(
                                   vertical: 10.r,
                                 ),
@@ -231,11 +231,11 @@ class FinalRegisterView extends StatelessWidget {
                                                   color: isSelected ? Colors.green : AppColors.kPrimary,
                                                 ),
                                                 child: Center(
-                                                  child: MyText(
-                                                    text: cubit.categoryProviderModel!.data![index].name!,
-                                                    fontSize: 12.sp,
+                                                  child: AppText(
+                                                    cubit.categoryProviderModel!.data![index].name!,
+                                                    size: 12.sp,
                                                     color: AppColors.kWhite,
-                                                    alignment: Alignment.center,
+                                                    textAlign: TextAlign.center,
                                                   ),
                                                 ),
                                               ),
@@ -273,8 +273,7 @@ class FinalRegisterView extends StatelessWidget {
                                         Icons.location_on_outlined,
                                       )),
                                   Expanded(
-                                    child:
-                                        MyText(color: AppColors.kBlack, text: 'Determine the location on the map'.tr),
+                                    child: AppText(color: AppColors.kBlack, 'Determine the location on the map'.tr),
                                   )
                                 ],
                               ),
@@ -294,9 +293,10 @@ class FinalRegisterView extends StatelessWidget {
                                   },
                                 ),
                                 Expanded(
-                                  child: MyText(
-                                      color: AppColors.kBlack,
-                                      text: 'I agree to the Privacy Policy and Terms of Use'.tr),
+                                  child: AppText(
+                                    color: AppColors.kBlack,
+                                    'I agree to the Privacy Policy and Terms of Use'.tr,
+                                  ),
                                 )
                               ],
                             ),
@@ -338,7 +338,7 @@ class FinalRegisterView extends StatelessWidget {
                                   cubit.register(context);
                                 }
                               },
-                              text: 'Registration'.tr,
+                              'Registration'.tr,
                               margin: EdgeInsetsDirectional.only(top: 25.r),
                             ),
                           ],

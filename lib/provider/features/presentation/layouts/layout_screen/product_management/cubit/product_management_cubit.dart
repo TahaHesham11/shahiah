@@ -22,9 +22,13 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
   static ProductManagementCubit of(context) => BlocProvider.of(context);
 
   final TextEditingController searchController = TextEditingController();
-  String? searchName = '';
+  // String? searchName = '';
+  // List<String> list = ['محمر, مندي ,مشويات'];
 
-  List<String> list = ['محمر, مندي ,مشويات'];
+  Future<void> init() async {
+    await getAllMeals();
+    await getCategory();
+  }
 
   ProductsResponse? getAllMealsProviderModel;
   Future<void> getAllMeals({String? name, int? categoryId}) async {

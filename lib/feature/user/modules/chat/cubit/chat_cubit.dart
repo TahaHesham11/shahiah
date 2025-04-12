@@ -30,7 +30,6 @@ class ChatCubit extends Cubit<ChatStates> {
   final TextEditingController messageController = TextEditingController();
   List<Message> get message => showChatModel?.data?.messages ?? [];
 
-  // Initialize Pusher
   Future<void> initPusher() async {
     try {
       await pusher.init(
@@ -121,7 +120,7 @@ class ChatCubit extends Cubit<ChatStates> {
     );
   }
 
-  String formatSmartDateTime(String inputDate) {
+  String formatSmartDateTime(String inputDate, [bool? showSeparated = false]) {
     final date = DateTime.parse(inputDate);
     final now = DateTime.now();
     final difference = now.difference(date);
@@ -132,8 +131,10 @@ class ChatCubit extends Cubit<ChatStates> {
       return 'Yesterday ${DateFormat('h:mm a').format(date)}';
     } else if (difference.inDays < 7) {
       return DateFormat('EEEE, h:mm a').format(date);
+    } else if (showSeparated == true) {
+      return DateFormat('h:mm a\nyyyy dd MMM').format(date);
     } else {
-      return DateFormat('dd MMM yyyy, h:mm a').format(date);
+      return DateFormat('h:mm a yyyy dd MMM').format(date);
     }
   }
 }

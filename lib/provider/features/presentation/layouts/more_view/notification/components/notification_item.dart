@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../../../core/consts/app_colors.dart';
 
+import '../../../../../../../common/app_text.dart';
+import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../data/models/provider/notification/get_all_notification_provider_model.dart';
-import '../../../../widgets/my_text.dart';
 import '../cubit/notification_cubit.dart';
 
 class NotificationItem extends StatelessWidget {
@@ -18,8 +18,8 @@ class NotificationItem extends StatelessWidget {
       children: [
         Align(
           alignment: AlignmentDirectional.topStart,
-          child: MyText(
-            text: notificationData.createdAtForHumans!,
+          child: AppText(
+            notificationData.createdAtForHumans!,
             margin: EdgeInsetsDirectional.only(bottom: 10.r),
           ),
         ),
@@ -70,15 +70,15 @@ class NotificationItem extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              MyText(
-                                text: notificationData.title!,
+                              AppText(
+                                notificationData.title!,
                                 color: AppColors.kBlack,
-                                fontWeight: FontWeight.bold,
+                                weight: FontWeight.bold,
                               ),
-                              MyText(
-                                text: notificationData.body!,
-                                fontSize: 12.sp,
-                                maxLine: 2,
+                              AppText(
+                                notificationData.body!,
+                                size: 12.sp,
+                                maxLines: 2,
                                 color: AppColors.textColor,
                               ),
                             ],
@@ -87,9 +87,9 @@ class NotificationItem extends StatelessWidget {
                       ],
                     ),
                     const Spacer(),
-                    MyText(
-                      text: notificationCubit.formatDateTime(notificationData.createdAt),
-                      fontSize: 11.sp,
+                    AppText(
+                      notificationCubit.formatDateTime(notificationData.createdAt),
+                      size: 11.sp,
                       color: AppColors.textColor,
                     ),
                     const Spacer(),

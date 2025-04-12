@@ -5,12 +5,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../common/alert_message.dart';
+import '../../../../../../common/app_text.dart';
 import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../widgets/custom_app_bar.dart';
 import '../../../widgets/my_button.dart';
-import '../../../widgets/my_text.dart';
 import '../../../widgets/text_form_field.dart';
 import '../../../widgets/validate.dart';
 import '../payment/payment_view.dart';
@@ -48,21 +48,18 @@ class SendCommissionView extends StatelessWidget {
                       children: [
                         Align(
                             alignment: AlignmentDirectional.topStart,
-                            child: MyText(
-                                fontSize: 20.sp,
-                                margin: EdgeInsetsDirectional.only(bottom: 10.r),
-                                text: 'Fee calculation'.tr)),
-                        MyText(
+                            child: AppText(
+                                size: 20.sp, margin: EdgeInsetsDirectional.only(bottom: 10.r), 'Fee calculation'.tr)),
+                        AppText(
                             textAlign: TextAlign.center,
-                            text:
-                                '“I pledge and swear to God that I will pay the platform fees, which are 5% of the sale value, through the Shahiya platform.”'
-                                    .tr),
+                            '“I pledge and swear to God that I will pay the platform fees, which are 5% of the sale value, through the Shahiya platform.”'
+                                .tr),
                         Align(
                             alignment: AlignmentDirectional.topStart,
-                            child: MyText(
+                            child: AppText(
                                 color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.symmetric(vertical: 15.r),
-                                text: 'selling price'.tr)),
+                                'selling price'.tr)),
                         Directionality(
                           textDirection: ui.TextDirection.rtl,
                           child: CustomFormField(
@@ -74,49 +71,47 @@ class SendCommissionView extends StatelessWidget {
                         ),
                         Align(
                             alignment: AlignmentDirectional.topStart,
-                            child: MyText(
+                            child: AppText(
                                 color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.symmetric(vertical: 15.r),
-                                text: 'View due fees'.tr)),
+                                'View due fees'.tr)),
                         CustomFormField(
                           controller: cubit.viewDueFees,
                           hintText: '120'.tr,
                           keyboardType: TextInputType.number,
                           validate: validate(title: 'View due fees'.tr),
                         ),
-                        MyText(
+                        AppText(
                             margin: EdgeInsetsDirectional.symmetric(vertical: 10.r),
                             textAlign: TextAlign.center,
-                            text:
-                                'If the amount due is less than 10 riyals, payment is made via bank transfer. Otherwise, payment is made via payment gateways.'
-                                    .tr),
-                        MyText(
-                          text: 'Commission rate 5%'.tr,
+                            'If the amount due is less than 10 riyals, payment is made via bank transfer. Otherwise, payment is made via payment gateways.'
+                                .tr),
+                        AppText(
+                          'Commission rate 5%'.tr,
                           color: AppColors.kPrimary,
                         ),
                         Align(
                           alignment: AlignmentDirectional.topStart,
-                          child: MyText(
+                          child: AppText(
                             margin: EdgeInsetsDirectional.symmetric(vertical: 15.r),
-                            text: 'payment method'.tr,
+                            'payment method'.tr,
                             color: AppColors.textColor,
-                            fontSize: 20.sp,
+                            size: 20.sp,
                           ),
                         ),
-                        MyText(
+                        AppText(
                             textAlign: TextAlign.center,
-                            text:
-                                'Pay by bank transfer to one of the following accounts, then fill out the transfer form and wait a week for the transfer.'
-                                    .tr),
+                            'Pay by bank transfer to one of the following accounts, then fill out the transfer form and wait a week for the transfer.'
+                                .tr),
                         Align(
                           alignment: AlignmentDirectional.topStart,
                           child: GestureDetector(
                             onTap: () {
                               NamedNavigatorImpl.push(const PaymentView());
                             },
-                            child: MyText(
+                            child: AppText(
                               margin: EdgeInsetsDirectional.only(top: 20.r, bottom: 10.r),
-                              text: 'Bank account information'.tr,
+                              'Bank account information'.tr,
                               color: AppColors.kPrimary,
                             ),
                           ),
@@ -171,21 +166,20 @@ class SendCommissionView extends StatelessWidget {
                         // ),
                         Align(
                             alignment: AlignmentDirectional.topStart,
-                            child: MyText(
+                            child: AppText(
                               margin: EdgeInsetsDirectional.symmetric(vertical: 10.r),
-                              text: 'Fee transfer form'.tr,
-                              fontSize: 20.sp,
+                              'Fee transfer form'.tr,
+                              size: 20.sp,
                             )),
-                        MyText(
+                        AppText(
                           textAlign: TextAlign.center,
-                          text:
-                              'After sending the amount, you must contact us via the following form in order to register the fees in your membership name and then obtain the platform’s customer benefits.'
-                                  .tr,
+                          'After sending the amount, you must contact us via the following form in order to register the fees in your membership name and then obtain the platform’s customer benefits.'
+                              .tr,
                         ),
                         Align(
                           alignment: AlignmentDirectional.topStart,
-                          child: MyText(
-                            text: 'User name'.tr,
+                          child: AppText(
+                            'User name'.tr,
                             color: AppColors.kPrimary,
                             margin: EdgeInsetsDirectional.only(top: 15.r, bottom: 10.r),
                           ),
@@ -198,8 +192,8 @@ class SendCommissionView extends StatelessWidget {
                         ),
                         Align(
                           alignment: AlignmentDirectional.topStart,
-                          child: MyText(
-                            text: 'E-mail'.tr,
+                          child: AppText(
+                            'E-mail'.tr,
                             color: AppColors.kPrimary,
                             margin: EdgeInsetsDirectional.only(top: 15.r, bottom: 10.r),
                           ),
@@ -212,8 +206,8 @@ class SendCommissionView extends StatelessWidget {
                         ),
                         Align(
                           alignment: AlignmentDirectional.topStart,
-                          child: MyText(
-                            text: 'Mobile number'.tr,
+                          child: AppText(
+                            'Mobile number'.tr,
                             color: AppColors.kPrimary,
                             margin: EdgeInsetsDirectional.only(top: 15.r, bottom: 10.r),
                           ),
@@ -225,8 +219,8 @@ class SendCommissionView extends StatelessWidget {
                             validate: cubit.validatePhoneNumber),
                         Align(
                           alignment: AlignmentDirectional.topStart,
-                          child: MyText(
-                            text: 'Conversion file'.tr,
+                          child: AppText(
+                            'Conversion file'.tr,
                             color: AppColors.kPrimary,
                             margin: EdgeInsetsDirectional.only(top: 15.r, bottom: 10.r),
                           ),
@@ -242,8 +236,8 @@ class SendCommissionView extends StatelessWidget {
                               },
                               icon: const Icon(Icons.file_upload_outlined)),
                         ),
-                        MyText(
-                          text: '*Please ensure that the transfer information is correct and accurate*'.tr,
+                        AppText(
+                          '*Please ensure that the transfer information is correct and accurate*'.tr,
                           color: AppColors.kPrimary,
                           textAlign: TextAlign.center,
                           margin: EdgeInsetsDirectional.only(top: 15.r),
@@ -261,9 +255,9 @@ class SendCommissionView extends StatelessWidget {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   backgroundColor: AppColors.kPrimary,
-                                  content: MyText(
+                                  content: AppText(
                                     color: AppColors.kWhite,
-                                    text: 'Upload the file'.tr,
+                                    'Upload the file'.tr,
                                   ),
                                   behavior: SnackBarBehavior.floating,
                                 ),
@@ -275,9 +269,9 @@ class SendCommissionView extends StatelessWidget {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   backgroundColor: Colors.orange,
-                                  content: MyText(
+                                  content: AppText(
                                     color: AppColors.kWhite,
-                                    text: 'Invalid file format, please upload file'.tr,
+                                    'Invalid file format, please upload file'.tr,
                                   ),
                                 ),
                               );
@@ -292,9 +286,9 @@ class SendCommissionView extends StatelessWidget {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     backgroundColor: Colors.green,
-                                    content: MyText(
+                                    content: AppText(
                                       color: AppColors.kWhite,
-                                      text: 'Request sent successfully'.tr,
+                                      'Request sent successfully'.tr,
                                     ),
                                   ),
                                 );
@@ -304,16 +298,16 @@ class SendCommissionView extends StatelessWidget {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     backgroundColor: Colors.red,
-                                    content: MyText(
+                                    content: AppText(
                                       color: AppColors.kWhite,
-                                      text: 'Error: ${e.toString()}'.tr,
+                                      'Error: ${e.toString()}'.tr,
                                     ),
                                   ),
                                 );
                               }
                             }
                           },
-                          text: 'Add commission'.tr,
+                          'Add commission'.tr,
                         ),
                       ],
                     ),

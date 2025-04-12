@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../../../../common/app_text.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
-import '../../../../widgets/my_text.dart';
 
 class ProfileItem extends StatelessWidget {
   final String label;
@@ -16,10 +16,10 @@ class ProfileItem extends StatelessWidget {
     return Column(
       children: [
         ListTile(
-          leading: MyText(
-            text: label.tr,
+          leading: AppText(
+            label.tr,
             color: AppColors.textColor,
-            fontSize: 16.sp,
+            size: 16.sp,
           ),
           onTap: () {},
           trailing: IconButton(

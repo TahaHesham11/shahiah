@@ -5,13 +5,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../common/alert_message.dart';
+import '../../../../../../common/app_text.dart';
 import '../../../../../../common/loader/app_loader.dart';
 import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../../feature/user/modules/more/more_imports.dart';
 import '../../../widgets/my_button.dart';
-import '../../../widgets/my_text.dart';
 import '../../../widgets/text_form_field.dart';
 import '../../../widgets/validate.dart';
 import '../../auth/change_password/change_password_view.dart';
@@ -59,10 +59,10 @@ class AccountDataView extends StatelessWidget {
                             ),
                             Expanded(
                               child: Center(
-                                child: MyText(
-                                  text: 'Basic account data'.tr,
+                                child: AppText(
+                                  'Basic account data'.tr,
                                   color: AppColors.kWhite,
-                                  fontSize: 18,
+                                  size: 18,
                                 ),
                               ),
                             ),
@@ -93,17 +93,17 @@ class AccountDataView extends StatelessWidget {
                         ),
                         child: Column(
                           children: [
-                            MyText(
-                              text: 'Basic account data'.tr,
-                              fontSize: 16.sp,
+                            AppText(
+                              'Basic account data'.tr,
+                              size: 16.sp,
                               color: AppColors.kBlack,
-                              fontWeight: FontWeight.w400,
+                              weight: FontWeight.w400,
                             ),
                             Align(
                               alignment: AlignmentDirectional.topStart,
-                              child: MyText(
-                                text: 'Full name'.tr,
-                                fontSize: 12.sp,
+                              child: AppText(
+                                'Full name'.tr,
+                                size: 12.sp,
                                 color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.only(bottom: 5.r),
                               ),
@@ -116,9 +116,9 @@ class AccountDataView extends StatelessWidget {
                             ),
                             Align(
                               alignment: AlignmentDirectional.topStart,
-                              child: MyText(
-                                text: 'Phone number'.tr,
-                                fontSize: 12,
+                              child: AppText(
+                                'Phone number'.tr,
+                                size: 12,
                                 color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
@@ -131,9 +131,9 @@ class AccountDataView extends StatelessWidget {
                             ),
                             Align(
                               alignment: AlignmentDirectional.topStart,
-                              child: MyText(
-                                text: 'Name'.tr,
-                                fontSize: 12.sp,
+                              child: AppText(
+                                'Name'.tr,
+                                size: 12.sp,
                                 color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
@@ -146,9 +146,9 @@ class AccountDataView extends StatelessWidget {
                             ),
                             Align(
                               alignment: AlignmentDirectional.topStart,
-                              child: MyText(
-                                text: 'Registration date'.tr,
-                                fontSize: 12,
+                              child: AppText(
+                                'Registration date'.tr,
+                                size: 12,
                                 color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
@@ -161,9 +161,9 @@ class AccountDataView extends StatelessWidget {
                             ),
                             Align(
                               alignment: AlignmentDirectional.topStart,
-                              child: MyText(
-                                text: 'Email Address'.tr,
-                                fontSize: 12,
+                              child: AppText(
+                                'Email Address'.tr,
+                                size: 12,
                                 color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
@@ -191,17 +191,17 @@ class AccountDataView extends StatelessWidget {
                         ),
                         child: Column(
                           children: [
-                            MyText(
-                              text: 'Basic account data'.tr,
-                              fontSize: 16.sp,
+                            AppText(
+                              'Basic account data'.tr,
+                              size: 16.sp,
                               color: AppColors.kBlack,
-                              fontWeight: FontWeight.w400,
+                              weight: FontWeight.w400,
                             ),
                             Align(
                               alignment: AlignmentDirectional.topStart,
-                              child: MyText(
-                                text: 'Family name'.tr,
-                                fontSize: 12.sp,
+                              child: AppText(
+                                'Family name'.tr,
+                                size: 12.sp,
                                 color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
@@ -214,9 +214,9 @@ class AccountDataView extends StatelessWidget {
                             ),
                             Align(
                               alignment: AlignmentDirectional.topStart,
-                              child: MyText(
-                                text: 'Family image'.tr,
-                                fontSize: 12.sp,
+                              child: AppText(
+                                'Family image'.tr,
+                                size: 12.sp,
                                 color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
@@ -234,9 +234,9 @@ class AccountDataView extends StatelessWidget {
                                         width: 100.w, height: 100.h, cubit.getProfileProviderModel!.family!.image!)),
                             Align(
                               alignment: AlignmentDirectional.topStart,
-                              child: MyText(
-                                text: 'Additional photos'.tr,
-                                fontSize: 12.sp,
+                              child: AppText(
+                                'Additional photos'.tr,
+                                size: 12.sp,
                                 color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
@@ -277,9 +277,9 @@ class AccountDataView extends StatelessWidget {
                             ),
                             Align(
                               alignment: AlignmentDirectional.topStart,
-                              child: MyText(
-                                text: 'Categories'.tr,
-                                fontSize: 12.sp,
+                              child: AppText(
+                                'Categories'.tr,
+                                size: 12.sp,
                                 color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
@@ -305,11 +305,11 @@ class AccountDataView extends StatelessWidget {
                                         color: isSelected ? Colors.green : AppColors.kPrimary,
                                       ),
                                       child: Center(
-                                        child: MyText(
+                                        child: AppText(
                                           textAlign: TextAlign.center,
-                                          fontSize: 12.sp,
+                                          size: 12.sp,
                                           color: AppColors.kWhite,
-                                          text: cubit.getProfileProviderModel!.family!.categories![index].name!,
+                                          cubit.getProfileProviderModel!.family!.categories![index].name!,
                                         ),
                                       ),
                                     ),
@@ -319,9 +319,9 @@ class AccountDataView extends StatelessWidget {
                             ),
                             Align(
                               alignment: AlignmentDirectional.topStart,
-                              child: MyText(
-                                text: 'Professional license photo'.tr,
-                                fontSize: 12.sp,
+                              child: AppText(
+                                'Professional license photo'.tr,
+                                size: 12.sp,
                                 color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
@@ -346,9 +346,9 @@ class AccountDataView extends StatelessWidget {
                             ),
                             Align(
                               alignment: AlignmentDirectional.topStart,
-                              child: MyText(
-                                text: 'About the family'.tr,
-                                fontSize: 12.sp,
+                              child: AppText(
+                                'About the family'.tr,
+                                size: 12.sp,
                                 color: AppColors.kPrimary,
                                 margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
                               ),
@@ -380,7 +380,7 @@ class AccountDataView extends StatelessWidget {
                         onPressed: () {
                           NamedNavigatorImpl.push(const ChangePasswordView());
                         },
-                        text: 'Update password'.tr,
+                        'Update password'.tr,
                       )
                     ],
                   )

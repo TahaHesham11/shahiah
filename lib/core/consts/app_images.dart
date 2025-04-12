@@ -16,8 +16,8 @@ class AppImages {
   static const String fav = 'assets/svgs/fav.svg';
   static const String chatIcon = 'assets/svgs/chatIcon.svg';
 
-  static const commission = 'assets/images/commission.svg';
-  static const productManagement = 'assets/images/productManagement.svg';
+  static const commission = 'assets/svgs/commission.svg';
+  static const productManagement = 'assets/svgs/productManagement.svg';
 
   static const String twitter = 'assets/svgs/twitter.svg';
   static const String instagram = 'assets/svgs/instagram.svg';

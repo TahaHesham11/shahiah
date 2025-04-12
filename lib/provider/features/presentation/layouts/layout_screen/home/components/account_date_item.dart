@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../widgets/my_text.dart';
+import '../../../../../../../common/app_text.dart';
 
 class AccountDateItem extends StatelessWidget {
   final String image;
@@ -34,8 +34,8 @@ class AccountDateItem extends StatelessWidget {
               SizedBox(width: 8.w), // مسافة صغيرة بين الصورة والنص
               Expanded(
                 // تأكد من أن النص لا يتجاوز المساحة المتاحة
-                child: MyText(
-                  text: title,
+                child: AppText(
+                  title,
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.bold,
@@ -45,8 +45,8 @@ class AccountDateItem extends StatelessWidget {
             ],
           ),
           SizedBox(height: 8.h), // مسافة بين العنوان والنص
-          MyText(
-            text: text,
+          AppText(
+            text,
             style: TextStyle(
               fontSize: 12.sp,
               color: Colors.grey,

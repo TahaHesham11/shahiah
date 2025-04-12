@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/consts/app_colors.dart';
 
+import '../../../../common/app_text.dart';
+import '../../../../core/consts/app_colors.dart';
 import '../../../../core/helpers/translation/all_translation.dart';
-import 'my_text.dart';
 
 class CustomYellowButton extends StatelessWidget {
   final String text;
@@ -25,8 +25,8 @@ class CustomYellowButton extends StatelessWidget {
               Icons.add,
               color: AppColors.kWhite,
             ),
-            MyText(
-              text: text.tr,
+            AppText(
+              text.tr,
               color: AppColors.kWhite,
             )
           ],

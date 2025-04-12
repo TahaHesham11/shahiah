@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../../../../common/app_text.dart';
 import '../../../../../../../common/loader/app_loader.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/consts/strings.dart';
@@ -12,7 +13,6 @@ import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../../../feature/user/modules/more/more_imports.dart';
 import '../../../../widgets/custom_app_bar.dart';
-import '../../../../widgets/my_text.dart';
 import '../../../more_view/account_data/account_data_view.dart';
 import '../components/profile_item.dart';
 
@@ -53,12 +53,12 @@ class ProfileView extends StatelessWidget {
                                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    MyText(
-                                      text: cubit.getProfileProviderModel!.fullName!,
+                                    AppText(
+                                      cubit.getProfileProviderModel!.fullName!,
                                       color: AppColors.kPrimary,
                                     ),
-                                    MyText(
-                                      text: cubit.getProfileProviderModel!.family!.name!,
+                                    AppText(
+                                      cubit.getProfileProviderModel!.family!.name!,
                                       color: AppColors.textColor,
                                     ),
                                   ],
@@ -87,7 +87,7 @@ class ProfileView extends StatelessWidget {
                           children: [
                             const Icon(Icons.settings, color: AppColors.kPrimary),
                             SizedBox(width: 10.w),
-                            MyText(text: 'Settings'.tr, color: AppColors.kPrimary)
+                            AppText('Settings'.tr, color: AppColors.kPrimary)
                           ],
                         ),
                         Row(
@@ -97,7 +97,7 @@ class ProfileView extends StatelessWidget {
                             SizedBox(
                               width: 10.w,
                             ),
-                            MyText(text: 'Notifications'.tr),
+                            AppText('Notifications'.tr),
                             const Spacer(),
                             BlocBuilder<ProfileCubit, ProfileState>(
                               builder: (context, state) {

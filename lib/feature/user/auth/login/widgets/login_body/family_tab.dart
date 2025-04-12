@@ -29,7 +29,7 @@ class FamilyTab extends StatelessWidget {
             Align(
               alignment: AlignmentDirectional.topStart,
               child: CustomTextButton(
-                text: 'Forgot password ?'.tr,
+                'Forgot password ?'.tr,
                 color: AppColors.kPrimary,
                 onPressed: () => NamedNavigatorImpl.push(const ForgetPasswordView()),
               ),
@@ -40,7 +40,7 @@ class FamilyTab extends StatelessWidget {
               onPressed: () => cubit.login(),
             ),
             CustomTextButton(
-              text: 'Create a new account'.tr,
+              'Create a new account'.tr,
               onPressed: () => NamedNavigatorImpl.push(FamilyRegisterView()),
             ),
           ],

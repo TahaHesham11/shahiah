@@ -9,8 +9,9 @@ import '../../../core/helpers/extensions.dart';
 class CustomNavBar extends StatelessWidget {
   final int index;
   final Function(int index) onTap;
+  final bool isUser;
 
-  const CustomNavBar({super.key, required this.index, required this.onTap});
+  const CustomNavBar({super.key, required this.index, required this.onTap, required this.isUser});
 
   @override
   Widget build(BuildContext context) {
@@ -29,34 +30,61 @@ class CustomNavBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          bottomNavigationItem(index: 0, icon: AppImages.home, title: 'الرئيسية'),
-          bottomNavigationItem(index: 1, icon: AppImages.fav, title: 'المفضلات'),
-          bottomNavigationItem(index: 2, icon: AppImages.chatIcon, title: ''),
-          bottomNavigationItem(index: 3, icon: AppImages.profile, title: 'الملف الشخصي'),
-          bottomNavigationItem(index: 4, icon: AppImages.more, title: 'المزيد'),
+          _btnItem(
+            index: 0,
+            icon: AppImages.home,
+            title: 'الرئيسية',
+          ),
+          _btnItem(
+            index: 1,
+            icon: isUser == true ? AppImages.fav : AppImages.productManagement,
+            title: isUser == true ? 'المفضلات' : 'المنتجات',
+          ),
+          _btnItem(
+            index: 2,
+            icon: AppImages.chatIcon,
+            title: '',
+          ),
+          _btnItem(
+            index: 3,
+            icon: isUser == true ? AppImages.profile : AppImages.commission,
+            title: isUser == true ? 'الملف الشخصي' : 'العمولات',
+          ),
+          _btnItem(
+            index: 4,
+            icon: AppImages.more,
+            title: 'المزيد',
+          ),
         ],
       ),
     );
   }
 
-  Widget bottomNavigationItem({required String icon, required int index, required String title}) {
+  Widget _btnItem({required String icon, required int index, required String title}) {
     return GestureDetector(
       onTap: () => onTap(index),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SvgPicture.asset(
-            icon,
+          SizedBox(
             width: index == 2 ? 35 : 25.w,
             height: index == 2 ? 35 : 25.h,
-            colorFilter: index == 2
-                ? null
-                : ColorFilter.mode(
-                    index == index ? AppColors.kPrimary : AppColors.kBlack,
-                    BlendMode.srcIn,
-                  ),
+            child: SvgPicture.asset(
+              icon,
+              width: index == 2 ? 35 : 25.w,
+              height: index == 2 ? 35 : 25.h,
+              colorFilter: index == 2
+                  ? null
+                  : ColorFilter.mode(
+                      index == index ? AppColors.kPrimary : AppColors.kBlack,
+                      BlendMode.srcIn,
+                    ),
+            ),
           ),
-          AppText(title),
+          AppText(
+            title,
+            maxLines: 2,
+          ),
           if (index == 2) 8.sbH,
         ],
       ),

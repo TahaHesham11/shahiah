@@ -13,14 +13,15 @@ class CustomTextButton extends StatelessWidget {
   final TextDecoration? decoration;
 
   const CustomTextButton(
-      {super.key,
-      required this.text,
-      required this.onPressed,
-      this.color,
-      this.margin,
-      this.maxLines,
-      this.decoration,
-      this.fontSize});
+    this.text, {
+    super.key,
+    required this.onPressed,
+    this.color,
+    this.margin,
+    this.maxLines,
+    this.decoration,
+    this.fontSize,
+  });
 
   @override
   Widget build(BuildContext context) {

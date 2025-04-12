@@ -4,12 +4,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../common/alert_message.dart';
+import '../../../../../../common/app_text.dart';
 import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../widgets/custom_text_button.dart';
 import '../../../widgets/my_button.dart';
-import '../../../widgets/my_text.dart';
 import '../../../widgets/title_text.dart';
 import '../registration_successfully/view/registration_successfully_view.dart';
 import 'components/code_pin.dart';
@@ -68,16 +68,15 @@ class VerificationView extends StatelessWidget {
                                     title: 'Enter OTP verification number'.tr,
                                     textAlign: TextAlign.center,
                                   ),
-                                  MyText(
-                                    text:
-                                        'Verification number has been sent to your mobile phone. Please enter the number.'
-                                            .tr,
+                                  AppText(
+                                    'Verification number has been sent to your mobile phone. Please enter the number.'
+                                        .tr,
                                     textAlign: TextAlign.center,
                                     margin: EdgeInsetsDirectional.only(top: 20.r, bottom: 30.r),
                                   ),
-                                  MyText(
-                                    text: phone,
-                                    fontSize: 18.sp,
+                                  AppText(
+                                    phone,
+                                    size: 18.sp,
                                     color: AppColors.kBlack,
                                   ),
                                   PinCode(controller: cubit.verificationOtp),
@@ -89,7 +88,7 @@ class VerificationView extends StatelessWidget {
                                         cubit.verifyAccount(phone);
                                       }
                                     },
-                                    text: 'verification'.tr,
+                                    'verification'.tr,
                                     margin: EdgeInsetsDirectional.only(top: 10.r),
                                   ),
                                   BlocBuilder(
@@ -137,7 +136,7 @@ class VerificationView extends StatelessWidget {
                                                 color: AppColors.textColor,
                                               ),
                                               CustomTextButton(
-                                                text: 'Back to register'.tr,
+                                                'Back to register'.tr,
                                                 onPressed: () {
                                                   NamedNavigatorImpl.pop();
                                                 },

@@ -43,7 +43,7 @@ class CustomButton extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
         backgroundColor: color ?? AppColors.kPrimary,
         alignment: Alignment.center,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(radius ?? 34))),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(radius ?? 8))),
         textStyle: TextStyle(
             color: textColor ?? AppColors.kWhite,
             fontSize: 16.sp,

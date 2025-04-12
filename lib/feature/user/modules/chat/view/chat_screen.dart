@@ -39,10 +39,11 @@ class _ChatDetailsViewState extends State<ChatDetailsView> {
   void initState() {
     super.initState();
     final cubit = ChatCubit.of(context);
-    cubit.connectChatChannel(widget.chatId);
+    cubit.initPusher();
     cubit.showShat('${widget.chatId}');
-
+    cubit.connectChatChannel(widget.chatId);
     WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom());
+    super.initState();
   }
 
   @override

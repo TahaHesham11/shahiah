@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../../../../common/app_text.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../../../feature/user/modules/more/more_imports.dart';
 import '../../../../widgets/custom_drop_down.dart';
-import '../../../../widgets/my_text.dart';
 
 class AddressItem extends StatelessWidget {
   final ProfileCubit cubit;
@@ -17,10 +17,10 @@ class AddressItem extends StatelessWidget {
       children: [
         Align(
           alignment: AlignmentDirectional.topStart,
-          child: MyText(
+          child: AppText(
             color: AppColors.kPrimary,
-            text: 'Region'.tr,
-            fontSize: 14.sp,
+            'Region'.tr,
+            size: 14.sp,
             margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
           ),
         ),
@@ -30,10 +30,10 @@ class AddressItem extends StatelessWidget {
             hintText: cubit.getProfileProviderModel!.family!.region!.name!),
         Align(
           alignment: AlignmentDirectional.topStart,
-          child: MyText(
+          child: AppText(
             color: AppColors.kPrimary,
-            text: 'City'.tr,
-            fontSize: 14.sp,
+            'City'.tr,
+            size: 14.sp,
             margin: EdgeInsetsDirectional.symmetric(
               vertical: 10.r,
             ),
@@ -45,10 +45,10 @@ class AddressItem extends StatelessWidget {
             hintText: cubit.getProfileProviderModel!.family!.city!.name!),
         Align(
           alignment: AlignmentDirectional.topStart,
-          child: MyText(
+          child: AppText(
             color: AppColors.kPrimary,
-            text: 'District'.tr,
-            fontSize: 14.sp,
+            'District'.tr,
+            size: 14.sp,
             margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
           ),
         ),

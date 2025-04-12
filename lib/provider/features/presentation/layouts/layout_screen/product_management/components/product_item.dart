@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../../../../common/app_text.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../../../core/models/home/products_model.dart';
 import '../../../../widgets/my_button.dart';
-import '../../../../widgets/my_text.dart';
 import '../../../more_view/edit_product/view/edit_product_view.dart';
 import '../cubit/product_management_cubit.dart';
 
@@ -62,17 +62,17 @@ class ProductItem extends StatelessWidget {
                             context: context,
                             builder: (context) => AlertDialog(
                               title: Center(
-                                child: MyText(
-                                  fontSize: 20.sp,
-                                  fontWeight: FontWeight.bold,
+                                child: AppText(
+                                  size: 20.sp,
+                                  weight: FontWeight.bold,
                                   color: AppColors.kBlack,
-                                  text: 'Delete the product'.tr,
+                                  'Delete the product'.tr,
                                 ),
                               ),
-                              content: MyText(
+                              content: AppText(
                                   color: AppColors.kBlack,
                                   textAlign: TextAlign.center,
-                                  text: 'Are you sure you want to delete this product?'.tr),
+                                  'Are you sure you want to delete this product?'.tr),
                               actions: [
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -81,7 +81,7 @@ class ProductItem extends StatelessWidget {
                                       onPressed: () {
                                         Navigator.pop(context);
                                       },
-                                      text: 'Cancel'.tr,
+                                      'Cancel'.tr,
                                       textColor: AppColors.kPrimary,
                                       background: AppColors.kWhite,
                                       border: Border.all(color: AppColors.kPrimary),
@@ -92,7 +92,7 @@ class ProductItem extends StatelessWidget {
                                         cubit.deleteOneMeals(id: mealsData!.id!);
                                         Navigator.pop(context);
                                       },
-                                      text: 'Delete'.tr,
+                                      'Delete'.tr,
                                       width: 100.w,
                                     ),
                                   ],
@@ -116,16 +116,16 @@ class ProductItem extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    MyText(
-                      text: mealsData?.name ?? '',
-                      fontSize: 15.sp,
+                    AppText(
+                      mealsData?.name ?? '',
+                      size: 15.sp,
                       margin: EdgeInsetsDirectional.only(bottom: 10.r),
                     ),
                     const Spacer(),
-                    MyText(text: mealsData?.price ?? '', color: AppColors.kPrimary),
+                    AppText(mealsData?.price ?? '', color: AppColors.kPrimary),
                   ],
                 ),
-                MyText(text: mealsData?.description ?? '', fontSize: 14.sp),
+                AppText(mealsData?.description ?? '', size: 14.sp),
               ],
             ),
           )

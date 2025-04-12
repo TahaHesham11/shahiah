@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../../../core/consts/app_colors.dart';
 
-import '../../../../widgets/my_text.dart';
+import '../../../../../../../common/app_text.dart';
+import '../../../../../../../core/consts/app_colors.dart';
 
 class AccountStatisticsItem extends StatelessWidget {
   final String text;
@@ -20,17 +20,17 @@ class AccountStatisticsItem extends StatelessWidget {
           children: [
             Expanded(
               flex: 2,
-              child: MyText(
-                text: text,
-                fontSize: 16,
+              child: AppText(
+                text,
+                size: 16,
                 color: AppColors.textColor,
               ),
             ),
             Expanded(
               flex: 1,
-              child: MyText(
-                text: title,
-                fontSize: 16,
+              child: AppText(
+                title,
+                size: 16,
                 color: AppColors.textColor,
                 margin: EdgeInsetsDirectional.only(start: 10.r),
               ),

@@ -27,13 +27,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../../../../common/app_text.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../../../core/models/entity/location_data.dart';
 import '../../../../widgets/custom_drop_down.dart';
 import '../../../../widgets/my_button.dart';
-import '../../../../widgets/my_text.dart';
 import '../../../../widgets/text_form_field.dart';
 import '../../../../widgets/title_text.dart';
 import '../../../../widgets/validate.dart';
@@ -73,16 +73,16 @@ class FamilyRegisterView extends StatelessWidget {
                               children: [
                                 Image.asset(AppImages.logo, width: 116.w, height: 116.h),
                                 TitleText(title: 'Register a new account'.tr, textAlign: TextAlign.center),
-                                MyText(
-                                  text: 'Welcome, please register your data to continue'.tr,
+                                AppText(
+                                  'Welcome, please register your data to continue'.tr,
                                   textAlign: TextAlign.center,
                                   margin: EdgeInsetsDirectional.only(top: 20.r, bottom: 30.r),
                                 ),
                                 Align(
                                   alignment: AlignmentDirectional.topStart,
-                                  child: MyText(
-                                    text: 'Full name'.tr,
-                                    fontSize: 14.sp,
+                                  child: AppText(
+                                    'Full name'.tr,
+                                    size: 14.sp,
                                     margin: EdgeInsetsDirectional.only(bottom: 10.r),
                                   ),
                                 ),
@@ -104,9 +104,9 @@ class FamilyRegisterView extends StatelessWidget {
                                 ),
                                 Align(
                                   alignment: AlignmentDirectional.topStart,
-                                  child: MyText(
-                                    text: 'Mobile number *'.tr,
-                                    fontSize: 14.sp,
+                                  child: AppText(
+                                    'Mobile number *'.tr,
+                                    size: 14.sp,
                                     margin: EdgeInsetsDirectional.symmetric(
                                       vertical: 10.r,
                                     ),
@@ -120,9 +120,9 @@ class FamilyRegisterView extends StatelessWidget {
                                 ),
                                 Align(
                                   alignment: AlignmentDirectional.topStart,
-                                  child: MyText(
-                                    text: 'Email Address'.tr,
-                                    fontSize: 14.sp,
+                                  child: AppText(
+                                    'Email Address'.tr,
+                                    size: 14.sp,
                                     margin: EdgeInsetsDirectional.symmetric(
                                       vertical: 10.r,
                                     ),
@@ -136,9 +136,9 @@ class FamilyRegisterView extends StatelessWidget {
                                 ),
                                 Align(
                                   alignment: AlignmentDirectional.topStart,
-                                  child: MyText(
-                                    text: 'description'.tr,
-                                    fontSize: 14.sp,
+                                  child: AppText(
+                                    'description'.tr,
+                                    size: 14.sp,
                                     margin: EdgeInsetsDirectional.only(bottom: 10.r, top: 10.r),
                                   ),
                                 ),
@@ -150,9 +150,9 @@ class FamilyRegisterView extends StatelessWidget {
                                 ),
                                 Align(
                                   alignment: AlignmentDirectional.topStart,
-                                  child: MyText(
-                                    text: 'Region'.tr,
-                                    fontSize: 14.sp,
+                                  child: AppText(
+                                    'Region'.tr,
+                                    size: 14.sp,
                                     margin: EdgeInsetsDirectional.symmetric(
                                       vertical: 10.r,
                                     ),
@@ -164,8 +164,8 @@ class FamilyRegisterView extends StatelessWidget {
                                     return DropDown<RegionData>(
                                       border: Border.all(color: AppColors.kBlack),
                                       list: cubit.regions,
-                                      headerBuilder: (p0, p1, p2) => MyText(text: p1.name!),
-                                      listItemBuilder: (p0, p1, p2, p3) => MyText(text: p1.name!),
+                                      headerBuilder: (p0, p1, p2) => AppText(p1.name!),
+                                      listItemBuilder: (p0, p1, p2, p3) => AppText(p1.name!),
                                       hintText: 'Select region'.tr,
                                       onChanged: (p0) {
                                         cubit.selectedRegion = p0;
@@ -186,9 +186,9 @@ class FamilyRegisterView extends StatelessWidget {
                                 ),
                                 Align(
                                   alignment: AlignmentDirectional.topStart,
-                                  child: MyText(
-                                    text: 'City'.tr,
-                                    fontSize: 14.sp,
+                                  child: AppText(
+                                    'City'.tr,
+                                    size: 14.sp,
                                     margin: EdgeInsetsDirectional.symmetric(
                                       vertical: 10.r,
                                     ),
@@ -200,8 +200,8 @@ class FamilyRegisterView extends StatelessWidget {
                                     return DropDown<CityData>(
                                       border: Border.all(color: AppColors.kBlack),
                                       list: cubit.filteredCities,
-                                      headerBuilder: (p0, p1, p2) => MyText(text: p1.name!),
-                                      listItemBuilder: (p0, p1, p2, p3) => MyText(text: p1.name!),
+                                      headerBuilder: (p0, p1, p2) => AppText(p1.name!),
+                                      listItemBuilder: (p0, p1, p2, p3) => AppText(p1.name!),
                                       hintText: 'Select city'.tr,
                                       onChanged: (p0) {
                                         cubit.selectedCity = p0;
@@ -222,9 +222,9 @@ class FamilyRegisterView extends StatelessWidget {
                                 ),
                                 Align(
                                   alignment: AlignmentDirectional.topStart,
-                                  child: MyText(
-                                    text: 'District'.tr,
-                                    fontSize: 14.sp,
+                                  child: AppText(
+                                    'District'.tr,
+                                    size: 14.sp,
                                     margin: EdgeInsetsDirectional.symmetric(
                                       vertical: 10.r,
                                     ),
@@ -236,8 +236,8 @@ class FamilyRegisterView extends StatelessWidget {
                                     return DropDown<DistrictData>(
                                       border: Border.all(color: AppColors.kBlack),
                                       list: cubit.filteredDistricts,
-                                      headerBuilder: (p0, p1, p2) => MyText(text: p1.name!),
-                                      listItemBuilder: (p0, p1, p2, p3) => MyText(text: p1.name!),
+                                      headerBuilder: (p0, p1, p2) => AppText(p1.name!),
+                                      listItemBuilder: (p0, p1, p2, p3) => AppText(p1.name!),
                                       hintText: 'Select district'.tr,
                                       onChanged: (p0) {
                                         cubit.selectedDistrict = p0;
@@ -257,9 +257,9 @@ class FamilyRegisterView extends StatelessWidget {
                                 ),
                                 Align(
                                   alignment: AlignmentDirectional.topStart,
-                                  child: MyText(
-                                    text: 'Password *'.tr,
-                                    fontSize: 14.r,
+                                  child: AppText(
+                                    'Password *'.tr,
+                                    size: 14.r,
                                     margin: EdgeInsetsDirectional.only(top: 25.r, bottom: 10.r),
                                   ),
                                 ),
@@ -284,9 +284,9 @@ class FamilyRegisterView extends StatelessWidget {
                                 ),
                                 Align(
                                   alignment: AlignmentDirectional.topStart,
-                                  child: MyText(
-                                    text: 'Confirm password'.tr,
-                                    fontSize: 14.r,
+                                  child: AppText(
+                                    'Confirm password'.tr,
+                                    size: 14.r,
                                     margin: EdgeInsetsDirectional.only(top: 25.r, bottom: 10.r),
                                   ),
                                 ),
@@ -316,7 +316,7 @@ class FamilyRegisterView extends StatelessWidget {
                                           FinalRegisterView(cubit: cubit, phone: cubit.phoneNumber.text));
                                     }
                                   },
-                                  text: 'Follow up'.tr,
+                                  'Follow up'.tr,
                                   margin: EdgeInsetsDirectional.only(top: 25.r),
                                 ),
                               ],

@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../../../common/app_text.dart';
 import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../widgets/custom_app_bar.dart';
 import '../../../widgets/my_button.dart';
-import '../../../widgets/my_text.dart';
 import '../../../widgets/text_form_field.dart';
 import '../../../widgets/validate.dart';
 import '../web_view/web_view_screen.dart';
@@ -32,34 +32,33 @@ class PaymentView extends StatelessWidget {
                 key: cubit.formKey,
                 child: Column(
                   children: [
-                    CustomAppBar(
-                      text: 'Commission'.tr,
-                    ),
+                    CustomAppBar(text: 'Commission'.tr),
                     Padding(
                       padding: EdgeInsets.all(20.0.r),
                       child: Column(
                         children: [
                           // CustomYellowButton(
-                          //   text: 'Add commission'.tr,
+                          //   'Add commission'.tr,
                           //   onTap: () {},
                           // ),
                           Align(
-                              alignment: AlignmentDirectional.topStart,
-                              child: MyText(
-                                  fontSize: 20.sp,
-                                  margin: EdgeInsetsDirectional.only(bottom: 10.r),
-                                  text: 'Fee calculation'.tr)),
-                          MyText(
+                            alignment: AlignmentDirectional.topStart,
+                            child: AppText(
+                              size: 20.sp,
+                              margin: EdgeInsetsDirectional.only(bottom: 10.r),
+                              'Fee calculation'.tr,
+                            ),
+                          ),
+                          AppText(
                               textAlign: TextAlign.center,
-                              text:
-                                  '“I pledge and swear to God that I will pay the platform fees, which are 5% of the sale value, through the Shahiya platform.”'
-                                      .tr),
+                              '“I pledge and swear to God that I will pay the platform fees, which are 5% of the sale value, through the Shahiya platform.”'
+                                  .tr),
                           Align(
                               alignment: AlignmentDirectional.topStart,
-                              child: MyText(
+                              child: AppText(
                                   color: AppColors.kPrimary,
                                   margin: EdgeInsetsDirectional.symmetric(vertical: 15.r),
-                                  text: 'selling price'.tr)),
+                                  'selling price'.tr)),
                           CustomFormField(
                             controller: cubit.price,
                             hintText: 'Enter the selling price'.tr,
@@ -68,10 +67,10 @@ class PaymentView extends StatelessWidget {
                           ),
                           Align(
                               alignment: AlignmentDirectional.topStart,
-                              child: MyText(
+                              child: AppText(
                                   color: AppColors.kPrimary,
                                   margin: EdgeInsetsDirectional.symmetric(vertical: 15.r),
-                                  text: 'View due fees'.tr)),
+                                  'View due fees'.tr)),
                           // CustomFormField(
                           //   controller: cubit.viewDueFees,
                           //   hintText: '120'.tr,
@@ -93,36 +92,34 @@ class PaymentView extends StatelessWidget {
                                 }
                               }
                             },
-                            text: 'Add commission'.tr,
+                            'Add commission'.tr,
                           ),
 
-                          MyText(
+                          AppText(
                               margin: EdgeInsetsDirectional.symmetric(vertical: 10.r),
                               textAlign: TextAlign.center,
-                              text:
-                                  'If the amount due is less than 10 riyals, payment is made via bank transfer. Otherwise, payment is made via payment gateways.'
-                                      .tr),
-                          MyText(text: 'Commission rate 5%'.tr),
+                              'If the amount due is less than 10 riyals, payment is made via bank transfer. Otherwise, payment is made via payment gateways.'
+                                  .tr),
+                          AppText('Commission rate 5%'.tr),
                           Align(
                             alignment: AlignmentDirectional.topStart,
-                            child: MyText(
+                            child: AppText(
                               margin: EdgeInsetsDirectional.symmetric(vertical: 15.r),
-                              text: 'payment method'.tr,
+                              'payment method'.tr,
                               color: AppColors.textColor,
-                              fontSize: 20.sp,
+                              size: 20.sp,
                             ),
                           ),
-                          MyText(
+                          AppText(
                               textAlign: TextAlign.center,
-                              text:
-                                  'Pay by bank transfer to one of the following accounts, then fill out the transfer form and wait a week for the transfer.'
-                                      .tr),
+                              'Pay by bank transfer to one of the following accounts, then fill out the transfer form and wait a week for the transfer.'
+                                  .tr),
                           // Align(
                           //   alignment: AlignmentDirectional.topStart,
                           //   child: MyText(
                           //     margin: EdgeInsetsDirectional.only(
                           //         top: 20.r, bottom: 10.r),
-                          //     text: 'Electronic payment'.tr,
+                          //     'Electronic payment'.tr,
                           //     color: AppColors.myColor,
                           //   ),
                           // ),

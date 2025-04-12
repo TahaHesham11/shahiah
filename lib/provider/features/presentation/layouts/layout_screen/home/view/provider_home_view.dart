@@ -14,7 +14,6 @@ import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../../../feature/user/modules/home/cubit/home_cubit.dart';
 import '../../../../../../../feature/user/modules/more/more_imports.dart';
-import '../../../../widgets/my_text.dart';
 import '../../../../widgets/title_text.dart';
 import '../../../more_view/notification/notification_view.dart';
 import '../components/account_date_item.dart';
@@ -60,8 +59,8 @@ class ProviderHomeScreen extends StatelessWidget {
                     child: Row(
                       children: [
                         Image.asset(AppImages.logo, width: 40.w, height: 40.h),
-                        MyText(text: '${'Welcome'.tr} '),
-                        MyText(text: UserPreferencesHelper().getUserPreference()?.provider?.family?.name ?? ''),
+                        AppText('${'Welcome'.tr} '),
+                        AppText(UserPreferencesHelper().getUserPreference()?.provider?.family?.name ?? ''),
                         const Spacer(),
                         CircleAvatar(
                           radius: 20.r,
@@ -145,7 +144,7 @@ class ProviderHomeScreen extends StatelessWidget {
                               //   child: AccountDateItem(
                               //       image: AppImages.number,
                               //       title: 'Identification number'.tr,
-                              //       text: ProfileCubit.of(context)
+                              //       ProfileCubit.of(context)
                               //           .getProfileProviderModel!
                               //           .data!
                               //           .family.),
@@ -247,14 +246,10 @@ class ProviderHomeScreen extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        MyText(
-                          text: 'Chats'.tr,
-                          fontSize: 16,
-                          color: AppColors.textColor,
-                        ),
-                        MyText(
-                          text: '${cubit.statisticsProviderModel!.data!.chatCount!}',
-                          fontSize: 16,
+                        AppText('Chats'.tr, size: 16, color: AppColors.textColor),
+                        AppText(
+                          '${cubit.statisticsProviderModel!.data!.chatCount!}',
+                          size: 16,
                           color: AppColors.textColor,
                           margin: EdgeInsetsDirectional.only(start: 10.r),
                         ),

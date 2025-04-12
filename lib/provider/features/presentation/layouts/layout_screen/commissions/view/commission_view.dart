@@ -34,10 +34,10 @@ class CommissionScreen extends StatelessWidget {
                       Padding(
                         padding: EdgeInsets.only(top: 25.0.r),
                         child: CustomButton(
-                          buttonText: 'Add commission'.tr,
                           borderColor: AppColors.kSecondary,
                           color: AppColors.kSecondary,
                           radius: 8,
+                          buttonText: 'Add commission'.tr,
                           onBtnTap: () => NamedNavigatorImpl.push(const SendCommissionView()),
                         ),
                       ),

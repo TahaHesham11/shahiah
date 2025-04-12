@@ -37,8 +37,8 @@ class AppText extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(boxShadow: boxShadow ?? []),
-      padding: padding,
-      margin: margin,
+      padding: padding ?? EdgeInsets.zero,
+      margin: margin ?? EdgeInsets.zero,
       child: Text(
         text,
         textAlign: textAlign ?? (centerText == true ? TextAlign.center : TextAlign.start),

@@ -3,20 +3,20 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../../../../common/alert_message.dart';
+import '../../../../../../../common/app_text.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
-import '../../add_product_success/view/add_product_success_view.dart';
+import '../../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../../data/models/provider/meals/get_category_provider_model.dart';
 import '../../../../widgets/custom_app_bar.dart';
 import '../../../../widgets/custom_drop_down.dart';
 import '../../../../widgets/my_button.dart';
-import '../../../../widgets/my_text.dart';
 import '../../../../widgets/text_form_field.dart';
-
-import '../../../../../../../common/alert_message.dart';
-import '../../../../../../../core/helpers/translation/all_translation.dart';
-import '../../../../../data/models/provider/meals/get_category_provider_model.dart';
 import '../../../../widgets/validate.dart';
 import '../../../layout_screen/product_management/cubit/product_management_cubit.dart';
+import '../../add_product_success/view/add_product_success_view.dart';
 
 class AddProductView extends StatelessWidget {
   AddProductView({super.key});
@@ -40,9 +40,9 @@ class AddProductView extends StatelessWidget {
                     children: [
                       Align(
                         alignment: AlignmentDirectional.topStart,
-                        child: MyText(
-                          text: 'Classification'.tr,
-                          fontSize: 12,
+                        child: AppText(
+                          'Classification'.tr,
+                          size: 12,
                           color: AppColors.kPrimary,
                           margin: EdgeInsetsDirectional.only(bottom: 10.r),
                         ),
@@ -53,8 +53,8 @@ class AddProductView extends StatelessWidget {
                           return DropDown<CategoryData>(
                             border: Border.all(color: AppColors.kBlack),
                             list: cubit.getCategoryProviderModel!.data,
-                            headerBuilder: (p0, p1, p2) => MyText(text: p1.name!),
-                            listItemBuilder: (p0, p1, p2, p3) => MyText(text: p1.name!),
+                            headerBuilder: (p0, p1, p2) => AppText(p1.name!),
+                            listItemBuilder: (p0, p1, p2, p3) => AppText(p1.name!),
                             hintText: 'Select category'.tr,
                             onChanged: (p0) {
                               cubit.categoryId = p0!.id;
@@ -65,9 +65,9 @@ class AddProductView extends StatelessWidget {
                       ),
                       Align(
                         alignment: AlignmentDirectional.topStart,
-                        child: MyText(
-                          text: 'Name product'.tr,
-                          fontSize: 12,
+                        child: AppText(
+                          'Name product'.tr,
+                          size: 12,
                           color: AppColors.kPrimary,
                           margin: EdgeInsetsDirectional.only(top: 20.r, bottom: 10.r),
                         ),
@@ -80,9 +80,9 @@ class AddProductView extends StatelessWidget {
                       ),
                       Align(
                         alignment: AlignmentDirectional.topStart,
-                        child: MyText(
-                          text: 'Product image'.tr,
-                          fontSize: 12,
+                        child: AppText(
+                          'Product image'.tr,
+                          size: 12,
                           color: AppColors.kPrimary,
                           margin: EdgeInsetsDirectional.only(top: 20.r, bottom: 10.r),
                         ),
@@ -101,9 +101,9 @@ class AddProductView extends StatelessWidget {
                       ),
                       Align(
                         alignment: AlignmentDirectional.topStart,
-                        child: MyText(
-                          text: 'Product price'.tr,
-                          fontSize: 12,
+                        child: AppText(
+                          'Product price'.tr,
+                          size: 12,
                           color: AppColors.kPrimary,
                           margin: EdgeInsetsDirectional.only(top: 20.r, bottom: 10.r),
                         ),
@@ -116,9 +116,9 @@ class AddProductView extends StatelessWidget {
                       ),
                       Align(
                         alignment: AlignmentDirectional.topStart,
-                        child: MyText(
-                          text: 'Product description'.tr,
-                          fontSize: 12,
+                        child: AppText(
+                          'Product description'.tr,
+                          size: 12,
                           color: AppColors.kPrimary,
                           margin: EdgeInsetsDirectional.only(top: 20.r, bottom: 10.r),
                         ),
@@ -150,7 +150,7 @@ class AddProductView extends StatelessWidget {
                                 // NamedNavigatorImpl.push( AddProductSuccessView());
                               }
                             },
-                            text: 'addition'.tr,
+                            'addition'.tr,
                             margin: EdgeInsetsDirectional.symmetric(vertical: 20.r),
                           );
                         },
@@ -162,7 +162,7 @@ class AddProductView extends StatelessWidget {
                         },
                         textColor: AppColors.kPrimary,
                         border: Border.all(color: AppColors.kPrimary),
-                        text: 'Cancel'.tr,
+                        'Cancel'.tr,
                       )
                     ],
                   ),

@@ -49,7 +49,7 @@
 //                             color: AppColors.kPrimary,
 //                           ),
 //                           MyText(
-//                             text: 'Forgot Password'.tr,
+//                             'Forgot Password'.tr,
 //                             fontSize: 20.sp,
 //                             color: AppColors.kBlack,
 //                           ),
@@ -82,7 +82,7 @@
 //                             cubit.resetPasswordCode(context);
 //                           }
 //                         },
-//                         text: 'Send'.tr,
+//                         'Send'.tr,
 //                         margin: EdgeInsetsDirectional.only(top: 10.r),
 //                       ),
 //                     ],

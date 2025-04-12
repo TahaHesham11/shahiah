@@ -3,11 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../common/alert_message.dart';
+import '../../../../../../common/app_text.dart';
 import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../widgets/my_button.dart';
-import '../../../widgets/my_text.dart';
 import '../../../widgets/text_form_field.dart';
 import '../../../widgets/title_text.dart';
 import '../../../widgets/validate.dart';
@@ -38,9 +38,9 @@ class ChangePasswordView extends StatelessWidget {
                     TitleText(title: 'Update password'.tr),
                     Align(
                       alignment: AlignmentDirectional.topStart,
-                      child: MyText(
-                        text: 'Current password *'.tr,
-                        fontSize: 14.r,
+                      child: AppText(
+                        'Current password *'.tr,
+                        size: 14.r,
                         margin: EdgeInsetsDirectional.only(top: 25.r, bottom: 10.r),
                       ),
                     ),
@@ -67,9 +67,9 @@ class ChangePasswordView extends StatelessWidget {
                     ),
                     Align(
                       alignment: AlignmentDirectional.topStart,
-                      child: MyText(
-                        text: 'Password *'.tr,
-                        fontSize: 14.r,
+                      child: AppText(
+                        'Password *'.tr,
+                        size: 14.r,
                         margin: EdgeInsetsDirectional.only(top: 25.r, bottom: 10.r),
                       ),
                     ),
@@ -96,9 +96,9 @@ class ChangePasswordView extends StatelessWidget {
                     ),
                     Align(
                       alignment: AlignmentDirectional.topStart,
-                      child: MyText(
-                        text: 'Confirm password'.tr,
-                        fontSize: 14.r,
+                      child: AppText(
+                        'Confirm password'.tr,
+                        size: 14.r,
                         margin: EdgeInsetsDirectional.only(top: 25.r, bottom: 10.r),
                       ),
                     ),
@@ -143,7 +143,7 @@ class ChangePasswordView extends StatelessWidget {
                               cubit.changePasswordProvider();
                             }
                           },
-                          text: 'Reset password'.tr,
+                          'Reset password'.tr,
                         );
                       },
                     ),
@@ -151,7 +151,7 @@ class ChangePasswordView extends StatelessWidget {
                       onPressed: () {
                         NamedNavigatorImpl.pop();
                       },
-                      text: 'Cancel'.tr.tr,
+                      'Cancel'.tr.tr,
                       background: AppColors.kWhite,
                       textColor: AppColors.kPrimary,
                       border: Border.all(color: AppColors.kPrimary),

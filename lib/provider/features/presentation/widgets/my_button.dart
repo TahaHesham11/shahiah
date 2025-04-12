@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/consts/app_colors.dart';
 
-import 'my_text.dart';
+import '../../../../common/app_text.dart';
+import '../../../../core/consts/app_colors.dart';
 
 class MyButton extends StatefulWidget {
   final String? text;
@@ -30,7 +30,8 @@ class MyButton extends StatefulWidget {
   final FontWeight? fontWeight;
   final bool isLoading;
   final bool isError; // حالة الخطأ
-  const MyButton({
+  const MyButton(
+    this.text, {
     super.key,
     this.fontSize,
     this.gradient,
@@ -43,7 +44,6 @@ class MyButton extends StatefulWidget {
     this.image,
     this.boxShadow,
     required this.onPressed,
-    this.text,
     this.width,
     this.height,
     this.background,
@@ -66,41 +66,43 @@ class _MyButtonState extends State<MyButton> {
   @override
   Widget build(BuildContext context) {
     return Container(
-        margin: widget.margin,
-        height: widget.height ?? 46.w,
-        width: widget.width ?? 311.h,
-        decoration: BoxDecoration(
-            borderRadius: widget.borderRadius ?? BorderRadius.circular(40.r),
-            color: widget.background ?? AppColors.kPrimary,
-            border: widget.border),
-        child: MaterialButton(
-            padding: widget.padding,
-            onPressed: widget.isLoading || widget.isError ? null : widget.onPressed,
-            child: widget.isLoading
-                ? const CircularProgressIndicator(color: Colors.white) // مؤشر التحميل
-                : (widget.isImage
-                    ? Text(
-                        widget.text!,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                            fontSize: widget.fontSize ?? 15.sp,
-                            color: widget.textColor ?? Colors.white,
-                            fontWeight: widget.fontWeight),
+      margin: widget.margin,
+      height: widget.height ?? 46.w,
+      width: widget.width ?? 311.h,
+      decoration: BoxDecoration(
+          borderRadius: widget.borderRadius ?? BorderRadius.circular(40.r),
+          color: widget.background ?? AppColors.kPrimary,
+          border: widget.border),
+      child: MaterialButton(
+        padding: widget.padding,
+        onPressed: widget.isLoading || widget.isError ? null : widget.onPressed,
+        child: widget.isLoading
+            ? const CircularProgressIndicator(color: Colors.white) // مؤشر التحميل
+            : (widget.isImage
+                ? Text(
+                    widget.text!,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        fontSize: widget.fontSize ?? 15.sp,
+                        color: widget.textColor ?? Colors.white,
+                        fontWeight: widget.fontWeight),
+                  )
+                : Row(
+                    mainAxisAlignment: widget.mainAxisAlignment ?? MainAxisAlignment.spaceAround,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      AppText(
+                        widget.title!,
+                        size: 10.sp,
+                        color: widget.titleColor,
+                      ),
+                      Image.asset(
+                        widget.image!,
+                        color: widget.colorImage,
                       )
-                    : Row(
-                        mainAxisAlignment: widget.mainAxisAlignment ?? MainAxisAlignment.spaceAround,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          MyText(
-                            text: widget.title!,
-                            fontSize: 10.sp,
-                            color: widget.titleColor,
-                          ),
-                          Image.asset(
-                            widget.image!,
-                            color: widget.colorImage,
-                          )
-                        ],
-                      ))));
+                    ],
+                  )),
+      ),
+    );
   }
 }

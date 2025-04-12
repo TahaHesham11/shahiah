@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../common/app_text.dart';
 import '../../../../core/consts/app_colors.dart';
-import 'my_text.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String text;
@@ -13,7 +13,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       backgroundColor: AppColors.kPrimary,
       automaticallyImplyLeading: isBack == true,
-      title: MyText(text: text, color: AppColors.kWhite, fontSize: 18),
+      title: AppText(text, color: AppColors.kWhite, size: 18),
     );
   }
 

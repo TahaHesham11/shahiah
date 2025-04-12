@@ -19,7 +19,11 @@ class LayoutScreen extends StatelessWidget {
             body: cubit.isUser == true
                 ? cubit.screensList[cubit.currentIndex]
                 : cubit.providerScreensList[cubit.currentIndex],
-            bottomNavigationBar: CustomNavBar(index: cubit.currentIndex, onTap: (i) => cubit.updatePageIndex(i)),
+            bottomNavigationBar: CustomNavBar(
+              index: cubit.currentIndex,
+              onTap: (i) => cubit.updatePageIndex(i),
+              isUser: cubit.isUser == true,
+            ),
           );
         },
       ),

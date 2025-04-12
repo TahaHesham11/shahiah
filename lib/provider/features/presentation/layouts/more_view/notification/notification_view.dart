@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 
 import '../../../../../../common/alert_message.dart';
+import '../../../../../../common/app_text.dart';
 import '../../../../../../common/loader/app_loader.dart';
 import '../../../../../../core/consts/app_colors.dart';
-import '../../../widgets/my_text.dart';
+import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import 'components/notification_item.dart';
 import 'cubit/notification_cubit.dart';
 
@@ -38,10 +38,10 @@ class NotificationView extends StatelessWidget {
                     ),
                     const Expanded(
                       child: Center(
-                        child: MyText(
-                          text: 'Notifications',
+                        child: AppText(
+                          'Notifications',
                           color: AppColors.kWhite,
-                          fontSize: 18,
+                          size: 18,
                         ),
                       ),
                     ),
