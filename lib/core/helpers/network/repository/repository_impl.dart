@@ -135,11 +135,21 @@ class RepoImpl extends Repository {
   }
 
   @override
-  Future<Either<dynamic, UserData>> profile() {
+  Future<Either<dynamic, UserData>> getUserProfile() {
     return responseHandling<UserData>(
       onSuccess: () async {
         final f = await dioHelper.get(EndPoints.profile);
         return UserData.fromJson(f.data['data']);
+      },
+    );
+  }
+
+  @override
+  Future<Either<dynamic, ProviderData>> getProviderProfile() {
+    return responseHandling<ProviderData>(
+      onSuccess: () async {
+        final f = await dioHelper.get(EndPoints.profile);
+        return ProviderData.fromJson(f.data['data']);
       },
     );
   }
@@ -551,17 +561,7 @@ class UserRepositoryImpl extends UserRepository {
   }
 
   @override
-  Future<Either<dynamic, GetProfileProviderModel>> getUserProfile() async {
-    return responseHandling<GetProfileProviderModel>(
-      onSuccess: () async {
-        final f = await dioHelper.post(EndPoints.profile);
-        return GetProfileProviderModel.fromJson(f.data);
-      },
-    );
-  }
-
-  @override
-  Future<Either<dynamic, UpdateProviderModel>> updateProfile({
+  Future<Either<dynamic, UpdateProviderModel>> updateProviderProfile({
     required String fullName,
     required String email,
     required String phone,
@@ -611,7 +611,7 @@ class UserRepositoryImpl extends UserRepository {
   Future<Either<dynamic, ShowOneMealsProviderModel>> showOneMeals(int id) async {
     return responseHandling<ShowOneMealsProviderModel>(
       onSuccess: () async {
-        final f = await dioHelper.post(EndPoints.showOneMeals(id));
+        final f = await dioHelper.get(EndPoints.showOneMeals(id));
         return ShowOneMealsProviderModel.fromJson(f.data);
       },
     );
@@ -621,7 +621,7 @@ class UserRepositoryImpl extends UserRepository {
   Future<Either<dynamic, CategoryProviderModel>> getCategories() async {
     return responseHandling<CategoryProviderModel>(
       onSuccess: () async {
-        final f = await dioHelper.post(EndPoints.categories);
+        final f = await dioHelper.get(EndPoints.categories);
         return CategoryProviderModel.fromJson(f.data);
       },
     );
@@ -631,7 +631,7 @@ class UserRepositoryImpl extends UserRepository {
   Future<Either<dynamic, GetRegionsProviderModel>> getRegion() async {
     return responseHandling<GetRegionsProviderModel>(
       onSuccess: () async {
-        final f = await dioHelper.post('api/regions');
+        final f = await dioHelper.get('api/regions');
         return GetRegionsProviderModel.fromJson(f.data);
       },
     );
@@ -641,7 +641,7 @@ class UserRepositoryImpl extends UserRepository {
   Future<Either<dynamic, GetCityProviderModel>> getCity() async {
     return responseHandling<GetCityProviderModel>(
       onSuccess: () async {
-        final f = await dioHelper.post('api/cities');
+        final f = await dioHelper.get('api/cities');
         return GetCityProviderModel.fromJson(f.data);
       },
     );
@@ -651,7 +651,7 @@ class UserRepositoryImpl extends UserRepository {
   Future<Either<dynamic, GetDistrictProviderModel>> getDistrict() async {
     return responseHandling<GetDistrictProviderModel>(
       onSuccess: () async {
-        final f = await dioHelper.post('api/districts');
+        final f = await dioHelper.get('api/districts');
         return GetDistrictProviderModel.fromJson(f.data);
       },
     );
@@ -661,6 +661,7 @@ class UserRepositoryImpl extends UserRepository {
   Future<Either<dynamic, AddMealsProviderModel>> updateMeals(int id, FormData formData) async {
     return responseHandling<AddMealsProviderModel>(
       onSuccess: () async {
+        /// todo
         final f = await dioHelper.post(
           '${EndPoints.meals}/$id?_method=PUT',
           data: formData,
@@ -703,7 +704,7 @@ class UserRepositoryImpl extends UserRepository {
   Future<Either<dynamic, DeleteOneMealsProviderModel>> deleteOneMeals(int id) async {
     return responseHandling<DeleteOneMealsProviderModel>(
       onSuccess: () async {
-        final f = await dioHelper.post(EndPoints.deleteOneMeals(id));
+        final f = await dioHelper.delete(EndPoints.deleteOneMeals(id));
         return DeleteOneMealsProviderModel.fromJson(f.data);
       },
     );
@@ -713,7 +714,7 @@ class UserRepositoryImpl extends UserRepository {
   Future<Either<dynamic, GetCategoryProviderModel>> getCategory() async {
     return responseHandling<GetCategoryProviderModel>(
       onSuccess: () async {
-        final f = await dioHelper.post(EndPoints.categories);
+        final f = await dioHelper.get(EndPoints.categories);
         return GetCategoryProviderModel.fromJson(f.data);
       },
     );
@@ -723,18 +724,18 @@ class UserRepositoryImpl extends UserRepository {
   Future<Either<dynamic, StatisticsProviderModel>> getStatistics() async {
     return responseHandling<StatisticsProviderModel>(
       onSuccess: () async {
-        final f = await dioHelper.post(EndPoints.statistics);
+        final f = await dioHelper.get(EndPoints.statistics);
         return StatisticsProviderModel.fromJson(f.data);
       },
     );
   }
 
   @override
-  Future<Either<dynamic, SendFamilyToggleProviderModel>> sendFamilyToggle() async {
-    return responseHandling<SendFamilyToggleProviderModel>(
+  Future<Either<dynamic, GeneralResponse>> sendFamilyToggle() async {
+    return responseHandling<GeneralResponse>(
       onSuccess: () async {
         final f = await dioHelper.post(EndPoints.familyToggle);
-        return SendFamilyToggleProviderModel.fromJson(f.data);
+        return GeneralResponse.fromJson(f.data);
       },
     );
   }
@@ -743,7 +744,7 @@ class UserRepositoryImpl extends UserRepository {
   Future<Either<dynamic, GetAllNotificationProviderModel>> getAllNotification() async {
     return responseHandling<GetAllNotificationProviderModel>(
       onSuccess: () async {
-        final f = await dioHelper.post(EndPoints.notifications);
+        final f = await dioHelper.get(EndPoints.notifications);
         return GetAllNotificationProviderModel.fromJson(f.data);
       },
     );
@@ -812,7 +813,7 @@ class UserRepositoryImpl extends UserRepository {
   Future<Either<dynamic, CommissionAllModel>> getAllCommission() async {
     return responseHandling<CommissionAllModel>(
       onSuccess: () async {
-        final f = await dioHelper.post(EndPoints.commissions);
+        final f = await dioHelper.get(EndPoints.commissions);
         return CommissionAllModel.fromJson(f.data);
       },
     );

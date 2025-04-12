@@ -44,24 +44,6 @@
 //   }
 // }
 //
-// class Pivot {
-//   int? familyId;
-//   int? categoryId;
-//
-//   Pivot({this.familyId, this.categoryId});
-//
-//   Pivot.fromJson(Map<String, dynamic> json) {
-//     familyId = json['family_id'];
-//     categoryId = json['category_id'];
-//   }
-//
-//   Map<String, dynamic> toJson() {
-//     final Map<String, dynamic> data = <String, dynamic>{};
-//     data['family_id'] = familyId;
-//     data['category_id'] = categoryId;
-//     return data;
-//   }
-// }
 //
 // class Children {
 //   int? id;

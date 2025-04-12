@@ -14,7 +14,6 @@ import '../../../../../../../feature/user/modules/more/more_imports.dart';
 import '../../../../widgets/custom_app_bar.dart';
 import '../../../../widgets/my_text.dart';
 import '../../../more_view/account_data/account_data_view.dart';
-import '../../../more_view/account_data/cubit/account_data_cubit.dart';
 import '../components/profile_item.dart';
 
 class ProfileView extends StatelessWidget {
@@ -31,9 +30,9 @@ class ProfileView extends StatelessWidget {
               padding: EdgeInsets.all(25.0.r),
               child: Column(
                 children: [
-                  BlocBuilder<AccountDataCubit, AccountDataState>(
+                  BlocBuilder<ProfileCubit, ProfileState>(
                     builder: (context, state) {
-                      final cubit = AccountDataCubit.of(context);
+                      final cubit = ProfileCubit.of(context);
                       if (cubit.getProfileProviderModel != null) {
                         return GestureDetector(
                           onTap: () => NamedNavigatorImpl.push(const AccountDataView()),
@@ -48,18 +47,18 @@ class ProfileView extends StatelessWidget {
                                   radius: 50.r,
                                   child: ClipRRect(
                                       borderRadius: BorderRadius.circular(50.r),
-                                      child: Image.network(cubit.getProfileProviderModel!.data!.family!.image!)),
+                                      child: Image.network(cubit.getProfileProviderModel!.family!.image!)),
                                 ),
                                 Column(
                                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     MyText(
-                                      text: cubit.getProfileProviderModel!.data!.fullName!,
+                                      text: cubit.getProfileProviderModel!.fullName!,
                                       color: AppColors.kPrimary,
                                     ),
                                     MyText(
-                                      text: cubit.getProfileProviderModel!.data!.family!.name!,
+                                      text: cubit.getProfileProviderModel!.family!.name!,
                                       color: AppColors.textColor,
                                     ),
                                   ],

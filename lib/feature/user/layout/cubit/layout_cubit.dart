@@ -5,7 +5,7 @@ import '../../../../core/helpers/di/di.dart';
 import '../../../../core/helpers/local/cache_helper.dart';
 import '../../../../core/helpers/local/enum_init.dart';
 import '../../../../provider/features/presentation/layouts/layout_screen/commissions/view/commission_view.dart';
-import '../../../../provider/features/presentation/layouts/layout_screen/home/view/home_view.dart';
+import '../../../../provider/features/presentation/layouts/layout_screen/home/view/provider_home_view.dart';
 import '../../../../provider/features/presentation/layouts/layout_screen/product_management/view/product_management_view.dart';
 import '../../../../provider/features/presentation/layouts/layout_screen/profile/view/profile_view.dart';
 import '../../auth/login/login_imports.dart';
@@ -42,10 +42,10 @@ class LayoutCubit extends Cubit<LayoutState> {
   }
 
   List<Widget> providerScreensList = [
-    const HomeView(),
+    const ProviderHomeScreen(),
     const ProductManagementView(),
     const AllChatScreen(),
-    const CommissionView(),
+    const CommissionScreen(),
     const ProfileView(),
   ];
 }

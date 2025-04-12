@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import '../cubit/account_data_cubit.dart';
+
+import '../../../../../../../feature/user/modules/more/more_imports.dart';
 
 class MapItemProvider extends StatelessWidget {
-  final AccountDataCubit? cubit;
+  final ProfileCubit? cubit;
 
   const MapItemProvider({super.key, this.cubit});
 
@@ -13,12 +14,12 @@ class MapItemProvider extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          BlocBuilder<AccountDataCubit, AccountDataState>(
+          BlocBuilder<ProfileCubit, ProfileState>(
             builder: (context, state) {
               return GoogleMap(
                 initialCameraPosition: CameraPosition(
-                  target: LatLng(cubit!.getProfileProviderModel!.data!.family!.location!.latitude!,
-                      cubit!.getProfileProviderModel!.data!.family!.location!.latitude!),
+                  target: LatLng(cubit!.getProfileProviderModel!.family!.location!.latitude!,
+                      cubit!.getProfileProviderModel!.family!.location!.latitude!),
                   zoom: 14,
                 ),
                 markers: cubit!.markers,

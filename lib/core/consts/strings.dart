@@ -4,7 +4,7 @@ import '../helpers/local/enum_init.dart';
 
 class AppStrings {
   static String baseUrl = 'https://api.shahiah.com/';
-  static String userType = di<CacheHelper>().get(CachingKey.userData) ?? 'user';
+  static String userType = di<CacheHelper>().get(CachingKey.userType) ?? 'user';
   static const String font = 'DiodrumArabic';
 
   static const String unauthenticatedMessage =

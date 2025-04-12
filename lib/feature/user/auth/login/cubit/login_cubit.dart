@@ -16,14 +16,14 @@ class LoginCubit extends Cubit<LoginState> {
 
   void init(TabController ctx) {
     controller = ctx;
-    di<CacheHelper>().put(CachingKey.userData, UserType.user.name);
-    PrintLog.e(di<CacheHelper>().get(CachingKey.userData));
+    di<CacheHelper>().put(CachingKey.userType, UserType.user.name);
+    PrintLog.e(di<CacheHelper>().get(CachingKey.userType));
   }
 
   void changeTab(int index) {
     controller.animateTo(index);
-    di<CacheHelper>().put(CachingKey.userData, index == 0 ? UserType.user.name : UserType.provider.name);
-    log(di<CacheHelper>().get(CachingKey.userData), name: 'userData');
+    di<CacheHelper>().put(CachingKey.userType, index == 0 ? UserType.user.name : UserType.provider.name);
+    log(di<CacheHelper>().get(CachingKey.userType), name: 'userData');
     clear();
     emit(ChangeTabState());
   }
@@ -35,13 +35,12 @@ class LoginCubit extends Cubit<LoginState> {
       f.fold(
         (l) => emit(ErrorLoginState(l.toString())),
         (r) {
-          // clear();
-          // di<CacheHelper>().put(CachingKey.isLogged, true);
-          // LoginResponse response = r;
-          // di<CacheHelper>().put(CachingKey.token, response.data!.token);
-          // UserPreferencesHelper().saveUserPreference(userData: response.data);
-          // showSuccessToastNormal(r.message);
-          // emit(SuccessLoginState());
+          clear();
+          di<CacheHelper>().put(CachingKey.isLogged, true);
+          di<CacheHelper>().put(CachingKey.token, r.data!.token);
+          UserPreferencesHelper().saveUserPreference(userData: r.data);
+          showSuccessToastNormal(r.message);
+          emit(SuccessLoginState());
         },
       );
     }

@@ -9,6 +9,7 @@ import '../../../../../../common/loader/app_loader.dart';
 import '../../../../../../core/consts/app_colors.dart';
 import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../../../feature/user/modules/more/more_imports.dart';
 import '../../../widgets/my_button.dart';
 import '../../../widgets/my_text.dart';
 import '../../../widgets/text_form_field.dart';
@@ -16,27 +17,26 @@ import '../../../widgets/validate.dart';
 import '../../auth/change_password/change_password_view.dart';
 import 'components/address_item.dart';
 import 'components/map_item.dart';
-import 'cubit/account_data_cubit.dart';
 
 class AccountDataView extends StatelessWidget {
   const AccountDataView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<AccountDataCubit, AccountDataState>(
+    return BlocConsumer<ProfileCubit, ProfileState>(
       listener: (context, state) {
         if (state is ProfileUpdateUserFailed) {
           showErrorToast(context, errorMessage: state.error);
         }
         if (state is ProfileUpdateUserSuccess) {
-          final cubit = AccountDataCubit.of(context);
+          final cubit = ProfileCubit.of(context);
           showSuccessToast(context, successMessage: cubit.updateProviderModel!.message);
 
           NamedNavigatorImpl.pop();
         }
       },
       builder: (context, state) {
-        final cubit = AccountDataCubit.of(context);
+        final cubit = ProfileCubit.of(context);
         return Scaffold(
           body: SingleChildScrollView(
             child: cubit.getProfileProviderModel != null
@@ -231,9 +231,7 @@ class AccountDataView extends StatelessWidget {
                                         fit: BoxFit.cover,
                                       )
                                     : Image.network(
-                                        width: 100.w,
-                                        height: 100.h,
-                                        cubit.getProfileProviderModel!.data!.family!.image!)),
+                                        width: 100.w, height: 100.h, cubit.getProfileProviderModel!.family!.image!)),
                             Align(
                               alignment: AlignmentDirectional.topStart,
                               child: MyText(
@@ -250,7 +248,7 @@ class AccountDataView extends StatelessWidget {
                                 scrollDirection: Axis.horizontal,
                                 itemCount: cubit.gallery.isNotEmpty
                                     ? cubit.gallery.length
-                                    : cubit.getProfileProviderModel!.data!.family!.gallery!.length,
+                                    : cubit.getProfileProviderModel!.family!.gallery!.length,
                                 itemBuilder: (context, index) {
                                   return GestureDetector(
                                     onTap: () {
@@ -268,7 +266,7 @@ class AccountDataView extends StatelessWidget {
                                             fit: BoxFit.cover,
                                           )
                                         : Image.network(
-                                            cubit.getProfileProviderModel!.data!.family!.gallery![index].url!,
+                                            cubit.getProfileProviderModel!.family!.gallery![index].url!,
                                             width: 100.w,
                                             height: 100.h,
                                             fit: BoxFit.cover,
@@ -290,7 +288,7 @@ class AccountDataView extends StatelessWidget {
                               height: 40.h,
                               child: ListView.builder(
                                 scrollDirection: Axis.horizontal,
-                                itemCount: cubit.getProfileProviderModel!.data!.family!.categories!.length,
+                                itemCount: cubit.getProfileProviderModel!.family!.categories!.length,
                                 itemBuilder: (context, index) {
                                   bool isSelected = cubit.idCategory.contains(index);
                                   return GestureDetector(
@@ -311,7 +309,7 @@ class AccountDataView extends StatelessWidget {
                                           textAlign: TextAlign.center,
                                           fontSize: 12.sp,
                                           color: AppColors.kWhite,
-                                          text: cubit.getProfileProviderModel!.data!.family!.categories![index].name!,
+                                          text: cubit.getProfileProviderModel!.family!.categories![index].name!,
                                         ),
                                       ),
                                     ),
@@ -340,7 +338,7 @@ class AccountDataView extends StatelessWidget {
                                       fit: BoxFit.cover,
                                     )
                                   : Image.network(
-                                      cubit.getProfileProviderModel!.data!.family!.license!,
+                                      cubit.getProfileProviderModel!.family!.license!,
                                       width: 100.w,
                                       height: 100.h,
                                       fit: BoxFit.cover,

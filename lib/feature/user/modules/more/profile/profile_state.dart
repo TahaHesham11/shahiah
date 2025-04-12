@@ -6,7 +6,11 @@ class InitialProfileState extends ProfileState {}
 
 class LoadingProfileState extends ProfileState {}
 
-class ErrorProfileState extends ProfileState {}
+class ErrorProfileState extends ProfileState {
+  final String error;
+
+  ErrorProfileState(this.error);
+}
 
 class SuccessProfileState extends ProfileState {}
 
@@ -114,30 +118,6 @@ class ProfileInitial extends ProfileState {}
 
 class ChangeSwitch extends ProfileState {}
 
-class ProviderLogoutLoading extends ProfileState {}
-
-class ProfileGetUserLoading extends ProfileState {}
-
-class ProfileGetUserFailed extends ProfileState {
-  final String error;
-
-  ProfileGetUserFailed(this.error);
-}
-
-class ProfileGetUserSuccess extends ProfileState {}
-
-class ProviderLogoutSuccess extends ProfileState {
-  final String? message;
-
-  ProviderLogoutSuccess(this.message);
-}
-
-class ProviderLogoutFailed extends ProfileState {
-  final String? error;
-
-  ProviderLogoutFailed({this.error});
-}
-
 class GetSettingLoading extends ProfileState {}
 
 class GetSettingFailed extends ProfileState {
@@ -149,3 +129,39 @@ class GetSettingFailed extends ProfileState {
 class GetSettingSuccess extends ProfileState {}
 
 class ChangeCheckState extends ProfileState {}
+
+class AccountDataInitial extends ProfileState {}
+
+class GetLocation extends ProfileState {}
+
+class MarkersUpdated extends ProfileState {}
+
+class SelectCategoryState extends ProfileState {}
+
+class BusinessImagePickedErrorState extends ProfileState {}
+
+class GalleryUpdatedState extends ProfileState {}
+
+class BusinessImagePickedSuccessState extends ProfileState {}
+
+class BusinessImagePickedLoadingState extends ProfileState {}
+
+class GalleryUpdated extends ProfileState {}
+
+class ChooseCategoryState extends ProfileState {}
+
+class ImagePickedErrorState extends ProfileState {}
+
+class ImagePickedSuccessState extends ProfileState {}
+
+class ImagePickedLoadingState extends ProfileState {}
+
+class ProfileUpdateUserLoading extends ProfileState {}
+
+class ProfileUpdateUserFailed extends ProfileState {
+  final String error;
+
+  ProfileUpdateUserFailed(this.error);
+}
+
+class ProfileUpdateUserSuccess extends ProfileState {}

@@ -56,9 +56,8 @@ class _MyAppState extends State<MyApp> {
         // ),
         // BlocProvider(create: (context) => di<ProfileCubit>()..getSetting()),
         // BlocProvider(create: (context) => CommissionCubit()..getCommission()),
-        // BlocProvider(create: (context) => ChatCubit()..getAllChat()),
         // BlocProvider(
-        //   create: (context) => AccountDataCubit()
+        //   create: (context) => ProfileCubit()
         //     ..getMyCurrentLocation()
         //     ..getUserProfile(),
         // ),

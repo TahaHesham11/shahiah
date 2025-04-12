@@ -1,120 +1,125 @@
-class EndPoints {
-  /// user
-  static const String login = '/login';
+import '../../../../feature/user/auth/login/login_imports.dart';
+import '../../di/di.dart';
+import '../../local/cache_helper.dart';
+import '../../local/enum_init.dart';
 
-  static const String register = '/register';
-  static const String logout = '/logout';
-  static const String deleteAccount = '/delete-account';
-  static const String profile = '/profile';
-  static const String resetPassword = '/reset-password';
-  static const String verifyAccount = '/verify-account';
-  static const String resendOtp = '/verify-mobile-code';
-  static const String verifyEmailCode = '/verify-email-code';
-  static const String resetPasswordCode = '/reset-password-code';
-  static const String verifyCode = '/verify-code';
-  static String countries = '/api/countries';
+class EndPoints {
+  static String get _userType => di<CacheHelper>().get(CachingKey.userType) ?? UserType.user.name;
+
+  /// user
+  static String get login => '$_userType/login';
+  static String get register => '$_userType/register';
+  static String get logout => '$_userType/logout';
+  static String get deleteAccount => '$_userType/delete-account';
+  static String get profile => '$_userType/profile';
+  static String get resetPassword => '$_userType/reset-password';
+  static String get verifyAccount => '$_userType/verify-account';
+  static String get resendOtp => '$_userType/verify-mobile-code';
+  static String get verifyEmailCode => '$_userType/verify-email-code';
+  static String get resetPasswordCode => '$_userType/reset-password-code';
+  static String get verifyCode => '$_userType/verify-code';
+
+  static String get countries => '/api/countries';
   static String regions(int countryId) => '/api/regions?filter[country]=$countryId';
   static String cities(int regionId) => '/api/cities?filter[region]=$regionId';
   static String districts(int cityId) => '/api/districts?filter[city]=$cityId';
 
   /// home
-  static const String slider = '/api/sliders';
-  static const String families = '/families';
-  static String toggleFavoriteFamilies(String id) => '/families/$id/favorite';
-  static const String categories = '/categories';
-  static const String meals = '/meals';
-  static const String favorites = '/favorites';
+  static String get slider => '/api/sliders';
+  static String get families => '$_userType/families';
+  static String toggleFavoriteFamilies(String id) => '$_userType/families/$id/favorite';
+  static String get categories => '$_userType/categories';
+  static String get meals => '$_userType/meals';
+  static String get favorites => '$_userType/favorites';
 
   /// settings
-  static const String contactUs = 'https://api.shahiah.com/api/contact-us';
-  static const String faqs = 'https://api.shahiah.com/api/faqs';
-  static const String settings = 'https://api.shahiah.com/api/settings';
+  static String get contactUs => 'https://api.shahiah.com/api/contact-us';
+  static String get faqs => 'https://api.shahiah.com/api/faqs';
+  static String get settings => 'https://api.shahiah.com/api/settings';
 
   /// chat
+  static String get chats => '$_userType/chat';
+  static String get sendChat => '$_userType/chat/send';
 
-  static const String chats = '/chat';
-  static const String sendChat = '/chat/send';
-
-  ///
-  static String forgotPassword = '/forget-password';
-  static String verifyResetPassword = '/verify-reset-code';
-  static String requestNewCode = '/verify-mobile-code';
-  static String changePassword = '/change-password';
+  static String get forgotPassword => '$_userType/forget-password';
+  static String get verifyResetPassword => '$_userType/verify-reset-code';
+  static String get requestNewCode => '$_userType/verify-mobile-code';
+  static String get changePassword => '$_userType/change-password';
 
   //-------------------------"(Global)"-----------------//
-  static String statistics = '/statistics';
-  static String familyToggle = '/family/toggle';
+  static String get statistics => '$_userType/statistics';
+  static String get familyToggle => '$_userType/family/toggle';
 
   //////////////////////////(Commission)//////////////////////
-  static String bankCommission = '/commissions/bank-transfer';
-  static String amount = '/commissions/calculate-amount';
-  static String commissions = '/commissions';
+  static String get bankCommission => '$_userType/commissions/bank-transfer';
+  static String get amount => '$_userType/commissions/calculate-amount';
+  static String get commissions => '$_userType/commissions';
 
-  static String notifications = '/notifications';
-  static String notificationsReadAll = '/notifications/read-all';
-  static String readOneNotification(String id) => 'notifications/$id/read';
+  static String get notifications => '$_userType/notifications';
+  static String get notificationsReadAll => '$_userType/notifications/read-all';
+  static String readOneNotification(String id) => '$_userType/notifications/$id/read';
 
-  static String deleteOneMeals(int id) => 'meals/$id';
-  static String updateMeals(int id) => 'meals/$id';
-  static String showOneMeals(int id) => 'meals/$id';
+  static String deleteOneMeals(int id) => '$_userType/meals/$id';
+  static String updateMeals(int id) => '$_userType/meals/$id';
+  static String showOneMeals(int id) => '$_userType/meals/$id';
 }
 
-class UserConstantApi {
-  static String seller(int id) => 'sellers/$id';
-
-  static String favouriteSeller(int id) => 'sellers/$id/favourite';
-
-  static String reportSeller(int id) => 'sellers/$id/report';
-  static String categories = '/categories';
-
-  static String products(int id) => 'products?seller_id=$id';
-
-  static String product(int id) => 'products/$id';
-
-  static String favouriteProduct(int id) => 'products/$id/favourite';
-
-  static String reportProduct(int id) => 'products/$id/report';
-  static String favourites = '/favourites';
-  static String notifications = '/notifications';
-
-  static String markAllNotificationsAsRead = '/notifications/mark-all-as-read';
-
-  static String markNotificationAsRead(String id) => 'notifications/$id/mark-as-read';
-
-  static String deleteNotification(String id) => 'notifications/$id';
-  static String deleteAllNotifications = '/notifications/delete-all-notifications';
-
-  static String cart = '/cart';
-  static String cartAdd = '/cart/add';
-  static String cartClear = '/cart/clear';
-  static String deleteProductFromCart = '/cart/delete';
-  static String repairRequests = '/repair-requests';
-
-  static String repairRequest(int id) => 'repair-requests/$id';
-  static String sendRepairRequest = '/repair-requests';
-
-  static String acceptOffer(int id) => 'repair-requests/$id/accept-offer';
-
-  static String pay(int id) => 'repair-requests/$id/pay';
-
-  static String acceptDropOfRequest(int id) => 'repair-requests/$id/accept-drop-of-request';
-  static String shippingAddresses = '/shipping-addresses';
-
-  static String shippingAddress(int id) => 'shipping-addresses/$id';
-
-  static String setDefaultShippingAddress(int id) => 'shipping-addresses/$id/set-default';
-  static String wallet = '/wallet';
-  static String generatePaymentUrl = '/wallet/generate-payment-url';
-  static String orders = '/orders';
-  static String processingOrders = '/orders?filter[status]=processing';
-  static String completedOrders = '/orders?filter[status]=completed';
-  static String cancelledOrders = '/orders?filter[status]=canceled';
-
-  static String order(int id) => 'orders/$id';
-
-  static String orderPay(int id) => 'orders/$id/pay';
-
-  static String acceptDropRequest(int id) => 'repair-requests/$id/accept-drop-of-request';
-
-  static String orderReview(int orderId, int productId) => 'orders/$orderId/products/$productId/review';
-}
+// class UserConstantApi {
+//   static String seller(int id) => '$_userType' '/sellers/$id';
+//
+//   static String favouriteSeller(int id) => '$_userType' '/sellers/$id/favourite';
+//
+//   static String reportSeller(int id) => '$_userType' '/sellers/$id/report';
+//   static String categories = '$_userType' '/categories';
+//
+//   static String products(int id) => '$_userType' '/products?seller_id=$id';
+//
+//   static String product(int id) => '$_userType' '/products/$id';
+//
+//   static String favouriteProduct(int id) => '$_userType' '/products/$id/favourite';
+//
+//   static String reportProduct(int id) => '$_userType' '/products/$id/report';
+//   static String favourites = '$_userType' '/favourites';
+//   static String notifications = '$_userType' '/notifications';
+//
+//   static String markAllNotificationsAsRead = '$_userType' '/notifications/mark-all-as-read';
+//
+//   static String markNotificationAsRead(String id) => '$_userType' '/notifications/$id/mark-as-read';
+//
+//   static String deleteNotification(String id) => '$_userType' '/notifications/$id';
+//   static String deleteAllNotifications = '$_userType' '/notifications/delete-all-notifications';
+//
+//   static String cart = '$_userType' '/cart';
+//   static String cartAdd = '$_userType' '/cart/add';
+//   static String cartClear = '$_userType' '/cart/clear';
+//   static String deleteProductFromCart = '$_userType' '/cart/delete';
+//   static String repairRequests = '$_userType' '/repair-requests';
+//
+//   static String repairRequest(int id) => '$_userType' '/repair-requests/$id';
+//   static String sendRepairRequest = '$_userType' '/repair-requests';
+//
+//   static String acceptOffer(int id) => '$_userType' '/repair-requests/$id/accept-offer';
+//
+//   static String pay(int id) => '$_userType' '/repair-requests/$id/pay';
+//
+//   static String acceptDropOfRequest(int id) => '$_userType' '/repair-requests/$id/accept-drop-of-request';
+//   static String shippingAddresses = '$_userType' '/shipping-addresses';
+//
+//   static String shippingAddress(int id) => '$_userType' '/shipping-addresses/$id';
+//
+//   static String setDefaultShippingAddress(int id) => '$_userType' '/shipping-addresses/$id/set-default';
+//   static String wallet = '$_userType' '/wallet';
+//   static String generatePaymentUrl = '$_userType' '/wallet/generate-payment-url';
+//   static String orders = '$_userType' '/orders';
+//   static String processingOrders = '$_userType' '/orders?filter[status]=processing';
+//   static String completedOrders = '$_userType' '/orders?filter[status]=completed';
+//   static String cancelledOrders = '$_userType' '/orders?filter[status]=canceled';
+//
+//   static String order(int id) => '$_userType' '/orders/$id';
+//
+//   static String orderPay(int id) => '$_userType' '/orders/$id/pay';
+//
+//   static String acceptDropRequest(int id) => '$_userType' '/repair-requests/$id/accept-drop-of-request';
+//
+//   static String orderReview(int orderId, int productId) => '$_userType' '/orders/$orderId/products/$productId/review';
+// }

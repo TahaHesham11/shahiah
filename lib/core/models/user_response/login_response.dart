@@ -30,5 +30,5 @@ class LoginData {
         provider: json['provider'] == null ? null : ProviderData.fromJson(json['provider']),
       );
 
-  Map<String, dynamic> toJson() => {'token': token, 'user': user?.toJson()};
+  Map<String, dynamic> toJson() => {'token': token, 'user': user?.toJson(), 'provider': provider?.toJson()};
 }

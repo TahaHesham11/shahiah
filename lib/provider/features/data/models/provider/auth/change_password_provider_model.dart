@@ -1,6 +1,8 @@
 import '../../../../../../core/models/cities/city_model.dart';
+import '../../../../../../core/models/entity/children.dart';
 import '../../../../../../core/models/entity/gallery.dart';
 import '../../../../../../core/models/entity/location_data.dart';
+import '../../../../../../core/models/entity/pivot.dart';
 
 class ChangePasswordProviderModel {
   bool? success;
@@ -114,8 +116,8 @@ class Family {
   bool? isAvailable;
   int? views;
   Null rememberToken;
-  String? createdAt;
-  String? updatedAt;
+  DateTime? createdAt;
+  DateTime? updatedAt;
   String? image;
   List<GalleryModel>? gallery;
   String? license;
@@ -158,8 +160,8 @@ class Family {
     isAvailable = json['is_available'];
     views = json['views'];
     rememberToken = json['remember_token'];
-    createdAt = json['created_at'];
-    updatedAt = json['updated_at'];
+    createdAt = json['created_at'] != null ? DateTime.parse(json['created_at']) : null;
+    updatedAt = json['updated_at'] != null ? DateTime.parse(json['updated_at']) : null;
     image = json['image'];
     if (json['gallery'] != null) {
       gallery = <GalleryModel>[];
@@ -194,8 +196,8 @@ class Family {
     data['is_available'] = isAvailable;
     data['views'] = views;
     data['remember_token'] = rememberToken;
-    data['created_at'] = createdAt;
-    data['updated_at'] = updatedAt;
+    data['created_at'] = createdAt?.toIso8601String();
+    data['updated_at'] = updatedAt?.toIso8601String();
     data['image'] = image;
     if (gallery != null) {
       data['gallery'] = gallery!.map((v) => v.toJson()).toList();
@@ -224,8 +226,8 @@ class Categories {
   String? createdAt;
   String? updatedAt;
   String? image;
-  Pivot? pivot;
-  List<Children>? children;
+  PivotModel? pivot;
+  List<ChildrenModel>? children;
 
   Categories(
       {this.id,
@@ -250,11 +252,11 @@ class Categories {
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     image = json['image'];
-    pivot = json['pivot'] != null ? Pivot.fromJson(json['pivot']) : null;
+    pivot = json['pivot'] != null ? PivotModel.fromJson(json['pivot']) : null;
     if (json['children'] != null) {
-      children = <Children>[];
+      children = <ChildrenModel>[];
       json['children'].forEach((v) {
-        children!.add(Children.fromJson(v));
+        children!.add(ChildrenModel.fromJson(v));
       });
     }
   }
@@ -276,85 +278,6 @@ class Categories {
     if (children != null) {
       data['children'] = children!.map((v) => v.toJson()).toList();
     }
-    return data;
-  }
-}
-
-class Pivot {
-  int? familyId;
-  int? categoryId;
-
-  Pivot({this.familyId, this.categoryId});
-
-  Pivot.fromJson(Map<String, dynamic> json) {
-    familyId = json['family_id'];
-    categoryId = json['category_id'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['family_id'] = familyId;
-    data['category_id'] = categoryId;
-    return data;
-  }
-}
-
-class Children {
-  int? id;
-  String? name;
-  String? description;
-  bool? isActive;
-  int? parentId;
-  Null deletedAt;
-  String? createdAt;
-  String? updatedAt;
-  String? image;
-  List<Null>? children;
-
-  Children(
-      {this.id,
-      this.name,
-      this.description,
-      this.isActive,
-      this.parentId,
-      this.deletedAt,
-      this.createdAt,
-      this.updatedAt,
-      this.image,
-      this.children});
-
-  Children.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    name = json['name'];
-    description = json['description'];
-    isActive = json['is_active'];
-    parentId = json['parent_id'];
-    deletedAt = json['deleted_at'];
-    createdAt = json['created_at'];
-    updatedAt = json['updated_at'];
-    image = json['image'];
-    // if (json['children'] != null) {
-    //   children = <Null>[];
-    //   json['children'].forEach((v) {
-    //     children!.add(new Null.fromJson(v));
-    //   });
-    // }
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['name'] = name;
-    data['description'] = description;
-    data['is_active'] = isActive;
-    data['parent_id'] = parentId;
-    data['deleted_at'] = deletedAt;
-    data['created_at'] = createdAt;
-    data['updated_at'] = updatedAt;
-    // data['image'] = this.image;
-    // if (this.children != null) {
-    //   data['children'] = this.children!.map((v) => v.toJson()).toList();
-    // }
     return data;
   }
 }

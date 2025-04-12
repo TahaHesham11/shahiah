@@ -91,3 +91,27 @@ class ToggleFavoriteFamiliesErrorState extends HomeState {
 class ToggleFavoriteFamiliesSuccessState extends HomeState {}
 
 class ChangeSelectedIndexState extends HomeState {}
+
+class ChangeAvailableState extends HomeState {}
+
+class GetStatisticsLoadingState extends HomeState {}
+
+class GetStatisticsSuccessState extends HomeState {}
+
+class GetStatisticsErrorState extends HomeState {
+  final String error;
+
+  GetStatisticsErrorState(this.error);
+}
+
+class SendToggleFamilyLoadingState extends HomeState {}
+
+class SendToggleFamilySuccessState extends HomeState {
+  final String message;
+  SendToggleFamilySuccessState(this.message);
+}
+
+class SendToggleFamilyErrorState extends HomeState {
+  final String error;
+  SendToggleFamilyErrorState(this.error);
+}

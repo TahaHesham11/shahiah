@@ -19,7 +19,6 @@ import '../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../core/helpers/network/repository/repository_imports.dart';
 import '../../../../core/helpers/translation/all_translation.dart';
 import '../../../../core/helpers/validator/order_validators.dart';
-import '../../../../core/models/user_response/login_response.dart';
 import '../../../../provider/features/presentation/layouts/auth/register/view/register_view.dart';
 import '../../../../provider/features/presentation/widgets/custom_text_button.dart';
 import '../../layout/layout_screen.dart';

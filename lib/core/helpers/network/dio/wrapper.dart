@@ -3,9 +3,6 @@ import 'package:flutter/foundation.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../../core/consts/strings.dart';
-import '../../di/di.dart';
-import '../../local/cache_helper.dart';
-import '../../local/enum_init.dart';
 import '../../translation/main_app_bloc.dart';
 import 'dio_helper.dart';
 import 'interceptors/app_interceptor.dart';
@@ -23,7 +20,6 @@ class DioImpl extends DioHelper {
 
   DioImpl({this.onResponse, this.onRequest, this.onError}) {
     String lang = mainAppBloc.lang.value;
-    final userType = di<CacheHelper>().get(CachingKey.userData);
     _client = Dio()
       ..interceptors.addAll(
         [
@@ -44,7 +40,7 @@ class DioImpl extends DioHelper {
           AppInterceptors(onRequest, onResponse, onError),
         ],
       )
-      ..options.baseUrl = AppStrings.baseUrl + userType
+      ..options.baseUrl = AppStrings.baseUrl
       ..options.headers.addAll({
         'Accept': 'application/json',
         'Accept-Language': lang,

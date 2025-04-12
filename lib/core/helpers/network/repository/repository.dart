@@ -25,7 +25,9 @@ abstract class Repository {
 
   Future<Either<dynamic, LoginResponse>> verifyOtp(String phone, String otp);
 
-  Future<Either<dynamic, UserData>> profile();
+  Future<Either<dynamic, UserData>> getUserProfile();
+
+  Future<Either<dynamic, ProviderData>> getProviderProfile();
 
   Future<Either<dynamic, UserData>> editProfile({
     required String fullName,
@@ -126,9 +128,7 @@ abstract class UserRepository {
     required List<int> categories,
   });
 
-  Future<Either<dynamic, GetProfileProviderModel>> getUserProfile();
-
-  Future<Either<dynamic, UpdateProviderModel>> updateProfile({
+  Future<Either<dynamic, UpdateProviderModel>> updateProviderProfile({
     required String fullName,
     required String email,
     required String phone,
@@ -170,7 +170,7 @@ abstract class UserRepository {
 
   Future<Either<dynamic, StatisticsProviderModel>> getStatistics();
 
-  Future<Either<dynamic, SendFamilyToggleProviderModel>> sendFamilyToggle();
+  Future<Either<dynamic, GeneralResponse>> sendFamilyToggle();
 
   Future<Either<dynamic, GetAllNotificationProviderModel>> getAllNotification();
 

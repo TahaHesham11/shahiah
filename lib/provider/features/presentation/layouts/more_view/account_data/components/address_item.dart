@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../../../core/consts/app_colors.dart';
 
+import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
+import '../../../../../../../feature/user/modules/more/more_imports.dart';
 import '../../../../widgets/custom_drop_down.dart';
 import '../../../../widgets/my_text.dart';
-import '../cubit/account_data_cubit.dart';
 
 class AddressItem extends StatelessWidget {
-  final AccountDataCubit cubit;
+  final ProfileCubit cubit;
   const AddressItem({super.key, required this.cubit});
 
   @override
@@ -27,7 +27,7 @@ class AddressItem extends StatelessWidget {
         DropDown(
             border: Border.all(color: AppColors.kBlack),
             list: const [],
-            hintText: cubit.getProfileProviderModel!.data!.family!.region!.name!),
+            hintText: cubit.getProfileProviderModel!.family!.region!.name!),
         Align(
           alignment: AlignmentDirectional.topStart,
           child: MyText(
@@ -42,7 +42,7 @@ class AddressItem extends StatelessWidget {
         DropDown(
             border: Border.all(color: AppColors.kBlack),
             list: const [],
-            hintText: cubit.getProfileProviderModel!.data!.family!.city!.name!),
+            hintText: cubit.getProfileProviderModel!.family!.city!.name!),
         Align(
           alignment: AlignmentDirectional.topStart,
           child: MyText(
@@ -55,7 +55,7 @@ class AddressItem extends StatelessWidget {
         DropDown(
             border: Border.all(color: AppColors.kBlack),
             list: const [],
-            hintText: cubit.getProfileProviderModel!.data!.family!.district!.name!),
+            hintText: cubit.getProfileProviderModel!.family!.region!.name!),
       ],
     );
   }

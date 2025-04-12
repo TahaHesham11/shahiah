@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../../../../common/app_text.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../data/models/provider/commission/all_commission_model.dart';
-import '../../../../widgets/my_text.dart';
 
 class CommissionItem extends StatelessWidget {
-  final Commission commission;
-  const CommissionItem({super.key, required this.commission});
+  final Commission? commission;
+  const CommissionItem({super.key, this.commission});
 
   @override
   Widget build(BuildContext context) {
@@ -26,41 +26,23 @@ class CommissionItem extends StatelessWidget {
         children: [
           Row(
             children: [
-              MyText(
-                text: 'Amount sold'.tr,
-                color: AppColors.kBlack,
-              ),
+              AppText('Amount sold'.tr, color: AppColors.kBlack),
               const Spacer(),
-              MyText(
-                text: commission.amountSold!,
-                color: AppColors.kBlack,
-              ),
+              AppText(commission?.amountSold ?? '', color: AppColors.kBlack),
             ],
           ),
           Row(
             children: [
-              MyText(
-                text: 'Amount due'.tr,
-                color: AppColors.kBlack,
-              ),
+              AppText('Amount due'.tr, color: AppColors.kBlack),
               const Spacer(),
-              MyText(
-                text: commission.amountDue!,
-                color: AppColors.kBlack,
-              ),
+              AppText(commission?.amountDue ?? '', color: AppColors.kBlack),
             ],
           ),
           Row(
             children: [
-              MyText(
-                text: 'Amount paid'.tr,
-                color: AppColors.kPrimary,
-              ),
+              AppText('Amount paid'.tr, color: AppColors.kPrimary),
               const Spacer(),
-              MyText(
-                text: commission.amountPaid!,
-                color: AppColors.kPrimary,
-              ),
+              AppText(commission?.amountPaid ?? '', color: AppColors.kPrimary),
             ],
           ),
           Container(
@@ -72,31 +54,25 @@ class CommissionItem extends StatelessWidget {
           Row(
             children: [
               Image.asset(AppImages.cardBank),
-              MyText(
-                text: 'payment method'.tr,
+              AppText(
+                'payment method'.tr,
                 color: AppColors.kSecondary,
                 margin: EdgeInsetsDirectional.only(start: 10.r),
               ),
               const Spacer(),
-              MyText(
-                text: commission.paymentMethod!,
-                color: AppColors.kBlack,
-              ),
+              AppText(commission?.paymentMethod ?? '', color: AppColors.kBlack),
             ],
           ),
           Row(
             children: [
               Image.asset(AppImages.calendar),
-              MyText(
-                text: 'Created at'.tr,
+              AppText(
+                'Created at'.tr,
                 color: AppColors.kSecondary,
                 margin: EdgeInsetsDirectional.only(start: 10.r),
               ),
               const Spacer(),
-              MyText(
-                text: commission.createdAt!,
-                color: AppColors.kBlack,
-              ),
+              AppText(commission?.createdAt ?? '', color: AppColors.kBlack),
             ],
           ),
         ],

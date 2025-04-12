@@ -21,9 +21,7 @@ import '../../../../../provider/features/data/models/provider/meals/get_category
 import '../../../../../provider/features/data/models/provider/meals/show_one_meal_provider_model.dart';
 import '../../../../../provider/features/data/models/provider/notification/get_all_notification_provider_model.dart';
 import '../../../../../provider/features/data/models/provider/notification/read_all_notfifcation_provider_model.dart';
-import '../../../../../provider/features/data/models/provider/profile/get_profile_model.dart';
 import '../../../../../provider/features/data/models/provider/profile/statistics_model.dart';
-import '../../../../../provider/features/data/models/provider/profile/toggle_family_provider_model.dart';
 import '../../../../../provider/features/data/models/provider/profile/update_provider_model.dart';
 import '../../../../common/alert_message.dart';
 import '../../../../feature/user/auth/login/login_imports.dart';
@@ -45,6 +43,7 @@ import '../../../models/pages/content_response.dart';
 import '../../../models/pages/faqs_response.dart';
 import '../../../models/pages/settings_response.dart';
 import '../../../models/user_response/login_response.dart';
+import '../../../models/user_response/provider_data.dart';
 import '../../../models/user_response/user_data.dart';
 import '../../di/di.dart';
 import '../../local/user_preferences/user_preferences_helper.dart';

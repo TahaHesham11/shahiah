@@ -13,7 +13,7 @@ class CustomButton extends StatelessWidget {
   final Widget? icon;
   final Color? color, borderColor, textColor;
   final bool? withMargin, withPadding;
-  final double? width, height;
+  final double? width, height, radius;
   final bool? isLoading;
 
   const CustomButton({
@@ -29,6 +29,7 @@ class CustomButton extends StatelessWidget {
     this.width,
     this.height,
     this.isLoading = false,
+    this.radius,
   });
 
   @override
@@ -42,9 +43,7 @@ class CustomButton extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
         backgroundColor: color ?? AppColors.kPrimary,
         alignment: Alignment.center,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(34)),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(radius ?? 34))),
         textStyle: TextStyle(
             color: textColor ?? AppColors.kWhite,
             fontSize: 16.sp,

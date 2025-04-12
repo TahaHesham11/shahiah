@@ -2,12 +2,14 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../common/alert_message.dart';
+import '../../../../../core/helpers/di/di.dart';
 import '../../../../../core/helpers/network/repository/repository_imports.dart';
 import '../../../../../core/models/home/categories_model.dart';
 import '../../../../../core/models/home/families_details_model.dart';
 import '../../../../../core/models/home/families_model.dart';
 import '../../../../../core/models/home/products_model.dart';
 import '../../../../../core/models/home/slider_res.dart';
+import '../../../../../provider/features/data/models/provider/profile/statistics_model.dart';
 
 part 'home_state.dart';
 
@@ -122,5 +124,37 @@ class HomeCubit extends Cubit<HomeState> {
     selectedIndex = index;
     selectedCategoryId = id;
     emit(ChangeSelectedIndexState());
+  }
+
+  bool isAvailable = false;
+  void changeAvailable(bool value) {
+    isAvailable = value;
+    emit(ChangeAvailableState());
+  }
+
+  StatisticsProviderModel? statisticsProviderModel;
+  Future<void> getStatistics() async {
+    emit(GetStatisticsLoadingState());
+
+    final response = await di<UserRepository>().getStatistics();
+    response.fold(
+      (l) => emit(GetStatisticsErrorState(l.toString())),
+      (r) async {
+        statisticsProviderModel = r;
+        emit(GetStatisticsSuccessState());
+      },
+    );
+  }
+
+  Future<void> toggleFamily() async {
+    emit(SendToggleFamilyLoadingState());
+
+    final response = await di<UserRepository>().sendFamilyToggle();
+    response.fold(
+      (l) => emit(SendToggleFamilyErrorState(l.toString())),
+      (r) async {
+        emit(SendToggleFamilySuccessState(r.message));
+      },
+    );
   }
 }
