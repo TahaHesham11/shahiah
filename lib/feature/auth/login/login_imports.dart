@@ -19,10 +19,10 @@ import '../../../core/helpers/local/user_preferences/user_preferences_helper.dar
 import '../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../core/helpers/network/repository/repository_imports.dart';
 import '../../../core/helpers/translation/all_translation.dart';
-import '../../../provider/auth/register/view/register_view.dart';
 import '../../layout/layout_screen.dart';
 import '../forget_password/forget_password_view.dart';
-import '../register/sign_up_view.dart';
+import '../register/provider/register_view.dart';
+import '../register/user/sign_up_view.dart';
 
 part 'cubit/login_cubit.dart';
 part 'cubit/login_state.dart';
