@@ -9,9 +9,9 @@ class UserData {
   final String? region;
   final String? city;
   final String? district;
-  final CityData? cityData;
+  final RegionData? cityData;
   final RegionData? regionData;
-  final DistrictData? districtData;
+  final RegionData? districtData;
   final DateTime? createdAt;
 
   UserData({
@@ -38,9 +38,9 @@ class UserData {
         region: json['region'],
         city: json['city'],
         district: json['district'],
-        cityData: json['city_data'] == null ? null : CityData.fromJson(json['city_data']),
+        cityData: json['city_data'] == null ? null : RegionData.fromJson(json['city_data']),
         regionData: json['region_data'] == null ? null : RegionData.fromJson(json['region_data']),
-        districtData: json['district_data'] == null ? null : DistrictData.fromJson(json['district_data']),
+        districtData: json['district_data'] == null ? null : RegionData.fromJson(json['district_data']),
         createdAt: json['created_at'] == null ? null : DateTime.parse(json['created_at']),
       );
 

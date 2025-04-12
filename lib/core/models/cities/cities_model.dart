@@ -3,11 +3,7 @@ class CitiesModelData {
   String? name;
   int? regionId;
 
-  CitiesModelData({
-    this.id,
-    this.name,
-    this.regionId,
-  });
+  CitiesModelData({this.id, this.name, this.regionId});
   CitiesModelData.fromJson(Map<String, dynamic> json) {
     id = json['id']?.toInt();
     name = json['name']?.toString();

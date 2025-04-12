@@ -1,0 +1,316 @@
+import 'dart:ui' as ui;
+import 'package:flutter/material.dart';
+import '../cubit/commission_cubit.dart';
+import '../../../../common/app_text.dart';
+import '../../../../common/my_button.dart';
+import '../../../payment/payment_view.dart';
+import '../../../../common/alert_message.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/consts/app_colors.dart';
+import '../../../../common/custom_text_field.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../core/helpers/translation/all_translation.dart';
+import '../../../../core/helpers/navigator/named_navigator_impl.dart';
+
+
+
+class SendCommissionView extends StatelessWidget {
+  const SendCommissionView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocConsumer<CommissionCubit, CommissionState>(
+      listener: (context, state) {
+        if (state is BusinessImagePickedErrorState) {
+          showErrorToast(context, msg: state.error);
+        }
+        if (state is BusinessImagePickedSuccessState) {
+          final cubit = CommissionCubit.of(context);
+          showSuccessToast(context, msg: cubit.commissionBankModel!.message);
+
+          NamedNavigatorImpl.pop();
+        }
+      },
+      builder: (context, state) {
+        final cubit = CommissionCubit.of(context);
+        return Scaffold(
+          appBar: AppBar(
+            title: AppText('Commission'.tr, color: AppColors.kWhite, size: 18),
+            backgroundColor: AppColors.kPrimary,
+          ),
+          body: SingleChildScrollView(
+            padding: EdgeInsets.all(20.0.r),
+            child: Form(
+              key: cubit.formKey,
+              child: Column(
+                children: [
+                  Align(
+                      alignment: AlignmentDirectional.topStart,
+                      child:
+                          AppText(size: 20.sp, margin: EdgeInsetsDirectional.only(bottom: 10.r), 'Fee calculation'.tr)),
+                  AppText(
+                      textAlign: TextAlign.center,
+                      '“I pledge and swear to God that I will pay the platform fees, which are 5% of the sale value, through the Shahiya platform.”'
+                          .tr),
+                  Align(
+                      alignment: AlignmentDirectional.topStart,
+                      child: AppText(
+                          color: AppColors.kPrimary,
+                          margin: EdgeInsetsDirectional.symmetric(vertical: 15.r),
+                          'selling price'.tr)),
+                  Directionality(
+                    textDirection: ui.TextDirection.rtl,
+                    child: CustomTextField(
+                      controller: cubit.price,
+                      hint: 'Enter the selling price'.tr,
+                      type: TextInputType.number,
+                      validation: validate(title: 'Enter the selling price'.tr),
+                    ),
+                  ),
+                  Align(
+                      alignment: AlignmentDirectional.topStart,
+                      child: AppText(
+                          color: AppColors.kPrimary,
+                          margin: EdgeInsetsDirectional.symmetric(vertical: 15.r),
+                          'View due fees'.tr)),
+                  CustomTextField(
+                    controller: cubit.viewDueFees,
+                    hint: '120'.tr,
+                    type: TextInputType.number,
+                    validation: validate(title: 'View due fees'.tr),
+                  ),
+                  AppText(
+                      margin: EdgeInsetsDirectional.symmetric(vertical: 10.r),
+                      textAlign: TextAlign.center,
+                      'If the amount due is less than 10 riyals, payment is made via bank transfer. Otherwise, payment is made via payment gateways.'
+                          .tr),
+                  AppText(
+                    'Commission rate 5%'.tr,
+                    color: AppColors.kPrimary,
+                  ),
+                  Align(
+                    alignment: AlignmentDirectional.topStart,
+                    child: AppText(
+                      margin: EdgeInsetsDirectional.symmetric(vertical: 15.r),
+                      'payment method'.tr,
+                      color: AppColors.textColor,
+                      size: 20.sp,
+                    ),
+                  ),
+                  AppText(
+                      textAlign: TextAlign.center,
+                      'Pay by bank transfer to one of the following accounts, then fill out the transfer form and wait a week for the transfer.'
+                          .tr),
+                  Align(
+                    alignment: AlignmentDirectional.topStart,
+                    child: GestureDetector(
+                      onTap: () => NamedNavigatorImpl.push(const PaymentView()),
+                      child: AppText(
+                        margin: EdgeInsetsDirectional.only(top: 20.r, bottom: 10.r),
+                        'Bank account information'.tr,
+                        color: AppColors.kPrimary,
+                      ),
+                    ),
+                  ),
+                  // Container(
+                  //   margin:
+                  //       EdgeInsetsDirectional.symmetric(vertical: 10.r),
+                  //   width: 348.w,
+                  //   height: 125.h,
+                  //   decoration: BoxDecoration(
+                  //       color: AppColors.pinColor,
+                  //       borderRadius: BorderRadius.circular(10.r)),
+                  //   child: Column(
+                  //     crossAxisAlignment: CrossAxisAlignment.start,
+                  //     children: [
+                  //       Row(
+                  //         children: [
+                  //           Image.asset(
+                  //             AppImages.profileImage,
+                  //             width: 50.w,
+                  //             height: 50.h,
+                  //           ),
+                  //           MyText(text: 'Account name'.tr)
+                  //         ],
+                  //       ),
+                  //       Padding(
+                  //         padding:
+                  //             EdgeInsetsDirectional.only(start: 40.0.r),
+                  //         child: Column(
+                  //           crossAxisAlignment: CrossAxisAlignment.start,
+                  //           children: [
+                  //             Row(
+                  //               children: [
+                  //                 MyText(text: 'Account number'.tr),
+                  //                 MyText(text: '11514544488844'),
+                  //               ],
+                  //             ),
+                  //             SizedBox(
+                  //               height: 5.h,
+                  //             ),
+                  //             Row(
+                  //               children: [
+                  //                 MyText(text: 'IBAN number'.tr),
+                  //                 MyText(text: '11514544488844'),
+                  //               ],
+                  //             ),
+                  //           ],
+                  //         ),
+                  //       )
+                  //     ],
+                  //   ),
+                  // ),
+                  Align(
+                      alignment: AlignmentDirectional.topStart,
+                      child: AppText(
+                        margin: EdgeInsetsDirectional.symmetric(vertical: 10.r),
+                        'Fee transfer form'.tr,
+                        size: 20.sp,
+                      )),
+                  AppText(
+                    textAlign: TextAlign.center,
+                    'After sending the amount, you must contact us via the following form in order to register the fees in your membership name and then obtain the platform’s customer benefits.'
+                        .tr,
+                  ),
+                  Align(
+                    alignment: AlignmentDirectional.topStart,
+                    child: AppText(
+                      'User name'.tr,
+                      color: AppColors.kPrimary,
+                      margin: EdgeInsetsDirectional.only(top: 15.r, bottom: 10.r),
+                    ),
+                  ),
+                  CustomTextField(
+                    controller: cubit.name,
+                    hint: 'Enter user name'.tr,
+                    type: TextInputType.name,
+                    validation: validate(title: 'Enter user name'.tr),
+                  ),
+                  Align(
+                    alignment: AlignmentDirectional.topStart,
+                    child: AppText(
+                      'E-mail'.tr,
+                      color: AppColors.kPrimary,
+                      margin: EdgeInsetsDirectional.only(top: 15.r, bottom: 10.r),
+                    ),
+                  ),
+                  CustomTextField(
+                    controller: cubit.email,
+                    type: TextInputType.emailAddress,
+                    hint: 'user@gmail',
+                    validation: cubit.validateEmail,
+                  ),
+                  Align(
+                    alignment: AlignmentDirectional.topStart,
+                    child: AppText(
+                      'Mobile number'.tr,
+                      color: AppColors.kPrimary,
+                      margin: EdgeInsetsDirectional.only(top: 15.r, bottom: 10.r),
+                    ),
+                  ),
+                  CustomTextField(
+                      controller: cubit.phone,
+                      type: TextInputType.number,
+                      hint: '+966',
+                      validation: cubit.validatePhoneNumber),
+                  Align(
+                    alignment: AlignmentDirectional.topStart,
+                    child: AppText(
+                      'Conversion file'.tr,
+                      color: AppColors.kPrimary,
+                      margin: EdgeInsetsDirectional.only(top: 15.r, bottom: 10.r),
+                    ),
+                  ),
+                  CustomTextField(
+                    controller: cubit.imageBank,
+                    hint: 'Upload the file'.tr,
+                    type: TextInputType.number,
+                    isPassword: true,
+                    suffixWidget: IconButton(
+                        onPressed: () {
+                          cubit.getImage(imageBank: cubit.imageBank);
+                        },
+                        icon: const Icon(Icons.file_upload_outlined)),
+                  ),
+                  AppText(
+                    '*Please ensure that the transfer information is correct and accurate*'.tr,
+                    color: AppColors.kPrimary,
+                    textAlign: TextAlign.center,
+                    margin: EdgeInsetsDirectional.only(top: 15.r),
+                  ),
+                  MyButton(
+                    isLoading: state is CommissionBankLoading,
+                    isError: state is CommissionBankFailed,
+                    margin: EdgeInsetsDirectional.symmetric(vertical: 20.r),
+                    onPressed: () async {
+                      if (!cubit.formKey.currentState!.validate()) {
+                        return;
+                      }
+
+                      if (cubit.imageBank.text.isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            backgroundColor: AppColors.kPrimary,
+                            content: AppText(
+                              color: AppColors.kWhite,
+                              'Upload the file'.tr,
+                            ),
+                            behavior: SnackBarBehavior.floating,
+                          ),
+                        );
+                        return;
+                      }
+
+                      if (!cubit.isValidFile(cubit.imageBank.text)) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            backgroundColor: Colors.orange,
+                            content: AppText(
+                              color: AppColors.kWhite,
+                              'Invalid file format, please upload file'.tr,
+                            ),
+                          ),
+                        );
+                        return;
+                      }
+
+                      try {
+                        await cubit.sendCommissionBank();
+
+                        NamedNavigatorImpl.pop();
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              backgroundColor: Colors.green,
+                              content: AppText(
+                                color: AppColors.kWhite,
+                                'Request sent successfully'.tr,
+                              ),
+                            ),
+                          );
+                        }
+                      } catch (e) {
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              backgroundColor: Colors.red,
+                              content: AppText(
+                                color: AppColors.kWhite,
+                                'Error: ${e.toString()}'.tr,
+                              ),
+                            ),
+                          );
+                        }
+                      }
+                    },
+                    'Add commission'.tr,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

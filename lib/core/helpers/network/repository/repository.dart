@@ -150,9 +150,9 @@ abstract class UserRepository {
 
   Future<Either<dynamic, GetRegionsProviderModel>> getRegion();
 
-  Future<Either<dynamic, GetCityProviderModel>> getCity();
+  Future<Either<dynamic, GetRegionsProviderModel>> getCity();
 
-  Future<Either<dynamic, GetDistrictProviderModel>> getDistrict();
+  Future<Either<dynamic, GetRegionsProviderModel>> getDistrict();
 
   Future<Either<dynamic, AddMealsProviderModel>> updateMeals(int id, FormData formData);
 

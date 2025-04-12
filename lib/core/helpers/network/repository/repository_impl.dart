@@ -643,21 +643,21 @@ class UserRepositoryImpl extends UserRepository {
   }
 
   @override
-  Future<Either<dynamic, GetCityProviderModel>> getCity() async {
-    return responseHandling<GetCityProviderModel>(
+  Future<Either<dynamic, GetRegionsProviderModel>> getCity() async {
+    return responseHandling<GetRegionsProviderModel>(
       onSuccess: () async {
         final f = await dioHelper.get('api/cities');
-        return GetCityProviderModel.fromJson(f.data);
+        return GetRegionsProviderModel.fromJson(f.data);
       },
     );
   }
 
   @override
-  Future<Either<dynamic, GetDistrictProviderModel>> getDistrict() async {
-    return responseHandling<GetDistrictProviderModel>(
+  Future<Either<dynamic, GetRegionsProviderModel>> getDistrict() async {
+    return responseHandling<GetRegionsProviderModel>(
       onSuccess: () async {
         final f = await dioHelper.get('api/districts');
-        return GetDistrictProviderModel.fromJson(f.data);
+        return GetRegionsProviderModel.fromJson(f.data);
       },
     );
   }

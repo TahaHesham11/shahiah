@@ -1,4 +1,4 @@
-import '../../cities/categories_model.dart';
+import '../../entity/categories_model.dart';
 
 class UpdateProviderModel {
   bool? success;

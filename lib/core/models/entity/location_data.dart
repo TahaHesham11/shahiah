@@ -1,37 +1,12 @@
-class CityData {
-  final String? name, region;
-  final int? id;
-
-  CityData({this.id, this.name, this.region});
-
-  factory CityData.fromJson(Map<String, dynamic> json) =>
-      CityData(id: json['id'], name: json['name'], region: json['region']);
-
-  Map<String, dynamic> toJson() => {'id': id, 'name': name, 'region': region};
-}
-
-class DistrictData {
-  final String? name, city;
-  final int? id;
-
-  DistrictData({this.id, this.name, this.city});
-
-  factory DistrictData.fromJson(Map<String, dynamic> json) =>
-      DistrictData(id: json['id'], name: json['name'], city: json['city']);
-
-  Map<String, dynamic> toJson() => {'id': id, 'name': name, 'city': city};
-}
-
 class RegionData {
-  final String? name, image;
+  final String? name;
   final int? id;
 
-  RegionData({this.id, this.name, this.image});
+  RegionData({this.id, this.name});
 
-  factory RegionData.fromJson(Map<String, dynamic> json) =>
-      RegionData(id: json['id'], name: json['name'], image: json['image']);
+  factory RegionData.fromJson(Map<String, dynamic> json) => RegionData(id: json['id'], name: json['name']);
 
-  Map<String, dynamic> toJson() => {'id': id, 'name': name, 'image': image};
+  Map<String, dynamic> toJson() => {'id': id, 'name': name};
 }
 
 class Location {

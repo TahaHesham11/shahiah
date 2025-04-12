@@ -1,0 +1,166 @@
+import 'components/code_pin.dart';
+import 'package:flutter/material.dart';
+import '../../../common/app_text.dart';
+import 'cubit/verification_cubit.dart';
+import '../../../common/my_button.dart';
+import '../../../common/title_text.dart';
+import '../../../common/alert_message.dart';
+import '../../../core/consts/app_colors.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../common/custom_text_button.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../core/helpers/translation/all_translation.dart';
+import '../../../core/helpers/navigator/named_navigator_impl.dart';
+import 'package:circular_countdown_timer/circular_countdown_timer.dart';
+import '../registration_successfully/view/registration_successfully_view.dart';
+
+
+class VerificationView extends StatelessWidget {
+  final String phone;
+
+  const VerificationView({super.key, required this.phone});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => VerificationCubit(),
+      child: BlocConsumer<VerificationCubit, VerificationState>(
+        listener: (context, state) {
+          if (state is VerifyAccountFailed) {
+            showErrorToast(context, msg: state.error);
+          }
+          if (state is VerifyAccountSuccess) {
+            final cubit = VerificationCubit.of(context);
+            showSuccessToast(context, msg: cubit.providerVerifyAccountModel!.message);
+
+            NamedNavigatorImpl.pushReplacement(const RegistrationSuccessfully());
+          }
+        },
+        builder: (context, state) {
+          return Scaffold(body: Builder(
+            builder: (BuildContext context) {
+              final cubit = VerificationCubit.of(context);
+              return Column(
+                children: [
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.all(25.0.r),
+                      child: Container(
+                        height: 712.h,
+                        width: 343.w,
+                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(10.r), color: AppColors.kWhite),
+                        child: Padding(
+                          padding: EdgeInsets.all(15.0.r),
+                          child: SingleChildScrollView(
+                            child: Form(
+                              key: cubit.verificationFormKey,
+                              child: Column(
+                                children: [
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(vertical: 20.0.r),
+                                    child: Image.asset(
+                                      AppImages.iconVerification,
+                                      width: 56.w,
+                                      height: 56.h,
+                                    ),
+                                  ),
+                                  TitleText(
+                                    title: 'Enter OTP verification number'.tr,
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  AppText(
+                                    'Verification number has been sent to your mobile phone. Please enter the number.'
+                                        .tr,
+                                    textAlign: TextAlign.center,
+                                    margin: EdgeInsetsDirectional.only(top: 20.r, bottom: 30.r),
+                                  ),
+                                  AppText(
+                                    phone,
+                                    size: 18.sp,
+                                    color: AppColors.kBlack,
+                                  ),
+                                  PinCode(controller: cubit.verificationOtp),
+                                  MyButton(
+                                    isLoading: state is VerifyAccountLoading,
+                                    isError: state is VerifyAccountFailed,
+                                    onPressed: () {
+                                      if (cubit.verificationFormKey.currentState!.validate()) {
+                                        cubit.verifyAccount(phone);
+                                      }
+                                    },
+                                    'verification'.tr,
+                                    margin: EdgeInsetsDirectional.only(top: 10.r),
+                                  ),
+                                  BlocBuilder(
+                                    bloc: cubit,
+                                    builder: (context, state) {
+                                      return Column(
+                                        children: [
+                                          TextButton(
+                                            onPressed: cubit.isTimerFinished ? () => cubit.resendOtp(phone) : null,
+                                            child: state is SendOtpLoading
+                                                ? const CircularProgressIndicator(color: Colors.red)
+                                                : Text(
+                                                    'Resend the code'.tr,
+                                                    style: TextStyle(
+                                                      color: cubit.isTimerFinished ? Colors.green : AppColors.textColor,
+                                                      fontSize: 15.sp,
+                                                    ),
+                                                  ),
+                                          ),
+                                          CircularCountDownTimer(
+                                            width: 50.w,
+                                            height: 50.h,
+                                            duration: 60,
+                                            isReverse: true,
+                                            textFormat: 'mm:ss',
+                                            controller: cubit.countDownController,
+                                            textStyle: const TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              color: AppColors.kPrimary,
+                                            ),
+                                            fillColor: Colors.transparent,
+                                            isReverseAnimation: true,
+                                            ringColor: Colors.transparent,
+                                            onComplete: () {
+                                              cubit.onTimerComplete();
+                                              cubit.startTimer();
+                                              cubit.resendOtp(phone);
+                                            },
+                                          ),
+                                          Row(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: [
+                                              const Icon(
+                                                Icons.arrow_back,
+                                                color: AppColors.textColor,
+                                              ),
+                                              CustomTextButton(
+                                                'Back to register'.tr,
+                                                onPressed: () {
+                                                  NamedNavigatorImpl.pop();
+                                                },
+                                              ),
+                                            ],
+                                          ),
+                                        ],
+                                      );
+                                    },
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  )
+                ],
+              );
+            },
+          ));
+        },
+      ),
+    );
+  }
+}

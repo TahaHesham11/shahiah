@@ -1,22 +1,23 @@
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../../feature/user/auth/forget_password/forget_password_cubit.dart';
-import '../../../feature/user/auth/login/login_imports.dart';
-import '../../../feature/user/auth/pin_code_screen/pin_code_cubit.dart';
-import '../../../feature/user/auth/register/cubit/sign_up_cubit.dart';
-import '../../../feature/user/auth/reset_password/reset_password_cubit.dart';
-import '../../../feature/user/layout/cubit/layout_cubit.dart';
-import '../../../feature/user/modules/chat/cubit/chat_cubit.dart';
-import '../../../feature/user/modules/favorite/cubit/favorite_cubit.dart';
-import '../../../feature/user/modules/home/cubit/home_cubit.dart';
-import '../../../feature/user/modules/more/more_imports.dart';
-import '../../../feature/user/splash/cubit/onboarding/on_boarding_cubit.dart';
-import '../../../feature/user/splash/cubit/splash/splash_cubit.dart';
-import '../../../provider/features/presentation/layouts/layout_screen/product_management/cubit/product_management_cubit.dart';
-import '../../../provider/features/presentation/layouts/more_view/notification/cubit/notification_cubit.dart';
-import '../../../provider/features/presentation/layouts/more_view/payment/cubit/payment_cubit.dart';
-import '../../../provider/features/presentation/layouts/more_view/send_commission/cubit/commission_cubit.dart';
+import '../../../feature/auth/forget_password/forget_password_cubit.dart';
+import '../../../feature/auth/login/login_imports.dart';
+import '../../../feature/auth/pin_code_screen/pin_code_cubit.dart';
+import '../../../feature/auth/register/cubit/sign_up_cubit.dart';
+import '../../../feature/auth/reset_password/reset_password_cubit.dart';
+import '../../../feature/layout/cubit/layout_cubit.dart';
+import '../../../feature/modules/chat/cubit/chat_cubit.dart';
+import '../../../feature/modules/commissions/cubit/commission_cubit.dart';
+import '../../../feature/modules/favorite/cubit/favorite_cubit.dart';
+import '../../../feature/modules/home/cubit/home_cubit.dart';
+import '../../../feature/modules/more/more_imports.dart';
+import '../../../feature/modules/product_management/cubit/product_management_cubit.dart';
+import '../../../feature/notification/cubit/notification_cubit.dart';
+import '../../../feature/payment/cubit/payment_cubit.dart';
+import '../../../feature/splash/cubit/onboarding/on_boarding_cubit.dart';
+import '../../../feature/splash/cubit/splash/splash_cubit.dart';
+import '../../../provider/auth/register/cubit/register_cubit.dart';
 import '../local/cache_helper.dart';
 import '../network/cubit/cubit.dart';
 import '../network/dio/dio_helper.dart';
@@ -47,12 +48,13 @@ Future init() async {
   di.registerFactory<ForgetPasswordCubit>(() => ForgetPasswordCubit(di<Repository>()));
   di.registerFactory<ResetPasswordCubit>(() => ResetPasswordCubit(di<Repository>()));
   di.registerFactory<SignUpCubit>(() => SignUpCubit(di<Repository>()));
+  di.registerFactory<FamilyRegisterCubit>(() => FamilyRegisterCubit());
+
   di.registerFactory<PinCodeCubit>(() => PinCodeCubit(di<Repository>()));
 
   di.registerFactory<HomeCubit>(() => HomeCubit(di<Repository>()));
   di.registerFactory<FavoritesCubit>(() => FavoritesCubit(di<Repository>()));
   di.registerFactory<ProfileCubit>(() => ProfileCubit(di<Repository>()));
-
   di.registerFactory<StaticPagesCubit>(() => StaticPagesCubit(di<Repository>()));
   di.registerFactory<FaqsCubit>(() => FaqsCubit(di<Repository>()));
   di.registerFactory<ContactUsCubit>(() => ContactUsCubit(di<Repository>()));
