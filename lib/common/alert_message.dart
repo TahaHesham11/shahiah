@@ -39,7 +39,7 @@ showSuccessToastNormal(String? message) {
   );
 }
 
-void showErrorToast(BuildContext context, {String? errorMessage}) {
+void showErrorToast(BuildContext context, {String? msg}) {
   toastification.dismissAll(delayForAnimation: false);
   toastification.show(
     context: context,
@@ -51,7 +51,7 @@ void showErrorToast(BuildContext context, {String? errorMessage}) {
     autoCloseDuration: const Duration(seconds: 3),
     borderRadius: BorderRadius.circular(12.0),
     description: Text(
-      errorMessage ?? 'error_occurred'.tr,
+      msg ?? 'error_occurred'.tr,
       maxLines: 4,
       softWrap: true,
       overflow: TextOverflow.ellipsis,
@@ -60,7 +60,7 @@ void showErrorToast(BuildContext context, {String? errorMessage}) {
   );
 }
 
-void showSuccessToast(BuildContext context, {String? successMessage}) {
+void showSuccessToast(BuildContext context, {String? msg}) {
   toastification.dismissAll(delayForAnimation: false);
   toastification.show(
     context: context,
@@ -72,7 +72,7 @@ void showSuccessToast(BuildContext context, {String? successMessage}) {
     autoCloseDuration: const Duration(seconds: 3),
     borderRadius: BorderRadius.circular(12.0),
     description: Text(
-      successMessage ?? 'success'.tr,
+      msg ?? 'success'.tr,
       maxLines: 4,
       softWrap: true,
       overflow: TextOverflow.ellipsis,

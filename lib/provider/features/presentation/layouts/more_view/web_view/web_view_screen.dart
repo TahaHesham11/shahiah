@@ -1,25 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-import '../payment/cubit/payment_cubit.dart';
+import '../../../../../../core/consts/app_colors.dart';
 
 class WebViewScreen extends StatelessWidget {
-  final PaymentCubit paymentCubit;
-  const WebViewScreen({super.key, required this.paymentCubit});
+  final String url;
+  const WebViewScreen({super.key, required this.url});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: BlocBuilder(
-        bloc: paymentCubit,
-        builder: (context, state) {
-          return WebView(
-            initialUrl: paymentCubit.amountProviderModel!.data!.paymentReceipt,
-            javascriptMode: JavascriptMode.unrestricted,
-          );
-        },
-      ),
+      appBar: AppBar(title: const Text('Web View'), backgroundColor: AppColors.kPrimary),
+      body: WebView(initialUrl: url, javascriptMode: JavascriptMode.unrestricted),
     );
   }
 }

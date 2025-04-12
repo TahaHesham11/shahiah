@@ -746,31 +746,31 @@ class UserRepositoryImpl extends UserRepository {
   }
 
   @override
-  Future<Either<dynamic, GetAllNotificationProviderModel>> getAllNotification() async {
-    return responseHandling<GetAllNotificationProviderModel>(
+  Future<Either<dynamic, NotificationResponse>> getAllNotification() async {
+    return responseHandling<NotificationResponse>(
       onSuccess: () async {
         final f = await dioHelper.get(EndPoints.notifications);
-        return GetAllNotificationProviderModel.fromJson(f.data);
+        return NotificationResponse.fromJson(f.data);
       },
     );
   }
 
   @override
-  Future<Either<dynamic, ReadAllNotificationProviderModel>> readAllNotification() async {
-    return responseHandling<ReadAllNotificationProviderModel>(
+  Future<Either<dynamic, GeneralResponse>> readAllNotification() async {
+    return responseHandling<GeneralResponse>(
       onSuccess: () async {
         final f = await dioHelper.post(EndPoints.notificationsReadAll);
-        return ReadAllNotificationProviderModel.fromJson(f.data);
+        return GeneralResponse.fromJson(f.data);
       },
     );
   }
 
   @override
-  Future<Either<dynamic, ReadAllNotificationProviderModel>> readOneNotification(String id) async {
-    return responseHandling<ReadAllNotificationProviderModel>(
+  Future<Either<dynamic, GeneralResponse>> readOneNotification(String id) async {
+    return responseHandling<GeneralResponse>(
       onSuccess: () async {
         final f = await dioHelper.post(EndPoints.readOneNotification(id));
-        return ReadAllNotificationProviderModel.fromJson(f.data);
+        return GeneralResponse.fromJson(f.data);
       },
     );
   }

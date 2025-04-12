@@ -107,10 +107,10 @@ class ResetPasswordView extends StatelessWidget {
                               BlocConsumer<ResetPasswordCubit, ResetPasswordState>(
                                 listener: (context, state) {
                                   if (state is ResetPasswordError) {
-                                    showErrorToast(context, errorMessage: state.error);
+                                    showErrorToast(context, msg: state.error);
                                   }
                                   if (state is ResetPasswordSuccess) {
-                                    showSuccessToast(context, successMessage: state.message);
+                                    showSuccessToast(context, msg: state.message);
                                     NamedNavigatorImpl.pushReplacement(const LoginScreen());
                                   }
                                 },

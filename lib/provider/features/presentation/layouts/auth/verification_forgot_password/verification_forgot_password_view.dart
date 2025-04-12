@@ -28,11 +28,11 @@ class VerificationForgotPasswordView extends StatelessWidget {
         body: BlocConsumer<VerificationForgotPasswordCubit, VerificationForgotPasswordState>(
           listener: (context, state) {
             if (state is VerifyOtpFailed) {
-              showErrorToast(context, errorMessage: state.error);
+              showErrorToast(context, msg: state.error);
             }
             if (state is VerifyOtpSuccess) {
               final cubit = VerificationForgotPasswordCubit.of(context);
-              showSuccessToast(context, successMessage: cubit.verifyResetPasswordModelProvider!.message);
+              showSuccessToast(context, msg: cubit.verifyResetPasswordModelProvider!.message);
 
               NamedNavigatorImpl.pushReplacement(const ResetPasswordView());
             }

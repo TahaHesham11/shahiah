@@ -32,10 +32,10 @@ class FinalRegisterView extends StatelessWidget {
         body: BlocConsumer<FamilyRegisterCubit, FamilyRegisterState>(
       listener: (context, state) {
         if (state is ProviderRegisterFailed) {
-          showErrorToast(context, errorMessage: state.error);
+          showErrorToast(context, msg: state.error);
         }
         if (state is ProviderRegisterSuccess) {
-          showSuccessToast(context, successMessage: cubit.registerProviderModel!.message);
+          showSuccessToast(context, msg: cubit.registerProviderModel!.message);
           NamedNavigatorImpl.push(VerificationView(phone: phone));
         }
       },

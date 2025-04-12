@@ -119,11 +119,11 @@ class ChangePasswordView extends StatelessWidget {
                     BlocConsumer<ChangePasswordCubit, ChangePasswordState>(
                       listener: (context, state) {
                         if (state is ChangePasswordFailed) {
-                          showErrorToast(context, errorMessage: state.error);
+                          showErrorToast(context, msg: state.error);
                         }
                         if (state is ChangePasswordSuccess) {
                           final cubit = ChangePasswordCubit.of(context);
-                          showSuccessToast(context, successMessage: cubit.changePasswordProviderModel!.message);
+                          showSuccessToast(context, msg: cubit.changePasswordProviderModel!.message);
                         }
                       },
                       builder: (context, state) {

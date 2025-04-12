@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../../../core/helpers/di/di.dart';
 import '../../../../../../../core/helpers/network/repository/repository_imports.dart';
-import '../../../../../data/models/provider/commission/amount_model.dart';
+import '../../../../../../../core/models/provider/commission/amount_model.dart';
 
 part 'payment_state.dart';
 

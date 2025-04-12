@@ -1,8 +1,8 @@
-import '../../../provider/features/data/models/provider/auth/change_password_provider_model.dart';
 import '../cities/city_model.dart';
 import '../entity/category_data_model.dart';
 import '../entity/gallery.dart';
 import '../entity/location_data.dart';
+import '../provider/auth/change_password_provider_model.dart';
 
 class ProviderData {
   final int? id;

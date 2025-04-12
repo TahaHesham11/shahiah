@@ -1,10 +1,10 @@
+import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../../../../core/helpers/di/di.dart';
 import '../../../../../../../core/helpers/network/repository/repository_imports.dart';
-import '../../../../../data/models/provider/notification/get_all_notification_provider_model.dart';
-import '../../../../../data/models/provider/notification/read_all_notfifcation_provider_model.dart';
+import '../../../../../../../core/models/general_response.dart';
+import '../../../../../../../core/models/get_all_notification_provider_model.dart';
 
 part 'notification_state.dart';
 
@@ -13,58 +13,32 @@ class NotificationCubit extends Cubit<NotificationState> {
 
   static NotificationCubit of(context) => BlocProvider.of(context);
 
-  String formatDateTime(String? dateTime) {
-    if (dateTime == null || dateTime.isEmpty) return 'N/A';
+  NotificationResponse? model;
 
-    try {
-      DateTime parsedDate = DateTime.parse(dateTime);
-      return DateFormat('dd MMM yyyy, hh:mm a').format(parsedDate);
-    } catch (e) {
-      return 'Invalid date';
-    }
-  }
-
-  GetAllNotificationProviderModel? getAllNotificationProviderModel;
   Future<void> getAllNotifications() async {
     emit(GetAllNotificationLoading());
-
     final response = await di<UserRepository>().getAllNotification();
     response.fold(
-      (errorMessage) => emit(GetAllNotificationFailed()),
-      (signInModel) async {
-        getAllNotificationProviderModel = signInModel;
-
+      (l) => emit(GetAllNotificationFailed(l.toString())),
+      (r) async {
+        model = r;
         emit(GetAllNotificationSuccess());
       },
     );
   }
 
-  ReadAllNotificationProviderModel? readAllNotificationProviderModel;
-  Future<void> readAllNotifications() async {
-    emit(ReadAllNotificationLoading());
+  Future<void> readNotifications([String? id]) async {
+    emit(ReadNotificationLoading());
+    final Either<dynamic, GeneralResponse> response;
+    if (id == null) {
+      response = await di<UserRepository>().readAllNotification();
+    } else {
+      response = await di<UserRepository>().readOneNotification(id);
+    }
 
-    final response = await di<UserRepository>().readAllNotification();
     response.fold(
-      (errorMessage) => emit(ReadAllNotificationFailed()),
-      (signInModel) async {
-        readAllNotificationProviderModel = signInModel;
-
-        emit(ReadAllNotificationSuccess());
-      },
-    );
-  }
-
-  Future<void> readOneNotifications({required String id}) async {
-    emit(ReadOneNotificationLoading());
-
-    final response = await di<UserRepository>().readOneNotification(id);
-    response.fold(
-      (errorMessage) => emit(ReadOneNotificationFailed()),
-      (signInModel) async {
-        readAllNotificationProviderModel = signInModel;
-
-        emit(ReadOneNotificationSuccess());
-      },
+      (l) => emit(ReadNotificationFailed(l.toString())),
+      (r) async => emit(ReadNotificationSuccess(r.message)),
     );
   }
 }

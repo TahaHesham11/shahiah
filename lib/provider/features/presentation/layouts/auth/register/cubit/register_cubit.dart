@@ -14,8 +14,8 @@ import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../../core/helpers/network/repository/repository_imports.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../../../core/models/entity/location_data.dart';
-import '../../../../../data/models/provider/auth/register_provider_model.dart';
-import '../../../../../data/models/provider/global/category_provider_model.dart';
+import '../../../../../../../core/models/provider/auth/register_provider_model.dart';
+import '../../../../../../../core/models/provider/global/category_provider_model.dart';
 import '../../verification/verification_view.dart';
 
 part 'register_state.dart';

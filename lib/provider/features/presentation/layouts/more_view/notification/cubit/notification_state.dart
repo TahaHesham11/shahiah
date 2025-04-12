@@ -8,24 +8,22 @@ class GetAllNotificationLoading extends NotificationState {}
 
 class GetAllNotificationSuccess extends NotificationState {}
 
-class GetAllNotificationFailed extends NotificationState {}
+class GetAllNotificationFailed extends NotificationState {
+  final String error;
 
-class ReadAllNotificationLoading extends NotificationState {}
-
-class ReadAllNotificationSuccess extends NotificationState {}
-
-class ReadAllNotificationFailed extends NotificationState {
-  final String? error;
-
-  ReadAllNotificationFailed({this.error});
+  GetAllNotificationFailed(this.error);
 }
 
-class ReadOneNotificationLoading extends NotificationState {}
+class ReadNotificationLoading extends NotificationState {}
 
-class ReadOneNotificationSuccess extends NotificationState {}
+class ReadNotificationSuccess extends NotificationState {
+  final String message;
 
-class ReadOneNotificationFailed extends NotificationState {
-  final String? error;
+  ReadNotificationSuccess(this.message);
+}
 
-  ReadOneNotificationFailed({this.error});
+class ReadNotificationFailed extends NotificationState {
+  final String error;
+
+  ReadNotificationFailed(this.error);
 }

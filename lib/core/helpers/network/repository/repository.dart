@@ -172,11 +172,11 @@ abstract class UserRepository {
 
   Future<Either<dynamic, GeneralResponse>> sendFamilyToggle();
 
-  Future<Either<dynamic, GetAllNotificationProviderModel>> getAllNotification();
+  Future<Either<dynamic, NotificationResponse>> getAllNotification();
 
-  Future<Either<dynamic, ReadAllNotificationProviderModel>> readAllNotification();
+  Future<Either<dynamic, GeneralResponse>> readAllNotification();
 
-  Future<Either<dynamic, ReadAllNotificationProviderModel>> readOneNotification(String id);
+  Future<Either<dynamic, GeneralResponse>> readOneNotification(String id);
 
   Future<Either<dynamic, CommissionBankModel>> sendCommissionBank({
     required String name,

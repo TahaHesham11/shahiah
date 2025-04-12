@@ -9,7 +9,7 @@ import '../../../../../core/models/home/families_details_model.dart';
 import '../../../../../core/models/home/families_model.dart';
 import '../../../../../core/models/home/products_model.dart';
 import '../../../../../core/models/home/slider_res.dart';
-import '../../../../../provider/features/data/models/provider/profile/statistics_model.dart';
+import '../../../../../core/models/provider/profile/statistics_model.dart';
 
 part 'home_state.dart';
 

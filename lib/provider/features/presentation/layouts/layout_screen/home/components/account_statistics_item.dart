@@ -14,18 +14,12 @@ class AccountStatisticsItem extends StatelessWidget {
     return Container(
       width: 157.w,
       height: 48.h,
+      padding: const EdgeInsets.symmetric(horizontal: 6),
       decoration: BoxDecoration(color: const Color(0xffF9FAFB), borderRadius: BorderRadius.circular(8.r)),
       child: Center(
         child: Row(
           children: [
-            Expanded(
-              flex: 2,
-              child: AppText(
-                text,
-                size: 16,
-                color: AppColors.textColor,
-              ),
-            ),
+            Expanded(flex: 2, child: AppText(text, size: 16, color: AppColors.textColor)),
             Expanded(
               flex: 1,
               child: AppText(

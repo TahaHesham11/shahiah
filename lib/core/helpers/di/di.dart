@@ -14,6 +14,8 @@ import '../../../feature/user/modules/more/more_imports.dart';
 import '../../../feature/user/splash/cubit/onboarding/on_boarding_cubit.dart';
 import '../../../feature/user/splash/cubit/splash/splash_cubit.dart';
 import '../../../provider/features/presentation/layouts/layout_screen/product_management/cubit/product_management_cubit.dart';
+import '../../../provider/features/presentation/layouts/more_view/notification/cubit/notification_cubit.dart';
+import '../../../provider/features/presentation/layouts/more_view/payment/cubit/payment_cubit.dart';
 import '../../../provider/features/presentation/layouts/more_view/send_commission/cubit/commission_cubit.dart';
 import '../local/cache_helper.dart';
 import '../network/cubit/cubit.dart';
@@ -57,6 +59,8 @@ Future init() async {
   di.registerFactory<ChatCubit>(() => ChatCubit(di<Repository>()));
   di.registerFactory<CommissionCubit>(() => CommissionCubit());
   di.registerFactory<ProductManagementCubit>(() => ProductManagementCubit());
+  di.registerFactory<PaymentCubit>(() => PaymentCubit());
+  di.registerFactory<NotificationCubit>(() => NotificationCubit());
 }
 
 void injectFCMToken(String? fcmToken) {

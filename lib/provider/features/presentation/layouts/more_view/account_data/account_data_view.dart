@@ -26,11 +26,11 @@ class AccountDataView extends StatelessWidget {
     return BlocConsumer<ProfileCubit, ProfileState>(
       listener: (context, state) {
         if (state is ProfileUpdateUserFailed) {
-          showErrorToast(context, errorMessage: state.error);
+          showErrorToast(context, msg: state.error);
         }
         if (state is ProfileUpdateUserSuccess) {
           final cubit = ProfileCubit.of(context);
-          showSuccessToast(context, successMessage: cubit.updateProviderModel!.message);
+          showSuccessToast(context, msg: cubit.updateProviderModel!.message);
 
           NamedNavigatorImpl.pop();
         }

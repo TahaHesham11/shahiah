@@ -9,10 +9,10 @@ import 'package:image_picker/image_picker.dart';
 import '../../../../../../../core/helpers/di/di.dart';
 import '../../../../../../../core/helpers/network/repository/repository_imports.dart';
 import '../../../../../../../core/models/home/products_model.dart';
-import '../../../../../data/models/provider/meals/add_meals_provider_model.dart';
-import '../../../../../data/models/provider/meals/delete_one_meals_provider_model.dart';
-import '../../../../../data/models/provider/meals/get_category_provider_model.dart';
-import '../../../../../data/models/provider/meals/show_one_meal_provider_model.dart';
+import '../../../../../../../core/models/provider/meals/add_meals_provider_model.dart';
+import '../../../../../../../core/models/provider/meals/delete_one_meals_provider_model.dart';
+import '../../../../../../../core/models/provider/meals/get_category_provider_model.dart';
+import '../../../../../../../core/models/provider/meals/show_one_meal_provider_model.dart';
 
 part 'product_management_state.dart';
 

@@ -27,11 +27,11 @@ class VerificationView extends StatelessWidget {
       child: BlocConsumer<VerificationCubit, VerificationState>(
         listener: (context, state) {
           if (state is VerifyAccountFailed) {
-            showErrorToast(context, errorMessage: state.error);
+            showErrorToast(context, msg: state.error);
           }
           if (state is VerifyAccountSuccess) {
             final cubit = VerificationCubit.of(context);
-            showSuccessToast(context, successMessage: cubit.providerVerifyAccountModel!.message);
+            showSuccessToast(context, msg: cubit.providerVerifyAccountModel!.message);
 
             NamedNavigatorImpl.pushReplacement(const RegistrationSuccessfully());
           }

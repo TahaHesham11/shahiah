@@ -12,7 +12,6 @@ import '../../../../../../../core/helpers/extensions.dart';
 import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../../../feature/user/modules/more/more_imports.dart';
-import '../../../../widgets/custom_app_bar.dart';
 import '../../../more_view/account_data/account_data_view.dart';
 import '../components/profile_item.dart';
 
@@ -22,148 +21,142 @@ class ProfileView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: AppText('More'.tr, color: AppColors.kWhite, size: 18),
+        backgroundColor: AppColors.kPrimary,
+      ),
       body: SingleChildScrollView(
+        padding: EdgeInsets.all(25.0.r),
         child: Column(
           children: [
-            CustomAppBar(text: 'More'.tr, isBack: true),
-            Padding(
-              padding: EdgeInsets.all(25.0.r),
-              child: Column(
-                children: [
-                  BlocBuilder<ProfileCubit, ProfileState>(
-                    builder: (context, state) {
-                      final cubit = ProfileCubit.of(context);
-                      if (cubit.getProfileProviderModel != null) {
-                        return GestureDetector(
-                          onTap: () => NamedNavigatorImpl.push(const AccountDataView()),
-                          child: Container(
-                            width: 350.w,
-                            height: 84.h,
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10.r), color: AppColors.primaryColorLight),
-                            child: Row(
-                              children: [
-                                CircleAvatar(
-                                  radius: 50.r,
-                                  child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(50.r),
-                                      child: Image.network(cubit.getProfileProviderModel!.family!.image!)),
-                                ),
-                                Column(
-                                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    AppText(
-                                      cubit.getProfileProviderModel!.fullName!,
-                                      color: AppColors.kPrimary,
-                                    ),
-                                    AppText(
-                                      cubit.getProfileProviderModel!.family!.name!,
-                                      color: AppColors.textColor,
-                                    ),
-                                  ],
-                                ),
-                                const Spacer(),
-                                IconButton(onPressed: () {}, icon: const Icon(Icons.arrow_forward_ios_sharp))
-                              ],
-                            ),
+            BlocBuilder<ProfileCubit, ProfileState>(
+              builder: (context, state) {
+                final cubit = ProfileCubit.of(context);
+                if (cubit.getProfileProviderModel != null) {
+                  return GestureDetector(
+                    onTap: () => NamedNavigatorImpl.push(const AccountDataView()),
+                    child: Container(
+                      width: 350.w,
+                      height: 84.h,
+                      decoration:
+                          BoxDecoration(borderRadius: BorderRadius.circular(10.r), color: AppColors.primaryColorLight),
+                      child: Row(
+                        children: [
+                          CircleAvatar(
+                            radius: 50.r,
+                            child: ClipRRect(
+                                borderRadius: BorderRadius.circular(50.r),
+                                child: Image.network(cubit.getProfileProviderModel!.family!.image!)),
                           ),
-                        );
-                      } else {
-                        return const AppLoader();
-                      }
-                    },
-                  ),
-                  Container(
-                    margin: EdgeInsetsDirectional.symmetric(vertical: 20.r),
-                    height: 235.h,
-                    width: 350.w,
-                    decoration:
-                        BoxDecoration(borderRadius: BorderRadius.circular(10.r), color: AppColors.primaryColorLight),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        Row(
-                          children: [
-                            const Icon(Icons.settings, color: AppColors.kPrimary),
-                            SizedBox(width: 10.w),
-                            AppText('Settings'.tr, color: AppColors.kPrimary)
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            SvgPicture.asset(AppImages.notification,
-                                width: 20.w, height: 20.h, color: AppColors.textColor),
-                            SizedBox(
-                              width: 10.w,
-                            ),
-                            AppText('Notifications'.tr),
-                            const Spacer(),
-                            BlocBuilder<ProfileCubit, ProfileState>(
-                              builder: (context, state) {
-                                final cubit = ProfileCubit.of(context);
-                                return Switch(
-                                  value: cubit.isSwitch,
-                                  activeColor: AppColors.kPrimary,
-                                  inactiveThumbColor: Colors.grey,
-                                  onChanged: (value) => cubit.changeSwitch(),
-                                );
-                              },
-                            ),
-                          ],
-                        ),
-                      ],
+                          Column(
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              AppText(
+                                cubit.getProfileProviderModel!.fullName!,
+                                color: AppColors.kPrimary,
+                              ),
+                              AppText(
+                                cubit.getProfileProviderModel!.family!.name!,
+                                color: AppColors.textColor,
+                              ),
+                            ],
+                          ),
+                          const Spacer(),
+                          IconButton(onPressed: () {}, icon: const Icon(Icons.arrow_forward_ios_sharp))
+                        ],
+                      ),
                     ),
+                  );
+                } else {
+                  return const AppLoader();
+                }
+              },
+            ),
+            Container(
+              margin: EdgeInsetsDirectional.symmetric(vertical: 20.r),
+              height: 235.h,
+              width: 350.w,
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(10.r), color: AppColors.primaryColorLight),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Row(
+                    children: [
+                      const Icon(Icons.settings, color: AppColors.kPrimary),
+                      SizedBox(width: 10.w),
+                      AppText('Settings'.tr, color: AppColors.kPrimary)
+                    ],
                   ),
-                  Container(
-                    height: 450.h,
-                    width: 350.w,
-                    decoration:
-                        BoxDecoration(borderRadius: BorderRadius.circular(10.r), color: AppColors.primaryColorLight),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        ProfileItem(
-                          label: 'who_we_are'.tr,
-                          onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.about)),
-                        ),
-                        ProfileItem(
-                          label: 'FAQs'.tr,
-                          onItemTap: () => NamedNavigatorImpl.push(const Faqs()),
-                        ),
-                        ProfileItem(
-                          label: 'Terms & Conditions'.tr,
-                          onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.terms)),
-                        ),
-                        ProfileItem(
-                          label: 'Privacy Policy'.tr,
-                          onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.privacy)),
-                        ),
-                        ProfileItem(
-                          label: 'share app'.tr,
-                          onItemTap: () async {
-                            final box = context.findRenderObject() as RenderBox?;
-                            await Share.shareUri(
-                              Uri.parse(AppStrings.baseUrl + AppStrings.userType),
-                              sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
-                            );
-                          },
-                        ),
-                        ProfileItem(label: 'Rate the application on stores'.tr, onItemTap: () {}),
-                        ProfileItem(
-                          label: 'Contact Us'.tr,
-                          onItemTap: () => NamedNavigatorImpl.push(const ContactUsScreen()),
-                        ),
-                        ProfileItem(label: 'Delete account'.tr, onItemTap: () {}),
-                      ],
-                    ),
+                  Row(
+                    children: [
+                      SvgPicture.asset(AppImages.notification, width: 20.w, height: 20.h, color: AppColors.textColor),
+                      SizedBox(
+                        width: 10.w,
+                      ),
+                      AppText('Notifications'.tr),
+                      const Spacer(),
+                      BlocBuilder<ProfileCubit, ProfileState>(
+                        builder: (context, state) {
+                          final cubit = ProfileCubit.of(context);
+                          return Switch(
+                            value: cubit.isSwitch,
+                            activeColor: AppColors.kPrimary,
+                            inactiveThumbColor: Colors.grey,
+                            onChanged: (value) => cubit.changeSwitch(),
+                          );
+                        },
+                      ),
+                    ],
                   ),
-                  const LogOutBtn(),
-                  5.sbH,
-                  const DeleteAccountBtn(),
                 ],
               ),
-            )
+            ),
+            Container(
+              height: 450.h,
+              width: 350.w,
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(10.r), color: AppColors.primaryColorLight),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  ProfileItem(
+                    label: 'who_we_are'.tr,
+                    onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.about)),
+                  ),
+                  ProfileItem(
+                    label: 'FAQs'.tr,
+                    onItemTap: () => NamedNavigatorImpl.push(const Faqs()),
+                  ),
+                  ProfileItem(
+                    label: 'Terms & Conditions'.tr,
+                    onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.terms)),
+                  ),
+                  ProfileItem(
+                    label: 'Privacy Policy'.tr,
+                    onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.privacy)),
+                  ),
+                  ProfileItem(
+                    label: 'share app'.tr,
+                    onItemTap: () async {
+                      final box = context.findRenderObject() as RenderBox?;
+                      await Share.shareUri(
+                        Uri.parse(AppStrings.baseUrl + AppStrings.userType),
+                        sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
+                      );
+                    },
+                  ),
+                  ProfileItem(label: 'Rate the application on stores'.tr, onItemTap: () {}),
+                  ProfileItem(
+                    label: 'Contact Us'.tr,
+                    onItemTap: () => NamedNavigatorImpl.push(const ContactUsScreen()),
+                  ),
+                  ProfileItem(label: 'Delete account'.tr, onItemTap: () {}),
+                ],
+              ),
+            ),
+            const LogOutBtn(),
+            5.sbH,
+            const DeleteAccountBtn(),
           ],
         ),
       ),

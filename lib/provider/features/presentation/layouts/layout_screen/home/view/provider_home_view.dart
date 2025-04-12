@@ -13,7 +13,6 @@ import '../../../../../../../core/helpers/local/user_preferences/user_preference
 import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../../../feature/user/modules/home/cubit/home_cubit.dart';
-import '../../../../../../../feature/user/modules/more/more_imports.dart';
 import '../../../../widgets/title_text.dart';
 import '../../../more_view/notification/notification_view.dart';
 import '../components/account_date_item.dart';
@@ -27,10 +26,33 @@ class ProviderHomeScreen extends StatelessWidget {
     return BlocProvider(
       create: (context) => di<HomeCubit>()..getStatistics(),
       child: Scaffold(
+        appBar: AppBar(
+          title: Row(
+            children: [
+              Image.asset(AppImages.logo, width: 40.w, height: 40.h),
+              AppText('${'Welcome'.tr} '),
+              AppText(UserPreferencesHelper().getUserPreference()?.provider?.family?.name ?? ''),
+            ],
+          ),
+          actions: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: CircleAvatar(
+                radius: 20.r,
+                backgroundColor: AppColors.pinColor,
+                child: IconButton(
+                  padding: EdgeInsets.zero,
+                  onPressed: () => NamedNavigatorImpl.push(const NotificationView()),
+                  icon: SvgPicture.asset(AppImages.notification, width: 20.w, height: 20.h),
+                ),
+              ),
+            ),
+          ],
+        ),
         body: BlocConsumer<HomeCubit, HomeState>(
           listener: (context, state) {
-            if (state is SendToggleFamilyErrorState) showErrorToast(context, errorMessage: state.error);
-            if (state is SendToggleFamilySuccessState) showSuccessToast(context, successMessage: state.message);
+            if (state is SendToggleFamilyErrorState) showErrorToast(context, msg: state.error);
+            if (state is SendToggleFamilySuccessState) showSuccessToast(context, msg: state.message);
           },
           builder: (context, state) {
             final cubit = HomeCubit.of(context);
@@ -51,28 +73,9 @@ class ProviderHomeScreen extends StatelessWidget {
             }
             if (state is GetStatisticsLoadingState) return const AppLoader();
             return SingleChildScrollView(
-              padding: EdgeInsets.all(25.r),
+              padding: EdgeInsets.symmetric(horizontal: 25.r),
               child: Column(
                 children: [
-                  Padding(
-                    padding: EdgeInsets.only(top: 15.r),
-                    child: Row(
-                      children: [
-                        Image.asset(AppImages.logo, width: 40.w, height: 40.h),
-                        AppText('${'Welcome'.tr} '),
-                        AppText(UserPreferencesHelper().getUserPreference()?.provider?.family?.name ?? ''),
-                        const Spacer(),
-                        CircleAvatar(
-                          radius: 20.r,
-                          backgroundColor: AppColors.pinColor,
-                          child: IconButton(
-                            onPressed: () => NamedNavigatorImpl.push(const NotificationView()),
-                            icon: SvgPicture.asset(AppImages.notification, width: 20.w, height: 20.h),
-                          ),
-                        )
-                      ],
-                    ),
-                  ),
                   Container(
                     // width: 342.w,
                     height: 40.h,
@@ -134,57 +137,38 @@ class ProviderHomeScreen extends StatelessWidget {
                       title: 'Account data'.tr,
                     ),
                   ),
-                  BlocBuilder<ProfileCubit, ProfileState>(
-                    builder: (context, state) {
-                      return Column(
+                  Column(
+                    children: [
+                      AccountDateItem(
+                        image: AppImages.editName,
+                        title: 'Family name'.tr,
+                        text: UserPreferencesHelper().getUserPreference()?.provider?.family?.name ?? '',
+                      ),
+                      Row(
                         children: [
-                          Row(
-                            children: [
-                              // Expanded(
-                              //   child: AccountDateItem(
-                              //       image: AppImages.number,
-                              //       title: 'Identification number'.tr,
-                              //       ProfileCubit.of(context)
-                              //           .getProfileProviderModel!
-                              //           .data!
-                              //           .family.),
-                              // ),
-                              Expanded(
-                                child: AccountDateItem(
-                                  image: AppImages.editName,
-                                  title: 'Family name'.tr,
-                                  text: UserPreferencesHelper().getUserPreference()?.provider?.family?.name ?? '',
-                                ),
-                              ),
-                            ],
+                          Expanded(
+                            child: AccountDateItem(
+                              image: AppImages.status,
+                              title: 'Account status'.tr,
+                              text: UserPreferencesHelper().getUserPreference()?.provider?.family?.status!.tr ?? '',
+                            ),
                           ),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: AccountDateItem(
-                                  image: AppImages.status,
-                                  title: 'Account status'.tr,
-                                  text: UserPreferencesHelper().getUserPreference()?.provider?.family?.status!.tr ?? '',
-                                ),
-                              ),
-                              Expanded(
-                                child: AccountDateItem(
-                                  image: AppImages.date,
-                                  title: 'Creation date'.tr,
-                                  text: UserPreferencesHelper()
-                                          .getUserPreference()
-                                          ?.provider
-                                          ?.family
-                                          ?.createdAt
-                                          ?.toDateFormat() ??
-                                      '',
-                                ),
-                              ),
-                            ],
+                          Expanded(
+                            child: AccountDateItem(
+                              image: AppImages.date,
+                              title: 'Creation date'.tr,
+                              text: UserPreferencesHelper()
+                                      .getUserPreference()
+                                      ?.provider
+                                      ?.family
+                                      ?.createdAt
+                                      ?.toDateFormat() ??
+                                  '',
+                            ),
                           ),
                         ],
-                      );
-                    },
+                      ),
+                    ],
                   ),
                   Align(
                     alignment: AlignmentDirectional.topStart,
@@ -203,9 +187,7 @@ class ProviderHomeScreen extends StatelessWidget {
                           title: '${cubit.statisticsProviderModel!.data!.imagesCount}',
                         ),
                       ),
-                      SizedBox(
-                        width: 10.w,
-                      ),
+                      10.sbH,
                       Expanded(
                         child: AccountStatisticsItem(
                             title: '${cubit.statisticsProviderModel!.data!.categories}',
@@ -213,9 +195,7 @@ class ProviderHomeScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  SizedBox(
-                    height: 10.h,
-                  ),
+                  10.sbH,
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
@@ -225,9 +205,7 @@ class ProviderHomeScreen extends StatelessWidget {
                           title: '${cubit.statisticsProviderModel!.data!.totalMeals}',
                         ),
                       ),
-                      SizedBox(
-                        width: 10.w,
-                      ),
+                      10.sbW,
                       Expanded(
                         child: AccountStatisticsItem(
                           text: 'Views'.tr,
@@ -236,9 +214,7 @@ class ProviderHomeScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  SizedBox(
-                    height: 10.h,
-                  ),
+                  10.sbH,
                   Container(
                     width: double.infinity,
                     height: 48.h,

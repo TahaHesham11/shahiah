@@ -12,8 +12,7 @@ import '../../../../../../../core/helpers/di/di.dart';
 import '../../../../../../../core/helpers/extensions.dart';
 import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
-import '../../../../../data/models/provider/meals/get_category_provider_model.dart';
-import '../../../../widgets/custom_app_bar.dart';
+import '../../../../../../../core/models/provider/meals/get_category_provider_model.dart';
 import '../../../../widgets/custom_drop_down.dart';
 import '../../../more_view/add_product/view/add_product_view.dart';
 import '../components/product_item.dart';
@@ -25,7 +24,10 @@ class ProductManagementView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(text: 'Product management'.tr, isBack: true),
+      appBar: AppBar(
+        title: AppText('Product management'.tr, color: AppColors.kWhite, size: 18),
+        backgroundColor: AppColors.kPrimary,
+      ),
       body: BlocProvider(
         create: (context) => di<ProductManagementCubit>()..init(),
         child: BlocBuilder<ProductManagementCubit, ProductManagementState>(

@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../../../../common/app_text.dart';
 import '../../../../../../../common/btn/custom_button.dart';
 import '../../../../../../../common/loader/app_loader.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/di/di.dart';
 import '../../../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../../../core/helpers/translation/all_translation.dart';
-import '../../../../widgets/custom_app_bar.dart';
 import '../../../more_view/send_commission/cubit/commission_cubit.dart';
 import '../../../more_view/send_commission/send_commission_view.dart';
 import '../components/commission_item.dart';
@@ -19,7 +19,10 @@ class CommissionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: CustomAppBar(text: 'Commission'.tr, isBack: true),
+        appBar: AppBar(
+          title: AppText('Commission'.tr, color: AppColors.kWhite, size: 18),
+          backgroundColor: AppColors.kPrimary,
+        ),
         body: BlocProvider(
           create: (context) => di<CommissionCubit>()..getCommission(),
           child: BlocBuilder<CommissionCubit, CommissionState>(

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../../data/models/provider/auth/change_password_provider_model.dart';
 
 import '../../../../../../../core/helpers/di/di.dart';
 import '../../../../../../../core/helpers/network/repository/repository_imports.dart';
+import '../../../../../../../core/models/provider/auth/change_password_provider_model.dart';
 
 part 'change_passord_state.dart';
 

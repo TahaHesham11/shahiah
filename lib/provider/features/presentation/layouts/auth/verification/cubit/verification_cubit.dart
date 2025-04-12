@@ -6,7 +6,7 @@ import '../../../../../../../core/helpers/di/di.dart';
 import '../../../../../../../core/helpers/local/cache_helper.dart';
 import '../../../../../../../core/helpers/local/enum_init.dart';
 import '../../../../../../../core/helpers/network/repository/repository_imports.dart';
-import '../../../../../data/models/provider/auth/verifiy_account_provider_model.dart';
+import '../../../../../../../core/models/provider/auth/verifiy_account_provider_model.dart';
 
 part 'verification_state.dart';
 

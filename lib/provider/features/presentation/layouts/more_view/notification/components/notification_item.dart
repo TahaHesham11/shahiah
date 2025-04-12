@@ -3,11 +3,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../../common/app_text.dart';
 import '../../../../../../../core/consts/app_colors.dart';
-import '../../../../../data/models/provider/notification/get_all_notification_provider_model.dart';
+import '../../../../../../../core/helpers/extensions.dart';
+import '../../../../../../../core/models/get_all_notification_provider_model.dart';
 import '../cubit/notification_cubit.dart';
 
 class NotificationItem extends StatelessWidget {
-  final Notifications notificationData;
+  final NotificationData notificationData;
   final NotificationCubit notificationCubit;
 
   const NotificationItem({super.key, required this.notificationData, required this.notificationCubit});
@@ -25,16 +26,11 @@ class NotificationItem extends StatelessWidget {
         ),
         Row(
           children: [
-            CircleAvatar(
-              radius: 10.r,
-              backgroundColor: AppColors.kPrimary,
-            ),
-            SizedBox(
-              width: 10.w,
-            ),
+            CircleAvatar(radius: 10.r, backgroundColor: AppColors.kPrimary),
+            10.sbW,
             GestureDetector(
               onTap: () {
-                notificationCubit.readOneNotifications(id: notificationData.id!);
+                notificationCubit.readNotifications(notificationData.id!);
               },
               child: Container(
                 padding: EdgeInsetsDirectional.all(10.r),
@@ -61,9 +57,7 @@ class NotificationItem extends StatelessWidget {
                             color: AppColors.kWhite,
                           ),
                         ),
-                        SizedBox(
-                          width: 10.w,
-                        ),
+                        10.sbW,
                         Expanded(
                           // Wrap the Column in an Expanded
                           child: Column(
@@ -88,11 +82,10 @@ class NotificationItem extends StatelessWidget {
                     ),
                     const Spacer(),
                     AppText(
-                      notificationCubit.formatDateTime(notificationData.createdAt),
+                      notificationData.createdAt?.toDateFormat(format: 'dd MMM yyyy, hh:mm a') ?? '',
                       size: 11.sp,
                       color: AppColors.textColor,
                     ),
-                    const Spacer(),
                   ],
                 ),
               ),
