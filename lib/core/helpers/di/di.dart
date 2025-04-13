@@ -32,7 +32,10 @@ Future init() async {
   di.registerLazySingleton<SharedPreferences>(() => sp);
   di.registerLazySingleton<NetworkCubit>(() => NetworkCubit());
   di.registerLazySingleton<DioHelper>(
-    () => DioImpl(onRequest: di<NetworkCubit>().onRequestCallback, onError: di<NetworkCubit>().onErrorCallback),
+    () => DioImpl(
+      onRequest: di<NetworkCubit>().onRequestCallback,
+      onError: di<NetworkCubit>().onErrorCallback,
+    ),
   );
   di.registerLazySingleton<LocalNotificationService>(() => LocalNotificationService());
 

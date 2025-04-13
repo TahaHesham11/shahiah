@@ -68,17 +68,9 @@ class ResetPasswordView extends StatelessWidget {
                                 CustomTextField(
                                   controller: cubit.password,
                                   type: TextInputType.visiblePassword,
-                                  isPassword: cubit.isPassword,
+                                  isPassword: true,
                                   validation: validate(text: 'password'.tr),
                                   hint: '**********',
-                                  suffixWidget: IconButton(
-                                    onPressed: () => cubit.chanePassword(),
-                                    icon: Image.asset(
-                                      AppImages.eye,
-                                      width: 20.w,
-                                      height: 20.h,
-                                    ),
-                                  ),
                                 ),
                                 Align(
                                   alignment: AlignmentDirectional.topStart,
@@ -93,14 +85,7 @@ class ResetPasswordView extends StatelessWidget {
                                   type: TextInputType.visiblePassword,
                                   hint: '**********',
                                   validation: validate(text: 'confirm password'.tr),
-                                  isPassword: cubit.confirmIsPassword,
-                                  suffixWidget: IconButton(
-                                      onPressed: () => cubit.confirmChanePassword(),
-                                      icon: Image.asset(
-                                        AppImages.eye,
-                                        width: 20.w,
-                                        height: 20.h,
-                                      )),
+                                  isPassword: true,
                                 ),
                                 MyButton(
                                   isLoading: state is ResetPasswordLoading,
