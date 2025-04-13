@@ -44,17 +44,12 @@ class _MyAppState extends State<MyApp> {
         BlocProvider(create: (context) => di<SplashCubit>()..init()),
         BlocProvider(create: (context) => di<NetworkCubit>()),
         BlocProvider(create: (context) => di<LayoutCubit>()),
-        BlocProvider(create: (context) => di<ProfileCubit>()..getProfile()),
+        BlocProvider(
+            create: (context) => di<ProfileCubit>()
+              ..getProfile()
+              ..getMyCurrentLocation()),
 
         ///
-        // BlocProvider(
-        //   create: (context) => RegisterCubit()
-        //     ..getCategories()
-        //     ..getRegion()
-        //     ..getDistrict()
-        //     ..getCity(),
-        // ),
-        // BlocProvider(create: (context) => di<ProfileCubit>()..getSetting()),
         // BlocProvider(
         //   create: (context) => ProfileCubit()
         //     ..getMyCurrentLocation()

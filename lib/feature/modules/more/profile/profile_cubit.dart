@@ -202,7 +202,6 @@ class ProfileCubit extends Cubit<ProfileState> {
   }
 
   ///
-  final accountDataFormKey = GlobalKey<FormState>();
   final TextEditingController fullName = TextEditingController();
   final TextEditingController describe = TextEditingController();
   final TextEditingController phoneNumber = TextEditingController();
@@ -217,7 +216,6 @@ class ProfileCubit extends Cubit<ProfileState> {
   final TextEditingController name = TextEditingController();
 
   late List idCategory = [];
-
   void chooseIdCategory(int index) {
     int categoryId = providerData!.family!.categories![index].id!;
     if (idCategory.contains(categoryId)) {
@@ -228,36 +226,35 @@ class ProfileCubit extends Cubit<ProfileState> {
     emit(ChooseCategoryState());
   }
 
-  // Future<void> getMyCurrentLocation() async {
-  //   try {
-  //     bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
-  //     if (!serviceEnabled) {
-  //       throw Exception('Location services are disabled.');
-  //     }
-  //
-  //     LocationPermission permission = await Geolocator.checkPermission();
-  //     if (permission == LocationPermission.denied) {
-  //       permission = await Geolocator.requestPermission();
-  //       if (permission == LocationPermission.denied) {
-  //         throw Exception('Location permission denied.');
-  //       }
-  //     }
-  //
-  //     if (permission == LocationPermission.deniedForever) {
-  //       throw Exception('Location permission permanently denied.');
-  //     }
-  //
-  //     Position currentPosition = await Geolocator.getCurrentPosition();
-  //     position = currentPosition;
-  //     currentLatitude = position!.latitude;
-  //     currentLongitude = position!.longitude;
-  //
-  //     addMarkerAtCurrentLocation();
-  //     emit(GetLocation());
-  //   } catch (e) {
-  //     log('Error getting location: $e');
-  //   }
-  // }
+  Future<void> getMyCurrentLocation() async {
+    try {
+      bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        throw Exception('Location services are disabled.');
+      }
+
+      LocationPermission permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+        if (permission == LocationPermission.denied) {
+          throw Exception('Location permission denied.');
+        }
+      }
+
+      if (permission == LocationPermission.deniedForever) {
+        throw Exception('Location permission permanently denied.');
+      }
+
+      Position currentPosition = await Geolocator.getCurrentPosition();
+      position = currentPosition;
+      latLng = LatLng(position!.latitude, position!.longitude);
+
+      addMarkerAtCurrentLocation();
+      emit(GetLocation());
+    } catch (e) {
+      log('Error getting location: $e');
+    }
+  }
 
   final Set<Marker> markers = {};
   Completer<GoogleMapController> controller = Completer<GoogleMapController>();
@@ -383,14 +380,12 @@ class ProfileCubit extends Cubit<ProfileState> {
   Future<void> updateUserProfile() async {
     emit(ProfileUpdateUserLoading());
 
-    final response = await di<Repository>().updateProviderProfile(
+    final response = await repo.updateProviderProfile(
       fullName: fullName.text,
       email: emailAddress.text,
       phone: phoneNumber.text,
       name: name.text,
       description: describe.text,
-
-      /// todo: TAHA do this fucken shit
       regionId: 1,
       cityId: 23696,
       image: image,
@@ -398,7 +393,7 @@ class ProfileCubit extends Cubit<ProfileState> {
       gallery: gallery,
       latitude: latLng?.latitude ?? providerData!.family!.location!.latitude!,
       longitude: latLng?.longitude ?? providerData!.family!.location!.latitude!,
-      categories: selectCategory ?? providerData?.family?.categories?.map((cat) => cat.id!).toList() ?? [],
+      categories: [],
     );
     response.fold(
       (l) => emit(ProfileUpdateUserFailed(l.toString())),
@@ -406,26 +401,11 @@ class ProfileCubit extends Cubit<ProfileState> {
     );
   }
 
-  /// todo: not used and this flow not complete
-  List<int>? selectCategory = [];
-  void selectCategories(int index) {
-    final categoryId = providerData!.family!.categories![index].id!;
-
-    selectCategory ??= providerData!.family!.categories!.map((cat) => cat.id!).toList();
-
-    if (selectCategory!.contains(categoryId)) {
-      selectCategory!.remove(categoryId);
-    } else {
-      selectCategory!.add(categoryId);
-    }
-    emit(SelectCategoryState());
-  }
-
   bool isEdit = false;
-  void isEditSwitch() {
-    isEdit = !isEdit;
-    emit(ProfileEditSwitchState());
-  }
+  // void isEditSwitch() {
+  //   isEdit = !isEdit;
+  //   emit(ProfileEditSwitchState());
+  // }
 
   List<File> gallery = [];
   bool isValidImage(File file) {
