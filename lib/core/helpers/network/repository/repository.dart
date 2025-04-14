@@ -84,6 +84,8 @@ abstract class Repository {
 
   Future<Either<dynamic, FaqsResponse>> getFaqs();
 
+  Future<Either<dynamic, GeneralResponse>> toggleNotifications();
+
   Future<Either<dynamic, GeneralResponse>> contactUs(
       {required String subject, required String type, required String message});
 

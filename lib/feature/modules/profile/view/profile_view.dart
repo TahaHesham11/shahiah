@@ -82,10 +82,10 @@ class _ProfileViewState extends State<ProfileView> {
                           AppText('Notifications'.tr),
                           const Spacer(),
                           Switch(
-                            value: cubit.isSwitch,
+                            value: cubit.providerData?.isNotifiable ?? false,
                             activeColor: AppColors.kPrimary,
                             inactiveThumbColor: Colors.grey,
-                            onChanged: cubit.changeSwitch,
+                            onChanged: (v) => cubit.toggleNotifications(v),
                           ),
                         ],
                       ),

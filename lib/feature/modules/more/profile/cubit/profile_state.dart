@@ -1,4 +1,4 @@
-part of '../more_imports.dart';
+part of '../../more_imports.dart';
 
 abstract class ProfileState {}
 
@@ -117,6 +117,16 @@ class ProfileEditSwitchState extends ProfileState {}
 class ProfileInitial extends ProfileState {}
 
 class ChangeSwitch extends ProfileState {}
+
+class LoadingNotificationState extends ProfileState {}
+
+class ErrorNotificationState extends ProfileState {
+  final String error;
+
+  ErrorNotificationState(this.error);
+}
+
+class SuccessNotificationState extends ProfileState {}
 
 class GetSettingLoading extends ProfileState {}
 

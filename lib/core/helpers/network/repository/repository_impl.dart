@@ -386,6 +386,16 @@ class RepoImpl extends Repository {
   }
 
   @override
+  Future<Either<dynamic, GeneralResponse>> toggleNotifications() {
+    return responseHandling<GeneralResponse>(
+      onSuccess: () async {
+        final f = await dioHelper.post(EndPoints.toggleNotifications, data: {'device_token': fcmToken});
+        return GeneralResponse.fromJson(f.data);
+      },
+    );
+  }
+
+  @override
   Future<Either<dynamic, GeneralResponse>> contactUs(
       {required String subject, required String type, required String message}) {
     return responseHandling<GeneralResponse>(
@@ -661,7 +671,6 @@ class RepoImpl extends Repository {
   Future<Either<dynamic, AddMealsProviderModel>> updateMeals(int id, FormData formData) async {
     return responseHandling<AddMealsProviderModel>(
       onSuccess: () async {
-        /// todo
         final f = await dioHelper.post(
           '${EndPoints.meals}/$id?_method=PUT',
           data: formData,

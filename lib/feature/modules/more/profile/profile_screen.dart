@@ -66,7 +66,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     child: Column(
                       children: [
                         CustomTextField(
-                          isReadOnly: cubit.isEdit == true,
+                          // isReadOnly: cubit.isEdit == true,
                           hint: 'ادخل الاسم',
                           label: 'الاسم'.tr,
                           labelColor: AppColors.kPrimary,
@@ -74,7 +74,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           validation: AppValidators.name,
                         ),
                         CustomTextField(
-                          isReadOnly: cubit.isEdit == true,
+                          // isReadOnly: cubit.isEdit == true,
                           hint: 'Enter Phone Number'.tr,
                           label: 'رقم الهاتف'.tr,
                           labelColor: AppColors.kPrimary,
@@ -82,7 +82,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           validation: AppValidators.name,
                         ),
                         CustomTextField(
-                          isReadOnly: cubit.isEdit == true,
+                          // isReadOnly: cubit.isEdit == true,
                           hint: 'ادخل البريد الالكتروني',
                           label: 'email'.tr,
                           labelColor: AppColors.kPrimary,
@@ -102,7 +102,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         RegisterDropDown(
                           hint: 'select gender'.tr,
                           value: cubit.gender,
-                          isEnabled: cubit.isEdit == true,
+                          // isEnabled: cubit.isEdit == true,
                           onChanged: (v) => cubit.selectGender(v!),
                           items: cubit.genderList,
                         ),
@@ -145,7 +145,7 @@ class ProfileDropdownFields extends StatelessWidget {
               effect: const PulseEffect(),
               enabled: state is GetRegionsLoading,
               child: CustomDropList(
-                isReadOnly: cubit.isEdit == true,
+                // isReadOnly: cubit.isEdit == true,
                 hintText: 'region'.tr,
                 initialValue: cubit.selectedRegion,
                 list: cubit.regionsNameList ?? [],
@@ -162,7 +162,7 @@ class ProfileDropdownFields extends StatelessWidget {
                 effect: const PulseEffect(),
                 enabled: state is GetCitiesLoading,
                 child: CustomDropList(
-                  isReadOnly: cubit.isEdit == true,
+                  // isReadOnly: cubit.isEdit == true,
                   hintText: 'city'.tr,
                   initialValue: cubit.selectedCity,
                   list: cubit.citiesNameList ?? [],
@@ -180,7 +180,7 @@ class ProfileDropdownFields extends StatelessWidget {
                 effect: const PulseEffect(),
                 enabled: state is GetDistrictsLoading,
                 child: CustomDropList(
-                  isReadOnly: cubit.isEdit == true,
+                  // isReadOnly: cubit.isEdit == true,
                   hintText: 'districts'.tr,
                   initialValue: cubit.selectedDistricts,
                   list: cubit.districtsNameList ?? [],

@@ -1,4 +1,4 @@
-part of '../more_imports.dart';
+part of '../../more_imports.dart';
 
 class ProfileCubit extends Cubit<ProfileState> {
   final Repository repo;
@@ -195,10 +195,19 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   ///
 
-  bool isSwitch = false;
-  void changeSwitch(bool value) {
-    isSwitch = value;
-    emit(ChangeSwitch());
+  // bool? isSwitch;
+  Future<void> toggleNotifications(bool value) async {
+    emit(LoadingNotificationState());
+    final f = await repo.toggleNotifications();
+    f.fold(
+      (l) => emit(ErrorNotificationState(l.toString())),
+      (r) {
+        if (r.success == true) {
+          providerData?.isNotifiable = value;
+        }
+        emit(SuccessNotificationState());
+      },
+    );
   }
 
   ///
@@ -401,7 +410,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     );
   }
 
-  bool isEdit = false;
+  // bool isEdit = false;
   // void isEditSwitch() {
   //   isEdit = !isEdit;
   //   emit(ProfileEditSwitchState());

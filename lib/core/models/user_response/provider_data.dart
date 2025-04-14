@@ -18,9 +18,11 @@ class ProviderData {
   final dynamic rememberToken;
   final String? createdAt;
   final String? updatedAt;
+  bool? isNotifiable;
   final FamilyData? family;
 
   ProviderData({
+    this.isNotifiable,
     this.id,
     this.familyId,
     this.fullName,
@@ -53,6 +55,7 @@ class ProviderData {
         rememberToken: json['remember_token'],
         createdAt: json['created_at'],
         updatedAt: json['updated_at'],
+        isNotifiable: json['is_notifiable'],
         family: json['family'] == null ? null : FamilyData.fromJson(json['family']),
       );
 
@@ -72,6 +75,7 @@ class ProviderData {
         'created_at': createdAt,
         'updated_at': updatedAt,
         'family': family?.toJson(),
+        'is_notifiable': isNotifiable,
       };
 }
 
