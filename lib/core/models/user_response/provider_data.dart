@@ -89,7 +89,7 @@ class FamilyData {
   final Location? location;
   final String? status;
   final dynamic oldStatus;
-  final bool? isAvailable;
+    bool? isAvailable;
   final int? views;
   final dynamic rememberToken;
   final String? createdAt;

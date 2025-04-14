@@ -82,9 +82,11 @@ class HomeCubit extends Cubit<HomeState> {
 // }
 
   ProductsResponse? productsResponse;
-  Future<void> getHomeProducts({String? category, String? name, String? region, String? city}) async {
+  Future<void> getHomeProducts(
+      {String? category, String? name, String? region, String? city}) async {
     emit(GetProductsLoadingState());
-    final f = await repo.getHomeProducts(category: category, name: name, region: region, city: city);
+    final f = await repo.getHomeProducts(
+        category: category, name: name, region: region, city: city);
     f.fold(
       (l) => emit(GetProductsErrorState(l)),
       (r) {
@@ -128,15 +130,15 @@ class HomeCubit extends Cubit<HomeState> {
     emit(ChangeSelectedIndexState());
   }
 
-  bool isAvailable = false;
-  void changeAvailable(bool value) {
-    isAvailable = value;
-    emit(ChangeAvailableState());
-  }
+  // bool isAvailable = false;
+  // void changeAvailable(bool value) {
+  //   isAvailable = value;
+  //   emit(ChangeAvailableState());
+  // }
 
   StatisticsProviderModel? statisticsProviderModel;
   Future<void> getStatistics() async {
-    isAvailable = UserPreferencesHelper().getUserPreference()?.provider?.family?.isAvailable ?? false;
+    // isAvailable = UserPreferencesHelper().getUserPreference()?.provider?.family?.isAvailable ?? false;
     emit(GetStatisticsLoadingState());
 
     final response = await di<Repository>().getStatistics();
@@ -149,6 +151,12 @@ class HomeCubit extends Cubit<HomeState> {
     );
   }
 
+  bool isAvailable = UserPreferencesHelper()
+          .getUserPreference()
+          ?.provider
+          ?.family
+          ?.isAvailable ??
+      false;
   Future<void> toggleFamily() async {
     emit(SendToggleFamilyLoadingState());
 
@@ -156,7 +164,10 @@ class HomeCubit extends Cubit<HomeState> {
     response.fold(
       (l) => emit(SendToggleFamilyErrorState(l.toString())),
       (r) {
-        di<ProfileCubit>().getProfile();
+        if (r.success == true) {
+          isAvailable = !isAvailable;
+          di<ProfileCubit>().getProfile();
+        }
         emit(SendToggleFamilySuccessState(r.message));
       },
     );

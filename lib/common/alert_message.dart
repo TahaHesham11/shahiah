@@ -30,7 +30,7 @@ showErrorToastNormal(String? message) {
 
 showSuccessToastNormal(String? message) {
   Fluttertoast.showToast(
-    backgroundColor: AppColors.kPrimary,
+    backgroundColor: Colors.green,
     textColor: Colors.white,
     msg: message.toString(),
     toastLength: Toast.LENGTH_SHORT,

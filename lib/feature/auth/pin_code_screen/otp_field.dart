@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 import '../../../core/consts/app_colors.dart';
@@ -26,7 +27,7 @@ class OTPField extends StatelessWidget {
         obscureText: false,
         keyboardType: TextInputType.number,
         animationType: AnimationType.fade,
-        errorTextMargin: const EdgeInsets.only(top: 18),
+        errorTextMargin: EdgeInsets.only(top: 18.h),
         errorTextSpace: 32,
         validator: (value) {
           if (value!.length < 4) {
@@ -36,7 +37,7 @@ class OTPField extends StatelessWidget {
         },
         pinTheme: PinTheme(
           shape: PinCodeFieldShape.box,
-          fieldWidth: 45,
+          fieldWidth: 45.w,
           activeFillColor: AppColors.kWhite,
           inactiveFillColor: AppColors.kWhite,
           selectedFillColor: AppColors.kWhite,

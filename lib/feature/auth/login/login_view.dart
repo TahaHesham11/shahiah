@@ -24,14 +24,14 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
           builder: (context, state) {
             final cubit = LoginCubit.of(context);
             return Container(
-              margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 64),
-              decoration: const BoxDecoration(
+              margin:  EdgeInsets.symmetric(horizontal: 16.w, vertical: 64.h),
+              decoration:  BoxDecoration(
                 color: AppColors.kWhite,
-                borderRadius: BorderRadius.all(Radius.circular(24)),
+                borderRadius: BorderRadius.all(Radius.circular(24.r)),
               ),
               child: SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.all(16),
+                padding:  EdgeInsets.all(16.r),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.start,
@@ -46,7 +46,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
                         children: [
                           const WelcomeWidget(),
                           SizedBox(
-                            height: context.height * 0.5,
+                            height: context.height * 0.6.h,
                             child: TabBarView(
                               controller: cubit.controller,
                               physics: const NeverScrollableScrollPhysics(),

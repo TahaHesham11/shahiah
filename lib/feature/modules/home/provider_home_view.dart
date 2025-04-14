@@ -43,7 +43,12 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
             children: [
               Image.asset(AppImages.logo, width: 40.w, height: 40.h),
               AppText('${'Welcome'.tr} '),
-              AppText(UserPreferencesHelper().getUserPreference()?.provider?.family?.name ?? ''),
+              AppText(UserPreferencesHelper()
+                      .getUserPreference()
+                      ?.provider
+                      ?.family
+                      ?.name ??
+                  ''),
             ],
           ),
           actions: [
@@ -54,8 +59,10 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                 backgroundColor: AppColors.pinColor,
                 child: IconButton(
                   padding: EdgeInsets.zero,
-                  onPressed: () => NamedNavigatorImpl.push(const NotificationView()),
-                  icon: SvgPicture.asset(AppImages.notification, width: 20.w, height: 20.h),
+                  onPressed: () =>
+                      NamedNavigatorImpl.push(const NotificationView()),
+                  icon: SvgPicture.asset(AppImages.notification,
+                      width: 20.w, height: 20.h),
                 ),
               ),
             ),
@@ -63,11 +70,21 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
         ),
         body: BlocConsumer<HomeCubit, HomeState>(
           listener: (context, state) {
-            if (state is SendToggleFamilyErrorState) showErrorToast(context, msg: state.error);
-            if (state is SendToggleFamilySuccessState) showSuccessToast(context, msg: state.message);
+            if (state is SendToggleFamilyErrorState) {
+              showErrorToast(context, msg: state.error);
+            }
+            if (state is SendToggleFamilySuccessState) {
+              showSuccessToast(context, msg: state.message);
+            }
           },
           builder: (context, state) {
             final cubit = HomeCubit.of(context);
+            final isAvailable = UserPreferencesHelper()
+                    .getUserPreference()
+                    ?.provider
+                    ?.family
+                    ?.isAvailable ??
+                false;
             if (state is GetStatisticsErrorState) {
               return Center(
                 child: Column(
@@ -77,7 +94,8 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                     const AppText('حدث خطأ ما', color: AppColors.kRed),
                     IconButton(
                       onPressed: () => cubit.getStatistics(),
-                      icon: const Icon(Icons.refresh, color: AppColors.kPrimary),
+                      icon:
+                          const Icon(Icons.refresh, color: AppColors.kPrimary),
                     ),
                   ],
                 ),
@@ -100,35 +118,46 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                       children: [
                         GestureDetector(
                           onTap: () {
-                            cubit.changeAvailable(true);
+                            // cubit.changeAvailable(true);
                             cubit.toggleFamily();
                           },
                           child: Container(
                             width: 150.w,
-                            padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
+                            padding: EdgeInsets.symmetric(
+                                vertical: 8.h, horizontal: 16.w),
                             decoration: BoxDecoration(
-                              color: cubit.isAvailable ? Colors.green : Colors.transparent,
+                              color: isAvailable
+                                  ? Colors.green
+                                  : Colors.transparent,
                               borderRadius: BorderRadius.circular(8.r),
                             ),
                             child: Center(
-                              child: AppText('Available'.tr, color: cubit.isAvailable ? Colors.white : Colors.black),
+                              child: AppText('Available'.tr,
+                                  color: isAvailable
+                                      ? Colors.white
+                                      : Colors.black),
                             ),
                           ),
                         ),
                         GestureDetector(
                           onTap: () {
-                            cubit.changeAvailable(false);
                             cubit.toggleFamily();
                           },
                           child: Container(
                             width: 150.w,
-                            padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
+                            padding: EdgeInsets.symmetric(
+                                vertical: 8.h, horizontal: 16.w),
                             decoration: BoxDecoration(
-                              color: !cubit.isAvailable ? Colors.green : Colors.transparent,
+                              color: !isAvailable
+                                  ? Colors.green
+                                  : Colors.transparent,
                               borderRadius: BorderRadius.circular(8.r),
                             ),
                             child: Center(
-                              child: AppText('Unavailable'.tr, color: !cubit.isAvailable ? Colors.white : Colors.black),
+                              child: AppText('Unavailable'.tr,
+                                  color: !isAvailable
+                                      ? Colors.white
+                                      : Colors.black),
                             ),
                           ),
                         ),
@@ -149,7 +178,12 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                       AccountDateItem(
                         image: AppImages.editName,
                         title: 'Family name'.tr,
-                        text: UserPreferencesHelper().getUserPreference()?.provider?.family?.name ?? '',
+                        text: UserPreferencesHelper()
+                                .getUserPreference()
+                                ?.provider
+                                ?.family
+                                ?.name ??
+                            '',
                       ),
                       Row(
                         children: [
@@ -157,7 +191,13 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                             child: AccountDateItem(
                               image: AppImages.status,
                               title: 'Account status'.tr,
-                              text: UserPreferencesHelper().getUserPreference()?.provider?.family?.status!.tr ?? '',
+                              text: UserPreferencesHelper()
+                                      .getUserPreference()
+                                      ?.provider
+                                      ?.family
+                                      ?.status!
+                                      .tr ??
+                                  '',
                             ),
                           ),
                           Expanded(
@@ -176,7 +216,8 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                   Align(
                     alignment: AlignmentDirectional.topStart,
                     child: TitleText(
-                      margin: EdgeInsetsDirectional.only(top: 35.r, bottom: 10.r),
+                      margin:
+                          EdgeInsetsDirectional.only(top: 35.r, bottom: 10.r),
                       fontSize: 20,
                       color: AppColors.kPrimary,
                       title: 'Account statistics'.tr,
@@ -187,13 +228,15 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                       Expanded(
                         child: AccountStatisticsItem(
                           text: 'Added image'.tr,
-                          title: '${cubit.statisticsProviderModel?.data?.imagesCount}',
+                          title:
+                              '${cubit.statisticsProviderModel?.data?.imagesCount}',
                         ),
                       ),
                       10.sbH,
                       Expanded(
                         child: AccountStatisticsItem(
-                            title: '${cubit.statisticsProviderModel?.data?.categories}',
+                            title:
+                                '${cubit.statisticsProviderModel?.data?.categories}',
                             text: 'Added classification'.tr),
                       ),
                     ],
@@ -205,14 +248,16 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                       Expanded(
                         child: AccountStatisticsItem(
                           text: 'Added product'.tr,
-                          title: '${cubit.statisticsProviderModel?.data?.totalMeals}',
+                          title:
+                              '${cubit.statisticsProviderModel?.data?.totalMeals}',
                         ),
                       ),
                       10.sbW,
                       Expanded(
                         child: AccountStatisticsItem(
                           text: 'Views'.tr,
-                          title: '${cubit.statisticsProviderModel?.data?.views}',
+                          title:
+                              '${cubit.statisticsProviderModel?.data?.views}',
                         ),
                       ),
                     ],
@@ -221,11 +266,14 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                   Container(
                     width: double.infinity,
                     height: 48.h,
-                    decoration: BoxDecoration(color: const Color(0xffF9FAFB), borderRadius: BorderRadius.circular(8.r)),
+                    decoration: BoxDecoration(
+                        color: const Color(0xffF9FAFB),
+                        borderRadius: BorderRadius.circular(8.r)),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        AppText('Chats'.tr, size: 16, color: AppColors.textColor),
+                        AppText('Chats'.tr,
+                            size: 16, color: AppColors.textColor),
                         AppText(
                           '${cubit.statisticsProviderModel?.data?.chatCount}',
                           size: 16,

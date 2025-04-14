@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../core/consts/app_colors.dart';
 import '../core/consts/strings.dart';
@@ -47,7 +48,7 @@ class AppText extends StatelessWidget {
             TextStyle(
               overflow: TextOverflow.ellipsis,
               color: color ?? AppColors.textColor,
-              fontSize: size ?? 14,
+              fontSize: size ?? 14.sp,
               fontFamily: fontFamily ?? AppStrings.font,
               fontWeight: weight ?? FontWeight.w400,
               decoration: underLintText == true ? TextDecoration.underline : null,

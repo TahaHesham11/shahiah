@@ -9,12 +9,12 @@ class LoginTabBarWidget extends StatelessWidget {
       builder: (context, state) {
         final cubit = LoginCubit.of(context);
         return Container(
-          height: 56,
+          height: 56.h,
           width: context.width,
-          margin: const EdgeInsets.all(10),
+          margin:  EdgeInsets.all(10.r),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(8.r),
             border: Border.all(color: AppColors.kPrimary),
           ),
           child: TabBar(
@@ -39,7 +39,7 @@ class LoginTabBarWidget extends StatelessWidget {
 
   Widget _tabIndex(bool isSelected, String title) {
     return SizedBox(
-      height: 56,
+      height: 56.h,
       child: Center(child: AppText(title.tr, color: isSelected ? AppColors.kWhite : AppColors.kPrimary)),
     );
   }

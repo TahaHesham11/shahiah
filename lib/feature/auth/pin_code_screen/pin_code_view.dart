@@ -22,7 +22,11 @@ class PinCodeView extends StatefulWidget {
   final String phoneNumber;
   final bool? isForgetPassword, isVerified;
 
-  const PinCodeView({super.key, required this.phoneNumber, this.isForgetPassword, this.isVerified});
+  const PinCodeView(
+      {super.key,
+      required this.phoneNumber,
+      this.isForgetPassword,
+      this.isVerified});
 
   @override
   State<PinCodeView> createState() => _PinCodeViewState();
@@ -77,7 +81,8 @@ class _PinCodeViewState extends State<PinCodeView> {
               showSuccessToastNormal('تم التحقق من الحساب بنجاح');
               Future.delayed(const Duration(milliseconds: 350), () {
                 if (widget.isForgetPassword == true) {
-                  NamedNavigatorImpl.push(const ResetPasswordView(), clean: true);
+                  NamedNavigatorImpl.push(const ResetPasswordView(),
+                      clean: true);
                   return;
                 } else {
                   NamedNavigatorImpl.push(const LayoutScreen(), clean: true);
@@ -90,17 +95,20 @@ class _PinCodeViewState extends State<PinCodeView> {
             return GestureDetector(
               onTap: () => FocusScope.of(context).unfocus(),
               child: ListView(
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsets.all(16.r),
                 children: [
                   32.sbH,
-                  AppText(
-                    'تحقق من رقم هاتفك المحمول',
-                    size: 24.sp,
-                    weight: FontWeight.w700,
-                    color: AppColors.kBlack,
+                  Center(
+                    child: AppText(
+                      'تحقق من رقم هاتفك المحمول',
+                      size: 24.sp,
+                      weight: FontWeight.w700,
+                      color: AppColors.kBlack,
+                    ),
                   ),
                   8.sbH,
                   RichText(
+                    textAlign: TextAlign.center,
                     text: TextSpan(
                       text: 'تم إرسال رمز التحقق إلى رقم هاتفك المحمول ',
                       style: TextStyle(
@@ -110,7 +118,7 @@ class _PinCodeViewState extends State<PinCodeView> {
                       ),
                       children: [
                         TextSpan(
-                          text: widget.phoneNumber,
+                          text: '\n${widget.phoneNumber}',
                           style: TextStyle(
                             color: AppColors.kPrimary,
                             fontSize: 16.sp,
@@ -124,7 +132,8 @@ class _PinCodeViewState extends State<PinCodeView> {
                   OTPField(
                     codeController: codeController,
                     onTextChange: (v) => log(codeController.text),
-                    onTextComplete: (v) => cubit.verifyOtp(widget.phoneNumber, v),
+                    onTextComplete: (v) =>
+                        cubit.verifyOtp(widget.phoneNumber, v),
                   ),
                   48.sbH,
                   CustomButton(
@@ -176,8 +185,9 @@ class ResendCodeWidget extends StatelessWidget {
       stream: streamController.stream,
       builder: (context, state) {
         return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: EdgeInsets.symmetric(horizontal: 20.w),
           child: RichText(
+            textAlign: TextAlign.center,
             text: TextSpan(
               text: state.data != 0 ? 'لم تستلم الرمز؟ أعد الإرسال بعد ' : '',
               style: TextStyle(
@@ -187,7 +197,9 @@ class ResendCodeWidget extends StatelessWidget {
               ),
               children: [
                 TextSpan(
-                  text: state.data != 0 ? '${state.data} ثانيه ' : 'إعادة الإرسال',
+                  text: state.data != 0
+                      ? '${state.data} ثانيه '
+                      : 'إعادة الإرسال',
                   recognizer: TapGestureRecognizer()
                     ..onTap = state.data != 0
                         ? null
@@ -197,7 +209,9 @@ class ResendCodeWidget extends StatelessWidget {
                                   .resendOtpWithoutToken(phone: phone)
                                   .whenComplete(() => initResendTimer());
                             } else {
-                              di<PinCodeCubit>().resendOtp(phone: phone).whenComplete(() => initResendTimer());
+                              di<PinCodeCubit>()
+                                  .resendOtp(phone: phone)
+                                  .whenComplete(() => initResendTimer());
                             }
                           },
                   style: TextStyle(

@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../common/custom_drop_list.dart';
+import '../../../../core/consts/logger.dart';
 import '../../../../core/helpers/extensions.dart';
 import '../../../../core/helpers/translation/all_translation.dart';
 import '../../../splash/cubit/splash/splash_cubit.dart';
@@ -31,6 +32,7 @@ class RegisterDropdownFields extends StatelessWidget {
                   cubit.selectedCountry = value;
                   // cubit.getCountryIdByName();
                   await cubit.getRegionsByCountryId();
+                  PrintLog.e(cubit.selectedCountry?.id);
                 },
               ),
             ),
@@ -47,6 +49,8 @@ class RegisterDropdownFields extends StatelessWidget {
                     cubit.selectedRegion = value;
                     // cubit.getRegionIdByName();
                     await cubit.getCitiesByRegionId();
+                    print(cubit.selectedRegion!.id);
+
                   },
                 ),
               )
@@ -62,8 +66,11 @@ class RegisterDropdownFields extends StatelessWidget {
                   list: cubit.citiesNameList ?? [],
                   onChanged: (value) async {
                     cubit.selectedCity = value;
+                    // cubit.cityId= value.id;
                     // cubit.getCityIdByName();
-                    await cubit.getDistrictsByCityId();
+                    await cubit.getDistrictsByCityId(value.id);
+                    print(cubit.selectedCity!.id);
+
                   },
                 ),
               ),
@@ -81,6 +88,8 @@ class RegisterDropdownFields extends StatelessWidget {
                     log(value.toString());
                     cubit.selectedDistricts = value;
                     // cubit.getDistrictIdByName();
+                    print(cubit.selectedDistricts!.id);
+
                   },
                 ),
               ),

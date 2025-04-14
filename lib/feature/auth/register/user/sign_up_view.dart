@@ -181,10 +181,10 @@ class SignUpView extends StatelessWidget {
                                 return;
                               }
                               await cubit.register(
-                                countryId: splashCubit.countryId!,
-                                regionId: splashCubit.regionId!,
-                                cityId: splashCubit.cityId!,
-                                districtsId: splashCubit.districtsId!,
+                                countryId: splashCubit.selectedCountry!.id!,
+                                regionId: splashCubit.selectedRegion!.id!,
+                                cityId: splashCubit.selectedCity!.id!,
+                                districtsId: splashCubit.selectedDistricts!.id!,
                                 gender: splashCubit.gender!,
                               );
                             }

@@ -37,18 +37,22 @@ Future init() async {
       onError: di<NetworkCubit>().onErrorCallback,
     ),
   );
-  di.registerLazySingleton<LocalNotificationService>(() => LocalNotificationService());
+  di.registerLazySingleton<LocalNotificationService>(
+      () => LocalNotificationService());
 
   di.registerLazySingleton<Repository>(() => RepoImpl(di<DioHelper>()));
   // Repository
 
-  di.registerLazySingleton<CacheHelper>(() => CacheImpl(di<SharedPreferences>()));
+  di.registerLazySingleton<CacheHelper>(
+      () => CacheImpl(di<SharedPreferences>()));
   di.registerFactory<SplashCubit>(() => SplashCubit(di<Repository>()));
   di.registerFactory<OnBoardingCubit>(() => OnBoardingCubit());
   di.registerFactory<LayoutCubit>(() => LayoutCubit());
   di.registerFactory<LoginCubit>(() => LoginCubit(di<Repository>()));
-  di.registerFactory<ForgetPasswordCubit>(() => ForgetPasswordCubit(di<Repository>()));
-  di.registerFactory<ResetPasswordCubit>(() => ResetPasswordCubit(di<Repository>()));
+  di.registerFactory<ForgetPasswordCubit>(
+      () => ForgetPasswordCubit(di<Repository>()));
+  di.registerFactory<ResetPasswordCubit>(
+      () => ResetPasswordCubit(di<Repository>()));
   di.registerFactory<SignUpCubit>(() => SignUpCubit(di<Repository>()));
   di.registerFactory<FamilyRegisterCubit>(() => FamilyRegisterCubit());
 
@@ -57,7 +61,8 @@ Future init() async {
   di.registerFactory<HomeCubit>(() => HomeCubit(di<Repository>()));
   di.registerFactory<FavoritesCubit>(() => FavoritesCubit(di<Repository>()));
   di.registerFactory<ProfileCubit>(() => ProfileCubit(di<Repository>()));
-  di.registerFactory<StaticPagesCubit>(() => StaticPagesCubit(di<Repository>()));
+  di.registerFactory<StaticPagesCubit>(
+      () => StaticPagesCubit(di<Repository>()));
   di.registerFactory<FaqsCubit>(() => FaqsCubit(di<Repository>()));
   di.registerFactory<ContactUsCubit>(() => ContactUsCubit(di<Repository>()));
   di.registerFactory<ChatCubit>(() => ChatCubit(di<Repository>()));
@@ -65,13 +70,16 @@ Future init() async {
   di.registerFactory<ProductManagementCubit>(() => ProductManagementCubit());
   di.registerFactory<PaymentCubit>(() => PaymentCubit());
   di.registerFactory<NotificationCubit>(() => NotificationCubit());
+  // di.registerFactory<ForgetPasswordCubit>(
+  //     () => ForgetPasswordCubit(di<Repository>()));
 }
 
 void injectFCMToken(String? fcmToken) {
   if (di.isRegistered(instance: fcmToken, instanceName: 'fcmToken')) {
     di.unregister(instanceName: 'fcmToken');
   }
-  di.registerLazySingleton<String>(() => fcmToken ?? '', instanceName: 'fcmToken');
+  di.registerLazySingleton<String>(() => fcmToken ?? '',
+      instanceName: 'fcmToken');
 }
 
 String get fcmToken => di<String>(instanceName: 'fcmToken');

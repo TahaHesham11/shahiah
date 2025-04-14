@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../common/app_text.dart';
 import '../../../../core/consts/app_colors.dart';
+import '../../../../core/consts/logger.dart';
 import '../../../../core/helpers/extensions.dart';
 import '../../../../core/helpers/local/user_preferences/user_preferences_helper.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
@@ -18,6 +19,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state) {
+        PrintLog.w(UserPreferencesHelper().getUserPreference()?.user?.fullName);
         return Container(
           height: 140,
           padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -50,7 +52,8 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                     AppImages.notification,
                     width: 20,
                     height: 20,
-                    colorFilter: const ColorFilter.mode(Colors.red, BlendMode.srcIn),
+                    colorFilter:
+                        const ColorFilter.mode(Colors.red, BlendMode.srcIn),
                   ),
                 ),
               )

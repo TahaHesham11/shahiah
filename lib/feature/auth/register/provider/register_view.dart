@@ -38,7 +38,7 @@ class FamilyRegisterView extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.all(25),
+                      padding:  EdgeInsets.all(25.r),
                       child: Container(
                         height: 712.h,
                         width: 343.w,
