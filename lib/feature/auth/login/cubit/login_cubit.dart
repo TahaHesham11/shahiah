@@ -17,7 +17,7 @@ class LoginCubit extends Cubit<LoginState> {
   void init(TabController ctx) {
     controller = ctx;
     di<CacheHelper>().put(CachingKey.userType, UserType.user.name);
-    PrintLog.e(di<CacheHelper>().get(CachingKey.userType));
+    // PrintLog.e(di<CacheHelper>().get(CachingKey.userType));
   }
 
   void changeTab(int index) {

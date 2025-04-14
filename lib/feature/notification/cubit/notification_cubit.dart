@@ -1,9 +1,7 @@
-import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../../../core/helpers/di/di.dart';
 import '../../../../../../../core/helpers/network/repository/repository_imports.dart';
-import '../../../../../../../core/models/entity/general_response.dart';
 import '../../../../../../../core/models/get_all_notification_provider_model.dart';
 
 part 'notification_state.dart';
@@ -27,14 +25,9 @@ class NotificationCubit extends Cubit<NotificationState> {
     );
   }
 
-  Future<void> readNotifications([String? id]) async {
+  Future<void> readNotifications() async {
     emit(ReadNotificationLoading());
-    final Either<dynamic, GeneralResponse> response;
-    if (id == null) {
-      response = await di<Repository>().readAllNotification();
-    } else {
-      response = await di<Repository>().readOneNotification(id);
-    }
+    final response = await di<Repository>().readAllNotification();
 
     response.fold(
       (l) => emit(ReadNotificationFailed(l.toString())),

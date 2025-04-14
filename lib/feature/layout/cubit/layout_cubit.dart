@@ -26,14 +26,6 @@ class LayoutCubit extends Cubit<LayoutState> {
     return userType == UserType.user.name ? true : false;
   }
 
-  List<Widget> screensList = [
-    const HomeScreen(),
-    const FavoritesScreen(),
-    const AllChatScreen(),
-    const ProfileScreen(),
-    const MoreScreen(),
-  ];
-
   int currentIndex = 0;
 
   void updatePageIndex(int val) {
@@ -41,6 +33,13 @@ class LayoutCubit extends Cubit<LayoutState> {
     emit(UpdatePageIndexState());
   }
 
+  List<Widget> screensList = [
+    const HomeScreen(),
+    const FavoritesScreen(),
+    const AllChatScreen(),
+    const ProfileScreen(),
+    const MoreScreen(),
+  ];
   List<Widget> providerScreensList = [
     const ProviderHomeScreen(),
     const ProductManagementView(),

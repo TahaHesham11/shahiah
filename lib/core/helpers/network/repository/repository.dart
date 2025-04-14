@@ -176,7 +176,7 @@ abstract class Repository {
 
   Future<Either<dynamic, GeneralResponse>> readAllNotification();
 
-  Future<Either<dynamic, GeneralResponse>> readOneNotification(String id);
+  // Future<Either<dynamic, GeneralResponse>> readOneNotification(String id);
 
   Future<Either<dynamic, CommissionBankModel>> sendCommissionBank({
     required String name,

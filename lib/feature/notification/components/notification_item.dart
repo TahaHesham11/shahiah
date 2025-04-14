@@ -4,14 +4,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../../../common/app_text.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/helpers/extensions.dart';
-import '../../../../../../../core/models/get_all_notification_provider_model.dart';
-import '../cubit/notification_cubit.dart';
+import '../../../core/models/get_all_notification_provider_model.dart';
 
 class NotificationItem extends StatelessWidget {
-  final NotificationData notificationData;
-  final NotificationCubit notificationCubit;
+  final NotificationData? model;
 
-  const NotificationItem({super.key, required this.notificationData, required this.notificationCubit});
+  const NotificationItem({super.key, this.model});
 
   @override
   Widget build(BuildContext context) {
@@ -20,77 +18,72 @@ class NotificationItem extends StatelessWidget {
         Align(
           alignment: AlignmentDirectional.topStart,
           child: AppText(
-            notificationData.createdAtForHumans!,
+            model?.createdAtForHumans ?? '',
             margin: EdgeInsetsDirectional.only(bottom: 10.r),
           ),
         ),
-        Row(
-          children: [
-            CircleAvatar(radius: 10.r, backgroundColor: AppColors.kPrimary),
-            10.sbW,
-            GestureDetector(
-              onTap: () {
-                notificationCubit.readNotifications(notificationData.id!);
-              },
-              child: Container(
-                padding: EdgeInsetsDirectional.all(10.r),
-                margin: EdgeInsetsDirectional.only(bottom: 20.r),
-                width: 300.w,
-                height: 104.h,
-                decoration: BoxDecoration(
-                  color: notificationData.isRead == false
-                      ? Colors.blue.withOpacity(0.3)
-                      : AppColors.textColor.withOpacity(0.3),
-                  borderRadius: BorderRadius.circular(15.r),
-                  border: Border.all(color: AppColors.kBlack),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
+        Container(
+          padding: EdgeInsetsDirectional.all(10.h),
+          margin: EdgeInsetsDirectional.only(bottom: 8.h),
+          height: 104.h,
+          decoration: BoxDecoration(
+            // color: AppColors.textColor.withOpacity(0.3),
+            borderRadius: BorderRadius.circular(15.r),
+            border: Border.all(color: AppColors.kBlack, width: 1.5),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    height: 20.h,
+                    width: 20.h,
+                    decoration: const BoxDecoration(color: AppColors.kPrimary, shape: BoxShape.circle),
+                    child: const Icon(Icons.done, color: AppColors.kWhite),
+                  ),
+                  10.sbW,
+                  Expanded(
+                    // Wrap the Column in an Expanded
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        CircleAvatar(
-                          radius: 20.r,
-                          backgroundColor: AppColors.kPrimary,
-                          child: const Icon(
-                            Icons.done,
-                            color: AppColors.kWhite,
-                          ),
+                        AppText(
+                          model?.title ?? '',
+                          color: AppColors.kBlack,
+                          weight: FontWeight.bold,
                         ),
-                        10.sbW,
-                        Expanded(
-                          // Wrap the Column in an Expanded
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              AppText(
-                                notificationData.title!,
-                                color: AppColors.kBlack,
-                                weight: FontWeight.bold,
-                              ),
-                              AppText(
-                                notificationData.body!,
-                                size: 12.sp,
-                                maxLines: 2,
-                                color: AppColors.textColor,
-                              ),
-                            ],
-                          ),
+                        AppText(
+                          model?.body ?? '',
+                          size: 12.sp,
+                          maxLines: 2,
+                          color: AppColors.textColor,
                         ),
                       ],
                     ),
-                    const Spacer(),
-                    AppText(
-                      notificationData.createdAt?.toDateFormat(format: 'dd MMM yyyy, hh:mm a') ?? '',
-                      size: 11.sp,
-                      color: AppColors.textColor,
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ),
-          ],
+              const Spacer(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  AppText(
+                    model?.createdAt?.toDateFormat(format: 'dd MMM yyyy') ?? '',
+                    size: 11.sp,
+                    color: AppColors.textColor,
+                  ),
+                  // const Spacer(),
+                  AppText(
+                    model?.createdAt?.toDateFormat(format: 'hh:mm a') ?? '',
+                    size: 11.sp,
+                    color: AppColors.textColor,
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ],
     );

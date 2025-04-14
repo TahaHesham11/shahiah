@@ -6,7 +6,9 @@ import '../../../../common/app_text.dart';
 import '../../../../core/consts/app_colors.dart';
 import '../../../../core/helpers/extensions.dart';
 import '../../../../core/helpers/local/user_preferences/user_preferences_helper.dart';
+import '../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../core/helpers/translation/all_translation.dart';
+import '../../../notification/notification_view.dart';
 import '../cubit/home_cubit.dart';
 
 class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -19,6 +21,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
         return Container(
           height: 140,
           padding: const EdgeInsets.symmetric(horizontal: 12),
+          margin: const EdgeInsets.only(top: 12),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -34,18 +37,21 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                   ),
                 ],
               ),
-              Container(
-                width: 40,
-                height: 40,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Color.fromRGBO(217, 217, 217, 0.5),
-                ),
-                child: SvgPicture.asset(
-                  AppImages.notification,
-                  width: 20,
-                  height: 20,
-                  colorFilter: const ColorFilter.mode(Colors.red, BlendMode.srcIn),
+              GestureDetector(
+                onTap: () => NamedNavigatorImpl.push(const NotificationView()),
+                child: Container(
+                  width: 40,
+                  height: 40,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Color.fromRGBO(217, 217, 217, 0.5),
+                  ),
+                  child: SvgPicture.asset(
+                    AppImages.notification,
+                    width: 20,
+                    height: 20,
+                    colorFilter: const ColorFilter.mode(Colors.red, BlendMode.srcIn),
+                  ),
                 ),
               )
             ],

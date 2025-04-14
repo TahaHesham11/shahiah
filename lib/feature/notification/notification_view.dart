@@ -25,6 +25,9 @@ class NotificationView extends StatelessWidget {
         },
         builder: (context, state) {
           final cubit = NotificationCubit.of(context);
+          final model = cubit.model?.data?.notifications;
+          bool isLoading = state is GetAllNotificationLoading || state is ReadNotificationLoading;
+
           return Scaffold(
             appBar: AppBar(
               backgroundColor: AppColors.kPrimary,
@@ -42,33 +45,28 @@ class NotificationView extends StatelessWidget {
                   },
                   icon: const Icon(Icons.more_vert_outlined, color: AppColors.kWhite),
                   itemBuilder: (context) => [
-                    const PopupMenuItem(
-                      value: 'read_all',
-                      child: Text('قراءة الكل'),
-                    ),
+                    const PopupMenuItem(value: 'read_all', child: Text('قراءة الكل')),
                   ],
                 ),
               ],
             ),
-            body: SingleChildScrollView(
-                padding: EdgeInsets.all(10.r),
-                child: cubit.model != null
-                    ? Column(
-                        children: [
-                          ListView.builder(
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            itemCount: cubit.model!.data!.notifications!.length,
-                            itemBuilder: (context, index) {
-                              return NotificationItem(
-                                notificationData: cubit.model!.data!.notifications![index],
-                                notificationCubit: cubit,
-                              );
-                            },
-                          )
-                        ],
-                      )
-                    : const Center(child: AppLoader())),
+            body: isLoading
+                ? const AppLoader()
+                : SingleChildScrollView(
+                    padding: EdgeInsets.all(10.r),
+                    child: Column(
+                      children: [
+                        ListView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: model?.length,
+                          itemBuilder: (context, index) {
+                            return NotificationItem(model: model?[index]);
+                          },
+                        )
+                      ],
+                    ),
+                  ),
           );
         },
       ),

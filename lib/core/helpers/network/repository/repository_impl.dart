@@ -769,15 +769,15 @@ class RepoImpl extends Repository {
     );
   }
 
-  @override
-  Future<Either<dynamic, GeneralResponse>> readOneNotification(String id) async {
-    return responseHandling<GeneralResponse>(
-      onSuccess: () async {
-        final f = await dioHelper.post(EndPoints.readOneNotification(id));
-        return GeneralResponse.fromJson(f.data);
-      },
-    );
-  }
+  // @override
+  // Future<Either<dynamic, GeneralResponse>> readOneNotification(String id) async {
+  //   return responseHandling<GeneralResponse>(
+  //     onSuccess: () async {
+  //       final f = await dioHelper.post(EndPoints.readOneNotification(id));
+  //       return GeneralResponse.fromJson(f.data);
+  //     },
+  //   );
+  // }
 
   @override
   Future<Either<dynamic, CommissionBankModel>> sendCommissionBank({
