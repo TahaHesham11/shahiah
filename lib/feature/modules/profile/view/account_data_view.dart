@@ -1,21 +1,21 @@
 import 'dart:developer';
-import '../components/map_item.dart';
-import '../../more/more_imports.dart';
+
 import 'package:flutter/material.dart';
-import '../../../../common/app_text.dart';
-import '../../../../common/my_button.dart';
-import '../components/basic_family_data.dart';
-import '../../../../common/alert_message.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../common/alert_message.dart';
+import '../../../../common/app_text.dart';
+import '../../../../common/custom_text_field.dart';
+import '../../../../common/my_button.dart';
 import '../../../../core/consts/app_colors.dart';
 import '../../../../core/helpers/extensions.dart';
-import '../../../../common/custom_text_field.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../core/helpers/translation/all_translation.dart';
 import '../../../auth/provider_auth/change_password/change_password_view.dart';
-
-
+import '../../more/more_imports.dart';
+import '../components/basic_family_data.dart';
+import '../components/map_item.dart';
 
 class AccountDataView extends StatelessWidget {
   const AccountDataView({super.key});

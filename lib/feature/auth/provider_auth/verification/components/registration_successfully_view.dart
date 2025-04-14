@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import '../../../login/login_imports.dart';
-import '../../../../../common/app_text.dart';
-import '../../../../../core/consts/app_colors.dart';
-import '../../../../../common/custom_text_button.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../core/helpers/translation/all_translation.dart';
-import '../../../../../core/helpers/navigator/named_navigator_impl.dart';
 
+import '../../../../../common/app_text.dart';
+import '../../../../../common/custom_text_button.dart';
+import '../../../../../core/consts/app_colors.dart';
+import '../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../../core/helpers/translation/all_translation.dart';
+import '../../../login/login_imports.dart';
 
 class RegistrationSuccessfully extends StatelessWidget {
   const RegistrationSuccessfully({super.key});

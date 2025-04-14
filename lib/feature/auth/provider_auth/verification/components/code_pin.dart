@@ -1,11 +1,11 @@
 import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
-import '../../../../../core/consts/app_colors.dart';
-import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:pin_code_fields/pin_code_fields.dart';
+
+import '../../../../../core/consts/app_colors.dart';
 import '../../../../../core/helpers/translation/all_translation.dart';
-
-
 
 class PinCode extends StatelessWidget {
   final TextEditingController? controller;

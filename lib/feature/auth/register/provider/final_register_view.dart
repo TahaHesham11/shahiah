@@ -1,21 +1,21 @@
 import 'dart:developer';
-import 'cubit/register_cubit.dart';
+
 import 'package:flutter/material.dart';
-import '../../../../common/app_text.dart';
-import '../../../../common/my_button.dart';
-import '../widgets/map_item_provider.dart';
-import '../../../../common/title_text.dart';
-import '../../../../common/alert_message.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/consts/app_colors.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../common/alert_message.dart';
+import '../../../../common/app_text.dart';
 import '../../../../common/custom_text_field.dart';
 import '../../../../common/loader/app_loader.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../provider_auth/verification/verification_view.dart';
-import '../../../../core/helpers/translation/all_translation.dart';
+import '../../../../common/my_button.dart';
+import '../../../../common/title_text.dart';
+import '../../../../core/consts/app_colors.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
-
-
+import '../../../../core/helpers/translation/all_translation.dart';
+import '../../provider_auth/verification/verification_view.dart';
+import '../widgets/map_item_provider.dart';
+import 'cubit/register_cubit.dart';
 
 class FinalRegisterView extends StatelessWidget {
   final FamilyRegisterCubit cubit;
