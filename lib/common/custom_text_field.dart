@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import '../core/consts/app_colors.dart';
 import 'images.dart';
 
+export 'package:shahia/core/helpers/validator/app_validators.dart';
+
 class CustomTextField extends StatefulWidget {
   final bool isEdit, isReadOnly, isVisibleText, addBorder;
   final String? label, fontFamily, suffixSvg, prefixSvg, hint, headLabel;
@@ -201,10 +203,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 ),
                 suffixIcon: widget.suffixWidget ??
                     (widget.suffixIcon != null
-                        ? Icon(
-                            widget.suffixIcon,
-                            size: 18,
-                          )
+                        ? Icon(widget.suffixIcon, size: 18)
                         : widget.suffixSvg != null
                             ? Padding(
                                 padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -223,7 +222,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                                     onPressed: _visibility,
                                     alignment: Alignment.center,
                                     icon: customImageIconSVG(
-                                      img: _isHidden ? 'hide' : 'show',
+                                      img: _isHidden ? AppImages.hide : AppImages.show,
                                       height: 18,
                                       width: 18,
                                       color: AppColors.kPrimary,
@@ -266,9 +265,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
   }
 }
 
-Widget customImageIconSVG({required String? img, Color? color, double? height, double? width}) {
+Widget customImageIconSVG({required String img, Color? color, double? height, double? width}) {
   return Images(
-    image: 'assets/svgs/$img.svg',
+    image: img,
     color: color,
     height: height,
     width: width,

@@ -19,7 +19,7 @@ extension MediaQueryValues on BuildContext {
 
 extension DateHelpers on DateTime {
   String toDateFormat({String? format, String? locale}) {
-    final formatter = DateFormat(format ?? 'EE, d MMM hh:mm', locale ?? 'ar');
+    final formatter = DateFormat(format ?? 'EE, d MMM hh:mm', locale ?? 'en');
     return formatter.format(this);
   }
 }

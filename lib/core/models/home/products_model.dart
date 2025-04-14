@@ -46,6 +46,8 @@ class ProductsData {
   final int? familyId;
   final String? image;
   final String? thumbnail;
+  final int? categoryId;
+  final String? createdAt;
 
   ProductsData({
     this.id,
@@ -57,6 +59,8 @@ class ProductsData {
     this.familyId,
     this.image,
     this.thumbnail,
+    this.categoryId,
+    this.createdAt,
   });
 
   factory ProductsData.fromJson(Map<String, dynamic> json) => ProductsData(
@@ -69,6 +73,8 @@ class ProductsData {
         familyId: json['family_id'],
         image: json['image'],
         thumbnail: json['thumbnail'],
+        categoryId: json['category_id'],
+        createdAt: json['created_at'],
       );
 
   Map<String, dynamic> toJson() => {
@@ -81,5 +87,7 @@ class ProductsData {
         'family_id': familyId,
         'image': image,
         'thumbnail': thumbnail,
+        'category_id': categoryId,
+        'created_at': createdAt,
       };
 }

@@ -1,9 +1,0 @@
-part of 'layout_cubit.dart';
-
-sealed class LayoutState {}
-
-final class LayoutInitial extends LayoutState {}
-
-final class ChangePageState extends LayoutState {}
-
-final class ChangeBottomNavState extends LayoutState {}

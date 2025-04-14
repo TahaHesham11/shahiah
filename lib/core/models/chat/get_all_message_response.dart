@@ -26,17 +26,25 @@ class GetAllMessageResponse {
 
 class GetAllMessage {
   final int? id;
-  final String? family;
+
+  // for family
+  final String? userName;
+  final int? userId;
+  // for user
+  final String? familyName;
   final int? familyId;
+
   final int? unreadMessagesCount;
   final String? image;
   final String? thumbnail;
   final Message? lastMessage;
 
   GetAllMessage({
-    this.id,
-    this.family,
+    this.familyName,
     this.familyId,
+    this.id,
+    this.userName,
+    this.userId,
     this.unreadMessagesCount,
     this.image,
     this.thumbnail,
@@ -45,7 +53,9 @@ class GetAllMessage {
 
   factory GetAllMessage.fromJson(Map<String, dynamic> json) => GetAllMessage(
         id: json['id'],
-        family: json['family'],
+        userName: json['user'],
+        userId: json['user_id'],
+        familyName: json['family'],
         familyId: json['family_id'],
         unreadMessagesCount: json['unread_messages_count'],
         image: json['image'],
@@ -55,7 +65,9 @@ class GetAllMessage {
 
   Map<String, dynamic> toJson() => {
         'id': id,
-        'family': family,
+        'user': userName,
+        'user_id': userId,
+        'family': familyName,
         'family_id': familyId,
         'unread_messages_count': unreadMessagesCount,
         'image': image,

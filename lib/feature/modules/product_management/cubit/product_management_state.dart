@@ -1,0 +1,72 @@
+part of 'product_management_cubit.dart';
+
+class ProductManagementState {}
+
+class ProductManagementInitial extends ProductManagementState {}
+
+final class CategorySelectedState extends ProductManagementState {}
+
+final class GetAllMealsLoading extends ProductManagementState {}
+
+final class GetAllMealsFailed extends ProductManagementState {
+  final String error;
+
+  GetAllMealsFailed(this.error);
+}
+
+final class GetAllMealsSuccess extends ProductManagementState {}
+
+final class DeleteOneMealsLoading extends ProductManagementState {}
+
+final class DeleteOneMealsFailed extends ProductManagementState {
+  final String error;
+
+  DeleteOneMealsFailed(this.error);
+}
+
+final class DeleteOneMealsSuccess extends ProductManagementState {}
+
+final class GetCategoryLoading extends ProductManagementState {}
+
+final class GetCategoryFailed extends ProductManagementState {
+  final String error;
+
+  GetCategoryFailed(this.error);
+}
+
+final class GetCategorySuccess extends ProductManagementState {}
+
+final class ImagePickedLoadingState extends ProductManagementState {}
+
+final class ImagePickedSuccessState extends ProductManagementState {}
+
+final class ImagePickedErrorState extends ProductManagementState {}
+
+final class AddMealsLoadingState extends ProductManagementState {}
+
+final class AddMealsSuccessState extends ProductManagementState {}
+
+final class AddMealsFailedState extends ProductManagementState {
+  final String error;
+  AddMealsFailedState(this.error);
+}
+
+final class ShowOneMealsLoadingState extends ProductManagementState {}
+
+final class ShowOneMealsSuccessState extends ProductManagementState {}
+
+final class ShowOneMealsFailedState extends ProductManagementState {
+  final String error;
+  ShowOneMealsFailedState(this.error);
+}
+
+final class UpdateMealsLoadingState extends ProductManagementState {}
+
+final class UpdateMealsSuccessState extends ProductManagementState {}
+
+final class UpdateMealsFailedState extends ProductManagementState {
+  final String error;
+  UpdateMealsFailedState(this.error);
+}
+
+class ImageSelectedState extends ProductManagementState {}

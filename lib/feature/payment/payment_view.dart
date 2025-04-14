@@ -1,0 +1,232 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../../../common/app_text.dart';
+import '../../../../../../common/custom_text_field.dart';
+import '../../../../../../common/my_button.dart';
+import '../../../../../../core/consts/app_colors.dart';
+import '../../../../../../core/helpers/di/di.dart';
+import '../../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../../../core/helpers/translation/all_translation.dart';
+import '../web_view/web_view_screen.dart';
+import 'cubit/payment_cubit.dart';
+
+class PaymentView extends StatelessWidget {
+  const PaymentView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: AppText('Commission'.tr, color: AppColors.kWhite, size: 18),
+        backgroundColor: AppColors.kPrimary,
+      ),
+      body: BlocProvider(
+        create: (context) => di<PaymentCubit>(),
+        child: BlocBuilder<PaymentCubit, PaymentState>(
+          builder: (context, state) {
+            final cubit = PaymentCubit.of(context);
+            return SingleChildScrollView(
+              padding: EdgeInsets.all(20.0.r),
+              child: Form(
+                key: cubit.formKey,
+                child: Column(
+                  children: [
+                    // CustomYellowButton(
+                    //   'Add commission'.tr,
+                    //   onTap: () {},
+                    // ),
+                    Align(
+                      alignment: AlignmentDirectional.topStart,
+                      child: AppText(
+                        size: 20.sp,
+                        margin: EdgeInsetsDirectional.only(bottom: 10.r),
+                        'Fee calculation'.tr,
+                      ),
+                    ),
+                    AppText(
+                      textAlign: TextAlign.center,
+                      '“I pledge and swear to God that I will pay the platform fees, which are 5% of the sale value, through the Shahiya platform.”'
+                          .tr,
+                    ),
+                    Align(
+                        alignment: AlignmentDirectional.topStart,
+                        child: AppText(
+                            color: AppColors.kPrimary,
+                            margin: EdgeInsetsDirectional.symmetric(vertical: 15.r),
+                            'selling price'.tr)),
+                    CustomTextField(
+                      controller: cubit.price,
+                      hint: 'Enter the selling price'.tr,
+                      type: TextInputType.number,
+                      validation: validate(text: 'Enter the selling price'.tr),
+                    ),
+                    Align(
+                        alignment: AlignmentDirectional.topStart,
+                        child: AppText(
+                            color: AppColors.kPrimary,
+                            margin: EdgeInsetsDirectional.symmetric(vertical: 15.r),
+                            'View due fees'.tr)),
+                    // CustomTextField(
+                    //   controller: cubit.viewDueFees,
+                    //   hintText: '120'.tr,
+                    //   keyboardType: TextInputType.number,
+                    // ),
+                    MyButton(
+                      margin: EdgeInsetsDirectional.symmetric(vertical: 20.r),
+                      onPressed: () async {
+                        if (cubit.formKey.currentState!.validate()) {
+                          await cubit.sendAmount();
+
+                          if (cubit.amountProviderModel!.data!.amountDue! >= 10) {
+                            cubit.sendAmount();
+                            NamedNavigatorImpl.push(
+                              WebViewScreen(url: cubit.amountProviderModel?.data?.paymentReceipt ?? ''),
+                            );
+                          } else {
+                            cubit.sendAmount();
+                          }
+                        }
+                      },
+                      'Add commission'.tr,
+                    ),
+
+                    AppText(
+                        margin: EdgeInsetsDirectional.symmetric(vertical: 10.r),
+                        textAlign: TextAlign.center,
+                        'If the amount due is less than 10 riyals, payment is made via bank transfer. Otherwise, payment is made via payment gateways.'
+                            .tr),
+                    AppText('Commission rate 5%'.tr),
+                    Align(
+                      alignment: AlignmentDirectional.topStart,
+                      child: AppText(
+                        margin: EdgeInsetsDirectional.symmetric(vertical: 15.r),
+                        'payment method'.tr,
+                        color: AppColors.textColor,
+                        size: 20.sp,
+                      ),
+                    ),
+                    AppText(
+                        textAlign: TextAlign.center,
+                        'Pay by bank transfer to one of the following accounts, then fill out the transfer form and wait a week for the transfer.'
+                            .tr),
+                    // Align(
+                    //   alignment: AlignmentDirectional.topStart,
+                    //   child: MyText(
+                    //     margin: EdgeInsetsDirectional.only(
+                    //         top: 20.r, bottom: 10.r),
+                    //     'Electronic payment'.tr,
+                    //     color: AppColors.myColor,
+                    //   ),
+                    // ),
+                    // Container(
+                    //   margin:
+                    //       EdgeInsetsDirectional.symmetric(vertical: 10.r),
+                    //   width: 348.w,
+                    //   height: 125.h,
+                    //   decoration: BoxDecoration(
+                    //       color: AppColors.pinColor,
+                    //       borderRadius: BorderRadius.circular(10.r)),
+                    //   child: Column(
+                    //     crossAxisAlignment: CrossAxisAlignment.start,
+                    //     children: [
+                    //       Row(
+                    //         children: [
+                    //           Image.asset(
+                    //             AppImages.profileImage,
+                    //             width: 50.w,
+                    //             height: 50.h,
+                    //           ),
+                    //           MyText(text: 'Account name'.tr)
+                    //         ],
+                    //       ),
+                    //       Padding(
+                    //         padding:
+                    //             EdgeInsetsDirectional.only(start: 40.0.r),
+                    //         child: Column(
+                    //           crossAxisAlignment: CrossAxisAlignment.start,
+                    //           children: [
+                    //             Row(
+                    //               children: [
+                    //                 MyText(text: 'Account number'.tr),
+                    //                 MyText(text: '11514544488844'),
+                    //               ],
+                    //             ),
+                    //             SizedBox(
+                    //               height: 5.h,
+                    //             ),
+                    //             Row(
+                    //               children: [
+                    //                 MyText(text: 'IBAN number'.tr),
+                    //                 MyText(text: '11514544488844'),
+                    //               ],
+                    //             ),
+                    //           ],
+                    //         ),
+                    //       )
+                    //     ],
+                    //   ),
+                    // ),
+
+                    // Container(
+                    //   padding: EdgeInsetsDirectional.all(10.r),
+                    //   margin:
+                    //       EdgeInsetsDirectional.symmetric(vertical: 10.r),
+                    //   width: 348.w,
+                    //   height: 125.h,
+                    //   decoration: BoxDecoration(
+                    //       color: AppColors.pinColor,
+                    //       borderRadius: BorderRadius.circular(10.r)),
+                    //   child: Row(
+                    //     children: [
+                    //       Column(
+                    //         mainAxisAlignment:
+                    //             MainAxisAlignment.spaceAround,
+                    //         crossAxisAlignment: CrossAxisAlignment.start,
+                    //         children: [
+                    //           Row(
+                    //             children: [
+                    //               MyText(text: 'selling price'.tr),
+                    //               MyText(text: 'Account name'.tr)
+                    //             ],
+                    //           ),
+                    //           Row(
+                    //             children: [
+                    //               MyText(text: 'View due fees'.tr),
+                    //               MyText(text: 'Account name'.tr)
+                    //             ],
+                    //           ),
+                    //           Row(
+                    //             children: [
+                    //               MyText(text: 'Amount paid'.tr),
+                    //               MyText(text: 'Account name'.tr)
+                    //             ],
+                    //           ),
+                    //           Row(
+                    //             children: [
+                    //               MyText(text: 'payment method'.tr),
+                    //               MyText(text: 'Account name'.tr)
+                    //             ],
+                    //           ),
+                    //         ],
+                    //       ),
+                    //       Spacer(),
+                    //       Image.asset(
+                    //         AppImages.profileImage,
+                    //         width: 50.w,
+                    //         height: 50.h,
+                    //       )
+                    //     ],
+                    //   ),
+                    // ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,60 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../../../common/app_text.dart';
+import '../../../../core/consts/app_colors.dart';
+import '../../../../core/helpers/extensions.dart';
+import '../../../../core/helpers/local/user_preferences/user_preferences_helper.dart';
+import '../../../../core/helpers/translation/all_translation.dart';
+import '../cubit/home_cubit.dart';
+
+class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
+  const HomeAppBar({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<HomeCubit, HomeState>(
+      builder: (context, state) {
+        return Container(
+          height: 140,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  SvgPicture.asset(AppImages.logoSvg, width: 40, height: 40),
+                  4.sbW,
+                  AppText(
+                    '${'welcome'.tr} ${UserPreferencesHelper().getUserPreference()?.user?.fullName} !',
+                    weight: FontWeight.w400,
+                    size: 20,
+                    color: AppColors.textColor2,
+                  ),
+                ],
+              ),
+              Container(
+                width: 40,
+                height: 40,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Color.fromRGBO(217, 217, 217, 0.5),
+                ),
+                child: SvgPicture.asset(
+                  AppImages.notification,
+                  width: 20,
+                  height: 20,
+                  colorFilter: const ColorFilter.mode(Colors.red, BlendMode.srcIn),
+                ),
+              )
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  Size get preferredSize => const Size.fromHeight(140);
+}

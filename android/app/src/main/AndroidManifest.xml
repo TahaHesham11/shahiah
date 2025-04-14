@@ -13,7 +13,6 @@
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:label="Shahiah"
-        android:label="Shahia"
         android:requestLegacyExternalStorage="true"
         android:usesCleartextTraffic="true">
 
@@ -47,9 +46,7 @@
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyBxH7vErEgziLtY4eQ0UUMpDD6mqYPibwo" />
-
     </application>
-
 
     <queries>
         <intent>
@@ -68,8 +65,5 @@
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="google.navigation" />
         </intent>
-
     </queries>
-
-
 </manifest>

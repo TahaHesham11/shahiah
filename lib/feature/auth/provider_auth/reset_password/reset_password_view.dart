@@ -1,0 +1,116 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../common/alert_message.dart';
+import '../../../../common/app_text.dart';
+import '../../../../common/custom_text_field.dart';
+import '../../../../common/my_button.dart';
+import '../../../../common/title_text.dart';
+import '../../../../core/consts/app_colors.dart';
+import '../../../../core/helpers/di/di.dart';
+import '../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../core/helpers/translation/all_translation.dart';
+import '../../login/login_imports.dart';
+import 'cubit/reset_password_cubit.dart';
+
+class ResetPasswordView extends StatelessWidget {
+  const ResetPasswordView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: BlocProvider(
+        create: (context) => di<ResetPasswordCubit>(),
+        child: BlocConsumer<ResetPasswordCubit, ResetPasswordState>(
+          listener: (context, state) {
+            if (state is ResetPasswordError) showErrorToast(context, msg: state.error);
+            if (state is ResetPasswordSuccess) {
+              showSuccessToast(context, msg: state.message);
+              NamedNavigatorImpl.pushReplacement(const LoginScreen());
+            }
+          },
+          builder: (context, state) {
+            final cubit = ResetPasswordCubit.of(context);
+            return Column(
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(25),
+                    child: Container(
+                      height: 712.h,
+                      width: 343.w,
+                      decoration: BoxDecoration(borderRadius: BorderRadius.circular(10.r), color: AppColors.kWhite),
+                      child: Padding(
+                        padding: EdgeInsets.all(15.r),
+                        child: SingleChildScrollView(
+                          child: Form(
+                            key: cubit.resetPasswordFormKey,
+                            child: Column(
+                              children: [
+                                Image.asset(
+                                  AppImages.logo,
+                                  width: 116.w,
+                                  height: 116.h,
+                                ),
+                                TitleText(
+                                  title: 'Reset password'.tr,
+                                  color: AppColors.kPrimary,
+                                ),
+                                Align(
+                                  alignment: AlignmentDirectional.topStart,
+                                  child: AppText(
+                                    'Password'.tr,
+                                    size: 14.sp,
+                                    margin: EdgeInsetsDirectional.only(bottom: 10.r, top: 30.r),
+                                  ),
+                                ),
+                                CustomTextField(
+                                  controller: cubit.password,
+                                  type: TextInputType.visiblePassword,
+                                  isPassword: true,
+                                  validation: validate(text: 'password'.tr),
+                                  hint: '**********',
+                                ),
+                                Align(
+                                  alignment: AlignmentDirectional.topStart,
+                                  child: AppText(
+                                    'Confirm password'.tr,
+                                    size: 14.r,
+                                    margin: EdgeInsetsDirectional.only(top: 25.r, bottom: 10.r),
+                                  ),
+                                ),
+                                CustomTextField(
+                                  controller: cubit.confirmPassword,
+                                  type: TextInputType.visiblePassword,
+                                  hint: '**********',
+                                  validation: validate(text: 'confirm password'.tr),
+                                  isPassword: true,
+                                ),
+                                MyButton(
+                                  isLoading: state is ResetPasswordLoading,
+                                  isError: state is ResetPasswordError,
+                                  onPressed: () {
+                                    if (cubit.resetPasswordFormKey.currentState!.validate()) {
+                                      cubit.resetPassword();
+                                    }
+                                  },
+                                  'Reset password'.tr,
+                                  margin: EdgeInsetsDirectional.only(top: 25.r),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}

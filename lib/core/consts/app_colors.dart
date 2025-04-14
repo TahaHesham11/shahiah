@@ -3,6 +3,12 @@ import 'package:flutter/material.dart';
 part 'app_images.dart';
 
 abstract class AppColors {
+  /// === Family Colors ======
+
+  static Color pinColor = const Color(0xffE0E0E8);
+
+  /// === Colors ======
+
   static const Color kPrimary = Color(0xffBF1724);
   static const Color kPrimaryWithOpacity = Color(0xffF0F0F0);
   static const Color transparent = Colors.transparent;
