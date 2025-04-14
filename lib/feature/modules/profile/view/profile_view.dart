@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../../common/alert_message.dart';
 import '../../../../common/app_text.dart';
 import '../../../../core/consts/app_colors.dart';
 import '../../../../core/consts/strings.dart';
@@ -45,7 +46,10 @@ class _ProfileViewState extends State<ProfileView> {
         title: AppText('More'.tr, color: AppColors.kWhite, size: 18),
         backgroundColor: AppColors.kPrimary,
       ),
-      body: BlocBuilder<ProfileCubit, ProfileState>(
+      body: BlocConsumer<ProfileCubit, ProfileState>(
+        listener: (context, state) {
+          if (state is SuccessNotificationState) showSuccessToast(context, msg: state.message);
+        },
         builder: (context, state) {
           final cubit = ProfileCubit.of(context);
           return SingleChildScrollView(

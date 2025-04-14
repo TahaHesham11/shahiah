@@ -126,7 +126,11 @@ class ErrorNotificationState extends ProfileState {
   ErrorNotificationState(this.error);
 }
 
-class SuccessNotificationState extends ProfileState {}
+class SuccessNotificationState extends ProfileState {
+  final String message;
+
+  SuccessNotificationState(this.message);
+}
 
 class GetSettingLoading extends ProfileState {}
 

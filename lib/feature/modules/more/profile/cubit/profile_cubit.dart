@@ -205,7 +205,7 @@ class ProfileCubit extends Cubit<ProfileState> {
         if (r.success == true) {
           providerData?.isNotifiable = value;
         }
-        emit(SuccessNotificationState());
+        emit(SuccessNotificationState(r.message));
       },
     );
   }
