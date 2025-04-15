@@ -20,8 +20,6 @@ class HomeCubit extends Cubit<HomeState> {
   HomeCubit(this.repo) : super(HomeInitial());
   static HomeCubit of(context) => BlocProvider.of(context);
 
-  TextEditingController searchController = TextEditingController();
-
   Future<void> init() async {
     await getHomeSlider();
     await getHomeFamilies();
@@ -43,19 +41,40 @@ class HomeCubit extends Cubit<HomeState> {
     );
   }
 
+  final TextEditingController familySearchController = TextEditingController();
+
   FamiliesResponse? familiesResponse;
-  Future<void> getHomeFamilies() async {
+  List<FamiliesData> filteredFamilies = []; // List to hold filtered families
+
+  // Method to fetch the families list from the repository
+  Future<void> getHomeFamilies({String? name}) async {
     emit(GetFamiliesLoadingState());
-    final f = await repo.getHomeFamilies();
+    final f = await repo.getHomeFamilies(name: name);
     f.fold(
       (l) => emit(GetFamiliesErrorState(l)),
       (r) {
         familiesResponse = r;
+        filteredFamilies =
+            r.data?.data ?? []; // Save the full list to filteredFamilies
         emit(GetFamiliesSuccessState());
       },
     );
   }
 
+  void filterFamilies(String query) {
+    if (query.isEmpty) {
+      filteredFamilies = familiesResponse?.data?.data ?? [];
+    } else {
+      filteredFamilies = (familiesResponse?.data?.data ?? [])
+          .where((family) =>
+              family.name!.toLowerCase().contains(query.toLowerCase()))
+          .toList();
+    }
+    emit(GetFamiliesSuccessState()); // Trigger a UI update
+  }
+
+  int? categoryId;
+  List<CategoriesData> categoryList = [];
   CategoriesResponse? categoriesResponse;
   Future<void> getHomeCategories() async {
     emit(GetCategoriesLoadingState());
@@ -64,6 +83,7 @@ class HomeCubit extends Cubit<HomeState> {
       (l) => emit(GetCategoriesErrorState(l)),
       (r) {
         categoriesResponse = r;
+        categoryList = categoriesResponse!.data!.data!;
         emit(GetCategoriesSuccessState());
       },
     );
@@ -81,9 +101,12 @@ class HomeCubit extends Cubit<HomeState> {
 //   );
 // }
 
+  TextEditingController searchController = TextEditingController();
+  List<ProductsData> productList = [];
+
   ProductsResponse? productsResponse;
   Future<void> getHomeProducts(
-      {String? category, String? name, String? region, String? city}) async {
+      {String? category, String? name, int? region, int? city}) async {
     emit(GetProductsLoadingState());
     final f = await repo.getHomeProducts(
         category: category, name: name, region: region, city: city);
@@ -91,6 +114,8 @@ class HomeCubit extends Cubit<HomeState> {
       (l) => emit(GetProductsErrorState(l)),
       (r) {
         productsResponse = r;
+        productList = productsResponse!.data!.data!;
+
         emit(GetProductsSuccessState());
       },
     );

@@ -21,7 +21,8 @@ class ProfileCubit extends Cubit<ProfileState> {
   }
 
   UserData? _profileData;
-  UserData? get profileData => _profileData ?? UserPreferencesHelper().getUserPreference()?.user;
+  UserData? get profileData =>
+      _profileData ?? UserPreferencesHelper().getUserPreference()?.user;
   Future<void> _getUserProfile() async {
     emit(LoadingProfileState());
     final f = await repo.getUserProfile();
@@ -35,7 +36,8 @@ class ProfileCubit extends Cubit<ProfileState> {
   }
 
   ProviderData? _providerData;
-  ProviderData? get providerData => _providerData ?? UserPreferencesHelper().getUserPreference()?.provider;
+  ProviderData? get providerData =>
+      _providerData ?? UserPreferencesHelper().getUserPreference()?.provider;
   Future<void> _getProviderProfile() async {
     emit(LoadingProfileState());
     final response = await repo.getProviderProfile();
@@ -124,7 +126,9 @@ class ProfileCubit extends Cubit<ProfileState> {
       (l) => emit(ProfileGetRegionsFailed(l)),
       (r) async {
         regionsList = r.data;
-        regionsNameList = regionsList!.map((e) => DropListModel(id: e!.id!, name: e.name!, value: e.id)).toList();
+        regionsNameList = regionsList!
+            .map((e) => DropListModel(id: e!.id!, name: e.name!, value: e.id))
+            .toList();
         emit(ProfileGetRegionsSuccess());
       },
     );
@@ -140,7 +144,9 @@ class ProfileCubit extends Cubit<ProfileState> {
       (l) => emit(ProfileGetCitiesFailed(l)),
       (r) async {
         citiesList = r.data;
-        citiesNameList = citiesList!.map((e) => DropListModel(id: e!.id!, name: e.name!, value: e.id)).toList();
+        citiesNameList = citiesList!
+            .map((e) => DropListModel(id: e!.id!, name: e.name!, value: e.id))
+            .toList();
         emit(ProfileGetCitiesSuccess());
       },
     );
@@ -156,7 +162,9 @@ class ProfileCubit extends Cubit<ProfileState> {
       (l) => emit(ProfileGetDistrictsFailed(l)),
       (r) async {
         districtsList = r.data;
-        districtsNameList = districtsList!.map((e) => DropListModel(id: e!.id!, name: e.name!, value: e.id)).toList();
+        districtsNameList = districtsList!
+            .map((e) => DropListModel(id: e!.id!, name: e.name!, value: e.id))
+            .toList();
         emit(ProfileGetDistrictsSuccess());
       },
     );
@@ -224,7 +232,8 @@ class ProfileCubit extends Cubit<ProfileState> {
   final TextEditingController familyName = TextEditingController();
   final TextEditingController name = TextEditingController();
 
-  late List idCategory = [];
+  late List<int> idCategory = [];
+
   void chooseIdCategory(int index) {
     int categoryId = providerData!.family!.categories![index].id!;
     if (idCategory.contains(categoryId)) {
@@ -232,6 +241,10 @@ class ProfileCubit extends Cubit<ProfileState> {
     } else {
       idCategory.add(categoryId);
     }
+
+    String formatted = idCategory.join('و');
+    print(formatted);
+
     emit(ChooseCategoryState());
   }
 
@@ -293,7 +306,8 @@ class ProfileCubit extends Cubit<ProfileState> {
   void onMapTapped(LatLng tappedPoint) async {
     try {
       latLng = tappedPoint;
-      final marker = Marker(markerId: const MarkerId('current_location'), position: tappedPoint);
+      final marker = Marker(
+          markerId: const MarkerId('current_location'), position: tappedPoint);
       markers.clear();
       markers.add(marker);
       emit(MarkersUpdated());
@@ -315,7 +329,8 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   Future<void> replaceGalleryImage(int index) async {
     final ImagePicker picker = ImagePicker();
-    final XFile? pickedFile = await picker.pickImage(source: ImageSource.gallery);
+    final XFile? pickedFile =
+        await picker.pickImage(source: ImageSource.gallery);
 
     if (pickedFile != null) {
       if (gallery.isNotEmpty && index >= 0 && index < gallery.length) {
@@ -329,7 +344,8 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   Future<void> captureImageFromCamera() async {
     final ImagePicker picker = ImagePicker();
-    final XFile? pickedFile = await picker.pickImage(source: ImageSource.camera);
+    final XFile? pickedFile =
+        await picker.pickImage(source: ImageSource.camera);
 
     if (pickedFile != null) {
       gallery.add(File(pickedFile.path));
@@ -395,14 +411,14 @@ class ProfileCubit extends Cubit<ProfileState> {
       phone: phoneNumber.text,
       name: name.text,
       description: describe.text,
-      regionId: 1,
-      cityId: 23696,
+      regionId: selectedRegion!.id!,
+      cityId: selectedCity!.id!,
       image: image,
       license: businessLicense,
       gallery: gallery,
       latitude: latLng?.latitude ?? providerData!.family!.location!.latitude!,
       longitude: latLng?.longitude ?? providerData!.family!.location!.latitude!,
-      categories: [],
+      categories: idCategory.join('و'),
     );
     response.fold(
       (l) => emit(ProfileUpdateUserFailed(l.toString())),
@@ -426,7 +442,10 @@ class ProfileCubit extends Cubit<ProfileState> {
   Future<void> selectGalleryImages() async {
     final images = await ImagePicker().pickMultiImage();
     if (images.isNotEmpty) {
-      gallery = images.map((image) => File(image.path)).where((file) => isValidImage(file)).toList();
+      gallery = images
+          .map((image) => File(image.path))
+          .where((file) => isValidImage(file))
+          .toList();
       emit(GalleryUpdatedState());
     }
   }

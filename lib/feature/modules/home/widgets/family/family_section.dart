@@ -1,12 +1,14 @@
-import 'family_card.dart';
-import 'families_screen.dart';
-import '../../cubit/home_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+
 import '../../../../../core/helpers/extensions.dart';
-import '../../../../../core/helpers/translation/all_translation.dart';
 import '../../../../../core/helpers/navigator/named_navigator_impl.dart';
+import '../../../../../core/helpers/translation/all_translation.dart';
+import '../../cubit/home_cubit.dart';
+import 'families_screen.dart';
+import 'family_card.dart';
 
 class FamilySection extends StatelessWidget {
   const FamilySection({super.key});
@@ -28,15 +30,20 @@ class FamilySection extends StatelessWidget {
                 children: [
                   Text(
                     'families_list'.tr,
-                    style: const TextStyle(fontWeight: FontWeight.w400, fontSize: 20),
+                    style:
+                        TextStyle(fontWeight: FontWeight.w400, fontSize: 20.sp),
                   ),
                   InkWell(
-                    onTap: () => NamedNavigatorImpl.push(FamiliesScreen(model: model, cubit: cubit)),
+                    onTap: () => NamedNavigatorImpl.push(
+                        FamiliesScreen(model: model, cubit: cubit)),
                     child: Row(
                       children: [
                         Text(
                           'view all'.tr,
-                          style: const TextStyle(color: Colors.red, fontWeight: FontWeight.w400, fontSize: 16),
+                          style: const TextStyle(
+                              color: Colors.red,
+                              fontWeight: FontWeight.w400,
+                              fontSize: 16),
                         ),
                         const Icon(Icons.arrow_forward_ios),
                       ],
@@ -49,8 +56,11 @@ class FamilySection extends StatelessWidget {
                 height: 120,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
-                  itemCount: (model?.data?.data?.length ?? 0) > 5 ? 5 : model?.data?.data?.length,
-                  itemBuilder: (context, index) => FamilyCard(model: model?.data?.data?[index], cubit: cubit),
+                  itemCount: (model?.data?.data?.length ?? 0) > 5
+                      ? 5
+                      : model?.data?.data?.length,
+                  itemBuilder: (context, index) => FamilyCard(
+                      model: model?.data?.data?[index], cubit: cubit),
                 ),
               ),
             ],

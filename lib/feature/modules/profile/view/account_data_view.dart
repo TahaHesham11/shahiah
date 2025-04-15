@@ -17,14 +17,27 @@ import '../../more/more_imports.dart';
 import '../components/basic_family_data.dart';
 import '../components/map_item.dart';
 
-class AccountDataView extends StatelessWidget {
+class AccountDataView extends StatefulWidget {
   const AccountDataView({super.key});
+
+  @override
+  State<AccountDataView> createState() => _AccountDataViewState();
+}
+
+class _AccountDataViewState extends State<AccountDataView> {
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<ProfileCubit, ProfileState>(
       listener: (context, state) {
-        if (state is ProfileUpdateUserFailed) showErrorToast(context, msg: state.error);
+        if (state is ProfileUpdateUserFailed) {
+          showErrorToast(context, msg: state.error);
+        }
         if (state is ProfileUpdateUserSuccess) {
           showSuccessToast(context, msg: state.msg);
           NamedNavigatorImpl.pop();
@@ -85,7 +98,8 @@ class AccountDataView extends StatelessWidget {
                             'Family image'.tr,
                             size: 12.sp,
                             color: AppColors.kPrimary,
-                            margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
+                            margin: EdgeInsetsDirectional.only(
+                                top: 10.r, bottom: 5.r),
                           ),
                         ),
                         GestureDetector(
@@ -97,14 +111,18 @@ class AccountDataView extends StatelessWidget {
                                     height: 100.h,
                                     fit: BoxFit.cover,
                                   )
-                                : Image.network(width: 100.w, height: 100.h, cubit.providerData!.family!.image!)),
+                                : Image.network(
+                                    width: 100.w,
+                                    height: 100.h,
+                                    cubit.providerData!.family!.image!)),
                         Align(
                           alignment: AlignmentDirectional.topStart,
                           child: AppText(
                             'Additional photos'.tr,
                             size: 12.sp,
                             color: AppColors.kPrimary,
-                            margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
+                            margin: EdgeInsetsDirectional.only(
+                                top: 10.r, bottom: 5.r),
                           ),
                         ),
                         SizedBox(
@@ -132,7 +150,8 @@ class AccountDataView extends StatelessWidget {
                                         fit: BoxFit.cover,
                                       )
                                     : Image.network(
-                                        cubit.providerData!.family!.gallery![index].url!,
+                                        cubit.providerData!.family!
+                                            .gallery![index].url!,
                                         width: 100.w,
                                         height: 100.h,
                                         fit: BoxFit.cover,
@@ -147,16 +166,19 @@ class AccountDataView extends StatelessWidget {
                             'Categories'.tr,
                             size: 12.sp,
                             color: AppColors.kPrimary,
-                            margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
+                            margin: EdgeInsetsDirectional.only(
+                                top: 10.r, bottom: 5.r),
                           ),
                         ),
                         SizedBox(
                           height: 40.h,
                           child: ListView.builder(
                             scrollDirection: Axis.horizontal,
-                            itemCount: cubit.providerData!.family!.categories!.length,
+                            itemCount:
+                                cubit.providerData!.family!.categories!.length,
                             itemBuilder: (context, index) {
-                              bool isSelected = cubit.idCategory.contains(index);
+                              bool isSelected =
+                                  cubit.idCategory.contains(index);
                               return GestureDetector(
                                 onTap: () {
                                   cubit.chooseIdCategory(index);
@@ -168,14 +190,17 @@ class AccountDataView extends StatelessWidget {
                                   width: 100.w,
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(30.r),
-                                    color: isSelected ? Colors.green : AppColors.kPrimary,
+                                    color: isSelected
+                                        ? Colors.green
+                                        : AppColors.kPrimary,
                                   ),
                                   child: Center(
                                     child: AppText(
                                       textAlign: TextAlign.center,
                                       size: 12.sp,
                                       color: AppColors.kWhite,
-                                      cubit.providerData!.family!.categories![index].name!,
+                                      cubit.providerData!.family!
+                                          .categories![index].name!,
                                     ),
                                   ),
                                 ),
@@ -189,7 +214,8 @@ class AccountDataView extends StatelessWidget {
                             'Professional license photo'.tr,
                             size: 12.sp,
                             color: AppColors.kPrimary,
-                            margin: EdgeInsetsDirectional.only(top: 10.r, bottom: 5.r),
+                            margin: EdgeInsetsDirectional.only(
+                                top: 10.r, bottom: 5.r),
                           ),
                         ),
                         GestureDetector(

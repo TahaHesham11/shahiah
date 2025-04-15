@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../common/loader/app_loader.dart';
 import '../../../core/helpers/di/di.dart';
 import '../../../core/helpers/extensions.dart';
 import 'cubit/home_cubit.dart';
-import 'widgets/categories/categories_sec.dart';
 import 'widgets/family/family_section.dart';
 import 'widgets/home_app_bar.dart';
 import 'widgets/home_slider.dart';
@@ -26,13 +26,14 @@ class HomeScreen extends StatelessWidget {
               state is GetSliderLoadingState);
 
           return Scaffold(
-            appBar: const HomeAppBar(),
+            appBar: HomeAppBar(),
             body: RefreshIndicator(
-              onRefresh: () => Future.delayed(Duration.zero, () async => await cubit.init()),
+              onRefresh: () =>
+                  Future.delayed(Duration.zero, () async => await cubit.init()),
               child: isLoading
                   ? const AppLoader()
                   : SingleChildScrollView(
-                      padding: const EdgeInsets.all(16),
+                      padding: EdgeInsets.symmetric(horizontal: 16.r),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -41,7 +42,7 @@ class HomeScreen extends StatelessWidget {
                           16.sbH,
                           const FamilySection(),
                           16.sbH,
-                          const CategorySection(),
+                          // const CategorySection(),
                           16.sbH,
                           const ProductSection(),
                         ],

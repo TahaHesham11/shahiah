@@ -11,7 +11,11 @@ class CustomNavBar extends StatelessWidget {
   final Function(int index) onTap;
   final bool isUser;
 
-  const CustomNavBar({super.key, required this.index, required this.onTap, required this.isUser});
+  const CustomNavBar(
+      {super.key,
+      required this.index,
+      required this.onTap,
+      required this.isUser});
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +28,11 @@ class CustomNavBar extends StatelessWidget {
         color: AppColors.kWhite,
         borderRadius: BorderRadius.circular(20.r),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.3), spreadRadius: 4, blurRadius: 5, offset: const Offset(0, 6)),
+          BoxShadow(
+              color: Colors.black.withOpacity(0.3),
+              spreadRadius: 4,
+              blurRadius: 5,
+              offset: const Offset(0, 6)),
         ],
       ),
       child: Row(
@@ -60,7 +68,8 @@ class CustomNavBar extends StatelessWidget {
     );
   }
 
-  Widget _btnItem({required String icon, required int index, required String title}) {
+  Widget _btnItem(
+      {required String icon, required int index, required String title}) {
     return GestureDetector(
       onTap: () => onTap(index),
       child: Column(
