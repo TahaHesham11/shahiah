@@ -67,15 +67,16 @@ abstract class Repository {
 
   Future<Either<dynamic, FavoritesResponse>> getFavorites();
 
-  Future<Either<dynamic, FamiliesResponse>> getHomeFamilies();
-
+  Future<Either<dynamic, FamiliesResponse>> getHomeFamilies({
+    String? name,
+  });
   Future<Either<dynamic, CategoriesResponse>> getHomeCategories();
 
   Future<Either<dynamic, ProductsResponse>> getHomeProducts({
     String? category,
     String? name,
-    String? region,
-    String? city,
+    int? region,
+    int? city,
     int? categoryId,
   });
 
@@ -149,7 +150,7 @@ abstract class Repository {
     required List<File> gallery,
     required double latitude,
     required double longitude,
-    required List<int>? categories,
+    required String categories,
   });
 
   Future<Either<dynamic, ShowOneMealsProviderModel>> showOneMeals(int id);

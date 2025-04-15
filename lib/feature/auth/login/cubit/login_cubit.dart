@@ -22,7 +22,8 @@ class LoginCubit extends Cubit<LoginState> {
 
   void changeTab(int index) {
     controller.animateTo(index);
-    di<CacheHelper>().put(CachingKey.userType, index == 0 ? UserType.user.name : UserType.provider.name);
+    di<CacheHelper>().put(CachingKey.userType,
+        index == 0 ? UserType.user.name : UserType.provider.name);
     log(di<CacheHelper>().get(CachingKey.userType), name: 'userData');
     clear();
     emit(ChangeTabState());
@@ -31,7 +32,8 @@ class LoginCubit extends Cubit<LoginState> {
   Future<void> login() async {
     if (formKey.currentState!.validate()) {
       emit(LoadingLoginState());
-      final f = await repo.login(phone: phone.text.trim(), password: password.text.trim());
+      final f = await repo.login(
+          phone: phone.text.trim(), password: password.text.trim());
       f.fold(
         (l) => emit(ErrorLoginState(l.toString())),
         (r) {

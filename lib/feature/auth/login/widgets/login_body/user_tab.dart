@@ -33,7 +33,8 @@ class UserTab extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   GestureDetector(
-                    onTap: () => NamedNavigatorImpl.push(const ForgetPasswordView()),
+                    onTap: () =>
+                        NamedNavigatorImpl.push(const ForgetPasswordView()),
                     child: AppText(
                       'forget_password'.tr,
                       underLintText: true,
@@ -48,13 +49,18 @@ class UserTab extends StatelessWidget {
               CustomBtn(
                 text: 'login'.tr,
                 loading: state is LoadingLoginState,
-                onPressed: () => cubit.login(),
+                onPressed: () {
+                  cubit.login();
+                },
               ),
+
               15.sbH,
               GestureDetector(
-
                 onTap: () => NamedNavigatorImpl.push(const SignUpView()),
-                child: AppText('create new account'.tr, color: AppColors.textColor, weight: FontWeight.w400, size: 14.sp),
+                child: AppText('create new account'.tr,
+                    color: AppColors.textColor,
+                    weight: FontWeight.w400,
+                    size: 14.sp),
               ),
               // 18.sbH,
               // GestureDetector(

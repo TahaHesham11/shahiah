@@ -39,7 +39,7 @@ class FamilyTab extends StatelessWidget {
               ),
               CustomBtn(
                 text: 'login'.tr,
-                // loading: state is LoadingLoginState,
+                loading: state is LoadingLoginState,
                 onPressed: () {
                   cubit.login();
                 },

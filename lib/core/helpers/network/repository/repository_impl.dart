@@ -285,10 +285,14 @@ class RepoImpl extends Repository {
   }
 
   @override
-  Future<Either<dynamic, FamiliesResponse>> getHomeFamilies() async {
+  Future<Either<dynamic, FamiliesResponse>> getHomeFamilies({
+    String? name,
+  }) async {
     return responseHandling<FamiliesResponse>(
       onSuccess: () async {
-        final f = await dioHelper.get(EndPoints.families);
+        final f = await dioHelper.get(EndPoints.families, queryParams: {
+          if (name != null) 'q': name,
+        });
         return FamiliesResponse.fromJson(f.data);
       },
     );
@@ -308,8 +312,8 @@ class RepoImpl extends Repository {
   Future<Either<dynamic, ProductsResponse>> getHomeProducts({
     String? category,
     String? name,
-    String? region,
-    String? city,
+    int? region,
+    int? city,
     int? categoryId,
   }) async {
     return responseHandling<ProductsResponse>(
@@ -622,7 +626,7 @@ class RepoImpl extends Repository {
     required List<File> gallery,
     required double latitude,
     required double longitude,
-    required List<int>? categories,
+    required String categories,
   }) async {
     return responseHandling<UpdateProviderModel>(
       onSuccess: () async {

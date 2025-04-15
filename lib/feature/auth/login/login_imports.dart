@@ -10,6 +10,7 @@ import '../../../common/btn/custom_btn.dart';
 import '../../../common/custom_text_button.dart';
 import '../../../common/custom_text_field.dart';
 import '../../../core/consts/app_colors.dart';
+import '../../../core/consts/logger.dart';
 import '../../../core/helpers/di/di.dart';
 import '../../../core/helpers/extensions.dart';
 import '../../../core/helpers/local/cache_helper.dart';
