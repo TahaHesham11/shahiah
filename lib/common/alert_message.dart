@@ -39,14 +39,14 @@ showSuccessToastNormal(String? message) {
   );
 }
 
-void showErrorToast(BuildContext context, {String? msg}) {
+void showErrorToast(BuildContext context, {String? msg, Alignment? alignment}) {
   toastification.dismissAll(delayForAnimation: false);
   toastification.show(
     context: context,
     showIcon: true,
     showProgressBar: false,
     type: ToastificationType.error,
-    alignment: Alignment.bottomCenter,
+    alignment: alignment ?? Alignment.bottomCenter,
     style: ToastificationStyle.fillColored,
     autoCloseDuration: const Duration(seconds: 3),
     borderRadius: BorderRadius.circular(12.0),

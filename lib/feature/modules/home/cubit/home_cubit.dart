@@ -27,27 +27,13 @@ class HomeCubit extends Cubit<HomeState> {
   Future<void> init() async {
     await getHomeSlider();
     await getHomeFamilies();
-    // await getHomeCategories();
     await getHomeProducts();
     await getCategories();
   }
 
-  Future<void> confirmFilter({
-    String? cityId,
-    String? regionId,
-    String? categoryId,
-  }) async {
-    await getHomeFamilies(
-      cityId: cityId,
-      regionId: regionId,
-      categoryId: categoryId,
-    );
-
-    await getHomeProducts(
-      region: regionId,
-      category: categoryId,
-      city: cityId,
-    );
+  Future<void> confirmFilter({String? cityId, String? regionId, String? categoryId}) async {
+    await getHomeFamilies(cityId: cityId, regionId: regionId, categoryId: categoryId);
+    await getHomeProducts(region: regionId, category: categoryId, city: cityId);
   }
 
   int currentIndex = 0;
@@ -241,5 +227,18 @@ class HomeCubit extends Cubit<HomeState> {
         emit(GetCategoriesSuccess());
       },
     );
+  }
+
+  int? selectedCityId;
+  int? selectedRegionId;
+
+  void updateRegionId(int id) {
+    selectedRegionId = id;
+    emit(UpdateSelected());
+  }
+
+  void updateCityId(int id) {
+    selectedCityId = id;
+    emit(UpdateSelected());
   }
 }

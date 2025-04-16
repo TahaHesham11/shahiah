@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 
 extension EmptyPadding on num {
   SizedBox get sbH => SizedBox(height: toDouble().h);
-  SizedBox get sbW => SizedBox(width: toDouble().h);
+  SizedBox get sbW => SizedBox(width: toDouble().w);
 }
 
 extension MediaQueryValues on BuildContext {

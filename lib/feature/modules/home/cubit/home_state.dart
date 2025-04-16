@@ -125,3 +125,5 @@ class GetCategoriesFailed extends HomeState {
 }
 
 class GetCategoriesSuccess extends HomeState {}
+
+class UpdateSelected extends HomeState {}

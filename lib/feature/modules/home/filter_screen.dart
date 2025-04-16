@@ -6,35 +6,35 @@ import '../../../common/loader/app_loader.dart';
 import '../../../core/consts/app_colors.dart';
 import '../../../core/helpers/extensions.dart';
 import '../../../core/helpers/navigator/named_navigator_impl.dart';
-import '../../../core/models/home/families_model.dart';
 import 'cubit/home_cubit.dart';
 import 'widgets/family/family_card.dart';
 import 'widgets/family/family_details/family_details.dart';
 import 'widgets/products/products_card.dart';
 
 class FilterScreen extends StatelessWidget {
-  const FilterScreen({super.key});
+  final VoidCallback onBack;
+
+  const FilterScreen({super.key, required this.onBack});
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<HomeCubit, HomeState>(
-      builder: (context, state) {
-        final cubit = HomeCubit.of(context);
-        final families = List<FamiliesData>.from(cubit.filteredFamily);
-        if (state is GetFamiliesLoadingState) return const AppLoader();
-        if (families.isEmpty) return const Center(child: Text('لا يوجد اسر'));
-
-        return Scaffold(
-          appBar: AppBar(
-            backgroundColor: AppColors.kPrimary,
-            leading: IconButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              icon: const Icon(Icons.arrow_back),
-            ),
-          ),
-          body: RefreshIndicator(
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: AppColors.kPrimary,
+        leading: IconButton(
+          onPressed: () {
+            onBack();
+            NamedNavigatorImpl.pop();
+          },
+          icon: const Icon(Icons.arrow_back),
+        ),
+      ),
+      body: BlocBuilder<HomeCubit, HomeState>(
+        builder: (context, state) {
+          final cubit = HomeCubit.of(context);
+          if (state is GetFamiliesLoadingState) return const AppLoader();
+          if (cubit.filteredFamily.isEmpty) return const Center(child: Text('لا يوجد اسر'));
+          return RefreshIndicator(
             onRefresh: () => Future.delayed(Duration.zero, () async => await cubit.init()),
             child: SingleChildScrollView(
               padding: EdgeInsets.symmetric(horizontal: 16.r),
@@ -46,9 +46,9 @@ class FilterScreen extends StatelessWidget {
                     height: 120.h,
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,
-                      itemCount: families.length,
+                      itemCount: cubit.filteredFamily.length,
                       itemBuilder: (context, index) => FamilyCard(
-                        model: families[index],
+                        model: cubit.filteredFamily[index],
                         cubit: cubit,
                       ),
                     ),
@@ -76,9 +76,9 @@ class FilterScreen extends StatelessWidget {
                 ],
               ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }
