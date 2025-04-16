@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../common/app_text.dart';
 import '../../../common/loader/app_loader.dart';
 import '../../../core/consts/app_colors.dart';
 import '../../../core/helpers/extensions.dart';
@@ -42,6 +43,14 @@ class FilterScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   16.sbH,
+                  AppText(
+                    'الاسر',
+                    style: context.textTheme.headlineLarge?.copyWith(
+                      fontSize: 20.sp,
+                      color: AppColors.kPrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                   SizedBox(
                     height: 120.h,
                     child: ListView.builder(
@@ -54,6 +63,14 @@ class FilterScreen extends StatelessWidget {
                     ),
                   ),
                   16.sbH,
+                  AppText(
+                    'المنتجات',
+                    style: context.textTheme.headlineLarge?.copyWith(
+                      fontSize: 20.sp,
+                      color: AppColors.kPrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                   SizedBox(
                     height: 250,
                     child: ListView.builder(
