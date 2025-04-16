@@ -6,8 +6,7 @@ class RepoImpl extends Repository {
   RepoImpl(this.dioHelper);
 
   @override
-  Future<Either<dynamic, LoginResponse>> login(
-      {required String phone, required String password}) async {
+  Future<Either<dynamic, LoginResponse>> login({required String phone, required String password}) async {
     return responseHandling<LoginResponse>(
       onSuccess: () async {
         final f = await dioHelper.post(
@@ -91,8 +90,7 @@ class RepoImpl extends Repository {
   }
 
   @override
-  Future<Either<dynamic, LoginResponse>> resendOtpWithoutToken(
-      {required String phone}) {
+  Future<Either<dynamic, LoginResponse>> resendOtpWithoutToken({required String phone}) {
     return responseHandling<LoginResponse>(
       onSuccess: () async {
         final f = await dioHelper.post(
@@ -116,8 +114,7 @@ class RepoImpl extends Repository {
       onSuccess: () async {
         final f = await dioHelper.post(
           EndPoints.resetPassword,
-          data: FormData.fromMap(
-              {'password': password, 'password_confirmation': confirmPassword}),
+          data: FormData.fromMap({'password': password, 'password_confirmation': confirmPassword}),
         );
         return GeneralResponse.fromJson(f.data);
       },
@@ -199,8 +196,7 @@ class RepoImpl extends Repository {
   }
 
   @override
-  Future<Either<dynamic, RegionsModel>> getRegionsByCountryId(
-      int countryId) async {
+  Future<Either<dynamic, RegionsModel>> getRegionsByCountryId(int countryId) async {
     return responseHandling<RegionsModel>(
       onSuccess: () async {
         final f = await dioHelper.get(EndPoints.regions(countryId));
@@ -233,32 +229,27 @@ class RepoImpl extends Repository {
   Future<Either<dynamic, GeneralResponse>> sendVerifyCode(String phone) async {
     return responseHandling<GeneralResponse>(
       onSuccess: () async {
-        final f = await dioHelper
-            .post(EndPoints.verifyEmailCode, data: {'phone': phone});
+        final f = await dioHelper.post(EndPoints.verifyEmailCode, data: {'phone': phone});
         return GeneralResponse.fromJson(f.data);
       },
     );
   }
 
   @override
-  Future<Either<dynamic, LoginResponse>> verifyCode(
-      String phone, String code) async {
+  Future<Either<dynamic, LoginResponse>> verifyCode(String phone, String code) async {
     return responseHandling<LoginResponse>(
       onSuccess: () async {
-        final f = await dioHelper
-            .post(EndPoints.verifyCode, data: {'phone': phone, 'code': code});
+        final f = await dioHelper.post(EndPoints.verifyCode, data: {'phone': phone, 'code': code});
         return LoginResponse.fromJson(f.data);
       },
     );
   }
 
   @override
-  Future<Either<dynamic, GeneralResponse>> resetPasswordCode(
-      String phone) async {
+  Future<Either<dynamic, GeneralResponse>> resetPasswordCode(String phone) async {
     return responseHandling<GeneralResponse>(
       onSuccess: () async {
-        final f = await dioHelper
-            .post(EndPoints.resetPasswordCode, data: {'phone': phone});
+        final f = await dioHelper.post(EndPoints.resetPasswordCode, data: {'phone': phone});
         return GeneralResponse.fromJson(f.data);
       },
     );
@@ -352,8 +343,7 @@ class RepoImpl extends Repository {
 
   ///
   @override
-  Future<Either<dynamic, GeneralResponse>> toggleFavoriteFamilies(
-      String id) async {
+  Future<Either<dynamic, GeneralResponse>> toggleFavoriteFamilies(String id) async {
     return responseHandling<GeneralResponse>(
       onSuccess: () async {
         final f = await dioHelper.post(EndPoints.toggleFavoriteFamilies(id));
@@ -409,8 +399,7 @@ class RepoImpl extends Repository {
   Future<Either<dynamic, GeneralResponse>> toggleNotifications() {
     return responseHandling<GeneralResponse>(
       onSuccess: () async {
-        final f = await dioHelper.post(EndPoints.toggleNotifications,
-            data: {'device_token': fcmToken});
+        final f = await dioHelper.post(EndPoints.toggleNotifications, data: {'device_token': fcmToken});
         return GeneralResponse.fromJson(f.data);
       },
     );
@@ -418,9 +407,7 @@ class RepoImpl extends Repository {
 
   @override
   Future<Either<dynamic, GeneralResponse>> contactUs(
-      {required String subject,
-      required String type,
-      required String message}) {
+      {required String subject, required String type, required String message}) {
     return responseHandling<GeneralResponse>(
       onSuccess: () async {
         final f = await dioHelper.post(
@@ -460,15 +447,13 @@ class RepoImpl extends Repository {
   }
 
   @override
-  Future<Either<dynamic, SendMessageResponse>> sendMessage(
-      {required String message, required String familyId}) {
+  Future<Either<dynamic, SendMessageResponse>> sendMessage({required String message, required String familyId}) {
     return responseHandling<SendMessageResponse>(
       onSuccess: () async {
         final f = await dioHelper.post(
           EndPoints.sendChat,
           queryParams: {
-            if (di<CacheHelper>().get(CachingKey.userType) ==
-                UserType.provider.name)
+            if (di<CacheHelper>().get(CachingKey.userType) == UserType.provider.name)
               'user': familyId
             else
               'family': familyId,
@@ -481,9 +466,8 @@ class RepoImpl extends Repository {
   }
 
   @override
-  Future<Either<dynamic, VerifyResetPasswordModelProvider>>
-      providerVerifyResetPassword(
-          {required String phone, required String otp}) async {
+  Future<Either<dynamic, VerifyResetPasswordModelProvider>> providerVerifyResetPassword(
+      {required String phone, required String otp}) async {
     return responseHandling<VerifyResetPasswordModelProvider>(
       onSuccess: () async {
         final f = await dioHelper.post(
@@ -496,8 +480,7 @@ class RepoImpl extends Repository {
   }
 
   @override
-  Future<Either<dynamic, GeneralResponse>> resetForgotPassword(
-      {required String phone}) async {
+  Future<Either<dynamic, GeneralResponse>> resetForgotPassword({required String phone}) async {
     return responseHandling<GeneralResponse>(
       onSuccess: () async {
         final f = await dioHelper.post(
@@ -595,18 +578,12 @@ class RepoImpl extends Repository {
       'latitude': latitude,
       'device_token': fcmToken,
       'longitude': longitude,
-      'image': image != null
-          ? await MultipartFile.fromFile(image.path,
-              filename: image.path.split('/').last)
-          : null,
-      'license': license != null
-          ? await MultipartFile.fromFile(license.path,
-              filename: license.path.split('/').last)
-          : null,
+      'image': image != null ? await MultipartFile.fromFile(image.path, filename: image.path.split('/').last) : null,
+      'license':
+          license != null ? await MultipartFile.fromFile(license.path, filename: license.path.split('/').last) : null,
       'gallery[]': gallery.isNotEmpty
-          ? await Future.wait(gallery.map((file) async =>
-              await MultipartFile.fromFile(file.path,
-                  filename: file.path.split('/').last)))
+          ? await Future.wait(
+              gallery.map((file) async => await MultipartFile.fromFile(file.path, filename: file.path.split('/').last)))
           : [],
     });
 
@@ -647,18 +624,14 @@ class RepoImpl extends Repository {
             'region_id': regionId,
             'city_id': cityId,
             'categories[]': categories,
-            'image': image != null
-                ? await MultipartFile.fromFile(image.path,
-                    filename: image.path.split('/').last)
-                : null,
+            'image':
+                image != null ? await MultipartFile.fromFile(image.path, filename: image.path.split('/').last) : null,
             'gallery[]': gallery.isNotEmpty
-                ? await Future.wait(gallery.map((file) async =>
-                    await MultipartFile.fromFile(file.path,
-                        filename: file.path.split('/').last)))
+                ? await Future.wait(gallery
+                    .map((file) async => await MultipartFile.fromFile(file.path, filename: file.path.split('/').last)))
                 : [],
             'license': license != null
-                ? await MultipartFile.fromFile(license.path,
-                    filename: license.path.split('/').last)
+                ? await MultipartFile.fromFile(license.path, filename: license.path.split('/').last)
                 : null,
             'latitude': latitude,
             'longitude': longitude,
@@ -670,8 +643,7 @@ class RepoImpl extends Repository {
   }
 
   @override
-  Future<Either<dynamic, ShowOneMealsProviderModel>> showOneMeals(
-      int id) async {
+  Future<Either<dynamic, ShowOneMealsProviderModel>> showOneMeals(int id) async {
     return responseHandling<ShowOneMealsProviderModel>(
       onSuccess: () async {
         final f = await dioHelper.get(EndPoints.showOneMeals(id));
@@ -690,6 +662,7 @@ class RepoImpl extends Repository {
     );
   }
 
+  @override
   Future<Either<dynamic, CategoryProviderModel>> getGlobalCategories() async {
     return responseHandling<CategoryProviderModel>(
       onSuccess: () async {
@@ -730,8 +703,7 @@ class RepoImpl extends Repository {
   }
 
   @override
-  Future<Either<dynamic, AddMealsProviderModel>> updateMeals(
-      int id, FormData formData) async {
+  Future<Either<dynamic, AddMealsProviderModel>> updateMeals(int id, FormData formData) async {
     return responseHandling<AddMealsProviderModel>(
       onSuccess: () async {
         final f = await dioHelper.post(
@@ -773,8 +745,7 @@ class RepoImpl extends Repository {
   }
 
   @override
-  Future<Either<dynamic, DeleteOneMealsProviderModel>> deleteOneMeals(
-      int id) async {
+  Future<Either<dynamic, DeleteOneMealsProviderModel>> deleteOneMeals(int id) async {
     return responseHandling<DeleteOneMealsProviderModel>(
       onSuccess: () async {
         final f = await dioHelper.delete(EndPoints.deleteOneMeals(id));
@@ -866,20 +837,17 @@ class RepoImpl extends Repository {
     });
     return responseHandling<CommissionBankModel>(
       onSuccess: () async {
-        final f =
-            await dioHelper.post(EndPoints.bankCommission, data: formData);
+        final f = await dioHelper.post(EndPoints.bankCommission, data: formData);
         return CommissionBankModel.fromJson(f.data);
       },
     );
   }
 
   @override
-  Future<Either<dynamic, AmountProviderModel>> sendAmount(
-      String amountSold) async {
+  Future<Either<dynamic, AmountProviderModel>> sendAmount(String amountSold) async {
     return responseHandling<AmountProviderModel>(
       onSuccess: () async {
-        final f = await dioHelper.post(EndPoints.amount,
-            data: FormData.fromMap({'amount_sold': amountSold}));
+        final f = await dioHelper.post(EndPoints.amount, data: FormData.fromMap({'amount_sold': amountSold}));
         return AmountProviderModel.fromJson(f.data);
       },
     );

@@ -71,14 +71,9 @@ class HomeCubit extends Cubit<HomeState> {
   List<FamiliesData> filteredFamilies = [];
   List<FamiliesData> filteredFamily = [];
 
-  Future<void> getHomeFamilies(
-      {String? name,
-      String? regionId,
-      String? cityId,
-      String? categoryId}) async {
+  Future<void> getHomeFamilies({String? name, String? regionId, String? cityId, String? categoryId}) async {
     emit(GetFamiliesLoadingState());
-    final f = await repo.getHomeFamilies(
-        name: name, regionId: regionId, cityId: cityId, categoryId: categoryId);
+    final f = await repo.getHomeFamilies(name: name, regionId: regionId, cityId: cityId, categoryId: categoryId);
     f.fold(
       (l) => emit(GetFamiliesErrorState(l)),
       (r) {
@@ -95,8 +90,7 @@ class HomeCubit extends Cubit<HomeState> {
       filteredFamilies = familiesResponse?.data?.data ?? [];
     } else {
       filteredFamilies = (familiesResponse?.data?.data ?? [])
-          .where((family) =>
-              family.name!.toLowerCase().contains(query.toLowerCase()))
+          .where((family) => family.name!.toLowerCase().contains(query.toLowerCase()))
           .toList();
     }
     emit(GetFamiliesSuccessState()); // Trigger a UI update
@@ -136,11 +130,9 @@ class HomeCubit extends Cubit<HomeState> {
 
   ProductsResponse? productsResponse;
 
-  Future<void> getHomeProducts(
-      {String? category, String? name, String? region, String? city}) async {
+  Future<void> getHomeProducts({String? category, String? name, String? region, String? city}) async {
     emit(GetProductsLoadingState());
-    final f = await repo.getHomeProducts(
-        category: category, name: name, region: region, city: city);
+    final f = await repo.getHomeProducts(category: category, name: name, region: region, city: city);
     f.fold(
       (l) => emit(GetProductsErrorState(l)),
       (r) {
@@ -211,12 +203,7 @@ class HomeCubit extends Cubit<HomeState> {
     );
   }
 
-  bool isAvailable = UserPreferencesHelper()
-          .getUserPreference()
-          ?.provider
-          ?.family
-          ?.isAvailable ??
-      false;
+  bool isAvailable = UserPreferencesHelper().getUserPreference()?.provider?.family?.isAvailable ?? false;
 
   Future<void> toggleFamily() async {
     emit(SendToggleFamilyLoadingState());
@@ -249,9 +236,7 @@ class HomeCubit extends Cubit<HomeState> {
       (l) => emit(GetCategoriesFailed(l)),
       (r) async {
         categoriesList = r;
-        CategoriesNameList = categoriesList!.data!
-            .map((e) => DropListModel(id: e.id!, name: e.name!))
-            .toList();
+        CategoriesNameList = categoriesList!.data!.map((e) => DropListModel(id: e.id!, name: e.name!)).toList();
 
         emit(GetCategoriesSuccess());
       },

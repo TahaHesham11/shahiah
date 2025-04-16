@@ -49,8 +49,7 @@ class _ProfileViewState extends State<ProfileView> {
       ),
       body: BlocConsumer<ProfileCubit, ProfileState>(
         listener: (context, state) {
-          if (state is SuccessNotificationState)
-            showSuccessToast(context, msg: state.message);
+          if (state is SuccessNotificationState) showSuccessToast(context, msg: state.message);
         },
         builder: (context, state) {
           final cubit = ProfileCubit.of(context);
@@ -61,8 +60,7 @@ class _ProfileViewState extends State<ProfileView> {
                 ProfileViewHeader(model: cubit.providerData),
                 Container(
                   margin: EdgeInsetsDirectional.symmetric(vertical: 20.r),
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 15.w, vertical: 8.h),
+                  padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 8.h),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8.r),
                     color: AppColors.primaryColorLight,
@@ -98,8 +96,7 @@ class _ProfileViewState extends State<ProfileView> {
                       ),
                       MoreItemRow(
                         label: 'who_we_are'.tr,
-                        onItemTap: () => NamedNavigatorImpl.push(
-                            const StaticPagesScreen(page: StaticPages.about)),
+                        onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.about)),
                       ),
                       MoreItemRow(
                         label: 'FAQs'.tr,
@@ -107,13 +104,11 @@ class _ProfileViewState extends State<ProfileView> {
                       ),
                       MoreItemRow(
                         label: 'Terms & Conditions'.tr,
-                        onItemTap: () => NamedNavigatorImpl.push(
-                            const StaticPagesScreen(page: StaticPages.terms)),
+                        onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.terms)),
                       ),
                       MoreItemRow(
                         label: 'Privacy Policy'.tr,
-                        onItemTap: () => NamedNavigatorImpl.push(
-                            const StaticPagesScreen(page: StaticPages.privacy)),
+                        onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.privacy)),
                       ),
                       MoreItemRow(
                         label: 'share app'.tr,
@@ -121,18 +116,14 @@ class _ProfileViewState extends State<ProfileView> {
                           final box = context.findRenderObject() as RenderBox?;
                           await Share.shareUri(
                             Uri.parse(AppStrings.baseUrl + AppStrings.userType),
-                            sharePositionOrigin:
-                                box!.localToGlobal(Offset.zero) & box.size,
+                            sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
                           );
                         },
                       ),
-                      MoreItemRow(
-                          label: 'Rate the application on stores'.tr,
-                          onItemTap: () {}),
+                      MoreItemRow(label: 'Rate the application on stores'.tr, onItemTap: () {}),
                       MoreItemRow(
                         label: 'Contact Us'.tr,
-                        onItemTap: () =>
-                            NamedNavigatorImpl.push(const ContactUsScreen()),
+                        onItemTap: () => NamedNavigatorImpl.push(const ContactUsScreen()),
                       ),
                       const LogOutBtn(),
                       5.sbH,

@@ -49,8 +49,7 @@ class RegisterDropdownFields extends StatelessWidget {
                     cubit.selectedRegion = value;
                     // cubit.getRegionIdByName();
                     await cubit.getCitiesByRegionId();
-                    print(cubit.selectedRegion!.id);
-
+                    log(cubit.selectedRegion!.id.toString());
                   },
                 ),
               )
@@ -69,8 +68,7 @@ class RegisterDropdownFields extends StatelessWidget {
                     // cubit.cityId= value.id;
                     // cubit.getCityIdByName();
                     await cubit.getDistrictsByCityId(value.id);
-                    print(cubit.selectedCity!.id);
-
+                    log(cubit.selectedCity!.id.toString());
                   },
                 ),
               ),
@@ -88,8 +86,7 @@ class RegisterDropdownFields extends StatelessWidget {
                     log(value.toString());
                     cubit.selectedDistricts = value;
                     // cubit.getDistrictIdByName();
-                    print(cubit.selectedDistricts!.id);
-
+                    log(cubit.selectedDistricts!.id.toString());
                   },
                 ),
               ),

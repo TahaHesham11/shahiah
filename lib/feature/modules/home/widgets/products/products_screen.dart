@@ -51,8 +51,7 @@ class _ProductScreenState extends State<ProductScreen> {
         return Scaffold(
           appBar: AppBar(
             backgroundColor: AppColors.kPrimary,
-            title: AppText('المنتجات'.tr,
-                color: AppColors.kWhite, weight: FontWeight.w400, size: 18.sp),
+            title: AppText('المنتجات'.tr, color: AppColors.kWhite, weight: FontWeight.w400, size: 18.sp),
             leading: BackButton(
               color: AppColors.kWhite,
               onPressed: () {
@@ -74,47 +73,29 @@ class _ProductScreenState extends State<ProductScreen> {
                   child: TextFormField(
                     controller: cubit.searchController,
                     validator: AppValidators.defaultValidator,
-                    onFieldSubmitted: (v) =>
-                        cubit.getHomeProducts(name: v.trim()),
+                    onFieldSubmitted: (v) => cubit.getHomeProducts(name: v.trim()),
                     textAlign: TextAlign.start,
-                    onTapOutside: (v) =>
-                        FocusScope.of(context).requestFocus(FocusNode()),
-                    style: const TextStyle(
-                        fontSize: 14,
-                        color: AppColors.textColor,
-                        fontWeight: FontWeight.w500),
+                    onTapOutside: (v) => FocusScope.of(context).requestFocus(FocusNode()),
+                    style: const TextStyle(fontSize: 14, color: AppColors.textColor, fontWeight: FontWeight.w500),
                     decoration: InputDecoration(
                       fillColor: AppColors.kWhite,
                       errorStyle: const TextStyle(color: AppColors.kPrimary),
-                      contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 18, vertical: 16),
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
                       hintText: 'search'.tr,
                       alignLabelWithHint: true,
                       prefixIcon: const Icon(Icons.search, color: Colors.grey),
-                      labelStyle: const TextStyle(
-                          fontSize: 14,
-                          color: AppColors.textColor,
-                          fontWeight: FontWeight.w400),
-                      hintStyle: const TextStyle(
-                          fontSize: 14,
-                          color: AppColors.textColor,
-                          fontWeight: FontWeight.w400),
+                      labelStyle:
+                          const TextStyle(fontSize: 14, color: AppColors.textColor, fontWeight: FontWeight.w400),
+                      hintStyle: const TextStyle(fontSize: 14, color: AppColors.textColor, fontWeight: FontWeight.w400),
                       filled: true,
-                      enabledBorder: _enabledBorders.copyWith(
-                          borderSide:
-                              const BorderSide(color: AppColors.kWhite)),
+                      enabledBorder: _enabledBorders.copyWith(borderSide: const BorderSide(color: AppColors.kWhite)),
                       disabledBorder: _borders.copyWith(
-                        borderSide: const BorderSide(
-                            width: 1, color: AppColors.textColor),
+                        borderSide: const BorderSide(width: 1, color: AppColors.textColor),
                       ),
-                      focusedBorder: _borders.copyWith(
-                          borderSide: const BorderSide(
-                              width: 1, color: AppColors.kPrimary)),
-                      errorBorder: _borders.copyWith(
-                          borderSide: const BorderSide(
-                              width: 1, color: AppColors.kPrimary)),
-                      border: _borders.copyWith(
-                          borderSide: const BorderSide(width: 1)),
+                      focusedBorder:
+                          _borders.copyWith(borderSide: const BorderSide(width: 1, color: AppColors.kPrimary)),
+                      errorBorder: _borders.copyWith(borderSide: const BorderSide(width: 1, color: AppColors.kPrimary)),
+                      border: _borders.copyWith(borderSide: const BorderSide(width: 1)),
                     ),
                   ),
                 ),
@@ -136,11 +117,9 @@ class _ProductScreenState extends State<ProductScreen> {
                               onChanged: (value) async {
                                 selectedRegionId = value.id;
                                 splashCubit.selectedRegion = value;
-                                await splashCubit
-                                    .getCitiesByRegionId(selectedRegionId);
-                                cubit.getHomeProducts(
-                                    region: value.id.toString());
-                                print(value.id);
+                                await splashCubit.getCitiesByRegionId(selectedRegionId);
+                                cubit.getHomeProducts(region: value.id.toString());
+                                log(value.id.toString());
                               },
                             ),
                           ),
@@ -160,12 +139,9 @@ class _ProductScreenState extends State<ProductScreen> {
                                 selectedCityId = value.id;
                                 splashCubit.selectedCity = value;
                                 // splashCubit.getCityIdByName();
-                                await splashCubit
-                                    .getDistrictsByCityId(selectedCityId);
-                                cubit.getHomeProducts(
-                                    city: value.id.toString());
-                                splashCubit
-                                    .getDistrictsByCityId(selectedCityId);
+                                await splashCubit.getDistrictsByCityId(selectedCityId);
+                                cubit.getHomeProducts(city: value.id.toString());
+                                splashCubit.getDistrictsByCityId(selectedCityId);
                               },
                             ),
                           ),
@@ -186,8 +162,7 @@ class _ProductScreenState extends State<ProductScreen> {
                                 log(value.toString());
                                 // splashCubit.selectedDistricts = value;
                                 // splashCubit.getDistrictIdByName();
-                                cubit.getHomeProducts(
-                                    city: value.id.toString());
+                                cubit.getHomeProducts(city: value.id.toString());
                               },
                             ),
                           ),
@@ -205,13 +180,11 @@ class _ProductScreenState extends State<ProductScreen> {
                             final product = cubit.productList;
 
                             if (state is GetProductsLoadingState) {
-                              return const Center(
-                                  child: CircularProgressIndicator());
+                              return const Center(child: CircularProgressIndicator());
                             }
 
                             if (product.isEmpty) {
-                              return const Center(
-                                  child: Text('لا يوجد منتجات'));
+                              return const Center(child: Text('لا يوجد منتجات'));
                             }
                             return ListView.builder(
                               itemCount: product.length,
@@ -221,15 +194,12 @@ class _ProductScreenState extends State<ProductScreen> {
                                   onTap: () {
                                     NamedNavigatorImpl.push(
                                       BlocProvider.value(
-                                        value: cubit
-                                          ..getFamilyDetails(
-                                              model.familyId.toString() ?? ''),
+                                        value: cubit..getFamilyDetails(model.familyId.toString()),
                                         child: const FamilyDetailsScreen(),
                                       ),
                                     );
                                   },
-                                  child: ProductCard(
-                                      showPrice: true, model: model),
+                                  child: ProductCard(showPrice: true, model: model),
                                 );
                               },
                             );
@@ -247,8 +217,7 @@ class _ProductScreenState extends State<ProductScreen> {
 
 const InputBorder _borders = OutlineInputBorder(
   borderRadius: BorderRadius.all(Radius.circular(25)),
-  borderSide:
-      BorderSide(style: BorderStyle.solid, color: AppColors.kPrimary, width: 1),
+  borderSide: BorderSide(style: BorderStyle.solid, color: AppColors.kPrimary, width: 1),
 );
 
 const InputBorder _enabledBorders = OutlineInputBorder(

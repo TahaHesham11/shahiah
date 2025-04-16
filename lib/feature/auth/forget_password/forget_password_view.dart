@@ -86,7 +86,6 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
                       if (!formKey.currentState!.validate()) {
                         await cubit.resetPassword(phone: phoneController.text);
                       }
-                      ;
                     },
                   ),
                 ],

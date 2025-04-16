@@ -15,11 +15,11 @@ Future<void> initServices() async {
   await init();
   await allTranslations.init(allTranslations.currentLanguage);
 
-  await listenAppFirebaseMessaging();
+  await initFirebaseMessaging();
   Bloc.observer = BlocObserverService();
 }
 
-Future<void> listenAppFirebaseMessaging() async {
+Future<void> initFirebaseMessaging() async {
   final LocalNotificationService lns = di<LocalNotificationService>();
   await lns.initialize();
   AppFirebaseMessaging.setForegroundNotificationPresentationOptions();
