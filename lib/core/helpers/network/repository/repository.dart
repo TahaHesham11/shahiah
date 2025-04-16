@@ -69,15 +69,19 @@ abstract class Repository {
 
   Future<Either<dynamic, FamiliesResponse>> getHomeFamilies({
     String? name,
+    String? regionId,
+    String? cityId,
+    String? categoryId,
   });
+
   Future<Either<dynamic, CategoriesResponse>> getHomeCategories();
 
   Future<Either<dynamic, ProductsResponse>> getHomeProducts({
     String? category,
     String? name,
-    int? region,
-    int? city,
-    int? categoryId,
+    String? region,
+    String? city,
+    String? categoryId,
   });
 
   Future<Either<dynamic, FamiliesDetailsResponse>> getFamilyDetails(String id);
@@ -156,6 +160,8 @@ abstract class Repository {
   Future<Either<dynamic, ShowOneMealsProviderModel>> showOneMeals(int id);
 
   Future<Either<dynamic, CategoryProviderModel>> getCategories();
+
+  Future<Either<dynamic, CategoryProviderModel>> getGlobalCategories();
 
   Future<Either<dynamic, GetRegionsProviderModel>> getRegion();
 

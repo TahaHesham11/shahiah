@@ -287,11 +287,17 @@ class RepoImpl extends Repository {
   @override
   Future<Either<dynamic, FamiliesResponse>> getHomeFamilies({
     String? name,
+    String? regionId,
+    String? cityId,
+    String? categoryId,
   }) async {
     return responseHandling<FamiliesResponse>(
       onSuccess: () async {
         final f = await dioHelper.get(EndPoints.families, queryParams: {
           if (name != null) 'q': name,
+          if (regionId != null) 'filter[region]': regionId,
+          if (cityId != null) 'filter[city]': cityId,
+          if (categoryId != null) 'filter[category]': categoryId,
         });
         return FamiliesResponse.fromJson(f.data);
       },
@@ -312,9 +318,9 @@ class RepoImpl extends Repository {
   Future<Either<dynamic, ProductsResponse>> getHomeProducts({
     String? category,
     String? name,
-    int? region,
-    int? city,
-    int? categoryId,
+    String? region,
+    String? city,
+    String? categoryId,
   }) async {
     return responseHandling<ProductsResponse>(
       onSuccess: () async {
@@ -679,6 +685,15 @@ class RepoImpl extends Repository {
     return responseHandling<CategoryProviderModel>(
       onSuccess: () async {
         final f = await dioHelper.get(EndPoints.categories);
+        return CategoryProviderModel.fromJson(f.data);
+      },
+    );
+  }
+
+  Future<Either<dynamic, CategoryProviderModel>> getGlobalCategories() async {
+    return responseHandling<CategoryProviderModel>(
+      onSuccess: () async {
+        final f = await dioHelper.get('https://api.shahiah.com/api/categories');
         return CategoryProviderModel.fromJson(f.data);
       },
     );

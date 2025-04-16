@@ -14,7 +14,7 @@ import '../../../../common/my_button.dart';
 import '../../../../core/consts/app_colors.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../core/helpers/translation/all_translation.dart';
-import '../../../../core/models/provider/meals/get_category_provider_model.dart';
+import '../../../../core/models/cities/city_model.dart';
 import '../cubit/product_management_cubit.dart';
 
 class EditProductView extends StatelessWidget {
@@ -28,7 +28,8 @@ class EditProductView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: AppText('Modify the product'.tr, color: AppColors.kWhite, size: 18),
+        title:
+            AppText('Modify the product'.tr, color: AppColors.kWhite, size: 18),
         backgroundColor: AppColors.kPrimary,
       ),
       body: SingleChildScrollView(
@@ -42,7 +43,8 @@ class EditProductView extends StatelessWidget {
               }
               if (state is UpdateMealsSuccessState) {
                 final cubit = ProductManagementCubit.of(context);
-                showSuccessToast(context, msg: cubit.addMealsProviderModel!.message);
+                showSuccessToast(context,
+                    msg: cubit.addMealsProviderModel!.message);
 
                 NamedNavigatorImpl.pop();
               }
@@ -63,12 +65,13 @@ class EditProductView extends StatelessWidget {
                     ),
                     SizedBox(
                       height: 80.h,
-                      child: DropDown<CategoryData>(
+                      child: DropDown<CityModel>(
                         // border: Border.all(color: AppColors.kBlack),
                         list: cubit.getCategoryProviderModel!.data,
                         headerBuilder: (p0, p1, p2) => AppText(p1.name!),
                         listItemBuilder: (p0, p1, p2, p3) => AppText(p1.name!),
-                        hintText: cubit.showOneMealsProviderModel!.data!.category!,
+                        hintText:
+                            cubit.showOneMealsProviderModel!.data!.category!,
                         onChanged: (p0) {
                           cubit.categoryId = p0!.id;
                           log('****************${cubit.categoryId}');
@@ -96,7 +99,8 @@ class EditProductView extends StatelessWidget {
                         'Product image'.tr,
                         size: 12.sp,
                         color: AppColors.kPrimary,
-                        margin: EdgeInsetsDirectional.only(top: 20.r, bottom: 10.r),
+                        margin:
+                            EdgeInsetsDirectional.only(top: 20.r, bottom: 10.r),
                       ),
                     ),
                     CustomTextField(
@@ -149,7 +153,8 @@ class EditProductView extends StatelessWidget {
                         'Product price'.tr,
                         size: 12,
                         color: AppColors.kPrimary,
-                        margin: EdgeInsetsDirectional.only(top: 20.r, bottom: 10.r),
+                        margin:
+                            EdgeInsetsDirectional.only(top: 20.r, bottom: 10.r),
                       ),
                     ),
                     CustomTextField(
@@ -164,7 +169,8 @@ class EditProductView extends StatelessWidget {
                         'Product Description'.tr,
                         size: 12.sp,
                         color: AppColors.kPrimary,
-                        margin: EdgeInsetsDirectional.only(top: 20.r, bottom: 10.r),
+                        margin:
+                            EdgeInsetsDirectional.only(top: 20.r, bottom: 10.r),
                       ),
                     ),
                     CustomTextField(
@@ -183,7 +189,8 @@ class EditProductView extends StatelessWidget {
                             cubit.updateMeals(id: id);
                           },
                           'Amendment'.tr,
-                          margin: EdgeInsetsDirectional.symmetric(vertical: 20.r),
+                          margin:
+                              EdgeInsetsDirectional.symmetric(vertical: 20.r),
                         );
                       },
                     ),

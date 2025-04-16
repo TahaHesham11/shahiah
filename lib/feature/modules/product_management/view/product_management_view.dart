@@ -13,7 +13,7 @@ import '../../../../core/helpers/di/di.dart';
 import '../../../../core/helpers/extensions.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../core/helpers/translation/all_translation.dart';
-import '../../../../core/models/provider/meals/get_category_provider_model.dart';
+import '../../../../core/models/cities/city_model.dart';
 import '../components/product_item.dart';
 import '../cubit/product_management_cubit.dart';
 import 'add_product_view.dart';
@@ -25,7 +25,8 @@ class ProductManagementView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: AppText('Product management'.tr, color: AppColors.kWhite, size: 18),
+        title:
+            AppText('Product management'.tr, color: AppColors.kWhite, size: 18),
         backgroundColor: AppColors.kPrimary,
       ),
       body: BlocProvider(
@@ -59,20 +60,24 @@ class ProductManagementView extends StatelessWidget {
                         filled: true,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8.r),
-                          borderSide: const BorderSide(color: Colors.blue, width: 2),
+                          borderSide:
+                              const BorderSide(color: Colors.blue, width: 2),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8.r),
-                          borderSide: BorderSide(color: AppColors.pinColor, width: 1),
+                          borderSide:
+                              BorderSide(color: AppColors.pinColor, width: 1),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8.r),
-                          borderSide: BorderSide(color: Colors.blue, width: 2.w),
+                          borderSide:
+                              BorderSide(color: Colors.blue, width: 2.w),
                         ),
                         fillColor: AppColors.kWhite,
                         hintText: 'Product name'.tr,
                         hintStyle: const TextStyle(color: AppColors.textColor),
-                        suffixIcon: const Icon(Icons.search, color: AppColors.textColor),
+                        suffixIcon: const Icon(Icons.search,
+                            color: AppColors.textColor),
                       ),
                     ),
                     Padding(
@@ -87,20 +92,24 @@ class ProductManagementView extends StatelessWidget {
                               buttonText: 'Add a product'.tr,
                               onBtnTap: () {
                                 NamedNavigatorImpl.push(
-                                  BlocProvider.value(value: cubit, child: AddProductView()),
+                                  BlocProvider.value(
+                                      value: cubit, child: AddProductView()),
                                 );
                               },
                             ),
                           ),
                           5.sbW,
                           Expanded(
-                            child: DropDown<CategoryData>(
+                            child: DropDown<CityModel>(
                               // border: Border.all(color: AppColors.kBlack),
                               borderRadius: BorderRadius.circular(8.r),
                               list: cubit.getCategoryProviderModel!.data,
-                              headerBuilder: (_, p1, b) =>
-                                  AppText(cubit.selectedCategoryId != null ? p1.name! : 'Select category'.tr),
-                              listItemBuilder: (p0, p1, p2, p3) => AppText(p1.name!),
+                              headerBuilder: (_, p1, b) => AppText(
+                                  cubit.selectedCategoryId != null
+                                      ? p1.name!
+                                      : 'Select category'.tr),
+                              listItemBuilder: (p0, p1, p2, p3) =>
+                                  AppText(p1.name!),
                               hintText: 'Select category'.tr,
                               onChanged: (p0) {
                                 cubit.selectCategory(p0?.id);
@@ -113,13 +122,16 @@ class ProductManagementView extends StatelessWidget {
                       ),
                     ),
                     if (mealsList?.isEmpty ?? true)
-                      Center(child: AppText('There are no meals'.tr, color: AppColors.kPrimary))
+                      Center(
+                          child: AppText('There are no meals'.tr,
+                              color: AppColors.kPrimary))
                     else
                       ListView.builder(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         itemCount: mealsList?.length,
-                        itemBuilder: (_, i) => ProductItem(mealsData: mealsList?[i], cubit: cubit),
+                        itemBuilder: (_, i) =>
+                            ProductItem(mealsData: mealsList?[i], cubit: cubit),
                       ),
                   ],
                 ),

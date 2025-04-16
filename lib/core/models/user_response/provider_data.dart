@@ -56,7 +56,8 @@ class ProviderData {
         createdAt: json['created_at'],
         updatedAt: json['updated_at'],
         isNotifiable: json['is_notifiable'],
-        family: json['family'] == null ? null : FamilyData.fromJson(json['family']),
+        family:
+            json['family'] == null ? null : FamilyData.fromJson(json['family']),
       );
 
   Map<String, dynamic> toJson() => {
@@ -86,10 +87,10 @@ class FamilyData {
   final int? regionId;
   final int? cityId;
   final int? districtId;
-  final Location? location;
+  final LocationModel? location;
   final String? status;
   final dynamic oldStatus;
-    bool? isAvailable;
+  bool? isAvailable;
   final int? views;
   final dynamic rememberToken;
   final String? createdAt;
@@ -133,7 +134,9 @@ class FamilyData {
         regionId: json['region_id'],
         cityId: json['city_id'],
         districtId: json['district_id'],
-        location: json['location'] == null ? null : Location.fromJson(json['location']),
+        location: json['location'] == null
+            ? null
+            : LocationModel.fromJson(json['location']),
         status: json['status'],
         oldStatus: json['old_status'],
         isAvailable: json['is_available'],
@@ -144,14 +147,19 @@ class FamilyData {
         image: json['image'],
         gallery: json['gallery'] == null
             ? []
-            : List<GalleryModel>.from(json['gallery']!.map((x) => GalleryModel.fromJson(x))),
+            : List<GalleryModel>.from(
+                json['gallery']!.map((x) => GalleryModel.fromJson(x))),
         license: json['license'],
         city: json['city'] == null ? null : CityModel.fromJson(json['city']),
         categories: json['categories'] == null
             ? []
-            : List<CategoryDataModel>.from(json['categories']!.map((x) => CategoryDataModel.fromJson(x))),
-        region: json['region'] == null ? null : CityModel.fromJson(json['region']),
-        district: json['district'] == null ? null : CityModel.fromJson(json['district']),
+            : List<CategoryDataModel>.from(
+                json['categories']!.map((x) => CategoryDataModel.fromJson(x))),
+        region:
+            json['region'] == null ? null : CityModel.fromJson(json['region']),
+        district: json['district'] == null
+            ? null
+            : CityModel.fromJson(json['district']),
       );
 
   Map<String, dynamic> toJson() => {
@@ -170,10 +178,14 @@ class FamilyData {
         'created_at': createdAt,
         'updated_at': updatedAt,
         'image': image,
-        'gallery': gallery == null ? [] : List<dynamic>.from(gallery!.map((x) => x.toJson())),
+        'gallery': gallery == null
+            ? []
+            : List<dynamic>.from(gallery!.map((x) => x.toJson())),
         'license': license,
         'city': city?.toJson(),
-        'categories': categories == null ? [] : List<dynamic>.from(categories!.map((x) => x.toJson())),
+        'categories': categories == null
+            ? []
+            : List<dynamic>.from(categories!.map((x) => x.toJson())),
         'region': region?.toJson(),
         'district': district?.toJson(),
       };

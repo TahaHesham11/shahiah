@@ -8,6 +8,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../../core/helpers/di/di.dart';
 import '../../../../core/helpers/network/repository/repository_imports.dart';
+import '../../../../core/models/cities/city_model.dart';
 import '../../../../core/models/home/products_model.dart';
 import '../../../../core/models/provider/meals/add_meals_provider_model.dart';
 import '../../../../core/models/provider/meals/delete_one_meals_provider_model.dart';
@@ -22,8 +23,6 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
   static ProductManagementCubit of(context) => BlocProvider.of(context);
 
   final TextEditingController searchController = TextEditingController();
-  // String? searchName = '';
-  // List<String> list = ['محمر, مندي ,مشويات'];
 
   Future<void> init() async {
     await getAllMeals();
@@ -34,7 +33,10 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
   Future<void> getAllMeals({String? name, int? categoryId}) async {
     emit(GetAllMealsLoading());
 
-    final response = await di<Repository>().getHomeProducts(name: name, categoryId: categoryId);
+    final response = await di<Repository>().getHomeProducts(
+      name: name,
+      categoryId: categoryId.toString(),
+    );
     response.fold(
       (errorMessage) => emit(GetAllMealsFailed(errorMessage)),
       (r) async {
@@ -61,6 +63,8 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
     );
   }
 
+  List<CityModel>? categoriesList;
+
   GetCategoryProviderModel? getCategoryProviderModel;
   Future<void> getCategory() async {
     emit(GetCategoryLoading());
@@ -70,7 +74,7 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
       (errorMessage) => emit(GetCategoryFailed(errorMessage)),
       (signInModel) async {
         getCategoryProviderModel = signInModel;
-
+        categoriesList = signInModel.data; // <--- هنا التحديث
         emit(GetCategorySuccess());
       },
     );
@@ -86,7 +90,8 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
 
   final TextEditingController nameProductController = TextEditingController();
   final TextEditingController productPriceController = TextEditingController();
-  final TextEditingController productDescriptionsController = TextEditingController();
+  final TextEditingController productDescriptionsController =
+      TextEditingController();
 
   final imageController = TextEditingController();
 
@@ -161,7 +166,8 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
 
         productPriceController.text = showOneMealsProviderModel!.data!.price!;
 
-        productDescriptionsController.text = showOneMealsProviderModel!.data!.description!;
+        productDescriptionsController.text =
+            showOneMealsProviderModel!.data!.description!;
 
         if (showOneMealsProviderModel!.data!.image != null) {
           mealsImage = File(showOneMealsProviderModel!.data!.image!);
@@ -194,7 +200,9 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
 
     final formData = FormData.fromMap({
       'category_id': categoryId ?? addMealsProviderModel?.data?.categoryId ?? 0,
-      'name': nameProductController.text.isEmpty ? addMealsProviderModel!.data!.name! : nameProductController.text,
+      'name': nameProductController.text.isEmpty
+          ? addMealsProviderModel!.data!.name!
+          : nameProductController.text,
       'price': productPriceController.text.isEmpty
           ? int.tryParse(addMealsProviderModel!.data!.price!) ?? 1
           : int.tryParse(productPriceController.text) ?? 1,

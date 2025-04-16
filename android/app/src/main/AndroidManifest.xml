@@ -13,7 +13,6 @@
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:label="Shahiah"
-        android:label="Shahia"
         android:requestLegacyExternalStorage="true"
         android:usesCleartextTraffic="true">
 

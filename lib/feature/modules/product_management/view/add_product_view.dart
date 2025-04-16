@@ -13,7 +13,7 @@ import '../../../../core/consts/app_colors.dart';
 import '../../../../core/helpers/extensions.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../core/helpers/translation/all_translation.dart';
-import '../../../../core/models/provider/meals/get_category_provider_model.dart';
+import '../../../../core/models/cities/city_model.dart';
 import '../components/add_product_success_view.dart';
 import '../cubit/product_management_cubit.dart';
 
@@ -46,7 +46,7 @@ class AddProductView extends StatelessWidget {
                       margin: EdgeInsetsDirectional.only(bottom: 10.r),
                     ),
                   ),
-                  DropDown<CategoryData>(
+                  DropDown<CityModel>(
                     borderRadius: BorderRadius.circular(8.r),
                     list: cubit.getCategoryProviderModel!.data,
                     headerBuilder: (p0, p1, p2) => AppText(p1.name!),
@@ -73,7 +73,8 @@ class AddProductView extends StatelessWidget {
                     hint: 'product image..',
                     validation: validate(text: 'name product'.tr),
                     suffixWidget: IconButton(
-                      onPressed: () => cubit.uploadImageMeals(cubit.imageController),
+                      onPressed: () =>
+                          cubit.uploadImageMeals(cubit.imageController),
                       icon: const Icon(Icons.upload_outlined),
                     ),
                   ),
@@ -100,7 +101,8 @@ class AddProductView extends StatelessWidget {
                       }
                       if (state is AddMealsSuccessState) {
                         final cubit = ProductManagementCubit.of(context);
-                        showSuccessToast(context, msg: cubit.addMealsProviderModel!.message);
+                        showSuccessToast(context,
+                            msg: cubit.addMealsProviderModel!.message);
                         NamedNavigatorImpl.push(const AddProductSuccessView());
                       }
                     },

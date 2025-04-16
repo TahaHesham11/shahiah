@@ -1,7 +1,9 @@
+import '../../cities/city_model.dart';
+
 class GetCategoryProviderModel {
   bool? success;
   String? message;
-  List<CategoryData>? data;
+  List<CityModel>? data;
 
   GetCategoryProviderModel({this.success, this.message, this.data});
 
@@ -9,9 +11,9 @@ class GetCategoryProviderModel {
     success = json['success'];
     message = json['message'];
     if (json['data'] != null) {
-      data = <CategoryData>[];
+      data = <CityModel>[];
       json['data'].forEach((v) {
-        data!.add(CategoryData.fromJson(v));
+        data!.add(CityModel.fromJson(v));
       });
     }
   }
@@ -23,25 +25,6 @@ class GetCategoryProviderModel {
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
-    return data;
-  }
-}
-
-class CategoryData {
-  int? id;
-  String? name;
-
-  CategoryData({this.id, this.name});
-
-  CategoryData.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    name = json['name'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['name'] = name;
     return data;
   }
 }

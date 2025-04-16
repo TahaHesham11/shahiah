@@ -4,18 +4,19 @@ class RegionData {
 
   RegionData({this.id, this.name});
 
-  factory RegionData.fromJson(Map<String, dynamic> json) => RegionData(id: json['id'], name: json['name']);
+  factory RegionData.fromJson(Map<String, dynamic> json) =>
+      RegionData(id: json['id'], name: json['name']);
 
   Map<String, dynamic> toJson() => {'id': id, 'name': name};
 }
 
-class Location {
+class LocationModel {
   double? latitude;
   double? longitude;
 
-  Location({this.latitude, this.longitude});
+  LocationModel({this.latitude, this.longitude});
 
-  Location.fromJson(Map<String, dynamic> json) {
+  LocationModel.fromJson(Map<String, dynamic> json) {
     latitude = json['latitude'];
     longitude = json['longitude'];
   }
