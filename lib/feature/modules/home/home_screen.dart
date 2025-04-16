@@ -26,7 +26,9 @@ class HomeScreen extends StatelessWidget {
               state is GetSliderLoadingState);
 
           return Scaffold(
-            appBar: HomeAppBar(),
+            appBar: HomeAppBar(
+              cubit: cubit,
+            ),
             body: RefreshIndicator(
               onRefresh: () =>
                   Future.delayed(Duration.zero, () async => await cubit.init()),

@@ -115,3 +115,13 @@ class SendToggleFamilyErrorState extends HomeState {
   final String error;
   SendToggleFamilyErrorState(this.error);
 }
+
+class GetCategoriesLoading extends HomeState {}
+
+class GetCategoriesFailed extends HomeState {
+  final String message;
+
+  GetCategoriesFailed(this.message);
+}
+
+class GetCategoriesSuccess extends HomeState {}

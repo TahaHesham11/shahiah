@@ -2,33 +2,57 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../common/alert_message.dart';
+import '../../../../common/custom_drop_list.dart';
 import '../../../../core/helpers/di/di.dart';
 import '../../../../core/helpers/local/user_preferences/user_preferences_helper.dart';
 import '../../../../core/helpers/network/repository/repository_imports.dart';
-import '../../../../core/models/home/categories_model.dart';
+import '../../../../core/models/cities/city_model.dart';
 import '../../../../core/models/home/families_details_model.dart';
 import '../../../../core/models/home/families_model.dart';
 import '../../../../core/models/home/products_model.dart';
 import '../../../../core/models/home/slider_res.dart';
 import '../../../../core/models/home/statistics_model.dart';
+import '../../../../core/models/provider/category_provider_model.dart';
 import '../../more/more_imports.dart';
 
 part 'home_state.dart';
 
 class HomeCubit extends Cubit<HomeState> {
   final Repository repo;
+
   HomeCubit(this.repo) : super(HomeInitial());
+
   static HomeCubit of(context) => BlocProvider.of(context);
 
   Future<void> init() async {
     await getHomeSlider();
     await getHomeFamilies();
-    await getHomeCategories();
+    // await getHomeCategories();
     await getHomeProducts();
+    await getCategories();
+  }
+
+  Future<void> confirmFilter({
+    String? cityId,
+    String? regionId,
+    String? categoryId,
+  }) async {
+    await getHomeFamilies(
+      cityId: cityId,
+      regionId: regionId,
+      categoryId: categoryId,
+    );
+
+    await getHomeProducts(
+      region: regionId,
+      category: categoryId,
+      city: cityId,
+    );
   }
 
   int currentIndex = 0;
   SliderResponse? sliderResponse;
+
   Future<void> getHomeSlider() async {
     emit(GetFamiliesLoadingState());
     final f = await repo.getHomeSlider();
@@ -44,18 +68,23 @@ class HomeCubit extends Cubit<HomeState> {
   final TextEditingController familySearchController = TextEditingController();
 
   FamiliesResponse? familiesResponse;
-  List<FamiliesData> filteredFamilies = []; // List to hold filtered families
+  List<FamiliesData> filteredFamilies = [];
+  List<FamiliesData> filteredFamily = [];
 
-  // Method to fetch the families list from the repository
-  Future<void> getHomeFamilies({String? name}) async {
+  Future<void> getHomeFamilies(
+      {String? name,
+      String? regionId,
+      String? cityId,
+      String? categoryId}) async {
     emit(GetFamiliesLoadingState());
-    final f = await repo.getHomeFamilies(name: name);
+    final f = await repo.getHomeFamilies(
+        name: name, regionId: regionId, cityId: cityId, categoryId: categoryId);
     f.fold(
       (l) => emit(GetFamiliesErrorState(l)),
       (r) {
         familiesResponse = r;
-        filteredFamilies =
-            r.data?.data ?? []; // Save the full list to filteredFamilies
+        filteredFamilies = r.data?.data ?? [];
+        filteredFamily = r.data?.data ?? [];
         emit(GetFamiliesSuccessState());
       },
     );
@@ -73,21 +102,21 @@ class HomeCubit extends Cubit<HomeState> {
     emit(GetFamiliesSuccessState()); // Trigger a UI update
   }
 
-  int? categoryId;
-  List<CategoriesData> categoryList = [];
-  CategoriesResponse? categoriesResponse;
-  Future<void> getHomeCategories() async {
-    emit(GetCategoriesLoadingState());
-    final f = await repo.getHomeCategories();
-    f.fold(
-      (l) => emit(GetCategoriesErrorState(l)),
-      (r) {
-        categoriesResponse = r;
-        categoryList = categoriesResponse!.data!.data!;
-        emit(GetCategoriesSuccessState());
-      },
-    );
-  }
+  // int? categoryId;
+  // List<CategoriesData> categoryList = [];
+  // CategoriesResponse? categoriesResponse;
+  // Future<void> getHomeCategories() async {
+  //   emit(GetCategoriesLoadingState());
+  //   final f = await repo.getHomeCategories();
+  //   f.fold(
+  //     (l) => emit(GetCategoriesErrorState(l)),
+  //     (r) {
+  //       categoriesResponse = r;
+  //       categoryList = categoriesResponse!.data!.data!;
+  //       emit(GetCategoriesSuccessState());
+  //     },
+  //   );
+  // }
 
 // Future<void> search(String value) async {
 //   emit(HomeSearchLoadingState());
@@ -103,10 +132,12 @@ class HomeCubit extends Cubit<HomeState> {
 
   TextEditingController searchController = TextEditingController();
   List<ProductsData> productList = [];
+  List<ProductsData> filterProductList = [];
 
   ProductsResponse? productsResponse;
+
   Future<void> getHomeProducts(
-      {String? category, String? name, int? region, int? city}) async {
+      {String? category, String? name, String? region, String? city}) async {
     emit(GetProductsLoadingState());
     final f = await repo.getHomeProducts(
         category: category, name: name, region: region, city: city);
@@ -115,6 +146,7 @@ class HomeCubit extends Cubit<HomeState> {
       (r) {
         productsResponse = r;
         productList = productsResponse!.data!.data!;
+        filterProductList = productsResponse!.data!.data!;
 
         emit(GetProductsSuccessState());
       },
@@ -122,6 +154,7 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   FamiliesDetailsResponse? familiesDetailsResponse;
+
   Future<void> getFamilyDetails(String id) async {
     emit(GetFamilyDetailsLoadingState());
     final f = await repo.getFamilyDetails(id);
@@ -148,6 +181,7 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   int selectedIndex = 0;
+
   // int? selectedCategoryId;
   void changeSelectedIndex(int index, int id) {
     selectedIndex = index;
@@ -162,6 +196,7 @@ class HomeCubit extends Cubit<HomeState> {
   // }
 
   StatisticsProviderModel? statisticsProviderModel;
+
   Future<void> getStatistics() async {
     // isAvailable = UserPreferencesHelper().getUserPreference()?.provider?.family?.isAvailable ?? false;
     emit(GetStatisticsLoadingState());
@@ -182,6 +217,7 @@ class HomeCubit extends Cubit<HomeState> {
           ?.family
           ?.isAvailable ??
       false;
+
   Future<void> toggleFamily() async {
     emit(SendToggleFamilyLoadingState());
 
@@ -194,6 +230,30 @@ class HomeCubit extends Cubit<HomeState> {
           di<ProfileCubit>().getProfile();
         }
         emit(SendToggleFamilySuccessState(r.message));
+      },
+    );
+  }
+
+  List<DropListModel>? CategoriesNameList;
+
+  CategoryProviderModel? categoriesList;
+
+  CityModel? selectedCategory;
+  int? selectCategoryId;
+
+  Future<void> getCategories() async {
+    emit(GetCategoriesLoading());
+    categoriesList = null;
+    final f = await repo.getGlobalCategories();
+    f.fold(
+      (l) => emit(GetCategoriesFailed(l)),
+      (r) async {
+        categoriesList = r;
+        CategoriesNameList = categoriesList!.data!
+            .map((e) => DropListModel(id: e.id!, name: e.name!))
+            .toList();
+
+        emit(GetCategoriesSuccess());
       },
     );
   }

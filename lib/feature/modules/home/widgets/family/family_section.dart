@@ -53,7 +53,7 @@ class FamilySection extends StatelessWidget {
               ),
               8.sbH,
               SizedBox(
-                height: 120,
+                height: 120.h,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
                   itemCount: (model?.data?.data?.length ?? 0) > 5

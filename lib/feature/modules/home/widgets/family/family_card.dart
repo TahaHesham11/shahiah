@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../common/app_text.dart';
 import '../../../../../core/helpers/extensions.dart';
 import '../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../core/models/home/families_model.dart';
@@ -29,9 +30,12 @@ class FamilyCard extends StatelessWidget {
         },
         child: Column(
           children: [
-            CircleAvatar(radius: 45, backgroundImage: CachedNetworkImageProvider(model?.image ?? '')),
+            CircleAvatar(
+                radius: 35,
+                backgroundImage:
+                    CachedNetworkImageProvider(model?.image ?? '')),
             4.sbH,
-            Text(model?.name ?? '', style: const TextStyle(fontSize: 12)),
+            AppText(model?.name ?? '', size: 12),
           ],
         ),
       ),

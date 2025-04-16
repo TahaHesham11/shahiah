@@ -58,3 +58,13 @@ class GetDistrictsFailed extends SplashState {
 }
 
 class GetDistrictsSuccess extends SplashState {}
+
+class GetCategoriesLoading extends SplashState {}
+
+class GetCategoriesFailed extends SplashState {
+  final String message;
+
+  GetCategoriesFailed(this.message);
+}
+
+class GetCategoriesSuccess extends SplashState {}

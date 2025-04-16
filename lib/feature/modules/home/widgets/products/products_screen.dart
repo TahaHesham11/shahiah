@@ -138,7 +138,8 @@ class _ProductScreenState extends State<ProductScreen> {
                                 splashCubit.selectedRegion = value;
                                 await splashCubit
                                     .getCitiesByRegionId(selectedRegionId);
-                                cubit.getHomeProducts(region: value.id);
+                                cubit.getHomeProducts(
+                                    region: value.id.toString());
                                 print(value.id);
                               },
                             ),
@@ -161,7 +162,8 @@ class _ProductScreenState extends State<ProductScreen> {
                                 // splashCubit.getCityIdByName();
                                 await splashCubit
                                     .getDistrictsByCityId(selectedCityId);
-                                cubit.getHomeProducts(city: value.id);
+                                cubit.getHomeProducts(
+                                    city: value.id.toString());
                                 splashCubit
                                     .getDistrictsByCityId(selectedCityId);
                               },
@@ -184,7 +186,8 @@ class _ProductScreenState extends State<ProductScreen> {
                                 log(value.toString());
                                 // splashCubit.selectedDistricts = value;
                                 // splashCubit.getDistrictIdByName();
-                                cubit.getHomeProducts(city: value.id);
+                                cubit.getHomeProducts(
+                                    city: value.id.toString());
                               },
                             ),
                           ),
