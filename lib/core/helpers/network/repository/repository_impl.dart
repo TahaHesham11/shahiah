@@ -362,15 +362,15 @@ class RepoImpl extends Repository {
   //   );
   // }
 
-  @override
-  Future<Either<dynamic, ContentResponse>> getStaticPages(int value) {
-    return responseHandling<ContentResponse>(
-      onSuccess: () async {
-        final f = await dioHelper.get('/pages/$value');
-        return ContentResponse.fromJson(f.data);
-      },
-    );
-  }
+  // @override
+  // Future<Either<dynamic, ContentResponse>> getStaticPages(dynamic value) {
+  //   return responseHandling<ContentResponse>(
+  //     onSuccess: () async {
+  //       final f = await dioHelper.get('/api/pages/$value');
+  //       return ContentResponse.fromJson(f.data);
+  //     },
+  //   );
+  // }
 
   @override
   Future<Either<dynamic, SettingsResponse>> getSetting([SettingsStatus? page]) {

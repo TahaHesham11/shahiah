@@ -46,7 +46,7 @@ class MoreScreen extends StatelessWidget {
 
                   MoreItemRow(
                     label: 'who_we_are'.tr,
-                    onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.about)),
+                    onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: SettingsStatus.about_us)),
                   ),
                   MoreItemRow(
                     label: 'FAQs'.tr,
@@ -54,11 +54,11 @@ class MoreScreen extends StatelessWidget {
                   ),
                   MoreItemRow(
                     label: 'Terms & Conditions'.tr,
-                    onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.terms)),
+                    onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: SettingsStatus.terms)),
                   ),
                   MoreItemRow(
                     label: 'Privacy Policy'.tr,
-                    onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.privacy)),
+                    onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: SettingsStatus.privacy)),
                   ),
                   MoreItemRow(
                     label: 'share app'.tr,

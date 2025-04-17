@@ -38,7 +38,6 @@ import '../../../core/helpers/translation/all_translation.dart';
 import '../../../core/helpers/translation/main_app_bloc.dart';
 import '../../../core/models/cities/cities_model.dart';
 import '../../../core/models/cities/regions_model.dart';
-import '../../../core/models/pages/content_response.dart';
 import '../../../core/models/pages/faqs_response.dart';
 import '../../../core/models/pages/settings_response.dart';
 import '../../../core/models/provider/profile/update_provider_model.dart';

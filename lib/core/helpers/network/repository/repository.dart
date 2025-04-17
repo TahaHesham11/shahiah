@@ -87,7 +87,7 @@ abstract class Repository {
 
   Future<Either<dynamic, SettingsResponse>> getSetting([SettingsStatus? page]);
 
-  Future<Either<dynamic, ContentResponse>> getStaticPages(int value);
+  // Future<Either<dynamic, ContentResponse>> getStaticPages(dynamic value);
 
   Future<Either<dynamic, FaqsResponse>> getFaqs();
 

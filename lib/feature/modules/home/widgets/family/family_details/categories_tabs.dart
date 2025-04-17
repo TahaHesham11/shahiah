@@ -65,13 +65,8 @@ class CategoriesTab extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Padding(
-                    padding: EdgeInsets.all(8.0),
-                    child: AppText(
-                      'المنتجات',
-                      color: AppColors.kPrimary,
-                      weight: FontWeight.w400,
-                      size: 16,
-                    ),
+                    padding: EdgeInsets.all(8),
+                    child: AppText('المنتجات', color: AppColors.kPrimary, weight: FontWeight.w400, size: 16),
                   ),
                   12.sbH,
                   ...List.generate(

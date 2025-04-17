@@ -2,6 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../common/app_text.dart';
 import '../../../../common/cached_network_image.dart';
 import '../../../../common/services.dart';
 import '../../../../core/helpers/extensions.dart';
@@ -23,7 +24,6 @@ class HomeBanners extends StatelessWidget {
               child: CarouselSlider.builder(
                 itemCount: model?.length ?? 0,
                 itemBuilder: (context, index, _) {
-                  cubit.currentIndex = index;
                   return Stack(
                     alignment: Alignment.center,
                     children: [
@@ -46,10 +46,7 @@ class HomeBanners extends StatelessWidget {
                       Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(
-                            model?[index].title ?? '',
-                            style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
-                          ),
+                          AppText(model?[index].title ?? '', color: Colors.white, size: 16, weight: FontWeight.bold),
                           8.sbH,
                           if (model?[index].link != null)
                             ElevatedButton(
@@ -66,6 +63,7 @@ class HomeBanners extends StatelessWidget {
                   );
                 },
                 options: CarouselOptions(
+                  onPageChanged: (index, _) => cubit.changeIndex(index),
                   height: 180,
                   autoPlay: true,
                   enlargeCenterPage: true,

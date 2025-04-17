@@ -3,23 +3,22 @@ import 'message.dart';
 class GetAllMessageResponse {
   final bool? success;
   final String? message;
+  final int? totalUnreadMessages;
   final List<GetAllMessage>? data;
 
-  GetAllMessageResponse({
-    this.success,
-    this.message,
-    this.data,
-  });
+  GetAllMessageResponse({this.success, this.message, this.totalUnreadMessages, this.data});
 
   factory GetAllMessageResponse.fromJson(Map<String, dynamic> json) => GetAllMessageResponse(
         success: json['success'],
         message: json['message'],
+        totalUnreadMessages: json['total_unread_messages'],
         data: json['data'] == null ? [] : List<GetAllMessage>.from(json['data']!.map((x) => GetAllMessage.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
         'success': success,
         'message': message,
+        'total_unread_messages': totalUnreadMessages,
         'data': data == null ? [] : List<dynamic>.from(data!.map((x) => x.toJson())),
       };
 }

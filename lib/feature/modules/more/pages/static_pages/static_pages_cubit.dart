@@ -7,26 +7,28 @@ class StaticPagesCubit extends Cubit<StaticPagesState> {
 
   static StaticPagesCubit of(context) => BlocProvider.of(context);
 
-  ContentData? data;
+  // void getStaticPages(dynamic value) async {
+  //   emit(LoadingAboutUsState());
+  //   final f = await repo.getStaticPages(value);
+  //   f.fold(
+  //     (l) => emit(ErrorAboutUsState(l.toString())),
+  //     (r) {
+  //       data = r.data;
+  //       emit(SuccessAboutUsState());
+  //     },
+  //   );
+  // }
 
-  void getStaticPages(int value) async {
+  SettingsResponse? model;
+  Future<void> getSetting([SettingsStatus? page]) async {
     emit(LoadingAboutUsState());
-    final f = await repo.getStaticPages(value);
+    final f = await repo.getSetting(page);
     f.fold(
       (l) => emit(ErrorAboutUsState(l.toString())),
       (r) {
-        data = r.data;
+        model = r;
         emit(SuccessAboutUsState());
       },
     );
   }
-}
-
-enum StaticPages {
-  about(1),
-  terms(2),
-  privacy(4);
-
-  final int value;
-  const StaticPages(this.value);
 }

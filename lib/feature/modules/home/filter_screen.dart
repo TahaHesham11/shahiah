@@ -56,10 +56,7 @@ class FilterScreen extends StatelessWidget {
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,
                       itemCount: cubit.filteredFamily.length,
-                      itemBuilder: (context, index) => FamilyCard(
-                        model: cubit.filteredFamily[index],
-                        cubit: cubit,
-                      ),
+                      itemBuilder: (context, index) => FamilyCard(model: cubit.filteredFamily[index], cubit: cubit),
                     ),
                   ),
                   16.sbH,

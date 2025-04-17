@@ -12,6 +12,11 @@ class ProfileCubit extends Cubit<ProfileState> {
   TextEditingController phoneController = TextEditingController();
   TextEditingController emailController = TextEditingController();
 
+  Future<void> init() async {
+    await getProfile();
+    await getMyCurrentLocation();
+  }
+
   Future<void> getProfile() async {
     if (di<CacheHelper>().get(CachingKey.userType) == UserType.user.name) {
       await _getUserProfile();

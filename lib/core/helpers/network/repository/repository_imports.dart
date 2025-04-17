@@ -22,7 +22,6 @@ import '../../../models/home/families_model.dart';
 import '../../../models/home/products_model.dart';
 import '../../../models/home/slider_res.dart';
 import '../../../models/home/statistics_model.dart';
-import '../../../models/pages/content_response.dart';
 import '../../../models/pages/faqs_response.dart';
 import '../../../models/pages/settings_response.dart';
 import '../../../models/provider/auth/register_provider_model.dart';

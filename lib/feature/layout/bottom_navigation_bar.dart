@@ -1,21 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../common/app_text.dart';
 import '../../core/consts/app_colors.dart';
 import '../../core/helpers/extensions.dart';
+import '../modules/chat/cubit/chat_cubit.dart';
 
 class CustomNavBar extends StatelessWidget {
   final int index;
   final Function(int index) onTap;
   final bool isUser;
 
-  const CustomNavBar(
-      {super.key,
-      required this.index,
-      required this.onTap,
-      required this.isUser});
+  const CustomNavBar({super.key, required this.index, required this.onTap, required this.isUser});
 
   @override
   Widget build(BuildContext context) {
@@ -28,11 +26,7 @@ class CustomNavBar extends StatelessWidget {
         color: AppColors.kWhite,
         borderRadius: BorderRadius.circular(20.r),
         boxShadow: [
-          BoxShadow(
-              color: Colors.black.withOpacity(0.3),
-              spreadRadius: 4,
-              blurRadius: 5,
-              offset: const Offset(0, 6)),
+          BoxShadow(color: Colors.black.withOpacity(0.3), spreadRadius: 4, blurRadius: 5, offset: const Offset(0, 6)),
         ],
       ),
       child: Row(
@@ -48,10 +42,21 @@ class CustomNavBar extends StatelessWidget {
             icon: isUser == true ? AppImages.fav : AppImages.productManagement,
             title: isUser == true ? 'المفضلات' : 'المنتجات',
           ),
-          _btnItem(
-            index: 2,
-            icon: AppImages.chatIcon,
-            title: '',
+          BlocBuilder<ChatCubit, ChatStates>(
+            builder: (context, state) {
+              final cubit = ChatCubit.of(context);
+              int? unreadMsg = cubit.allMessageResponse?.totalUnreadMessages ?? 0;
+              return Badge(
+                isLabelVisible: unreadMsg > 0,
+                label: AppText('$unreadMsg', color: AppColors.kWhite),
+                alignment: AlignmentDirectional.topStart,
+                child: _btnItem(
+                  index: 2,
+                  icon: AppImages.chatIcon,
+                  title: '',
+                ),
+              );
+            },
           ),
           _btnItem(
             index: 3,
@@ -68,8 +73,7 @@ class CustomNavBar extends StatelessWidget {
     );
   }
 
-  Widget _btnItem(
-      {required String icon, required int index, required String title}) {
+  Widget _btnItem({required String icon, required int index, required String title}) {
     return GestureDetector(
       onTap: () => onTap(index),
       child: Column(

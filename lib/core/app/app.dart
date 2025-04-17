@@ -10,6 +10,7 @@ import '../../core/helpers/network/cubit/cubit.dart';
 import '../../core/helpers/network/cubit/state.dart';
 import '../../core/helpers/themes.dart';
 import '../../feature/layout/cubit/layout_cubit.dart';
+import '../../feature/modules/chat/cubit/chat_cubit.dart';
 import '../../feature/modules/more/more_imports.dart';
 import '../../feature/splash/cubit/splash/splash_cubit.dart';
 import '../../feature/splash/splash_screen.dart';
@@ -44,10 +45,8 @@ class _MyAppState extends State<MyApp> {
         BlocProvider(create: (context) => di<SplashCubit>()..init()),
         BlocProvider(create: (context) => di<NetworkCubit>()),
         BlocProvider(create: (context) => di<LayoutCubit>()),
-        BlocProvider(
-            create: (context) => di<ProfileCubit>()
-              ..getProfile()
-              ..getMyCurrentLocation()),
+        BlocProvider(create: (context) => di<ChatCubit>()..getAllChats()),
+        BlocProvider(create: (context) => di<ProfileCubit>()..init()),
 
         ///
         // BlocProvider(

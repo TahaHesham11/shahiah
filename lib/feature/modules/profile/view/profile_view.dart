@@ -7,6 +7,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../../../common/alert_message.dart';
 import '../../../../common/app_text.dart';
 import '../../../../core/consts/app_colors.dart';
+import '../../../../core/consts/enums.dart';
 import '../../../../core/consts/strings.dart';
 import '../../../../core/helpers/extensions.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
@@ -96,7 +97,8 @@ class _ProfileViewState extends State<ProfileView> {
                       ),
                       MoreItemRow(
                         label: 'who_we_are'.tr,
-                        onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.about)),
+                        onItemTap: () =>
+                            NamedNavigatorImpl.push(const StaticPagesScreen(page: SettingsStatus.about_us)),
                       ),
                       MoreItemRow(
                         label: 'FAQs'.tr,
@@ -104,11 +106,11 @@ class _ProfileViewState extends State<ProfileView> {
                       ),
                       MoreItemRow(
                         label: 'Terms & Conditions'.tr,
-                        onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.terms)),
+                        onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: SettingsStatus.terms)),
                       ),
                       MoreItemRow(
                         label: 'Privacy Policy'.tr,
-                        onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: StaticPages.privacy)),
+                        onItemTap: () => NamedNavigatorImpl.push(const StaticPagesScreen(page: SettingsStatus.privacy)),
                       ),
                       MoreItemRow(
                         label: 'share app'.tr,

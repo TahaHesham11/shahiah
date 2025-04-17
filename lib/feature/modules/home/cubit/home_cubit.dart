@@ -38,6 +38,10 @@ class HomeCubit extends Cubit<HomeState> {
 
   int currentIndex = 0;
   SliderResponse? sliderResponse;
+  void changeIndex(int index) {
+    currentIndex = index;
+    emit(UpdateSelected());
+  }
 
   Future<void> getHomeSlider() async {
     emit(GetFamiliesLoadingState());
