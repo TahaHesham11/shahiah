@@ -70,7 +70,9 @@ class SplashCubit extends Cubit<SplashState> {
       (l) => emit(GetCountriesFailed(l)),
       (countriesModel) async {
         countriesList = countriesModel.data;
-        countriesNameList = countriesList!.map((e) => DropListModel(id: e!.id!, name: e.name!)).toList();
+        countriesNameList = countriesList!
+            .map((e) => DropListModel(id: e!.id!, name: e.name!))
+            .toList();
         emit(GetCountriesSuccess());
       },
     );
@@ -85,9 +87,15 @@ class SplashCubit extends Cubit<SplashState> {
     f.fold(
       (l) => emit(GetRegionsFailed(l)),
       (r) async {
-        regionsList = r.data;
-        regionsNameList = regionsList!.map((e) => DropListModel(id: e!.id!, name: e.name!)).toList();
-        emit(GetRegionsSuccess());
+        if (r.data == null) {
+          emit(GetRegionsFailed('يرجي اختيار دولة اخري'));
+        } else {
+          regionsList = r.data;
+          regionsNameList = regionsList!
+              .map((e) => DropListModel(id: e!.id!, name: e.name!))
+              .toList();
+          emit(GetRegionsSuccess());
+        }
       },
     );
   }
@@ -97,13 +105,20 @@ class SplashCubit extends Cubit<SplashState> {
     selectedCity = null;
     citiesList = null;
     citiesNameList = null;
-    final response = await repo.getCitiesByRegionId(id ?? (selectedRegion!.id ?? 1));
+    final response =
+        await repo.getCitiesByRegionId(id ?? (selectedRegion!.id ?? 1));
     response.fold(
       (l) => emit(GetCitiesFailed(l)),
       (r) async {
-        citiesList = r.data;
-        citiesNameList = citiesList!.map((e) => DropListModel(id: e!.id!, name: e.name!)).toList();
-        emit(GetCitiesSuccess());
+        if (r.data == null) {
+          emit(GetCitiesFailed('يرجي اختيار منطقة اخري'));
+        } else {
+          citiesList = r.data;
+          citiesNameList = citiesList!
+              .map((e) => DropListModel(id: e!.id!, name: e.name!))
+              .toList();
+          emit(GetCitiesSuccess());
+        }
       },
     );
   }
@@ -118,9 +133,15 @@ class SplashCubit extends Cubit<SplashState> {
     f.fold(
       (l) => emit(GetDistrictsFailed(l)),
       (r) async {
-        districtsList = r.data;
-        districtsNameList = districtsList!.map((e) => DropListModel(id: e!.id!, name: e.name!)).toList();
-        emit(GetDistrictsSuccess());
+        if (r.data == null) {
+          emit(GetDistrictsFailed('يرجي اختيار مدينة اخري'));
+        } else {
+          districtsList = r.data;
+          districtsNameList = districtsList!
+              .map((e) => DropListModel(id: e!.id!, name: e.name!))
+              .toList();
+          emit(GetDistrictsSuccess());
+        }
       },
     );
   }

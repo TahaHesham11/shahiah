@@ -11,8 +11,11 @@ import '../../../../common/loader/app_loader.dart';
 import '../../../../common/my_button.dart';
 import '../../../../common/title_text.dart';
 import '../../../../core/consts/app_colors.dart';
+import '../../../../core/consts/enums.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../core/helpers/translation/all_translation.dart';
+import '../../../modules/more/more_imports.dart';
+import '../../../splash/cubit/splash/splash_cubit.dart';
 import '../../provider_auth/verification/verification_view.dart';
 import '../widgets/map_item_provider.dart';
 import 'cubit/register_cubit.dart';
@@ -28,7 +31,8 @@ class FinalRegisterView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        body: BlocConsumer<FamilyRegisterCubit, FamilyRegisterState>(
+        body: BlocConsumer(
+      bloc: cubit,
       listener: (context, state) {
         if (state is ProviderRegisterFailed) {
           showErrorToast(context, msg: state.error);
@@ -47,7 +51,9 @@ class FinalRegisterView extends StatelessWidget {
                 child: Container(
                   height: 712.h,
                   width: 343.w,
-                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(10.r), color: AppColors.kWhite),
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10.r),
+                      color: AppColors.kWhite),
                   child: Padding(
                     padding: EdgeInsets.all(15.0.r),
                     child: SingleChildScrollView(
@@ -69,7 +75,8 @@ class FinalRegisterView extends StatelessWidget {
                               child: AppText(
                                 'Family name'.tr,
                                 size: 14.sp,
-                                margin: EdgeInsetsDirectional.only(bottom: 10.r, top: 25.r),
+                                margin: EdgeInsetsDirectional.only(
+                                    bottom: 10.r, top: 25.r),
                               ),
                             ),
                             CustomTextField(
@@ -89,14 +96,50 @@ class FinalRegisterView extends StatelessWidget {
                               ),
                             ),
                             CustomTextField(
-                              controller: cubit.imageController,
                               type: TextInputType.phone,
                               isPassword: true,
                               hint: 'Download'.tr,
-                              validation: validate(text: 'family logo'.tr),
                               suffixWidget: IconButton(
-                                  onPressed: () => cubit.imagePicker(cubit.imageController),
+                                  onPressed: () => cubit.imagePicker(),
                                   icon: const Icon(Icons.file_upload_outlined)),
+                            ),
+                            Stack(
+                              children: [
+                                Container(
+                                  width: 100.w,
+                                  height: 100.h,
+                                  margin: EdgeInsets.symmetric(horizontal: 5.r),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10.0.r),
+                                    color: Colors.grey[200],
+                                  ),
+                                  child: cubit.image != null
+                                      ? ClipRRect(
+                                          borderRadius:
+                                              BorderRadius.circular(10.0.r),
+                                          child: Image.file(
+                                            cubit.image!,
+                                            width: double.infinity,
+                                            height: double.infinity,
+                                            fit: BoxFit.cover,
+                                          ),
+                                        )
+                                      : null,
+                                ),
+                                if (cubit.image == null)
+                                  Positioned.fill(
+                                    child: Center(
+                                      child: Text(
+                                        'يرجى اختيار صورة',
+                                        style: TextStyle(
+                                          color: Colors.grey,
+                                          fontSize: 14.sp,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                              ],
                             ),
                             Align(
                               alignment: AlignmentDirectional.topStart,
@@ -120,7 +163,7 @@ class FinalRegisterView extends StatelessWidget {
                               },
                               suffixWidget: IconButton(
                                   onPressed: () {
-                                    cubit.selectGalleryImages(); // اختيار الصور
+                                    cubit.selectGalleryImages();
                                   },
                                   icon: const Icon(Icons.file_upload_outlined)),
                             ),
@@ -143,11 +186,15 @@ class FinalRegisterView extends StatelessWidget {
                                                 Container(
                                                   width: 100.w,
                                                   height: 100.h,
-                                                  margin: EdgeInsets.symmetric(horizontal: 5.r),
+                                                  margin: EdgeInsets.symmetric(
+                                                      horizontal: 5.r),
                                                   decoration: BoxDecoration(
-                                                    borderRadius: BorderRadius.circular(10.0.r),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            10.0.r),
                                                     image: DecorationImage(
-                                                      image: FileImage(cubit.gallery[index]),
+                                                      image: FileImage(
+                                                          cubit.gallery[index]),
                                                       fit: BoxFit.cover,
                                                     ),
                                                   ),
@@ -157,14 +204,20 @@ class FinalRegisterView extends StatelessWidget {
                                                   right: 7.r,
                                                   child: CircleAvatar(
                                                     radius: 15.r,
-                                                    backgroundColor: AppColors.kPrimary,
+                                                    backgroundColor:
+                                                        AppColors.kPrimary,
                                                     child: IconButton(
                                                       onPressed: () {
-                                                        cubit.removeGallery(index);
+                                                        cubit.removeGallery(
+                                                            index);
                                                       },
-                                                      icon: Icon(Icons.close, size: 15.sp, color: AppColors.kWhite),
+                                                      icon: Icon(Icons.close,
+                                                          size: 15.sp,
+                                                          color:
+                                                              AppColors.kWhite),
                                                       padding: EdgeInsets.zero,
-                                                      constraints: const BoxConstraints(),
+                                                      constraints:
+                                                          const BoxConstraints(),
                                                     ),
                                                   ),
                                                 ),
@@ -187,16 +240,42 @@ class FinalRegisterView extends StatelessWidget {
                               ),
                             ),
                             CustomTextField(
-                              controller: cubit.businessLicenseController,
                               type: TextInputType.phone,
                               isPassword: true,
                               hint: 'Download'.tr,
-                              validation: validate(text: 'self-employment license'.tr),
                               suffixWidget: IconButton(
                                   onPressed: () {
-                                    cubit.getBusinessLicense(cubit.businessLicenseController);
+                                    cubit.getBusinessLicense(
+                                        cubit.businessLicenseController);
                                   },
                                   icon: const Icon(Icons.file_upload_outlined)),
+                            ),
+                            Container(
+                              width: 100.w,
+                              height: 100.h,
+                              margin: EdgeInsets.symmetric(horizontal: 5.r),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10.0.r),
+                                image: cubit.businessLicense != null
+                                    ? DecorationImage(
+                                        image:
+                                            FileImage(cubit.businessLicense!),
+                                        fit: BoxFit.cover,
+                                      )
+                                    : null,
+                              ),
+                              child: cubit.businessLicense == null
+                                  ? Center(
+                                      child: Text(
+                                        'يرجى اختيار صورة',
+                                        style: TextStyle(
+                                          color: Colors.grey,
+                                          fontSize: 14.sp,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    )
+                                  : null,
                             ),
                             BlocBuilder(
                               bloc: cubit,
@@ -211,27 +290,43 @@ class FinalRegisterView extends StatelessWidget {
                                             );
                                           },
                                           scrollDirection: Axis.horizontal,
-                                          itemCount: cubit.categoryProviderModel!.data!.length,
+                                          itemCount: cubit
+                                              .categoryProviderModel!
+                                              .data!
+                                              .length,
                                           itemBuilder: (context, index) {
-                                            final categoryId = cubit.categoryProviderModel!.data![index].id!;
-                                            final isSelected = cubit.selectCategory!.contains(categoryId);
+                                            final categoryId = cubit
+                                                .categoryProviderModel!
+                                                .data![index]
+                                                .id!;
+                                            final isSelected = cubit
+                                                .selectCategory!
+                                                .contains(categoryId);
 
                                             return GestureDetector(
                                               onTap: () {
                                                 cubit.selectCategories(index);
-                                                log(cubit.selectCategory.toString());
+                                                log(cubit.selectCategory
+                                                    .toString());
                                               },
                                               child: Container(
-                                                margin: EdgeInsetsDirectional.only(top: 20.r),
+                                                margin:
+                                                    EdgeInsetsDirectional.only(
+                                                        top: 20.r),
                                                 width: 80.w,
                                                 height: 50.h,
                                                 decoration: BoxDecoration(
-                                                  borderRadius: BorderRadius.circular(10.r),
-                                                  color: isSelected ? Colors.green : AppColors.kPrimary,
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          10.r),
+                                                  color: isSelected
+                                                      ? Colors.green
+                                                      : AppColors.kPrimary,
                                                 ),
                                                 child: Center(
                                                   child: AppText(
-                                                    cubit.categoryProviderModel!.data![index].name!,
+                                                    cubit.categoryProviderModel!
+                                                        .data![index].name!,
                                                     size: 12.sp,
                                                     color: AppColors.kWhite,
                                                     textAlign: TextAlign.center,
@@ -245,100 +340,131 @@ class FinalRegisterView extends StatelessWidget {
                                     : const Center(child: AppLoader());
                               },
                             ),
-                            Padding(
-                              padding: EdgeInsets.symmetric(vertical: 20.0.r),
-                              child: Row(
-                                children: [
-                                  IconButton(
-                                      onPressed: () async {
-                                        log('---------**********-');
-                                        await cubit.getMyCurrentLocation();
-                                        if (cubit.position != null) {
-                                          if (context.mounted) {
-                                            Navigator.push(
-                                              context,
-                                              MaterialPageRoute(
-                                                builder: (context) => RegisterMapItemProvider(
-                                                  cubit: cubit,
-                                                ),
-                                              ),
-                                            );
-                                          }
-                                        } else {
-                                          log('Failed to get current location'.tr);
-                                        }
-                                      },
-                                      icon: const Icon(
-                                        Icons.location_on_outlined,
-                                      )),
-                                  Expanded(
-                                    child: AppText(color: AppColors.kBlack, 'Determine the location on the map'.tr),
-                                  )
-                                ],
-                              ),
-                            ),
-                            Row(
-                              children: [
-                                BlocBuilder(
-                                  bloc: cubit,
-                                  builder: (context, state) {
-                                    return Checkbox(
-                                        value: cubit.checkBox,
-                                        checkColor: AppColors.textColor,
-                                        activeColor: AppColors.pinColor,
-                                        onChanged: (value) {
-                                          cubit.changeCheckBox();
-                                        });
-                                  },
-                                ),
-                                Expanded(
-                                  child: AppText(
-                                    color: AppColors.kBlack,
-                                    'I agree to the Privacy Policy and Terms of Use'.tr,
-                                  ),
-                                )
-                              ],
-                            ),
-                            MyButton(
-                              isLoading: state is ProviderRegisterLoading,
-                              isError: state is ProviderRegisterFailed,
-                              onPressed: () {
-                                if (!cubit.checkBox) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text('You must agree to the terms and conditions to continue.'.tr),
-                                      backgroundColor: Colors.red,
-                                    ),
-                                  );
-                                  return;
-                                }
-
-                                if (cubit.currentLatitude == null || cubit.currentLongitude == null) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text('Please enter your location'.tr),
-                                      backgroundColor: Colors.red,
-                                    ),
-                                  );
-                                  return;
-                                }
-
-                                if (cubit.selectCategory!.isEmpty) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text('Please select a category'.tr),
-                                      backgroundColor: Colors.red,
-                                    ),
-                                  );
-                                  return;
-                                }
-
-                                if (_finalRegisterFormKey.currentState!.validate()) {
-                                  cubit.register(context);
+                            GestureDetector(
+                              onTap: () async {
+                                log('---------**********-');
+                                await cubit.getMyCurrentLocation();
+                                if (cubit.position != null) {
+                                  if (context.mounted) {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            RegisterMapItemProvider(
+                                          cubit: cubit,
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                } else {
+                                  log('Failed to get current location'.tr);
                                 }
                               },
-                              'Registration'.tr,
-                              margin: EdgeInsetsDirectional.only(top: 25.r),
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(vertical: 20.0.r),
+                                child: Row(
+                                  children: [
+                                    IconButton(
+                                        onPressed: () async {},
+                                        icon: const Icon(
+                                          Icons.location_on_outlined,
+                                        )),
+                                    Expanded(
+                                      child: AppText(
+                                          color: AppColors.kBlack,
+                                          'Determine the location on the map'
+                                              .tr),
+                                    )
+                                  ],
+                                ),
+                              ),
+                            ),
+                            BlocBuilder<SplashCubit, SplashState>(
+                              builder: (context, state) {
+                                final splashCubit = SplashCubit.of(context);
+                                return Row(
+                                  children: [
+                                    Checkbox(
+                                      value: splashCubit.termsAndConditions,
+                                      onChanged: (v) => splashCubit
+                                          .selectTermsAndConditions(v!),
+                                      activeColor: AppColors.kPrimary,
+                                    ),
+                                    AppText(
+                                      'I agree to the'.tr,
+                                      size: 14,
+                                      weight: FontWeight.w500,
+                                      color: AppColors.textColor,
+                                    ),
+                                    InkWell(
+                                      onTap: () => NamedNavigatorImpl.push(
+                                          const StaticPagesScreen(
+                                              page: SettingsStatus.terms)),
+                                      child: AppText(
+                                        'Terms and Conditions'.tr,
+                                        size: 14,
+                                        weight: FontWeight.w500,
+                                        color: AppColors.kPrimary,
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              },
+                            ),
+                            BlocBuilder<SplashCubit, SplashState>(
+                              builder: (context, state) {
+                                final splashCubit = SplashCubit.of(context);
+                                return MyButton(
+                                  isLoading: state is ProviderRegisterLoading,
+                                  isError: state is ProviderRegisterFailed,
+                                  onPressed: () {
+                                    if (!splashCubit.termsAndConditions) {
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        SnackBar(
+                                          content: Text(
+                                              'You must agree to the terms and conditions to continue.'
+                                                  .tr),
+                                          backgroundColor: Colors.red,
+                                        ),
+                                      );
+                                      return;
+                                    }
+
+                                    if (cubit.currentLatitude == null ||
+                                        cubit.currentLongitude == null) {
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        SnackBar(
+                                          content: Text(
+                                              'Please enter your location'.tr),
+                                          backgroundColor: Colors.red,
+                                        ),
+                                      );
+                                      return;
+                                    }
+
+                                    if (cubit.selectCategory!.isEmpty) {
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        SnackBar(
+                                          content: Text(
+                                              'Please select a category'.tr),
+                                          backgroundColor: Colors.red,
+                                        ),
+                                      );
+                                      return;
+                                    }
+
+                                    if (_finalRegisterFormKey.currentState!
+                                        .validate()) {
+                                      cubit.register(context);
+                                    }
+                                  },
+                                  'Registration'.tr,
+                                  margin: EdgeInsetsDirectional.only(top: 25.r),
+                                );
+                              },
                             ),
                           ],
                         ),

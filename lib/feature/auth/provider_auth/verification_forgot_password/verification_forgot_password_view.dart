@@ -11,7 +11,7 @@ import '../../../../common/title_text.dart';
 import '../../../../core/consts/app_colors.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../core/helpers/translation/all_translation.dart';
-import '../reset_password/reset_password_view.dart';
+import '../../reset_password/reset_password_view.dart';
 import '../verification/components/code_pin.dart';
 import 'cubit/verification_forgot_password_cubit.dart';
 
@@ -25,14 +25,16 @@ class VerificationForgotPasswordView extends StatelessWidget {
     return BlocProvider(
       create: (context) => VerificationForgotPasswordCubit(),
       child: Scaffold(
-        body: BlocConsumer<VerificationForgotPasswordCubit, VerificationForgotPasswordState>(
+        body: BlocConsumer<VerificationForgotPasswordCubit,
+            VerificationForgotPasswordState>(
           listener: (context, state) {
             if (state is VerifyOtpFailed) {
               showErrorToast(context, msg: state.error);
             }
             if (state is VerifyOtpSuccess) {
               final cubit = VerificationForgotPasswordCubit.of(context);
-              showSuccessToast(context, msg: cubit.verifyResetPasswordModelProvider!.message);
+              showSuccessToast(context,
+                  msg: cubit.verifyResetPasswordModelProvider!.message);
 
               NamedNavigatorImpl.pushReplacement(const ResetPasswordView());
             }
@@ -61,9 +63,11 @@ class VerificationForgotPasswordView extends StatelessWidget {
                       textAlign: TextAlign.center,
                     ),
                     AppText(
-                      'Verification number has been sent to your mobile phone. Please enter the number.'.tr,
+                      'Verification number has been sent to your mobile phone. Please enter the number.'
+                          .tr,
                       textAlign: TextAlign.center,
-                      margin: EdgeInsetsDirectional.only(top: 20.r, bottom: 30.r),
+                      margin:
+                          EdgeInsetsDirectional.only(top: 20.r, bottom: 30.r),
                     ),
                     AppText(
                       phone,
@@ -74,7 +78,8 @@ class VerificationForgotPasswordView extends StatelessWidget {
                       isLoading: state is VerifyOtpLoading,
                       isError: state is VerifyOtpFailed,
                       onPressed: () {
-                        if (cubit.verificationFormKey.currentState!.validate()) {
+                        if (cubit.verificationFormKey.currentState!
+                            .validate()) {
                           cubit.verifyOtp(phone);
                         }
                       },
@@ -87,13 +92,18 @@ class VerificationForgotPasswordView extends StatelessWidget {
                         return Column(
                           children: [
                             TextButton(
-                              onPressed: cubit.isTimerFinished ? () => cubit.resendOtp(phone) : null,
+                              onPressed: cubit.isTimerFinished
+                                  ? () => cubit.resendOtp(phone)
+                                  : null,
                               child: state is SendOtpLoading
-                                  ? const CircularProgressIndicator(color: Colors.red)
+                                  ? const CircularProgressIndicator(
+                                      color: Colors.red)
                                   : Text(
                                       'Resend the code'.tr,
                                       style: TextStyle(
-                                        color: cubit.isTimerFinished ? Colors.green : AppColors.textColor,
+                                        color: cubit.isTimerFinished
+                                            ? Colors.green
+                                            : AppColors.textColor,
                                         fontSize: 15.sp,
                                       ),
                                     ),

@@ -79,12 +79,12 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
           },
           builder: (context, state) {
             final cubit = HomeCubit.of(context);
-            final isAvailable = UserPreferencesHelper()
-                    .getUserPreference()
-                    ?.provider
-                    ?.family
-                    ?.isAvailable ??
-                false;
+            // bool isAvailable = UserPreferencesHelper()
+            //         .getUserPreference()
+            //         ?.provider
+            //         ?.family
+            //         ?.isAvailable ??
+            false;
             if (state is GetStatisticsErrorState) {
               return Center(
                 child: Column(
@@ -106,63 +106,68 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
               padding: EdgeInsets.symmetric(horizontal: 25.r),
               child: Column(
                 children: [
-                  Container(
-                    margin: EdgeInsetsDirectional.symmetric(vertical: 25.r),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8.r),
-                      color: AppColors.kWhite,
-                      border: Border.all(color: AppColors.textColor),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                            // cubit.changeAvailable(true);
-                            cubit.toggleFamily();
-                          },
-                          child: Container(
-                            width: 150.w,
-                            padding: EdgeInsets.symmetric(
-                                vertical: 8.h, horizontal: 16.w),
-                            decoration: BoxDecoration(
-                              color: isAvailable
-                                  ? Colors.green
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(8.r),
-                            ),
-                            child: Center(
-                              child: AppText('Available'.tr,
-                                  color: isAvailable
-                                      ? Colors.white
-                                      : Colors.black),
-                            ),
-                          ),
+                  BlocBuilder(
+                    bloc: cubit,
+                    builder: (BuildContext context, state) {
+                      return Container(
+                        margin: EdgeInsetsDirectional.symmetric(vertical: 25.r),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8.r),
+                          color: AppColors.kWhite,
+                          border: Border.all(color: AppColors.textColor),
                         ),
-                        GestureDetector(
-                          onTap: () {
-                            cubit.toggleFamily();
-                          },
-                          child: Container(
-                            width: 150.w,
-                            padding: EdgeInsets.symmetric(
-                                vertical: 8.h, horizontal: 16.w),
-                            decoration: BoxDecoration(
-                              color: !isAvailable
-                                  ? Colors.green
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(8.r),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            GestureDetector(
+                              onTap: () {
+                                // cubit.changeAvailable(true);
+                                cubit.toggleFamily();
+                              },
+                              child: Container(
+                                width: 150.w,
+                                padding: EdgeInsets.symmetric(
+                                    vertical: 8.h, horizontal: 16.w),
+                                decoration: BoxDecoration(
+                                  color: cubit.isAvailable
+                                      ? Colors.green
+                                      : Colors.transparent,
+                                  borderRadius: BorderRadius.circular(8.r),
+                                ),
+                                child: Center(
+                                  child: AppText('Available'.tr,
+                                      color: cubit.isAvailable
+                                          ? Colors.white
+                                          : Colors.black),
+                                ),
+                              ),
                             ),
-                            child: Center(
-                              child: AppText('Unavailable'.tr,
-                                  color: !isAvailable
-                                      ? Colors.white
-                                      : Colors.black),
+                            GestureDetector(
+                              onTap: () {
+                                cubit.toggleFamily();
+                              },
+                              child: Container(
+                                width: 150.w,
+                                padding: EdgeInsets.symmetric(
+                                    vertical: 8.h, horizontal: 16.w),
+                                decoration: BoxDecoration(
+                                  color: !cubit.isAvailable
+                                      ? Colors.green
+                                      : Colors.transparent,
+                                  borderRadius: BorderRadius.circular(8.r),
+                                ),
+                                child: Center(
+                                  child: AppText('Unavailable'.tr,
+                                      color: !cubit.isAvailable
+                                          ? Colors.white
+                                          : Colors.black),
+                                ),
+                              ),
                             ),
-                          ),
+                          ],
                         ),
-                      ],
-                    ),
+                      );
+                    },
                   ),
                   Align(
                     alignment: AlignmentDirectional.topStart,

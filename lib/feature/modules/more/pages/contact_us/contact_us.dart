@@ -4,6 +4,7 @@ part of '../../more_imports.dart';
 
 class ContactUsScreen extends StatelessWidget {
   const ContactUsScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -13,7 +14,8 @@ class ContactUsScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back_ios, color: AppColors.kWhite),
           onPressed: () => NamedNavigatorImpl.pop(),
         ),
-        title: AppText('Contact Us'.tr, size: 16, color: AppColors.kWhite, weight: FontWeight.w700),
+        title: AppText('Contact Us'.tr,
+            size: 16, color: AppColors.kWhite, weight: FontWeight.w700),
       ),
       body: BlocProvider(
         create: (context) => di<ContactUsCubit>()..getSocialData(),
@@ -25,7 +27,8 @@ class ContactUsScreen extends StatelessWidget {
               showSuccessToastNormal(state.message);
               NamedNavigatorImpl.pop();
             }
-            if (state is ErrorContactUsState) showErrorToastNormal(state.message);
+            if (state is ErrorContactUsState)
+              showErrorToastNormal(state.message);
           },
           builder: (context, state) {
             final cubit = ContactUsCubit.of(context);
@@ -38,23 +41,31 @@ class ContactUsScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        AppText('message type'.tr, size: 12.sp, weight: FontWeight.w500),
+                        AppText('message type'.tr,
+                            size: 12.sp, weight: FontWeight.w500),
                         5.sbH,
                         CustomDropList(
                           hintText: 'message type'.tr,
                           list: cubit.messageType,
-                          onChanged: (v) => cubit.selectMessageType(v),
+                          onChanged: (v) {
+                            if (v != null) {
+                              cubit.selectMessageType(v);
+                            }
+                          },
                         ),
                         20.sbH,
-                        AppText('message title'.tr, size: 12.sp, weight: FontWeight.w500),
+                        AppText('message title'.tr,
+                            size: 12.sp, weight: FontWeight.w500),
                         5.sbH,
                         TextFormField(
                           controller: cubit.titleController,
-                          decoration: _inputDecoration(hint: 'message title'.tr),
+                          decoration:
+                              _inputDecoration(hint: 'message title'.tr),
                           validator: AppValidators.defaultValidator,
                         ),
                         20.sbH,
-                        AppText('message description'.tr, size: 12.sp, weight: FontWeight.w500),
+                        AppText('message description'.tr,
+                            size: 12.sp, weight: FontWeight.w500),
                         5.sbH,
                         TextFormField(
                           controller: cubit.messageController,
@@ -69,22 +80,26 @@ class ContactUsScreen extends StatelessWidget {
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.kPrimary,
                               padding: const EdgeInsets.symmetric(vertical: 14),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(8.r)),
                             ),
                             onPressed: () {
                               if (cubit.selectedMessageType.id == 0) {
-                                showErrorToastNormal('please select message type'.tr);
+                                showErrorToastNormal(
+                                    'please select message type'.tr);
                                 return;
                               }
                               if (cubit.formKey.currentState!.validate()) {
                                 cubit.contactUs(
-                                  type: cubit.selectedMessageType.name.toString(),
+                                  type:
+                                      cubit.selectedMessageType.name.toString(),
                                   subject: cubit.titleController.text,
                                   message: cubit.messageController.text,
                                 );
                               }
                             },
-                            child: AppText('send'.tr, size: 18, color: Colors.white),
+                            child: AppText('send'.tr,
+                                size: 18, color: Colors.white),
                           ),
                         ),
                         30.sbH,
@@ -100,7 +115,8 @@ class ContactUsScreen extends StatelessWidget {
                                 cubit.model?.data?.length ?? 0,
                                 (index) {
                                   final model = cubit.model?.data?[index];
-                                  return _socialIcon(model?.key ?? '', model?.value.toString() ?? '');
+                                  return _socialIcon(model?.key ?? '',
+                                      model?.value.toString() ?? '');
                                 },
                               ),
                             ),
@@ -172,7 +188,9 @@ class SettingsIconsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    List<SettingsData> imageSettings = settings.where((item) => item.type == 'image' && item.image != '').toList();
+    List<SettingsData> imageSettings = settings
+        .where((item) => item.type == 'image' && item.image != '')
+        .toList();
 
     return Wrap(
       spacing: 10,
@@ -185,8 +203,10 @@ class SettingsIconsWidget extends StatelessWidget {
               setting.image ?? '',
               width: 50,
               height: 50,
-              errorBuilder: (context, error, stackTrace) =>
-                  const Icon(Icons.image_not_supported, size: 50, color: Colors.grey),
+              errorBuilder: (context, error, stackTrace) => const Icon(
+                  Icons.image_not_supported,
+                  size: 50,
+                  color: Colors.grey),
             ),
             Text(setting.key ?? '', style: const TextStyle(fontSize: 12))
           ],

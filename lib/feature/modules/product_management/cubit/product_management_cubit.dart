@@ -30,18 +30,17 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
   }
 
   ProductsResponse? getAllMealsProviderModel;
+
   Future<void> getAllMeals({String? name, int? categoryId}) async {
     emit(GetAllMealsLoading());
 
-    final response = await di<Repository>().getHomeProducts(
-      name: name,
-      categoryId: categoryId.toString(),
-    );
+    final response = await di<Repository>().getMealsProductProvider();
     response.fold(
       (errorMessage) => emit(GetAllMealsFailed(errorMessage)),
       (r) async {
         getAllMealsProviderModel = r;
 
+        print(getAllMealsProviderModel!.data!.data!.length);
         emit(GetAllMealsSuccess());
       },
     );
@@ -194,7 +193,7 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
           filename: (mealsImage as File).path.split('/').last,
         );
       } else if (mealsImage is String) {
-        imageFile = mealsImage;
+        imageFile = null;
       }
     }
 

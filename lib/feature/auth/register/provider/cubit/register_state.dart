@@ -10,6 +10,10 @@ class ImagePickedLoadingState extends FamilyRegisterState {}
 
 class ImagePickedSuccessState extends FamilyRegisterState {}
 
+class FamilyRegisterErrorState extends FamilyRegisterState {}
+
+class StateUpdated extends FamilyRegisterState {}
+
 class ImagePickedErrorState extends FamilyRegisterState {}
 
 class GetCategoriesLoadingState extends FamilyRegisterState {}

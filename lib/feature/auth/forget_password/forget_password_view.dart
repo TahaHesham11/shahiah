@@ -83,7 +83,7 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
                   CustomButton(
                     buttonText: 'continue'.tr,
                     onBtnTap: () async {
-                      if (!formKey.currentState!.validate()) {
+                      if (formKey.currentState!.validate()) {
                         await cubit.resetPassword(phone: phoneController.text);
                       }
                     },

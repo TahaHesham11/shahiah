@@ -11,9 +11,11 @@ class ResetPasswordCubit extends Cubit<ResetPasswordState> {
 
   static ResetPasswordCubit of(context) => BlocProvider.of(context);
 
-  Future<void> resetPassword({required String password, required String passwordConfirm}) async {
+  Future<void> resetPassword(
+      {required String password, required String passwordConfirm}) async {
     emit(LoadingResetPasswordState());
-    final f = await repository.resetPassword(password: password, confirmPassword: passwordConfirm);
+    final f = await repository.resetPassword(
+        password: password, confirmPassword: passwordConfirm);
     f.fold(
       (l) => emit(ErrorResetPasswordState(message: l.toString())),
       (r) => emit(SuccessResetPasswordState(r.message)),

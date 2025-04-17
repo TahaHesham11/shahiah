@@ -21,7 +21,7 @@ class RegistrationSuccessfully extends StatelessWidget {
           children: [
             Image.asset(AppImages.successRegister),
             AppText(
-              'Registration has been successful and the account will be reviewed by the administration to activate the account for the possibility of subscribing and adding meals.',
+              'تم التسجيل بنجاح وسيتم مراجعة الحساب من قبل الإدارة لتفعيل الحساب لإمكانية الاشتراك وإضافة الوجبات.',
               size: 17.sp,
               margin: EdgeInsetsDirectional.only(top: 40.r, bottom: 20.r),
               textAlign: TextAlign.center,
@@ -33,7 +33,8 @@ class RegistrationSuccessfully extends StatelessWidget {
                     onPressed: () {
                       NamedNavigatorImpl.pop();
                     },
-                    icon: const Icon(Icons.arrow_back, color: AppColors.kPrimary)),
+                    icon: const Icon(Icons.arrow_back,
+                        color: AppColors.kPrimary)),
                 CustomTextButton(
                   color: AppColors.kPrimary,
                   'Back to register'.tr,

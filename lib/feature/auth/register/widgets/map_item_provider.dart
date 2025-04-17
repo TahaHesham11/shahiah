@@ -16,13 +16,14 @@ class RegisterMapItemProvider extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          BlocBuilder<FamilyRegisterCubit, FamilyRegisterState>(
+          BlocBuilder(
+            bloc: cubit,
             builder: (context, state) {
               return GoogleMap(
                 initialCameraPosition: CameraPosition(
                   target: LatLng(
-                    cubit!.currentLatitude ?? 24.7136, // قيمة افتراضية إذا كانت null
-                    cubit!.currentLongitude ?? 46.6753, // قيمة افتراضية إذا كانت null
+                    cubit!.currentLatitude ?? 24.7136,
+                    cubit!.currentLongitude ?? 46.6753,
                   ),
                   zoom: 14,
                 ),
@@ -47,13 +48,14 @@ class RegisterMapItemProvider extends StatelessWidget {
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blue,
-                  padding: EdgeInsets.symmetric(horizontal: 30.r, vertical: 15.r),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 30.r, vertical: 15.r),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10.r), // تدوير الحواف
                   ),
                 ),
                 child: Text(
-                  'Submit'.tr,
+                  'تاكيد'.tr,
                   style: TextStyle(color: Colors.white, fontSize: 18.sp),
                 ),
               ),

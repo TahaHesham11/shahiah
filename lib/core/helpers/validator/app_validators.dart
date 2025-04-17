@@ -1,3 +1,5 @@
+import 'package:flutter/cupertino.dart';
+
 import '../translation/all_translation.dart';
 import 'validators.dart';
 
@@ -35,12 +37,14 @@ abstract class AppValidators {
     MinLength(6, 'Password must be at least 6 characters'.tr),
   ]);
 
-  static confirmPassword(String password) {
-    return validators([
-      IsRequired('Enter Valid Password'.tr),
-      MinLength(6, 'Password must be at least 6 characters'.tr),
-      IsEqualTo('Password does not match'.tr, password),
-    ]);
+  static FormFieldValidator<String> confirmPassword(String password) {
+    return (value) {
+      return validators([
+        IsRequired('Enter Valid Password'.tr),
+        MinLength(6, 'Password must be at least 6 characters'.tr),
+        IsEqualTo('Password does not match'.tr, password),
+      ])(value);
+    };
   }
 
   static final name = validators([

@@ -13,7 +13,6 @@ import '../../../../../core/helpers/di/di.dart';
 import '../../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../../core/helpers/network/repository/repository_imports.dart';
 import '../../../../../core/helpers/translation/all_translation.dart';
-import '../../../../../core/models/entity/location_data.dart';
 import '../../../../../core/models/provider/auth/register_provider_model.dart';
 import '../../../../../core/models/provider/category_provider_model.dart';
 import '../../../provider_auth/verification/verification_view.dart';
@@ -22,6 +21,22 @@ part 'register_state.dart';
 
 class FamilyRegisterCubit extends Cubit<FamilyRegisterState> {
   FamilyRegisterCubit() : super(RegisterInitial());
+  @override
+  Future<void> close() {
+    print('FamilyRegisterCubit closed');
+    return super.close();
+  }
+
+  Future<void> initData() async {
+    try {
+      await getCategories();
+      // await getRegion();
+      // await getCity();
+      // await getDistrict();
+    } catch (e) {
+      if (!isClosed) emit(FamilyRegisterErrorState());
+    }
+  }
 
   static FamilyRegisterCubit of(context) => BlocProvider.of(context);
   String? validatePhoneNumber(String? value) {
@@ -37,13 +52,15 @@ class FamilyRegisterCubit extends Cubit<FamilyRegisterState> {
     if (value == null || value.isEmpty) {
       return 'Please enter your email address'.tr;
     }
-    bool isValidEmail = RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$').hasMatch(value);
+    bool isValidEmail =
+        RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$')
+            .hasMatch(value);
 
     if (!isValidEmail) {
       return 'Please enter a valid email address'.tr;
     }
 
-    return null; // ✅ التحقق ناجح
+    return null;
   }
 
   final TextEditingController fullName = TextEditingController();
@@ -77,6 +94,9 @@ class FamilyRegisterCubit extends Cubit<FamilyRegisterState> {
     emit(ChangeConfirmPassword());
   }
 
+  int? regionId;
+  int? cityId;
+  int? districtId;
   RegisterProviderModel? registerProviderModel;
   Future<void> register(context) async {
     emit(ProviderRegisterLoading());
@@ -89,9 +109,9 @@ class FamilyRegisterCubit extends Cubit<FamilyRegisterState> {
       passwordConfirmation: confirmPassword.text,
       name: name.text,
       description: description.text,
-      regionId: selectedRegion!.id!,
-      cityId: selectedCity!.id!,
-      districtId: selectedDistrict!.id!,
+      regionId: regionId!,
+      cityId: cityId!,
+      districtId: districtId!,
       image: image!,
       license: businessLicense,
       gallery: gallery,
@@ -126,7 +146,7 @@ class FamilyRegisterCubit extends Cubit<FamilyRegisterState> {
   Future<void> getCategories() async {
     emit(GetCategoriesLoadingState());
 
-    final response = await di<Repository>().getCategories();
+    final response = await di<Repository>().getGlobalCategories();
     response.fold(
       (l) => emit(GetCategoriesErrorState()),
       (r) async {
@@ -152,7 +172,10 @@ class FamilyRegisterCubit extends Cubit<FamilyRegisterState> {
   Future<void> selectGalleryImages() async {
     final images = await ImagePicker().pickMultiImage();
     if (images.isNotEmpty) {
-      gallery = images.map((image) => File(image.path)).where((file) => isValidImage(file)).toList();
+      gallery = images
+          .map((image) => File(image.path))
+          .where((file) => isValidImage(file))
+          .toList();
       emit(GalleryUpdatedState());
     }
   }
@@ -180,7 +203,7 @@ class FamilyRegisterCubit extends Cubit<FamilyRegisterState> {
 
   final picker = ImagePicker();
 
-  Future<void> imagePicker(TextEditingController imageController) async {
+  Future<void> imagePicker() async {
     if (isPickingImage) return;
     isPickingImage = true;
 
@@ -190,7 +213,6 @@ class FamilyRegisterCubit extends Cubit<FamilyRegisterState> {
       if (pickedFile != null) {
         image = File(pickedFile.path);
         String fileName = pickedFile.path.split('/').last;
-        imageController.text = fileName;
         log(fileName.toString());
         emit(ImagePickedSuccessState());
       } else {
@@ -202,7 +224,8 @@ class FamilyRegisterCubit extends Cubit<FamilyRegisterState> {
     }
   }
 
-  Future<void> getBusinessLicense(TextEditingController businessLicenseController) async {
+  Future<void> getBusinessLicense(
+      TextEditingController businessLicenseController) async {
     if (isPickingImage) return; // نفس المنطق هنا
     isPickingImage = true;
 
@@ -212,7 +235,6 @@ class FamilyRegisterCubit extends Cubit<FamilyRegisterState> {
       if (pickedFile != null) {
         businessLicense = File(pickedFile.path);
         String fileName = pickedFile.path.split('/').last;
-        businessLicenseController.text = fileName;
         log(fileName);
         emit(BusinessImagePickedSuccessState());
       } else {
@@ -317,66 +339,88 @@ class FamilyRegisterCubit extends Cubit<FamilyRegisterState> {
     }
   }
 
-  List<RegionData> regions = [];
-  List<RegionData> allCities = [];
-  List<RegionData> allDistricts = [];
-  List<RegionData> filteredCities = [];
-  List<RegionData> filteredDistricts = [];
-  RegionData? selectedRegion;
-  RegionData? selectedCity;
-  RegionData? selectedDistrict;
-
-  Future<void> getRegion() async {
-    emit(GetRegionLoadingState());
-
-    final response = await di<Repository>().getRegion();
-    response.fold(
-      (l) => emit(GetRegionErrorState()),
-      (r) async {
-        regions = r.data!;
-        emit(GetRegionSuccessState());
-      },
-    );
-  }
-
-  Future<void> getCity() async {
-    emit(GetCityLoadingState());
-
-    final response = await di<Repository>().getCity();
-    response.fold(
-      (l) => emit(GetCityErrorState()),
-      (r) async {
-        allCities = r.data!;
-        emit(GetCitySuccessState());
-      },
-    );
-  }
-
-  Future<void> getDistrict() async {
-    emit(GetDistrictLoadingState());
-
-    final response = await di<Repository>().getDistrict();
-    response.fold(
-      (l) => emit(GetDistrictErrorState()),
-      (r) async {
-        allDistricts = r.data!;
-        emit(GetDistrictSuccessState());
-      },
-    );
-  }
-
-  void filterCitiesByRegion(RegionData region) {
-    selectedRegion = region;
-    filteredCities = allCities.where((city) => city.name == region.name).toList();
-    selectedCity = null;
-    filteredDistricts = [];
-    emit(GetCitySuccessState());
-  }
-
-  void filterDistrictsByCity(RegionData city) {
-    selectedCity = city;
-    filteredDistricts = allDistricts.where((district) => district.id == city.id).toList();
-    selectedDistrict = null;
-    emit(GetDistrictSuccessState());
-  }
+  // List<RegionData> regions = [];
+  // List<RegionData> allCities = [];
+  // List<RegionData> allDistricts = [];
+  // List<RegionData> filteredCities = [];
+  // List<RegionData> filteredDistricts = [];
+  // RegionData? selectedRegion;
+  // RegionData? selectedCity;
+  // RegionData? selectedDistrict;
+  //
+  // Future<void> getRegion() async {
+  //   if (isClosed) return;
+  //   emit(GetRegionLoadingState());
+  //
+  //   try {
+  //     final response = await di<Repository>().getRegion();
+  //     if (isClosed) return;
+  //
+  //     response.fold(
+  //       (failure) {
+  //         regions = [];
+  //         if (!isClosed) emit(GetRegionErrorState());
+  //       },
+  //       (success) {
+  //         regions = success.data ?? [];
+  //         if (!isClosed) emit(GetRegionSuccessState());
+  //       },
+  //     );
+  //   } catch (e) {
+  //     regions = [];
+  //     if (!isClosed) emit(GetRegionErrorState());
+  //   }
+  // }
+  //
+  // Future<void> getCity() async {
+  //   if (isClosed) return;
+  //   emit(GetCityLoadingState());
+  //
+  //   final response = await di<Repository>().getCity();
+  //   if (isClosed) return;
+  //
+  //   response.fold(
+  //     (l) {
+  //       if (!isClosed) emit(GetCityErrorState());
+  //     },
+  //     (r) async {
+  //       allCities = r.data!;
+  //       if (!isClosed) emit(GetCitySuccessState());
+  //     },
+  //   );
+  // }
+  //
+  // Future<void> getDistrict() async {
+  //   if (isClosed) return;
+  //   emit(GetDistrictLoadingState());
+  //
+  //   final response = await di<Repository>().getDistrict();
+  //   if (isClosed) return;
+  //   response.fold(
+  //     (l) {
+  //       if (!isClosed) emit(GetDistrictErrorState());
+  //     },
+  //     (r) async {
+  //       allDistricts = r.data!;
+  //       if (!isClosed) emit(GetDistrictSuccessState());
+  //     },
+  //   );
+  // }
+  //
+  // void filterCitiesByRegion(RegionData region) {
+  //   selectedRegion = region;
+  //   filteredCities =
+  //       allCities.where((city) => city.name == region.name).toList();
+  //   selectedCity = null;
+  //   filteredDistricts = [];
+  //   emit(GetCitySuccessState());
+  // }
+  //
+  // void filterDistrictsByCity(RegionData city) {
+  //   selectedCity = city;
+  //   filteredDistricts =
+  //       allDistricts.where((district) => district.id == city.id).toList();
+  //   selectedDistrict = null;
+  //   emit(GetDistrictSuccessState());
+  // }
 }

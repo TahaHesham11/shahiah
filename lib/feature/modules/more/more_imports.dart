@@ -44,8 +44,8 @@ import '../../../core/models/provider/profile/update_provider_model.dart';
 import '../../../core/models/user_response/provider_data.dart';
 import '../../../core/models/user_response/user_data.dart';
 import '../../auth/login/login_imports.dart';
-import '../../auth/provider_auth/reset_password/reset_password_view.dart';
 import '../../auth/register/widgets/register_drop_down.dart';
+import '../../auth/reset_password/reset_password_view.dart';
 import '../../splash/cubit/splash/splash_cubit.dart';
 
 part 'more_screen.dart';

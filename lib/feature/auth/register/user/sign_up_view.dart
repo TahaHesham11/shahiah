@@ -7,10 +7,12 @@ import '../../../../common/app_text.dart';
 import '../../../../common/btn/custom_button.dart';
 import '../../../../common/custom_text_field.dart';
 import '../../../../core/consts/app_colors.dart';
+import '../../../../core/consts/enums.dart';
 import '../../../../core/helpers/di/di.dart';
 import '../../../../core/helpers/extensions.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../core/helpers/translation/all_translation.dart';
+import '../../../modules/more/more_imports.dart';
 import '../../../splash/cubit/splash/splash_cubit.dart';
 import '../../login/login_imports.dart';
 import '../../pin_code_screen/pin_code_view.dart';
@@ -128,12 +130,13 @@ class SignUpView extends StatelessWidget {
                             return null;
                           },
                         ),
-                        const RegisterDropdownFields(),
+                        RegisterDropdownFields(),
                         Row(
                           children: [
                             Checkbox(
                               value: splashCubit.termsAndConditions,
-                              onChanged: (v) => splashCubit.selectTermsAndConditions(v!),
+                              onChanged: (v) =>
+                                  splashCubit.selectTermsAndConditions(v!),
                               activeColor: AppColors.kPrimary,
                             ),
                             AppText(
@@ -143,7 +146,9 @@ class SignUpView extends StatelessWidget {
                               color: AppColors.textColor,
                             ),
                             InkWell(
-                              onTap: () => NamedNavigatorImpl.push(const LoginScreen()),
+                              onTap: () => NamedNavigatorImpl.push(
+                                  const StaticPagesScreen(
+                                      page: SettingsStatus.terms)),
                               child: AppText(
                                 'Terms and Conditions'.tr,
                                 size: 14,
@@ -160,7 +165,8 @@ class SignUpView extends StatelessWidget {
                           onBtnTap: () async {
                             if (cubit.formKey.currentState!.validate()) {
                               if (splashCubit.selectedCountry == null) {
-                                showErrorToastNormal('please_select_country'.tr);
+                                showErrorToastNormal(
+                                    'please_select_country'.tr);
                                 return;
                               }
                               if (splashCubit.selectedRegion == null) {
@@ -172,12 +178,14 @@ class SignUpView extends StatelessWidget {
                                 return;
                               }
                               if (cubit.passwordController.value.text.trim() !=
-                                  cubit.confirmPasswordController.value.text.trim()) {
+                                  cubit.confirmPasswordController.value.text
+                                      .trim()) {
                                 showErrorToastNormal('same_password'.tr);
                                 return;
                               }
                               if (!splashCubit.termsAndConditions) {
-                                showErrorToastNormal('accept_terms_and_conditions'.tr);
+                                showErrorToastNormal(
+                                    'accept_terms_and_conditions'.tr);
                                 return;
                               }
                               await cubit.register(
@@ -192,7 +200,8 @@ class SignUpView extends StatelessWidget {
                         ),
                         56.sbH,
                         InkWell(
-                          onTap: () => NamedNavigatorImpl.push(const LoginScreen()),
+                          onTap: () =>
+                              NamedNavigatorImpl.push(const LoginScreen()),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [

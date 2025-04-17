@@ -39,7 +39,9 @@ class CommissionCubit extends Cubit<CommissionState> {
     if (value == null || value.isEmpty) {
       return 'Please enter your email address'.tr;
     }
-    bool isValidEmail = RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$').hasMatch(value);
+    bool isValidEmail =
+        RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$')
+            .hasMatch(value);
 
     if (!isValidEmail) {
       return 'Please enter a valid email address'.tr;
@@ -50,7 +52,8 @@ class CommissionCubit extends Cubit<CommissionState> {
 
   bool isValidFile(String filePath) {
     final allowedExtensions = ['.jpg', '.jpeg', '.png', '.pdf'];
-    final extension = filePath.substring(filePath.lastIndexOf('.')).toLowerCase();
+    final extension =
+        filePath.substring(filePath.lastIndexOf('.')).toLowerCase();
     return allowedExtensions.contains(extension);
   }
 

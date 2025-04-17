@@ -121,7 +121,7 @@ class ProductManagementView extends StatelessWidget {
                         ],
                       ),
                     ),
-                    if (mealsList?.isEmpty ?? true)
+                    if (cubit.getAllMealsProviderModel!.data!.data!.isEmpty)
                       Center(
                           child: AppText('There are no meals'.tr,
                               color: AppColors.kPrimary))
@@ -129,9 +129,12 @@ class ProductManagementView extends StatelessWidget {
                       ListView.builder(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
-                        itemCount: mealsList?.length,
-                        itemBuilder: (_, i) =>
-                            ProductItem(mealsData: mealsList?[i], cubit: cubit),
+                        itemCount:
+                            cubit.getAllMealsProviderModel!.data!.data!.length,
+                        itemBuilder: (_, i) => ProductItem(
+                            mealsData:
+                                cubit.getAllMealsProviderModel!.data!.data![i],
+                            cubit: cubit),
                       ),
                   ],
                 ),

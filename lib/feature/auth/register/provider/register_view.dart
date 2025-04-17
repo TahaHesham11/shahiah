@@ -3,32 +3,44 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../common/app_text.dart';
-import '../../../../common/custom_drop_down.dart';
+import '../../../../common/custom_drop_list.dart';
 import '../../../../common/custom_text_field.dart';
 import '../../../../common/my_button.dart';
 import '../../../../common/title_text.dart';
 import '../../../../core/consts/app_colors.dart';
+import '../../../../core/consts/logger.dart';
 import '../../../../core/helpers/di/di.dart';
+import '../../../../core/helpers/extensions.dart';
 import '../../../../core/helpers/navigator/named_navigator_impl.dart';
 import '../../../../core/helpers/translation/all_translation.dart';
-import '../../../../core/models/entity/location_data.dart';
+import '../../../splash/cubit/splash/splash_cubit.dart';
 import 'cubit/register_cubit.dart';
 import 'final_register_view.dart';
 
-class FamilyRegisterView extends StatelessWidget {
+class FamilyRegisterView extends StatefulWidget {
   FamilyRegisterView({super.key});
+
+  @override
+  State<FamilyRegisterView> createState() => _FamilyRegisterViewState();
+}
+
+class _FamilyRegisterViewState extends State<FamilyRegisterView> {
   final _registerFormKey = GlobalKey<FormState>();
+
+  @override
+  void initState() {
+    SplashCubit.of(context).getCountries();
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocProvider(
-        create: (context) => di<FamilyRegisterCubit>()
-          ..getCategories()
-          ..getRegion()
-          ..getDistrict()
-          ..getCity(),
+        create: (context) => di<FamilyRegisterCubit>()..initData(),
         child: BlocBuilder<FamilyRegisterCubit, FamilyRegisterState>(
           builder: (context, state) {
             final cubit = FamilyRegisterCubit.of(context);
@@ -38,42 +50,52 @@ class FamilyRegisterView extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Padding(
-                      padding:  EdgeInsets.all(25.r),
+                      padding: EdgeInsets.all(25.r),
                       child: Container(
                         height: 712.h,
                         width: 343.w,
-                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(10.r), color: AppColors.kWhite),
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10.r),
+                            color: AppColors.kWhite),
                         child: Padding(
                           padding: EdgeInsets.all(15.r),
                           child: SingleChildScrollView(
                             child: Column(
                               children: [
-                                Image.asset(AppImages.logo, width: 116.w, height: 116.h),
-                                TitleText(title: 'Register a new account'.tr, textAlign: TextAlign.center),
+                                Image.asset(AppImages.logo,
+                                    width: 116.w, height: 116.h),
+                                TitleText(
+                                    title: 'Register a new account'.tr,
+                                    textAlign: TextAlign.center),
                                 AppText(
-                                  'Welcome, please register your data to continue'.tr,
+                                  'Welcome, please register your data to continue'
+                                      .tr,
                                   textAlign: TextAlign.center,
-                                  margin: EdgeInsetsDirectional.only(top: 20.r, bottom: 30.r),
+                                  margin: EdgeInsetsDirectional.only(
+                                      top: 20.r, bottom: 30.r),
                                 ),
                                 Align(
                                   alignment: AlignmentDirectional.topStart,
                                   child: AppText(
                                     'Full name'.tr,
                                     size: 14.sp,
-                                    margin: EdgeInsetsDirectional.only(bottom: 10.r),
+                                    margin: EdgeInsetsDirectional.only(
+                                        bottom: 10.r),
                                   ),
                                 ),
                                 Directionality(
-                                  textDirection: TextDirection.ltr,
+                                  textDirection: TextDirection.rtl,
                                   child: CustomTextField(
                                     controller: cubit.fullName,
                                     type: TextInputType.name,
                                     hint: 'full name'.tr,
                                     validation: (value) {
-                                      if (value == null || value.trim().isEmpty) {
+                                      if (value == null ||
+                                          value.trim().isEmpty) {
                                         return 'full name'.tr;
                                       } else if (value.trim().length < 5) {
-                                        return 'Full name must be at least 5 characters'.tr;
+                                        return 'Full name must be at least 5 characters'
+                                            .tr;
                                       }
                                       return null;
                                     },
@@ -82,7 +104,7 @@ class FamilyRegisterView extends StatelessWidget {
                                 Align(
                                   alignment: AlignmentDirectional.topStart,
                                   child: AppText(
-                                    'Mobile number *'.tr,
+                                    'Mobile number (must start with 05) *'.tr,
                                     size: 14.sp,
                                     margin: EdgeInsetsDirectional.symmetric(
                                       vertical: 10.r,
@@ -92,7 +114,7 @@ class FamilyRegisterView extends StatelessWidget {
                                 CustomTextField(
                                   controller: cubit.phoneNumber,
                                   type: TextInputType.phone,
-                                  hint: '+966',
+                                  hint: 'enter_phone'.tr,
                                   validation: cubit.validatePhoneNumber,
                                 ),
                                 Align(
@@ -116,7 +138,8 @@ class FamilyRegisterView extends StatelessWidget {
                                   child: AppText(
                                     'description'.tr,
                                     size: 14.sp,
-                                    margin: EdgeInsetsDirectional.only(bottom: 10.r, top: 10.r),
+                                    margin: EdgeInsetsDirectional.only(
+                                        bottom: 10.r, top: 10.r),
                                   ),
                                 ),
                                 CustomTextField(
@@ -125,111 +148,152 @@ class FamilyRegisterView extends StatelessWidget {
                                   hint: 'description'.tr,
                                   validation: validate(text: 'description'.tr),
                                 ),
+
+                                // RegisterDropdownFields(
+                                //
+                                //   // countryId: cubit.countryId,
+                                //   regionId: cubit.regionId,
+                                //   cityId: cubit.cityId,
+                                //   districtId: cubit.districtId,
+                                // ),
+                                BlocBuilder<SplashCubit, SplashState>(
+                                  builder: (context, splashState) {
+                                    final splashCubit = SplashCubit.of(context);
+                                    return Column(
+                                      children: [
+                                        24.sbH,
+                                        Skeletonizer(
+                                          effect: const PulseEffect(),
+                                          enabled: splashState
+                                              is GetCountriesLoading,
+                                          child: CustomDropList(
+                                            hintText: 'country'.tr,
+                                            initialValue:
+                                                splashCubit.selectedCountry,
+                                            list:
+                                                splashCubit.countriesNameList ??
+                                                    [],
+                                            onChanged: (value) async {
+                                              // countryId = value.id;
+                                              splashCubit.selectedCountry =
+                                                  value;
+                                              // splashCubit.getCountryIdByName();
+                                              await splashCubit
+                                                  .getRegionsByCountryId();
+                                              PrintLog.e(splashCubit
+                                                  .selectedCountry?.id);
+                                            },
+                                          ),
+                                        ),
+                                        if (splashCubit.selectedCountry !=
+                                            null) ...[
+                                          24.sbH,
+                                          Skeletonizer(
+                                            effect: const PulseEffect(),
+                                            enabled: splashState
+                                                is GetRegionsLoading,
+                                            child: CustomDropList(
+                                              hintText: 'region'.tr,
+                                              initialValue:
+                                                  splashCubit.selectedRegion,
+                                              list:
+                                                  splashCubit.regionsNameList ??
+                                                      [],
+                                              onChanged: (value) async {
+                                                cubit.regionId = value.id;
+                                                PrintLog.w(
+                                                    'RRRRRRRR${cubit.regionId}');
+
+                                                splashCubit.selectedRegion =
+                                                    value;
+                                                // splashCubit.getRegionIdByName();
+                                                await splashCubit
+                                                    .getCitiesByRegionId(
+                                                        cubit.regionId);
+                                              },
+                                            ),
+                                          )
+                                        ],
+                                        if (splashCubit.selectedRegion !=
+                                            null) ...[
+                                          24.sbH,
+                                          Skeletonizer(
+                                            effect: const PulseEffect(),
+                                            enabled:
+                                                splashState is GetCitiesLoading,
+                                            child: CustomDropList(
+                                              hintText: 'city'.tr,
+                                              initialValue:
+                                                  splashCubit.selectedCity,
+                                              list:
+                                                  splashCubit.citiesNameList ??
+                                                      [],
+                                              onChanged: (value) async {
+                                                cubit.cityId = value.id;
+                                                PrintLog.w(' ${cubit.cityId}');
+
+                                                splashCubit.selectedCity =
+                                                    value;
+                                                // splashCubit.cityId= value.id;
+                                                // splashCubit.getCityIdByName();
+                                                await splashCubit
+                                                    .getDistrictsByCityId(
+                                                        value.id);
+                                                log(splashCubit.selectedCity!.id
+                                                    .toString());
+                                              },
+                                            ),
+                                          ),
+                                        ],
+                                        if (splashCubit.selectedCity !=
+                                            null) ...[
+                                          24.sbH,
+                                          Skeletonizer(
+                                            effect: const PulseEffect(),
+                                            enabled: splashState
+                                                is GetDistrictsLoading,
+                                            child: CustomDropList(
+                                              hintText: 'districts'.tr,
+                                              initialValue:
+                                                  splashCubit.selectedDistricts,
+                                              list: splashCubit
+                                                      .districtsNameList ??
+                                                  [],
+                                              onChanged: (value) {
+                                                cubit.districtId = value.id;
+                                                PrintLog.w(
+                                                    'DDDDDDD${cubit.districtId}');
+
+                                                splashCubit.selectedDistricts =
+                                                    value;
+
+                                                // splashCubit.getDistrictIdByName();
+                                                log(splashCubit
+                                                    .selectedDistricts!.id
+                                                    .toString());
+                                              },
+                                            ),
+                                          ),
+                                        ],
+                                        24.sbH,
+                                      ],
+                                    );
+                                  },
+                                ),
                                 Align(
                                   alignment: AlignmentDirectional.topStart,
                                   child: AppText(
-                                    'Region'.tr,
+                                    'كلمة المرور'.tr,
                                     size: 14.sp,
-                                    margin: EdgeInsetsDirectional.symmetric(
-                                      vertical: 10.r,
-                                    ),
-                                  ),
-                                ),
-                                DropDown<RegionData>(
-                                  border: Border.all(color: AppColors.kBlack),
-                                  list: cubit.regions,
-                                  headerBuilder: (p0, p1, p2) => AppText(p1.name!),
-                                  listItemBuilder: (p0, p1, p2, p3) => AppText(p1.name!),
-                                  hintText: 'Select region'.tr,
-                                  onChanged: (p0) {
-                                    cubit.selectedRegion = p0;
-                                    cubit.filterCitiesByRegion(p0!);
-                                    log('Selected Region: ${cubit.selectedRegion!.name}');
-                                  },
-                                  validator: (value) {
-                                    if (value == null ||
-                                        value.name == null ||
-                                        value.name!.isEmpty ||
-                                        value.id == null) {
-                                      return 'Please enter your region'.tr;
-                                    }
-                                    return null;
-                                  },
-                                ),
-                                Align(
-                                  alignment: AlignmentDirectional.topStart,
-                                  child: AppText(
-                                    'City'.tr,
-                                    size: 14.sp,
-                                    margin: EdgeInsetsDirectional.symmetric(
-                                      vertical: 10.r,
-                                    ),
-                                  ),
-                                ),
-                                DropDown<RegionData>(
-                                  border: Border.all(color: AppColors.kBlack),
-                                  list: cubit.filteredCities,
-                                  headerBuilder: (p0, p1, p2) => AppText(p1.name!),
-                                  listItemBuilder: (p0, p1, p2, p3) => AppText(p1.name!),
-                                  hintText: 'Select city'.tr,
-                                  onChanged: (p0) {
-                                    cubit.selectedCity = p0;
-                                    cubit.filterDistrictsByCity(p0!);
-                                    log('Selected City: ${cubit.selectedCity!.name}');
-                                  },
-                                  validator: (value) {
-                                    if (value == null ||
-                                        value.name == null ||
-                                        value.name!.isEmpty ||
-                                        value.id == null) {
-                                      return 'Please enter your city'.tr;
-                                    }
-                                    return null;
-                                  },
-                                ),
-                                Align(
-                                  alignment: AlignmentDirectional.topStart,
-                                  child: AppText(
-                                    'District'.tr,
-                                    size: 14.sp,
-                                    margin: EdgeInsetsDirectional.symmetric(
-                                      vertical: 10.r,
-                                    ),
-                                  ),
-                                ),
-                                DropDown<RegionData>(
-                                  border: Border.all(color: AppColors.kBlack),
-                                  list: cubit.filteredDistricts,
-                                  headerBuilder: (p0, p1, p2) => AppText(p1.name!),
-                                  listItemBuilder: (p0, p1, p2, p3) => AppText(p1.name!),
-                                  hintText: 'Select district'.tr,
-                                  onChanged: (p0) {
-                                    cubit.selectedDistrict = p0;
-                                    log('Selected District: ${cubit.selectedDistrict!.name}');
-                                  },
-                                  validator: (value) {
-                                    if (value == null ||
-                                        value.name == null ||
-                                        value.name!.isEmpty ||
-                                        value.id == null) {
-                                      return 'Please enter your district'.tr;
-                                    }
-                                    return null;
-                                  },
-                                ),
-                                Align(
-                                  alignment: AlignmentDirectional.topStart,
-                                  child: AppText(
-                                    'Password *'.tr,
-                                    size: 14.r,
-                                    margin: EdgeInsetsDirectional.only(top: 25.r, bottom: 10.r),
+                                    margin: EdgeInsetsDirectional.only(
+                                        bottom: 10.r),
                                   ),
                                 ),
                                 CustomTextField(
                                   controller: cubit.password,
                                   type: TextInputType.visiblePassword,
                                   isPassword: cubit.isPassword,
-                                  validation: validate(text: 'password'.tr),
+                                  validation: validate(text: 'Password'.tr),
                                   hint: '**********',
                                   suffixWidget: IconButton(
                                       onPressed: () {
@@ -244,14 +308,16 @@ class FamilyRegisterView extends StatelessWidget {
                                   child: AppText(
                                     'Confirm password'.tr,
                                     size: 14.r,
-                                    margin: EdgeInsetsDirectional.only(top: 25.r, bottom: 10.r),
+                                    margin: EdgeInsetsDirectional.only(
+                                        top: 25.r, bottom: 10.r),
                                   ),
                                 ),
                                 CustomTextField(
                                   controller: cubit.confirmPassword,
                                   type: TextInputType.visiblePassword,
                                   hint: '**********',
-                                  validation: validate(text: 'confirm password'.tr),
+                                  validation:
+                                      validate(text: 'confirm password'.tr),
                                   isPassword: cubit.confirmIsPassword,
                                   suffixWidget: IconButton(
                                       onPressed: () {
@@ -263,9 +329,11 @@ class FamilyRegisterView extends StatelessWidget {
                                 ),
                                 MyButton(
                                   onPressed: () {
-                                    if (_registerFormKey.currentState!.validate()) {
-                                      NamedNavigatorImpl.push(
-                                          FinalRegisterView(cubit: cubit, phone: cubit.phoneNumber.text));
+                                    if (_registerFormKey.currentState!
+                                        .validate()) {
+                                      NamedNavigatorImpl.push(FinalRegisterView(
+                                          cubit: cubit,
+                                          phone: cubit.phoneNumber.text));
                                     }
                                   },
                                   'Follow up'.tr,

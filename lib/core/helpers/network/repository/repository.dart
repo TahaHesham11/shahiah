@@ -1,7 +1,8 @@
 part of 'repository_imports.dart';
 
 abstract class Repository {
-  Future<Either<dynamic, LoginResponse>> login({required String phone, required String password});
+  Future<Either<dynamic, LoginResponse>> login(
+      {required String phone, required String password});
 
   Future<Either<dynamic, LoginResponse>> register({
     required String fullName,
@@ -21,9 +22,13 @@ abstract class Repository {
 
   Future<Either<dynamic, GeneralResponse>> resentOtp({required String phone});
 
-  Future<Either<dynamic, LoginResponse>> resendOtpWithoutToken({required String phone});
+  Future<Either<dynamic, LoginResponse>> resendOtpWithoutToken(
+      {required String phone});
 
   Future<Either<dynamic, LoginResponse>> verifyOtp(String phone, String otp);
+
+  Future<Either<dynamic, LoginResponse>> verifyResetPassword(
+      String phone, String otp);
 
   Future<Either<dynamic, UserData>> getUserProfile();
 
@@ -40,9 +45,12 @@ abstract class Repository {
     required String districtId,
   });
 
-  Future<Either<dynamic, GeneralResponse>> resetForgotPassword({required String phone});
+  Future<Either<dynamic, GeneralResponse>> resetForgotPassword(
+      {required String phone});
+  Future<Either<dynamic, ProductsResponse>> getMealsProductProvider();
 
-  Future<Either<dynamic, GeneralResponse>> resetPassword({required String password, required String confirmPassword});
+  Future<Either<dynamic, GeneralResponse>> resetPassword(
+      {required String password, required String confirmPassword});
 
   Future<Either<dynamic, GeneralResponse>> resetPasswordCode(String phone);
 
@@ -96,19 +104,21 @@ abstract class Repository {
   Future<Either<dynamic, GeneralResponse>> contactUs(
       {required String subject, required String type, required String message});
 
-  Future<Either<dynamic, SendMessageResponse>> sendMessage({required String message, required String familyId});
+  Future<Either<dynamic, SendMessageResponse>> sendMessage(
+      {required String message, required String familyId});
 
   Future<Either<dynamic, GetAllMessageResponse>> getAllChats();
 
   Future<Either<dynamic, ShowChatResponse>> showShat(String id);
 
-  Future<Either<dynamic, VerifyResetPasswordModelProvider>> providerVerifyResetPassword(
-      {required String phone, required String otp});
+  Future<Either<dynamic, VerifyResetPasswordModelProvider>>
+      providerVerifyResetPassword({required String phone, required String otp});
 
   Future<Either<dynamic, ProviderVerifyAccountModel>> providerVerifyAccount(
       {required String phone, required String otp});
 
-  Future<Either<dynamic, GeneralResponse>> providerRequestNewCode({required String phone});
+  Future<Either<dynamic, GeneralResponse>> providerRequestNewCode(
+      {required String phone});
 
   Future<Either<dynamic, GeneralResponse>> providerChangePassword({
     required final String currentPassword,
@@ -163,7 +173,8 @@ abstract class Repository {
 
   Future<Either<dynamic, GetRegionsProviderModel>> getDistrict();
 
-  Future<Either<dynamic, AddMealsProviderModel>> updateMeals(int id, FormData formData);
+  Future<Either<dynamic, AddMealsProviderModel>> updateMeals(
+      int id, FormData formData);
 
   Future<Either<dynamic, AddMealsProviderModel>> addMeals({
     required int categoryId,

@@ -60,7 +60,12 @@ class CommissionItem extends StatelessWidget {
                 margin: EdgeInsetsDirectional.only(start: 10.r),
               ),
               const Spacer(),
-              AppText(commission?.paymentMethod ?? '', color: AppColors.kBlack),
+              if (commission!.paymentMethod == 'myfatoorah' ||
+                  commission!.paymentMethod == 'bank_transfer')
+                AppText(
+                  translatePaymentMethod(commission!.paymentMethod!),
+                  color: AppColors.kBlack,
+                ),
             ],
           ),
           Row(
@@ -78,5 +83,16 @@ class CommissionItem extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+String translatePaymentMethod(String method) {
+  switch (method) {
+    case 'myfatoorah':
+      return 'ماي فاتورة';
+    case 'bank_transfer':
+      return 'تحويل بنكي';
+    default:
+      return method;
   }
 }

@@ -23,7 +23,7 @@ class PinCodeCubit extends Cubit<PinCodeState> {
     emit(LoadingPinCodeState());
     log('CODE : $otp');
     emit(LoadingPinCodeState());
-    final f = await repository.verifyOtp(phone, otp);
+    final f = await di<Repository>().verifyResetPassword(phone, otp);
     f.fold(
       (l) => emit(ErrorPinCodeState(message: l.toString())),
       (r) {
