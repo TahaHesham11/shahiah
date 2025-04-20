@@ -70,7 +70,7 @@ class AddProductView extends StatelessWidget {
                     label: 'Product image'.tr,
                     controller: cubit.imageController,
                     type: TextInputType.name,
-                    hint: 'product image..',
+                    hint: 'صورة المنتج',
                     validation: validate(text: 'name product'.tr),
                     suffixWidget: IconButton(
                       onPressed: () =>
@@ -88,11 +88,11 @@ class AddProductView extends StatelessWidget {
                   ),
                   6.sbH,
                   CustomTextField(
-                    label: 'Product description'.tr,
+                    label: 'تفاصيل المنتج'.tr,
                     controller: cubit.productDescriptionsController,
                     type: TextInputType.text,
-                    hint: 'Product description',
-                    validation: validate(text: 'product description'.tr),
+                    hint: 'تفاصيل المنتج',
+                    validation: validate(text: 'تفاصيل المنتج'.tr),
                   ),
                   BlocConsumer<ProductManagementCubit, ProductManagementState>(
                     listener: (context, state) {

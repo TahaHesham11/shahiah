@@ -21,7 +21,8 @@ class ChangePasswordView extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           backgroundColor: AppColors.kPrimary,
-          title: AppText('Update password'.tr, color: AppColors.kWhite, size: 18),
+          title:
+              AppText('Update password'.tr, color: AppColors.kWhite, size: 18),
         ),
         body: BlocConsumer<ChangePasswordCubit, ChangePasswordState>(
           listener: (context, state) {
@@ -63,7 +64,8 @@ class ChangePasswordView extends StatelessWidget {
                         controller: cubit.confirmPassword,
                         type: TextInputType.visiblePassword,
                         hint: '**********',
-                        validation: AppValidators.confirmPassword(cubit.passwordController.text),
+                        validation: AppValidators.confirmPassword(
+                            cubit.passwordController.text),
                         isPassword: true,
                       ),
                       MyButton(

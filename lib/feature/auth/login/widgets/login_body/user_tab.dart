@@ -62,7 +62,15 @@ class UserTab extends StatelessWidget {
                     weight: FontWeight.w400,
                     size: 14.sp),
               ),
-              // 18.sbH,
+              18.sbH,
+              GestureDetector(
+                onTap: () => NamedNavigatorImpl.push(const LayoutScreen()),
+                child: AppText('الدخول كزائر',
+                    color: AppColors.kPrimary,
+                    weight: FontWeight.w400,
+                    size: 14.sp),
+              ),
+              22.sbH,
               // GestureDetector(
               //   onTap: () => NamedNavigatorImpl.push(const LayoutScreen()),
               //   child: AppText('guest view'.tr, color: AppColors.kRed, weight: FontWeight.w400, size: 22),

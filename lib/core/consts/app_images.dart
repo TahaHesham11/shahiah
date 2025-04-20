@@ -44,6 +44,7 @@ class AppImages {
   static const String sendIcon = 'assets/svgs/sendIcon.svg';
 
   /// ========  Family Images ========
+  static const String logVisitor = 'assets/images/login_visitor.png';
   static const eye = 'assets/images/eye-closed.png';
   static const iconVerification = 'assets/images/Featured.png';
   static const editName = 'assets/images/icon_edit-name.png';

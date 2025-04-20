@@ -4,7 +4,8 @@ import '../../local/cache_helper.dart';
 import '../../local/enum_init.dart';
 
 class EndPoints {
-  static String get _userType => di<CacheHelper>().get(CachingKey.userType) ?? UserType.user.name;
+  static String get _userType =>
+      di<CacheHelper>().get(CachingKey.userType) ?? UserType.user.name;
 
   /// user
   static String get login => '$_userType/login';
@@ -20,24 +21,26 @@ class EndPoints {
   static String get verifyCode => '$_userType/verify-code';
 
   static String get countries => '/api/countries';
-  static String regions(int countryId) => '/api/regions?filter[country]=$countryId';
+  static String regions(int countryId) =>
+      '/api/regions?filter[country]=$countryId';
   static String cities(int regionId) => '/api/cities?filter[region]=$regionId';
   static String districts(int cityId) => '/api/districts?filter[city]=$cityId';
 
   /// home
   static String get slider => '/api/sliders';
   static String get families => '$_userType/families';
-  static String toggleFavoriteFamilies(String id) => '$_userType/families/$id/favorite';
+  static String toggleFavoriteFamilies(String id) =>
+      '$_userType/families/$id/favorite';
   static String get categories => '$_userType/categories';
   static String get meals => '$_userType/meals';
   static String get favorites => '$_userType/favorites';
   static String get toggleNotifications => '$_userType/toggle-notifications';
 
   /// settings
-  static String get contactUs => 'https://api.shahiah.com/api/contact-us';
-  static String get faqs => 'https://api.shahiah.com/api/faqs';
+  static String get contactUs => 'https://shahia.code7x.com/api/contact-us';
+  static String get faqs => 'https://shahia.code7x.com/api/faqs';
 
-  static String get settings => 'https://api.shahiah.com/api/settings';
+  static String get settings => 'https://shahia.code7x.com/api/settings';
   // static String get pages => '$_userType/pages';
 
   /// chat
@@ -60,7 +63,8 @@ class EndPoints {
 
   static String get notifications => '$_userType/notifications';
   static String get notificationsReadAll => '$_userType/notifications/read-all';
-  static String readOneNotification(String id) => '$_userType/notifications/$id/read';
+  static String readOneNotification(String id) =>
+      '$_userType/notifications/$id/read';
 
   static String deleteOneMeals(int id) => '$_userType/meals/$id';
   static String updateMeals(int id) => '$_userType/meals/$id';

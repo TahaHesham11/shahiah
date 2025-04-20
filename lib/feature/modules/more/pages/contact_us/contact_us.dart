@@ -44,13 +44,20 @@ class ContactUsScreen extends StatelessWidget {
                         AppText('message type'.tr,
                             size: 12.sp, weight: FontWeight.w500),
                         5.sbH,
-                        CustomDropList(
-                          hintText: 'message type'.tr,
-                          list: cubit.messageType,
+                        CustomDropdown<DropContactModel>(
+                          items: cubit.messageType,
+                          hintText: 'نوع الشكوي',
+                          listItemBuilder:
+                              (context, item, isSelected, onItemSelect) {
+                            return Text(
+                              item.nameAr,
+                              style: TextStyle(
+                                color: isSelected ? Colors.blue : Colors.black,
+                              ),
+                            );
+                          },
                           onChanged: (v) {
-                            if (v != null) {
-                              cubit.selectMessageType(v);
-                            }
+                            cubit.selectMessageType(v!);
                           },
                         ),
                         20.sbH,
@@ -91,8 +98,8 @@ class ContactUsScreen extends StatelessWidget {
                               }
                               if (cubit.formKey.currentState!.validate()) {
                                 cubit.contactUs(
-                                  type:
-                                      cubit.selectedMessageType.name.toString(),
+                                  type: cubit.selectedMessageType.nameEn
+                                      .toString(),
                                   subject: cubit.titleController.text,
                                   message: cubit.messageController.text,
                                 );

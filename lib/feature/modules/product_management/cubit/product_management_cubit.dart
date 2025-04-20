@@ -184,20 +184,16 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
 
     dynamic imageFile;
 
-    if (mealsImage == null && addMealsProviderModel?.data?.image != null) {
-      imageFile = addMealsProviderModel!.data!.image;
-    } else if (mealsImage != null) {
-      if (mealsImage is File) {
-        imageFile = await MultipartFile.fromFile(
-          (mealsImage as File).path,
-          filename: (mealsImage as File).path.split('/').last,
-        );
-      } else if (mealsImage is String) {
-        imageFile = null;
-      }
+    // فقط إذا mealsImage موجودة ويتم رفع صورة جديدة
+    if (mealsImage != null && mealsImage is File) {
+      imageFile = await MultipartFile.fromFile(
+        (mealsImage as File).path,
+        filename: (mealsImage as File).path.split('/').last,
+      );
     }
 
-    final formData = FormData.fromMap({
+    // تجهيز البيانات بدون الصورة إذا لم يتم رفع صورة جديدة
+    final formDataMap = {
       'category_id': categoryId ?? addMealsProviderModel?.data?.categoryId ?? 0,
       'name': nameProductController.text.isEmpty
           ? addMealsProviderModel!.data!.name!
@@ -208,8 +204,14 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
       'description': productDescriptionsController.text.isEmpty
           ? addMealsProviderModel!.data!.description!
           : productDescriptionsController.text,
-      'image': imageFile,
-    });
+    };
+
+    // فقط أضف الصورة إذا كانت موجودة
+    if (imageFile != null) {
+      formDataMap['image'] = imageFile;
+    }
+
+    final formData = FormData.fromMap(formDataMap);
 
     try {
       final response = await di<Repository>().updateMeals(id, formData);

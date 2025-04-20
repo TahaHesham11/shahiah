@@ -49,16 +49,15 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
             final cubit = ResetPasswordCubit.of(context);
             return Form(
               key: formKey,
-              child: SingleChildScrollView(
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: AppColors.primaryColorLight,
-                    borderRadius: BorderRadius.all(Radius.circular(20.r)),
-                  ),
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 15.w, vertical: 8.h),
-                  margin: const EdgeInsets.all(16),
-                  height: context.height * 0.7,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: AppColors.primaryColorLight,
+                  borderRadius: BorderRadius.all(Radius.circular(20.r)),
+                ),
+                padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 8.h),
+                margin: EdgeInsets.all(16.r),
+                height: context.height * 0.8,
+                child: SingleChildScrollView(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -77,6 +76,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                         ),
                       ),
                       40.sbH,
+                      const AppText('كلمة المرور الجديدة'),
                       CustomTextField(
                         hint: 'Password'.tr,
                         labelColor: AppColors.kPrimary,
@@ -84,6 +84,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                         validation: AppValidators.password,
                         isPassword: true,
                       ),
+                      AppText('تاكيد كلمة المرور'),
                       CustomTextField(
                         hint: 'تأكيد كلمة المرور',
                         labelColor: AppColors.kPrimary,
@@ -110,6 +111,16 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                               passwordConfirm: confirmPasswordController.text,
                             );
                           }
+                        },
+                      ),
+                      32.sbH,
+                      CustomButton(
+                        color: AppColors.kScaffoldBg,
+                        buttonText: 'الغاء'.tr,
+                        textColor: AppColors.kPrimary,
+                        borderColor: AppColors.kPrimary,
+                        onBtnTap: () {
+                          NamedNavigatorImpl.pop();
                         },
                       ),
                     ],

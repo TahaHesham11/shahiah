@@ -501,7 +501,7 @@ class RepoImpl extends Repository {
     return responseHandling<LoginResponse>(
       onSuccess: () async {
         final f = await dioHelper.post(
-          'https://api.shahiah.com/user/verify-reset-code',
+          'https://shahia.code7x.com/user/verify-reset-code',
           data: FormData.fromMap({'phone': phone, 'code': otp}),
         );
         return LoginResponse.fromJson(f.data);
@@ -516,7 +516,7 @@ class RepoImpl extends Repository {
     return responseHandling<VerifyResetPasswordModelProvider>(
       onSuccess: () async {
         final f = await dioHelper.post(
-          'https://api.shahiah.com/provider/verify-reset-code',
+          'https://shahia.code7x.com/provider/verify-reset-code',
           data: FormData.fromMap({'phone': phone, 'code': otp}),
         );
         return VerifyResetPasswordModelProvider.fromJson(f.data);
@@ -723,7 +723,8 @@ class RepoImpl extends Repository {
   Future<Either<dynamic, CategoryProviderModel>> getGlobalCategories() async {
     return responseHandling<CategoryProviderModel>(
       onSuccess: () async {
-        final f = await dioHelper.get('https://api.shahiah.com/api/categories');
+        final f =
+            await dioHelper.get('https://shahia.code7x.com/api/categories');
         return CategoryProviderModel.fromJson(f.data);
       },
     );

@@ -26,19 +26,27 @@ class ContactUsCubit extends Cubit<ContactUsState> {
   void clear() {
     titleController.clear();
     messageController.clear();
-    selectedMessageType =
-        DropListModel(id: 0, name: 'message type'.tr, value: 0);
+    selectedMessageType = DropContactModel(
+      id: 0,
+      value: 0,
+      nameAr: '',
+      nameEn: '',
+    );
   }
 
-  DropListModel selectedMessageType =
-      DropListModel(id: 0, name: 'message type', value: 0);
-  final List<DropListModel> messageType = [
-    DropListModel(id: 1, name: 'complaint', value: 1),
-    DropListModel(id: 2, name: 'inquiry', value: 2),
-    DropListModel(id: 3, name: 'other', value: 3),
+  DropContactModel selectedMessageType = DropContactModel(
+    id: 0,
+    nameAr: 'نوع الرسالة',
+    nameEn: '',
+    value: 0,
+  );
+  final List<DropContactModel> messageType = [
+    DropContactModel(id: 1, nameAr: 'شكوى', nameEn: 'complaint', value: 1),
+    DropContactModel(id: 2, nameAr: 'استفسار', nameEn: 'inquiry', value: 2),
+    DropContactModel(id: 3, nameAr: 'أخرى', nameEn: 'other', value: 3),
   ];
 
-  void selectMessageType(DropListModel value) {
+  void selectMessageType(DropContactModel value) {
     selectedMessageType = value;
     emit(ContactUsUpdatedState());
   }
@@ -55,4 +63,18 @@ class ContactUsCubit extends Cubit<ContactUsState> {
       (r) => emit(SuccessContactUsState(r.message)),
     );
   }
+}
+
+class DropContactModel {
+  final int id;
+  final String nameAr;
+  final String nameEn;
+  final int value;
+
+  DropContactModel({
+    required this.id,
+    required this.nameAr,
+    required this.nameEn,
+    required this.value,
+  });
 }
