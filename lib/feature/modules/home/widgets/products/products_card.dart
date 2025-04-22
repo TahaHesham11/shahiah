@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../common/app_text.dart';
 import '../../../../../common/cached_network_image.dart';
@@ -17,10 +18,10 @@ class ProductCard extends StatelessWidget {
     return Container(
       height: 250,
       width: context.width - 60,
-      margin: const EdgeInsets.all(4),
+      margin: EdgeInsets.all(4.r),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.textColor, width: 1),
-        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.textColor, width: 1.w),
+        borderRadius: BorderRadius.circular(16.r),
         color: const Color(0xffEAECF0),
       ),
       child: ClipRRect(
@@ -33,7 +34,7 @@ class ProductCard extends StatelessWidget {
               imageUrl: model?.image ?? '',
               width: double.infinity,
               fit: BoxFit.fill,
-              height: 160,
+              height: 160.h,
             ),
             const Spacer(),
             Padding(
@@ -48,13 +49,13 @@ class ProductCard extends StatelessWidget {
                       AppText(
                         model?.name ?? '',
                         color: AppColors.kPrimary,
-                        size: 18,
+                        size: 18.sp,
                         weight: FontWeight.w400,
                       ),
                       AppText(
                         '👨‍👩‍👧‍👦 ${model?.family}',
                         color: const Color(0xff667085),
-                        size: 14,
+                        size: 14.sp,
                         weight: FontWeight.w400,
                       ),
                     ],
@@ -64,7 +65,7 @@ class ProductCard extends StatelessWidget {
                     AppText(
                       '${model?.price ?? 0} ر/س',
                       color: AppColors.kPrimary,
-                      size: 16,
+                      size: 16.sp,
                       weight: FontWeight.w400,
                     ),
                 ],

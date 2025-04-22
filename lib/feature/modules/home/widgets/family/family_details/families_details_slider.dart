@@ -1,5 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../common/cached_network_image.dart';
 import '../../../../../../core/helpers/extensions.dart';
@@ -16,11 +17,12 @@ class FamiliesDetailsSlider extends StatelessWidget {
       return const SizedBox();
     }
     return CarouselSlider(
-      options: CarouselOptions(height: 200, autoPlay: false, enlargeCenterPage: true),
+      options: CarouselOptions(
+          height: 200.h, autoPlay: false, enlargeCenterPage: true),
       items: List.generate(
         model?.gallery?.length ?? 0,
         (index) => ClipRRect(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(8.r),
           child: Stack(
             children: [
               CachedImage(
@@ -41,7 +43,8 @@ class FamiliesDetailsSlider extends StatelessWidget {
                     ),
                     12.sbH,
                     FamiliesDetailsSliderContainer(
-                      text: 'الحالة : ${(model?.isAvailable ?? true) ? 'متاح' : 'غير متاح'}',
+                      text:
+                          'الحالة : ${(model?.isAvailable ?? true) ? 'متاح' : 'غير متاح'}',
                     ),
                   ],
                 ),
@@ -58,7 +61,8 @@ class FamiliesDetailsSliderContainer extends StatelessWidget {
   final String text;
   final IconData? icon;
 
-  const FamiliesDetailsSliderContainer({super.key, required this.text, this.icon});
+  const FamiliesDetailsSliderContainer(
+      {super.key, required this.text, this.icon});
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +79,8 @@ class FamiliesDetailsSliderContainer extends StatelessWidget {
           5.sbW,
           Text(
             text,
-            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+            style: const TextStyle(
+                color: Colors.white, fontWeight: FontWeight.bold),
           ),
         ],
       ),

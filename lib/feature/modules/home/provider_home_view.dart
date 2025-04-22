@@ -53,7 +53,7 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
           ),
           actions: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
+              padding: EdgeInsets.symmetric(horizontal: 8.w),
               child: CircleAvatar(
                 radius: 20.r,
                 backgroundColor: AppColors.pinColor,
@@ -223,7 +223,7 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                     child: TitleText(
                       margin:
                           EdgeInsetsDirectional.only(top: 35.r, bottom: 10.r),
-                      fontSize: 20,
+                      fontSize: 20.sp,
                       color: AppColors.kPrimary,
                       title: 'Account statistics'.tr,
                     ),
@@ -278,10 +278,10 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         AppText('Chats'.tr,
-                            size: 16, color: AppColors.textColor),
+                            size: 16.sp, color: AppColors.textColor),
                         AppText(
                           '${cubit.statisticsProviderModel?.data?.chatCount}',
-                          size: 16,
+                          size: 16.sp,
                           color: AppColors.textColor,
                           margin: EdgeInsetsDirectional.only(start: 10.r),
                         ),

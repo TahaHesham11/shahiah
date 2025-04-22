@@ -33,7 +33,7 @@ class ContactUsScreen extends StatelessWidget {
           builder: (context, state) {
             final cubit = ContactUsCubit.of(context);
             return SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
+              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 40.h),
               child: Column(
                 children: [
                   Form(
@@ -86,7 +86,7 @@ class ContactUsScreen extends StatelessWidget {
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.kPrimary,
-                              padding: const EdgeInsets.symmetric(vertical: 14),
+                              padding: EdgeInsets.symmetric(vertical: 14.h),
                               shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8.r)),
                             ),
@@ -106,7 +106,7 @@ class ContactUsScreen extends StatelessWidget {
                               }
                             },
                             child: AppText('send'.tr,
-                                size: 18, color: Colors.white),
+                                size: 18.sp, color: Colors.white),
                           ),
                         ),
                         30.sbH,
@@ -146,7 +146,7 @@ class ContactUsScreen extends StatelessWidget {
 InputDecoration _inputDecoration({String? hint}) {
   return InputDecoration(
     hintText: hint,
-    contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+    contentPadding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 12.h),
     border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
   );
 }
@@ -155,7 +155,7 @@ Widget _socialIcon(String key, String url) {
   if (_getImage(key) == '') return const SizedBox();
   return IconButton(
     padding: const EdgeInsets.symmetric(horizontal: 8),
-    icon: SvgPicture.asset(_getImage(key), width: 25, height: 25),
+    icon: SvgPicture.asset(_getImage(key), width: 25.w, height: 25.h),
     onPressed: () => launchURL(url),
   );
 }

@@ -25,8 +25,8 @@ class ProductManagementView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title:
-            AppText('Product management'.tr, color: AppColors.kWhite, size: 18),
+        title: AppText('Product management'.tr,
+            color: AppColors.kWhite, size: 18.sp),
         backgroundColor: AppColors.kPrimary,
       ),
       body: BlocProvider(
@@ -61,12 +61,12 @@ class ProductManagementView extends StatelessWidget {
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8.r),
                           borderSide:
-                              const BorderSide(color: Colors.blue, width: 2),
+                              BorderSide(color: Colors.blue, width: 2.w),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8.r),
                           borderSide:
-                              BorderSide(color: AppColors.pinColor, width: 1),
+                              BorderSide(color: AppColors.pinColor, width: 1.w),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8.r),

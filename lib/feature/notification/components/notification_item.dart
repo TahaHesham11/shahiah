@@ -37,10 +37,15 @@ class NotificationItem extends StatelessWidget {
               Row(
                 children: [
                   Container(
-                    height: 20.h,
-                    width: 20.h,
-                    decoration: const BoxDecoration(color: AppColors.kPrimary, shape: BoxShape.circle),
-                    child: const Icon(Icons.done, color: AppColors.kWhite),
+                    height: 25.h,
+                    width: 25.h,
+                    decoration: const BoxDecoration(
+                        color: AppColors.kPrimary, shape: BoxShape.circle),
+                    child: Icon(
+                      Icons.done,
+                      color: AppColors.kWhite,
+                      size: 14.sp,
+                    ),
                   ),
                   10.sbW,
                   Expanded(

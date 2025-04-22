@@ -192,7 +192,6 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
       );
     }
 
-    // تجهيز البيانات بدون الصورة إذا لم يتم رفع صورة جديدة
     final formDataMap = {
       'category_id': categoryId ?? addMealsProviderModel?.data?.categoryId ?? 0,
       'name': nameProductController.text.isEmpty
@@ -206,7 +205,6 @@ class ProductManagementCubit extends Cubit<ProductManagementState> {
           : productDescriptionsController.text,
     };
 
-    // فقط أضف الصورة إذا كانت موجودة
     if (imageFile != null) {
       formDataMap['image'] = imageFile;
     }

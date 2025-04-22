@@ -30,10 +30,10 @@ class SignUpView extends StatelessWidget {
       extendBody: true,
       resizeToAvoidBottomInset: false,
       body: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 64),
-        decoration: const BoxDecoration(
+        margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 64.h),
+        decoration: BoxDecoration(
           color: AppColors.kWhite,
-          borderRadius: BorderRadius.all(Radius.circular(24)),
+          borderRadius: BorderRadius.all(Radius.circular(24.r)),
         ),
         child: BlocProvider(
           create: (context) {
@@ -61,7 +61,7 @@ class SignUpView extends StatelessWidget {
                   return Form(
                     key: cubit.formKey,
                     child: ListView(
-                      padding: const EdgeInsets.all(16),
+                      padding: EdgeInsets.all(16.r),
                       children: [
                         // 88.sbH,
                         AppText(
@@ -151,7 +151,7 @@ class SignUpView extends StatelessWidget {
                                       page: SettingsStatus.terms)),
                               child: AppText(
                                 'Terms and Conditions'.tr,
-                                size: 14,
+                                size: 14.sp,
                                 weight: FontWeight.w500,
                                 color: AppColors.kPrimary,
                               ),
@@ -213,7 +213,7 @@ class SignUpView extends StatelessWidget {
                               ),
                               AppText(
                                 'Login'.tr,
-                                size: 14,
+                                size: 14.sp,
                                 weight: FontWeight.w500,
                                 color: AppColors.kPrimary,
                               ),

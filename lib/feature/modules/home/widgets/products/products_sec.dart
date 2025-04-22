@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../../core/helpers/extensions.dart';
@@ -30,17 +31,22 @@ class ProductSection extends StatelessWidget {
                 children: [
                   Text(
                     'قائمة المنتجات'.tr,
-                    style: const TextStyle(fontWeight: FontWeight.w400, fontSize: 20),
+                    style:
+                        TextStyle(fontWeight: FontWeight.w400, fontSize: 20.sp),
                   ),
                   InkWell(
                     onTap: () => NamedNavigatorImpl.push(
-                      BlocProvider.value(value: cubit, child: ProductScreen(model: model)),
+                      BlocProvider.value(
+                          value: cubit, child: ProductScreen(model: model)),
                     ),
                     child: Row(
                       children: [
                         Text(
                           'view all'.tr,
-                          style: const TextStyle(color: Colors.red, fontWeight: FontWeight.w400, fontSize: 16),
+                          style: TextStyle(
+                              color: Colors.red,
+                              fontWeight: FontWeight.w400,
+                              fontSize: 16.sp),
                         ),
                         const Icon(Icons.arrow_forward_ios),
                       ],
@@ -50,17 +56,21 @@ class ProductSection extends StatelessWidget {
               ),
               8.sbH,
               SizedBox(
-                height: 250,
+                height: 250.h,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
-                  itemCount: (model?.data?.data?.length ?? 0) > 5 ? 5 : model?.data?.data?.length,
+                  itemCount: (model?.data?.data?.length ?? 0) > 5
+                      ? 5
+                      : model?.data?.data?.length,
                   itemBuilder: (context, index) {
                     var model0 = model?.data?.data?[index];
                     return GestureDetector(
                         onTap: () {
                           NamedNavigatorImpl.push(
                             BlocProvider.value(
-                              value: cubit..getFamilyDetails(model0?.familyId.toString() ?? ''),
+                              value: cubit
+                                ..getFamilyDetails(
+                                    model0?.familyId.toString() ?? ''),
                               child: const FamilyDetailsScreen(),
                             ),
                           );

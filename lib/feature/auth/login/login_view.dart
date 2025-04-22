@@ -17,7 +17,7 @@ class _LoginScreenState extends State<LoginScreen>
       resizeToAvoidBottomInset: false,
       body: BlocProvider(
         create: (context) =>
-        di<LoginCubit>()..init(TabController(length: 2, vsync: this)),
+            di<LoginCubit>()..init(TabController(length: 2, vsync: this)),
         child: BlocConsumer<LoginCubit, LoginState>(
           listener: (context, state) {
             if (state is SuccessLoginState)
@@ -72,41 +72,5 @@ class _LoginScreenState extends State<LoginScreen>
         ),
       ),
     );
-
-
   }
 }
-
-
-// Scaffold(
-// body: Container(
-// margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 64.h),
-// decoration: BoxDecoration(
-// color: AppColors.kWhite,
-// borderRadius: BorderRadius.all(Radius.circular(24.r)),
-// ),
-// child: Column(
-// mainAxisAlignment: MainAxisAlignment.center,
-// children: [
-// Image.asset(AppImages.logVisitor),
-// 15.sbH,
-// const TitleText(
-// title: 'يرجي تسجيل الدخول للمتابعة',
-// color: AppColors.kBlack,
-// ),
-// 15.sbH,
-// CustomBtn(
-// text: 'تسجيل الدخول'.tr,
-// onPressed: () {},
-// ),
-// 15.sbH,
-// CustomBtn(
-// text: 'انشاء جساب جديد'.tr,
-// onPressed: () {},
-// borderColor: AppColors.kPrimary,
-// textColor: AppColors.kPrimary,
-// color: AppColors.kScaffoldBg,
-// ),
-// ],
-// ),
-// ));

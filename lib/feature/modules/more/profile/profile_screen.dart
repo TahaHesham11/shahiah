@@ -41,7 +41,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: AppColors.kPrimary,
-        title: AppText('Update Profile'.tr, size: 16, color: AppColors.kWhite, weight: FontWeight.w700),
+        title: AppText('Update Profile'.tr,
+            size: 16, color: AppColors.kWhite, weight: FontWeight.w700),
       ),
       body: BlocBuilder<ProfileCubit, ProfileState>(
         builder: (context, state) {
@@ -76,7 +77,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         CustomTextField(
                           // isReadOnly: cubit.isEdit == true,
                           hint: 'Enter Phone Number'.tr,
-                          label: 'رقم الهاتف'.tr,
+                          label: 'رقم الهاتف',
                           labelColor: AppColors.kPrimary,
                           controller: cubit.phoneController,
                           validation: AppValidators.name,
@@ -95,7 +96,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           label: 'تاريخ التسجيل'.tr,
                           labelColor: AppColors.kPrimary,
                           controller: TextEditingController(
-                              text: DateFormat('dd-MM-yyyy', 'en').format(cubit.profileData!.createdAt!)),
+                              text: DateFormat('dd-MM-yyyy', 'en')
+                                  .format(cubit.profileData!.createdAt!)),
                           validation: AppValidators.name,
                         ),
                         12.sbH,

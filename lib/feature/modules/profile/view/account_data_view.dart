@@ -27,7 +27,6 @@ class AccountDataView extends StatefulWidget {
 class _AccountDataViewState extends State<AccountDataView> {
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
   }
 
@@ -177,11 +176,15 @@ class _AccountDataViewState extends State<AccountDataView> {
                             itemCount:
                                 cubit.providerData!.family!.categories!.length,
                             itemBuilder: (context, index) {
+                              final categoryId = cubit
+                                  .providerData!.family!.categories![index].id;
+
                               bool isSelected =
-                                  cubit.idCategory.contains(index);
+                                  cubit.idCategory.contains(categoryId);
+
                               return GestureDetector(
                                 onTap: () {
-                                  cubit.chooseIdCategory(index);
+                                  cubit.chooseIdCategory(categoryId!);
                                   log(cubit.idCategory.toString());
                                 },
                                 child: Container(

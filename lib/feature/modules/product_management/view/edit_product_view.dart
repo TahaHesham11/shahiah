@@ -28,8 +28,8 @@ class EditProductView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title:
-            AppText('Modify the product'.tr, color: AppColors.kWhite, size: 18),
+        title: AppText('Modify the product'.tr,
+            color: AppColors.kWhite, size: 18.sp),
         backgroundColor: AppColors.kPrimary,
       ),
       body: SingleChildScrollView(
@@ -103,49 +103,80 @@ class EditProductView extends StatelessWidget {
                             EdgeInsetsDirectional.only(top: 20.r, bottom: 10.r),
                       ),
                     ),
-                    CustomTextField(
-                      controller: cubit.imageController,
-                      type: TextInputType.name,
-                      isPassword: true,
-                      hint: cubit.mealsImage != null
-                          ? cubit.mealsImage is File
-                              ? (cubit.mealsImage as File).path.split('/').last
-                              : 'Image from URL'
-                          : cubit.addMealsProviderModel?.data?.image != null
-                              ? 'Previous image will be kept'
-                              : 'No image selected',
-                      validation: (value) {
-                        if (value == null || value.isEmpty) {
-                          return 'Product image is required'.tr;
-                        }
-                        return null;
-                      },
-                      suffixWidget: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (cubit.addMealsProviderModel?.data?.image != null)
-                            IconButton(
-                              onPressed: () {
-                                // عرض الصورة القديمة
-                                showDialog(
-                                  context: context,
-                                  builder: (context) => AlertDialog(
-                                    content: Image.network(
-                                      cubit.addMealsProviderModel!.data!.image!,
-                                    ),
-                                  ),
-                                );
-                              },
-                              icon: const Icon(Icons.remove_red_eye),
-                            ),
-                          IconButton(
-                            onPressed: () {
-                              cubit.uploadImageMeals(cubit.imageController);
-                            },
-                            icon: const Icon(Icons.upload_outlined),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CustomTextField(
+                          controller: cubit.imageController,
+                          type: TextInputType.name,
+                          isPassword: true,
+                          hint: cubit.mealsImage != null
+                              ? cubit.mealsImage is File
+                                  ? (cubit.mealsImage as File)
+                                      .path
+                                      .split('/')
+                                      .last
+                                  : 'Image from URL'
+                              : cubit.addMealsProviderModel?.data?.image != null
+                                  ? 'Previous image will be kept'
+                                  : 'No image selected',
+                          validation: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Product image is required'.tr;
+                            }
+                            return null;
+                          },
+                          suffixWidget: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (cubit.addMealsProviderModel?.data?.image !=
+                                  null)
+                                IconButton(
+                                  onPressed: () {
+                                    showDialog(
+                                      context: context,
+                                      builder: (context) => AlertDialog(
+                                        content: Image.network(
+                                          cubit.addMealsProviderModel!.data!
+                                              .image!,
+                                          fit: BoxFit.cover,
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                  icon: const Icon(Icons.remove_red_eye),
+                                ),
+                              IconButton(
+                                onPressed: () {
+                                  cubit.uploadImageMeals(cubit.imageController);
+                                },
+                                icon: const Icon(Icons.upload_outlined),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(height: 10.h),
+                        if (cubit.mealsImage != null) ...[
+                          cubit.mealsImage is File
+                              ? Image.file(
+                                  cubit.mealsImage as File,
+                                  height: 120,
+                                  fit: BoxFit.cover,
+                                )
+                              : Image.network(
+                                  cubit.mealsImage.toString(),
+                                  height: 120,
+                                  fit: BoxFit.cover,
+                                ),
+                        ] else if (cubit.addMealsProviderModel?.data?.image !=
+                            null) ...[
+                          Image.network(
+                            cubit.addMealsProviderModel!.data!.image!,
+                            height: 120,
+                            fit: BoxFit.cover,
                           ),
                         ],
-                      ),
+                      ],
                     ),
                     Align(
                       alignment: AlignmentDirectional.topStart,

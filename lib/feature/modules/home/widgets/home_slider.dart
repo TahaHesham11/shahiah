@@ -1,6 +1,7 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../common/app_text.dart';
 import '../../../../common/cached_network_image.dart';
@@ -20,7 +21,7 @@ class HomeBanners extends StatelessWidget {
         return Column(
           children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(16.r),
               child: CarouselSlider.builder(
                 itemCount: model?.length ?? 0,
                 itemBuilder: (context, index, _) {
@@ -29,15 +30,18 @@ class HomeBanners extends StatelessWidget {
                     children: [
                       CachedImage(
                         imageUrl: model?[index].image ?? '',
-                        height: 180,
+                        height: 180.h,
                         width: double.infinity,
                         fit: BoxFit.fill,
                       ),
                       Container(
-                        height: 180,
+                        height: 180.h,
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
-                            colors: [Colors.black.withOpacity(0.6), Colors.transparent],
+                            colors: [
+                              Colors.black.withOpacity(0.6),
+                              Colors.transparent
+                            ],
                             begin: Alignment.bottomCenter,
                             end: Alignment.topCenter,
                           ),
@@ -46,16 +50,22 @@ class HomeBanners extends StatelessWidget {
                       Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          AppText(model?[index].title ?? '', color: Colors.white, size: 16, weight: FontWeight.bold),
+                          AppText(model?[index].title ?? '',
+                              color: Colors.white,
+                              size: 16.sp,
+                              weight: FontWeight.bold),
                           8.sbH,
                           if (model?[index].link != null)
                             ElevatedButton(
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Colors.red,
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8)),
                               ),
-                              onPressed: () => launchURL(model?[index].link ?? ''),
-                              child: const Text('احصل الآن', style: TextStyle(color: Colors.white)),
+                              onPressed: () =>
+                                  launchURL(model?[index].link ?? ''),
+                              child: const Text('احصل الآن',
+                                  style: TextStyle(color: Colors.white)),
                             )
                         ],
                       )
@@ -64,7 +74,7 @@ class HomeBanners extends StatelessWidget {
                 },
                 options: CarouselOptions(
                   onPageChanged: (index, _) => cubit.changeIndex(index),
-                  height: 180,
+                  height: 180.h,
                   autoPlay: true,
                   enlargeCenterPage: true,
                   viewportFraction: 1.0,
@@ -77,12 +87,13 @@ class HomeBanners extends StatelessWidget {
               children: List.generate(
                 model?.length ?? 0,
                 (index) => Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 4),
-                  width: 8,
-                  height: 8,
+                  margin: EdgeInsets.symmetric(horizontal: 4.w),
+                  width: 8.w,
+                  height: 8.h,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: cubit.currentIndex == index ? Colors.red : Colors.grey,
+                    color:
+                        cubit.currentIndex == index ? Colors.red : Colors.grey,
                   ),
                 ),
               ),

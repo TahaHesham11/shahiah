@@ -19,7 +19,7 @@ class PaymentView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: AppText('Commission'.tr, color: AppColors.kWhite, size: 18),
+        title: AppText('Commission'.tr, color: AppColors.kWhite, size: 18.sp),
         backgroundColor: AppColors.kPrimary,
       ),
       body: BlocProvider(
@@ -54,7 +54,8 @@ class PaymentView extends StatelessWidget {
                         alignment: AlignmentDirectional.topStart,
                         child: AppText(
                             color: AppColors.kPrimary,
-                            margin: EdgeInsetsDirectional.symmetric(vertical: 15.r),
+                            margin:
+                                EdgeInsetsDirectional.symmetric(vertical: 15.r),
                             'selling price'.tr)),
                     CustomTextField(
                       controller: cubit.price,
@@ -66,7 +67,8 @@ class PaymentView extends StatelessWidget {
                         alignment: AlignmentDirectional.topStart,
                         child: AppText(
                             color: AppColors.kPrimary,
-                            margin: EdgeInsetsDirectional.symmetric(vertical: 15.r),
+                            margin:
+                                EdgeInsetsDirectional.symmetric(vertical: 15.r),
                             'View due fees'.tr)),
                     // CustomTextField(
                     //   controller: cubit.viewDueFees,
@@ -79,10 +81,14 @@ class PaymentView extends StatelessWidget {
                         if (cubit.formKey.currentState!.validate()) {
                           await cubit.sendAmount();
 
-                          if (cubit.amountProviderModel!.data!.amountDue! >= 10) {
+                          if (cubit.amountProviderModel!.data!.amountDue! >=
+                              10) {
                             cubit.sendAmount();
                             NamedNavigatorImpl.push(
-                              WebViewScreen(url: cubit.amountProviderModel?.data?.paymentReceipt ?? ''),
+                              WebViewScreen(
+                                  url: cubit.amountProviderModel?.data
+                                          ?.paymentReceipt ??
+                                      ''),
                             );
                           } else {
                             cubit.sendAmount();
