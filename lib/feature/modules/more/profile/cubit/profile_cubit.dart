@@ -239,16 +239,15 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   late List<int> idCategory = [];
 
-  void chooseIdCategory(int index) {
-    int categoryId = providerData!.family!.categories![index].id!;
+  void chooseIdCategory(int categoryId) {
     if (idCategory.contains(categoryId)) {
       idCategory.remove(categoryId);
     } else {
       idCategory.add(categoryId);
     }
 
-    String formatted = idCategory.join('و');
-    log(formatted);
+    String formatted = idCategory.join(',');
+    log('Selected Categories: $formatted');
 
     emit(ChooseCategoryState());
   }
@@ -423,7 +422,7 @@ class ProfileCubit extends Cubit<ProfileState> {
       gallery: gallery,
       latitude: latLng?.latitude ?? providerData!.family!.location!.latitude!,
       longitude: latLng?.longitude ?? providerData!.family!.location!.latitude!,
-      categories: idCategory.join('و'),
+      categories: idCategory.join(','),
     );
     response.fold(
       (l) => emit(ProfileUpdateUserFailed(l.toString())),
