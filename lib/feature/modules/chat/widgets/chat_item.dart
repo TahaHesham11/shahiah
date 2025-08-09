@@ -40,9 +40,7 @@ class AllChatCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     AppText(
-                      di<CacheHelper>().get(CachingKey.userType) == UserType.provider.name
-                          ? chatData?.userName ?? ''
-                          : chatData?.familyName ?? '',
+                      di<CacheHelper>().get(CachingKey.userType) == UserType.provider.name ? chatData?.userName ?? '' : chatData?.familyName ?? '',
                       color: AppColors.kBlack,
                       size: 16.sp,
                       weight: FontWeight.w600,
